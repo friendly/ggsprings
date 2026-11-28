@@ -2,38 +2,38 @@
 % Please edit documentation in R/create_spring.R
 \name{create_spring}
 \alias{create_spring}
-\title{Create a spring}
+\title{Create the path of a spring}
 \usage{
-create_spring(x, y, xend, yend, diameter = 1, tension = 0.75, n = 50)
+create_spring(x, y, xend, yend, diameter = 1, coils = 10, n = 50)
 }
 \arguments{
-\item{x}{starting X coordinate}
+\item{x, y}{Starting coordinates.}
 
-\item{y}{starting Y coordinate}
+\item{xend, yend}{Ending coordinates.}
 
-\item{xend}{ending X coordinate}
+\item{diameter}{Diameter of the coils, in the units of \code{x} and \code{y}.}
 
-\item{yend}{ending Y coordinate}
+\item{coils}{Number of coils (turns) in the spring.}
 
-\item{diameter}{diameter of spring}
-
-\item{tension}{tension of spring}
-
-\item{n}{number of points betwee start and end}
+\item{n}{Number of points used to draw each coil.}
 }
 \value{
-A data frame of x, y coordinates
+A data frame with columns \code{x} and \code{y}. It has zero rows when the
+spring has zero length.
 }
 \description{
-Create a spring
+Computes the coordinates of a spring from (\code{x}, \code{y}) to (\code{xend}, \code{yend}),
+in the same units as the coordinates. This is the geometry used by
+\code{\link[=geom_spring]{geom_spring()}}, which however computes it in mm on the screen. Use
+\code{create_spring()} to draw a spring in data coordinates, e.g. with
+\code{\link[ggplot2:geom_path]{ggplot2::geom_path()}} and \code{\link[ggplot2:coord_equal]{ggplot2::coord_equal()}}.
 }
 \examples{
-spring <- create_spring(
-x = 4, y = 2, xend = 10, yend = 6,
-diameter = 2, tension = 0.6, n = 50
-)
+spring <- create_spring(x = 4, y = 2, xend = 10, yend = 6,
+                        diameter = 1, coils = 8)
 
-ggplot(spring) +
-  geom_path(aes(x = x, y = y)) +
+library(ggplot2)
+ggplot(spring, aes(x, y)) +
+  geom_path() +
   coord_equal()
 }

@@ -1,75 +1,45 @@
-# https://ggplot2-book.org/ext-springs
-
-#' Create a spring
+#' Create the path of a spring
 #'
-#' @importFrom rlang abort
-#' @param x      starting X coordinate
-#' @param y      starting Y coordinate
-#' @param xend   ending X coordinate
-#' @param yend   ending Y coordinate
-#' @param diameter diameter of spring
-#' @param tension  tension of spring
-#' @param n      number of points betwee start and end
+#' Computes the coordinates of a spring from (`x`, `y`) to (`xend`, `yend`),
+#' in the same units as the coordinates. This is the geometry used by
+#' [geom_spring()], which however computes it in mm on the screen. Use
+#' `create_spring()` to draw a spring in data coordinates, e.g. with
+#' [ggplot2::geom_path()] and [ggplot2::coord_equal()].
 #'
-#' @return A data frame of x, y coordinates
+#' @param x,y Starting coordinates.
+#' @param xend,yend Ending coordinates.
+#' @param diameter Diameter of the coils, in the units of `x` and `y`.
+#' @param coils Number of coils (turns) in the spring.
+#' @param n Number of points used to draw each coil.
+#'
+#' @return A data frame with columns `x` and `y`. It has zero rows when the
+#'   spring has zero length.
 #' @export
 #'
 #' @examples
-#' spring <- create_spring(
-#' x = 4, y = 2, xend = 10, yend = 6,
-#' diameter = 2, tension = 0.6, n = 50
-#' )
+#' spring <- create_spring(x = 4, y = 2, xend = 10, yend = 6,
+#'                         diameter = 1, coils = 8)
 #'
-#' ggplot(spring) +
-#'   geom_path(aes(x = x, y = y)) +
+#' library(ggplot2)
+#' ggplot(spring, aes(x, y)) +
+#'   geom_path() +
 #'   coord_equal()
-
-
-create_spring <- function(x,
-                          y,
-                          xend,
-                          yend,
+create_spring <- function(x, y, xend, yend,
                           diameter = 1,
-                          tension = 0.75,
+                          coils = 10,
                           n = 50) {
-
-  # Validate the input arguments
-  if (tension <= 0) {
-    rlang::abort("`tension` must be larger than zero.")
+  check_scalar_number <- function(v, arg) {
+    if (!is.numeric(v) || length(v) != 1 || !is.finite(v)) {
+      rlang::abort(sprintf("`%s` must be a single finite number.", arg))
+    }
   }
-  if (diameter == 0) {
-    rlang::abort("`diameter` can not be zero.")
+  for (arg in c("x", "y", "xend", "yend", "diameter", "coils", "n")) {
+    check_scalar_number(get(arg), arg)
   }
-  if (n == 0) {
-    rlang::abort("`n` must be greater than zero.")
-  }
+  if (diameter <= 0) rlang::abort("`diameter` must be larger than zero.")
+  if (coils <= 0)    rlang::abort("`coils` must be larger than zero.")
+  if (n < 1)         rlang::abort("`n` must be at least 1.")
 
-  # Calculate the direct length of the spring path
-  length <- sqrt((x - xend)^2 + (y - yend)^2)
-
-  # Calculate the number of revolutions and points we need
-  n_revolutions <- length / (diameter * tension)
-  n_points <- n * n_revolutions
-
-  # Calculate the sequence of radians and the x and y offset values
-  radians <- seq(0, n_revolutions * 2 * pi, length.out = n_points)
-  x <- seq(x, xend, length.out = n_points)
-  y <- seq(y, yend, length.out = n_points)
-
-  # Create and return the transformed data frame
-  data.frame(
-    x = cos(radians) * diameter/2 + x,
-    y = sin(radians) * diameter/2 + y
-  )
-}
-
-if(FALSE) {
-  spring <- create_spring(
-    x = 4, y = 2, xend = 10, yend = 6,
-    diameter = 2, tension = 0.6, n = 50
-  )
-
-  ggplot(spring) +
-    geom_path(aes(x = x, y = y)) +
-    coord_equal()
+  path <- spring_path(x, y, xend, yend, diameter = diameter, coils = coils, n = n)
+  path %||% data.frame(x = numeric(0), y = numeric(0))
 }

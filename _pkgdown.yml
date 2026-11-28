@@ -1,0 +1,37 @@
+url: https://friendly.github.io/ggsprings
+
+template:
+  bootstrap: 5
+  bslib:
+    base_font: {google: "Roboto"}
+    heading_font: {google: "Roboto Slab"}
+    code_font: {google: "JetBrains Mono"}
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+
+reference:
+- title: Springs
+  desc: Draw springs connecting pairs of points.
+  contents:
+  - geom_spring
+  - create_spring
+  - draw_key_spring
+
+- title: Fitted values and residual springs
+  desc: Draw fitted values, residuals or residual springs from any smoothing method.
+  contents:
+  - smooth_fit
+
+- title: ggproto objects
+  desc: ggproto classes used for extending ggplot2; not intended to be used directly.
+  contents:
+  - ggSpring
+  - ggsprings-package
+
+articles:
+- title: Vignettes
+  navbar: ~
+  contents:
+  - least-squares

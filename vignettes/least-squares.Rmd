@@ -11,6 +11,8 @@ output:
     math_method:
       engine: mathjax
       url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+pkgdown:
+  as_is: true
 bibliography: "references.bib"
 vignette: >
   %\VignetteIndexEntry{Least Squares By Springs}
@@ -294,12 +296,9 @@ means <- colMeans(df)
 xbar <- means[1] |> print()
 ```
 
-Then, set the tension of the spring to be the absolute value of the deviation of the observation from the mean.
-```{r mean2}
-df <- df |>
-  mutate(tension = abs(x - xbar),
-         diameter = 0.2)
-```
+Each spring drawn by `geom_spring()` has the same number of coils, so a spring is drawn more stretched
+the further the observation is from the mean. This shows the tension in each spring (Hooke's law) directly,
+without having to calculate it.
 
 Then, visualize this with springs. In the call to `geom_spring()` for this problem, the spring is specified to go
 from the value of `x` to `xend = xbar`, while setting `y` and `yend` to the value of `y`. A lot of code is devoted
@@ -312,11 +311,10 @@ ggplot(df, aes(x=x, y=y)) +
                y = 1/2,  yend = N + 1/2,
                linewidth = 3) +
   geom_spring(aes(x = x, xend = xbar,
-                  y = y, yend = y,
-                  tension = tension,
-                  diameter = diameter),
+                  y = y, yend = y),
               color = "blue",
-              linewidth = 1.2) +
+              diameter = 4,
+              linewidth = 1) +
   labs(x = "Value (x)",
        y = "Observation number") +
   ylim(0, N+2) +
@@ -344,20 +342,11 @@ df <- tibble(
 )
 ```
 
-We'll want to calculate tension in relation to the distance from the centroid, given by $(\bar{x}, \bar{y})$, so calculate
+The springs go from each point to the centroid, $(\bar{x}, \bar{y})$, so calculate
 these now as `xbar`, `ybar`.
 ```{r cent2}
 means <- colMeans(df)
 xbar <- means[1]; ybar <- means[2]
-```
-
-Then, for this example, we set the tension as the distance between the point and the mean, in the dataframe `df`
-so it can be used as an aesthetic in `geom_spring()`.
-
-```{r cent3}
-df <- df |>
-  mutate(tension = sqrt((x - xbar)^2 + (y - ybar)^2),
-         diameter = 0.4)
 ```
 
 Visualize the springs:
@@ -366,11 +355,10 @@ Visualize the springs:
 ggplot(df, aes(x=x, y=y)) +
   geom_point(size = 5, color = "red") +
   geom_spring(aes(x = x, xend = xbar,
-                  y = y, yend = ybar,
-                  tension = tension / 5,
-                  diameter = diameter),
+                  y = y, yend = ybar),
               color = "blue",
-              linewidth = 1.2) +
+              diameter = 4,
+              linewidth = 1) +
   geom_point(x = xbar, y = ybar, 
              size = 7,
              shape = 15,
@@ -535,19 +523,22 @@ simple_plot +
               linewidth = 1)
 ```
 
-Note that `diameter` and `tension` are not specified here. By default, `geom_spring()` uses 0.025 times the range of
-`x` for the spring diameter, and the distance `abs(y - yend)` from the point to the fitted line as the tension.
+Note that `diameter` and `coils` are not specified here. By default, `geom_spring()` draws springs with
+10 coils, 3 mm in diameter, so each spring is stretched in proportion to its residual.
 
-**NOTE**: Something is off in the calculation of `diameter` in the vignette here. This example works more nicely when run in the console.
-
-## What's missing
+## Residual springs from any smoother
 
 For regression problems, it is inconvenient to have to fit the same model that has been constructed by `geom_smooth()`
-and add the `fitted` value to the dataset. The [ggsmoothfit repo](https://github.com/EvaMaeRey/ggsmoothfit/)
-provides convienient functions, `geom_smooth_fit()` and `geom_smooth_residuals()` that provide some useful methods,
-and the [README file](https://github.com/EvaMaeRey/ggsmoothfit/blob/main/README.md) defines a `GeomSmoothSpring`
-that has this capability. However, this is _not_ a package that can be installed from GitHub,
-and the implementation there depends on another package [statexpress](https://github.com/EvaMaeRey/statexpress)
+and add the `fitted` value to the dataset. `geom_residual_springs()`, adapted from the
+[ggsmoothfit repo](https://github.com/EvaMaeRey/ggsmoothfit/), does this for you: it uses the same `method`
+and `formula` as `geom_smooth()` and draws springs from each observation to its fitted value.
+
+```{r residual-springs}
+ggplot(anscombe, aes(x = x1, y = y1)) +
+  geom_point(size = 4, color = "red") +
+  geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
+  geom_residual_springs(method = lm, formula = y ~ x, color = "blue")
+```
 
 
 One way to simplify spring plots for models
@@ -587,7 +578,7 @@ or `mgcv::gam` for generalized additive models,
 
 
 
-For example @GainesPalphrey:1932 actually constructed the machine shown in the figure \@ref{fig:Gaines-fig1}
+For example @GainesPalphrey:1932 actually constructed the machine shown in the figure \@ref(fig:Gaines-fig1)
 for fitting the relation $y = A \; e^{-k x}$ This solved a practical agricultural problem:
 
 > Breeders of dairy cattle are accumulating a large body of yearly records of production based on the milk yield and fat test of individual cows by calendar months. The problem is to measure the rate of milk secretion for each cow by fitting the data of the first _eleven_ full months of lactation with the equation $y = A \; e^{-k x}$, in which $y$ is milk-energy yield per day, and $x$ is time in months with origin at one month after calving.

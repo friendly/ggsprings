@@ -1,50 +1,80 @@
-# constructors
-# https://ggplot2-book.org/ext-springs#a-constructor
-#
-# Note: So tension and diameter are implemented as aesthetics, not parameters.
-# By including them as optional aesthetics, we're making sure that any geom_spring(diameter, tension) is passed down
-# as an unmapped/static aesthetic. Because they are aesthetics and not parameters, they don't need to be in the arguments
-# of geom_spring() and for that reason don't need to be documented with #' @param.
-
 #' Connect observations with springs
 #'
-#' \code{geom_spring} is similar to \code{\link[ggplot2]{geom_path}} in that it connects points,
-#' but uses a spring instead of a line.
+#' `geom_spring()` is similar to [ggplot2::geom_segment()] in that it connects
+#' a start point (`x`, `y`) to an end point (`xend`, `yend`), but it draws a
+#' spring instead of a straight line.
 #'
-#' @inheritParams ggplot2::geom_path
-#' @param n Number of points
+#' Each spring has a fixed number of `coils`, so a longer spring is drawn more
+#' stretched out than a shorter one. This is the visual analog of Hooke's law:
+#' the force exerted by a spring is proportional to how far it is stretched.
+#' Springs connecting data points to a fitted line or point therefore show,
+#' directly, the forces whose balance gives the least squares solution.
+#'
+#' The coils are computed when the plot is drawn, in physical units (mm), so
+#' they are always round and look the same in every facet panel and group,
+#' whatever the scales of `x` and `y`. Only the endpoints are transformed by
+#' the coordinate system; in non-linear coordinate systems such as
+#' [ggplot2::coord_polar()] the axis of each spring is a straight line on the
+#' screen.
+#'
+#' @inheritParams ggplot2::geom_segment
+#' @param n Number of points used to draw each coil of a spring.
 #'
 #' @section Aesthetics:
-#' geom_spring understands the following aesthetics (required aesthetics are in bold):
+#' `geom_spring()` understands the following aesthetics (required aesthetics are in bold):
 #'
-#' - **x**
-#' - **y**
-#' - **xend**
-#' - **yend**
-#' - diameter
-#' - tension
-#' - color
-#' - linewidth
-#' - linetype
-#' - alpha
-#' - lineend
+#' - **`x`**
+#' - **`y`**
+#' - **`xend`**
+#' - **`yend`**
+#' - `colour`
+#' - `linewidth`
+#' - `linetype`
+#' - `alpha`
+#' - `diameter`
+#' - `coils`
+#' - `weight`
 #'
-#' The additional aesthetics are explained below:
-#' \describe{
-#'   \item{diameter}{Diameter of the spring, i.e., the diameter of a circle
-#'   that is stretched into a spring shape.}
-#'   \item{tension}{Spring tension constant. This is calibrated as the total
-#'   distance moved from the start point to the end point, divided by the size
-#'   of the generating circle.}
-#' }
+#' The spring-specific aesthetics are:
 #'
-#' @importFrom ggplot2 layer
+#' - `diameter`: Diameter of the spring coils, in mm (default `3`).
+#' - `coils`: Number of coils (turns) in each spring (default `10`). Need not
+#'   be a whole number.
+#' - `weight`: The stiffness (spring constant) of each spring (default `1`).
+#'   The line width of the spring is `linewidth * sqrt(weight)`, so stiffer springs
+#'   are drawn thicker. Used with a weighted fit, this shows weighted least
+#'   squares.
 #'
 #' @return A ggplot2 layer
+#' @seealso [geom_residual_springs()] to draw springs from the observations to
+#'   a fitted smooth.
 #' @export
 #'
 #' @examples
-#' # None yet
+#' library(ggplot2)
+#'
+#' # springs connecting points to their mean
+#' set.seed(1234)
+#' df <- data.frame(x = runif(10, 0, 10), y = runif(10, 0, 10))
+#' xbar <- mean(df$x)
+#' ybar <- mean(df$y)
+#'
+#' ggplot(df, aes(x, y)) +
+#'   geom_spring(aes(xend = xbar, yend = ybar), colour = "blue") +
+#'   geom_point(size = 3, colour = "red") +
+#'   annotate("point", x = xbar, y = ybar, size = 5, shape = 15)
+#'
+#' # spring aesthetics, with groups and facets
+#' df <- data.frame(
+#'   x = runif(6, max = 10), y = runif(6, max = 10),
+#'   xend = runif(6, max = 10), yend = runif(6, max = 10),
+#'   class = rep(c("a", "b"), 3),
+#'   coils = c(5, 10, 15, 5, 10, 15)
+#' )
+#'
+#' ggplot(df, aes(x, y, xend = xend, yend = yend, colour = class)) +
+#'   geom_spring(aes(coils = coils), diameter = 4) +
+#'   facet_wrap(~class)
 geom_spring <- function(mapping = NULL,
                         data = NULL,
                         stat = "identity",
@@ -57,7 +87,7 @@ geom_spring <- function(mapping = NULL,
                         na.rm = FALSE,
                         show.legend = NA,
                         inherit.aes = TRUE) {
-  layer(
+  ggplot2::layer(
     data = data,
     mapping = mapping,
     stat = stat,
@@ -65,60 +95,11 @@ geom_spring <- function(mapping = NULL,
     position = position,
     show.legend = show.legend,
     inherit.aes = inherit.aes,
-    params = list(
+    params = rlang::list2(
+      n = n,
       arrow = arrow,
       lineend = lineend,
       linejoin = linejoin,
-      na.rm = na.rm,
-      ...
-    )
-  )
-}
-
-#' Spring stat
-#'
-#' @inheritParams ggplot2::geom_path
-#' @importFrom ggplot2 layer
-#  @param mapping
-#  @param data
-#' @param geom     The \code{geom} used to draw the spring segment
-#  @param position
-#  @param ...
-#' @param diameter Diameter of the spring, i.e., the diameter of a circle that is stretched into a spring shape.
-#' @param tension  Spring tension constant. This is calibrated as the total distance moved from the start point to the end point, divided by the size of the generating circle.
-#' @param n        Number of points
-#  @param na.rm
-#  @param show.legend
-#  @param inherit.aes
-#'
-#' @return A ggplot2 layer
-#' @export
-#'
-#' @examples
-#' # None yet
-stat_spring <- function(mapping = NULL,
-                        data = NULL,
-                        geom = "path",
-                        position = "identity",
-                        ...,
-                        diameter = 1,
-                        tension = 0.75,
-                        n = 50,
-                        na.rm = FALSE,
-                        show.legend = NA,
-                        inherit.aes = TRUE) {
-  layer(
-    data = data,
-    mapping = mapping,
-    stat = StatSpring,
-    geom = geom,
-    position = position,
-    show.legend = show.legend,
-    inherit.aes = inherit.aes,
-    params = list(
-      diameter = diameter,
-      tension = tension,
-      n = n,
       na.rm = na.rm,
       ...
     )

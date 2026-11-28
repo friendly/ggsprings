@@ -42,7 +42,7 @@ from a \code{formula} (e.g. \code{~ head(.x, 10)}).}
 
 \item{stat}{The statistical transformation to use on the data for this layer.
 When using a \verb{geom_*()} function to construct a layer, the \code{stat}
-argument can be used the override the default coupling between geoms and
+argument can be used to override the default coupling between geoms and
 stats. The \code{stat} argument accepts the following:
 \itemize{
 \item A \code{Stat} ggproto subclass, for example \code{StatCount}.
@@ -94,9 +94,9 @@ lists which parameters it can accept.
 \link[ggplot2:draw_key]{key glyphs}, to change the display of the layer in the legend.
 }}
 
-\item{n}{Number of points}
+\item{n}{Number of points used to draw each coil of a spring.}
 
-\item{arrow}{Arrow specification, as created by \code{\link[grid:arrow]{grid::arrow()}}.}
+\item{arrow}{specification for arrow heads, as created by \code{\link[grid:arrow]{grid::arrow()}}.}
 
 \item{lineend}{Line end style (round, butt, square).}
 
@@ -109,47 +109,93 @@ a warning. If \code{TRUE}, missing values are silently removed.}
 \code{NA}, the default, includes if any aesthetics are mapped.
 \code{FALSE} never includes, and \code{TRUE} always includes.
 It can also be a named logical vector to finely select the aesthetics to
-display.}
+display. To include legend keys for all levels, even
+when no data exists, use \code{TRUE}.  If \code{NA}, all levels are shown in legend,
+but unobserved levels are omitted.}
 
 \item{inherit.aes}{If \code{FALSE}, overrides the default aesthetics,
 rather than combining with them. This is most useful for helper functions
 that define both data and aesthetics and shouldn't inherit behaviour from
-the default plot specification, e.g. \code{\link[ggplot2:borders]{borders()}}.}
+the default plot specification, e.g. \code{\link[ggplot2:annotation_borders]{annotation_borders()}}.}
 }
 \value{
 A ggplot2 layer
 }
 \description{
-\code{geom_spring} is similar to \code{\link[ggplot2]{geom_path}} in that it connects points,
-but uses a spring instead of a line.
+\code{geom_spring()} is similar to \code{\link[ggplot2:geom_segment]{ggplot2::geom_segment()}} in that it connects
+a start point (\code{x}, \code{y}) to an end point (\code{xend}, \code{yend}), but it draws a
+spring instead of a straight line.
+}
+\details{
+Each spring has a fixed number of \code{coils}, so a longer spring is drawn more
+stretched out than a shorter one. This is the visual analog of Hooke's law:
+the force exerted by a spring is proportional to how far it is stretched.
+Springs connecting data points to a fitted line or point therefore show,
+directly, the forces whose balance gives the least squares solution.
+
+The coils are computed when the plot is drawn, in physical units (mm), so
+they are always round and look the same in every facet panel and group,
+whatever the scales of \code{x} and \code{y}. Only the endpoints are transformed by
+the coordinate system; in non-linear coordinate systems such as
+\code{\link[ggplot2:coord_polar]{ggplot2::coord_polar()}} the axis of each spring is a straight line on the
+screen.
 }
 \section{Aesthetics}{
 
-geom_spring understands the following aesthetics (required aesthetics are in bold):
+\code{geom_spring()} understands the following aesthetics (required aesthetics are in bold):
 \itemize{
-\item \strong{x}
-\item \strong{y}
-\item \strong{xend}
-\item \strong{yend}
-\item diameter
-\item tension
-\item color
-\item linewidth
-\item linetype
-\item alpha
-\item lineend
+\item \strong{\code{x}}
+\item \strong{\code{y}}
+\item \strong{\code{xend}}
+\item \strong{\code{yend}}
+\item \code{colour}
+\item \code{linewidth}
+\item \code{linetype}
+\item \code{alpha}
+\item \code{diameter}
+\item \code{coils}
+\item \code{weight}
 }
 
-The additional aesthetics are explained below:
-\describe{
-\item{diameter}{Diameter of the spring, i.e., the diameter of a circle
-that is stretched into a spring shape.}
-\item{tension}{Spring tension constant. This is calibrated as the total
-distance moved from the start point to the end point, divided by the size
-of the generating circle.}
+The spring-specific aesthetics are:
+\itemize{
+\item \code{diameter}: Diameter of the spring coils, in mm (default \code{3}).
+\item \code{coils}: Number of coils (turns) in each spring (default \code{10}). Need not
+be a whole number.
+\item \code{weight}: The stiffness (spring constant) of each spring (default \code{1}).
+The line width of the spring is \code{linewidth * sqrt(weight)}, so stiffer springs
+are drawn thicker. Used with a weighted fit, this shows weighted least
+squares.
 }
 }
 
 \examples{
-# None yet
+library(ggplot2)
+
+# springs connecting points to their mean
+set.seed(1234)
+df <- data.frame(x = runif(10, 0, 10), y = runif(10, 0, 10))
+xbar <- mean(df$x)
+ybar <- mean(df$y)
+
+ggplot(df, aes(x, y)) +
+  geom_spring(aes(xend = xbar, yend = ybar), colour = "blue") +
+  geom_point(size = 3, colour = "red") +
+  annotate("point", x = xbar, y = ybar, size = 5, shape = 15)
+
+# spring aesthetics, with groups and facets
+df <- data.frame(
+  x = runif(6, max = 10), y = runif(6, max = 10),
+  xend = runif(6, max = 10), yend = runif(6, max = 10),
+  class = rep(c("a", "b"), 3),
+  coils = c(5, 10, 15, 5, 10, 15)
+)
+
+ggplot(df, aes(x, y, xend = xend, yend = yend, colour = class)) +
+  geom_spring(aes(coils = coils), diameter = 4) +
+  facet_wrap(~class)
+}
+\seealso{
+\code{\link[=geom_residual_springs]{geom_residual_springs()}} to draw springs from the observations to
+a fitted smooth.
 }
