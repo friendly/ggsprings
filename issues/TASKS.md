@@ -2,7 +2,11 @@
 
 **Status (2026-11-28): version 0.5.0.** `R CMD check --as-cran`: 0 errors, 0 warnings, 1 NOTE
 ("New submission"). 56 testthat tests pass. Site: <https://friendly.github.io/ggsprings/>.
-Remaining work is mostly CRAN housekeeping, the logo, and some visual polish; see **Open** below.
+GitHub Actions `check-standard` passes on all five platforms. win-builder (devel, release)
+submitted 2026-11-28, results by email. **Not yet submitted to CRAN: waiting for replies** to the
+0.5.0 update posted on discussion #83
+(<https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83#discussioncomment-19984309>).
+Remaining work is some visual polish and vignette decisions; see **Open** below.
 
 Background thread: ggplot2-extenders discussion #83, "ggSprings package: Help wanted"
 <https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83>
@@ -27,9 +31,13 @@ so ggplot2 is attached); vignette rewritten in base R, so `tibble`, `dplyr`, `he
 Suggests; 18 stale `README-*.png` removed from `man/figures`. Local `--as-cran`: 0 E / 0 W / 1 NOTE.
 
 Still to do before submitting:
-- [ ] Check that the GitHub Actions run passes on all five platforms.
-- [ ] `devtools::check_win_devel()` and `check_win_release()` (results come by email), and
-  optionally `devtools::check_mac_release()`. Update the test environments in `cran-comments.md`.
+- [x] GitHub Actions run passes on all five platforms (macOS, Windows, Ubuntu devel/release/oldrel-1).
+- [x] `devtools::check_win_devel()` and `check_win_release()` submitted 2026-11-28.
+  - [ ] Read the emailed results; update the test environments in `cran-comments.md`.
+  - [ ] Optionally `devtools::check_mac_release()`.
+- [ ] Consider replies to the discussion #83 update (API names/defaults, `geom_pca_springs()`,
+  the grob implementation) before submitting.
+- [ ] Submit: `devtools::submit_cran()`.
 - [x] Unused images in `man/figures` (`spring-diagram.png`, `horizontal-spring.jpg`,
   `least-squares-geometry.gif`, `least-squares-geometry2.webp`, `spring-icon.png`): **kept on
   purpose**, as candidates for vignettes. If one is used in a vignette, put it (or a copy) in
