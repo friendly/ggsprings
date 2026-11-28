@@ -252,7 +252,7 @@ lines(pts, col = "blue", lwd = 3)
 points(pts[2,], pch = 16, cex= 2.3, col = "red")
 
 text(-3, 14, expression(P(x) == frac(1,2) * X^2), cex = 1.2)
-text(-2.8, 12, expression(F(x) == 2 * X), cex = 1.2)
+text(-2.8, 12, expression(F(x) == -X), cex = 1.2)
 
 points(0, 0, pch = 16, cex= 1.5, col = "red")
 segments(x0 = -1.2, x1 = 1.2,

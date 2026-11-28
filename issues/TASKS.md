@@ -139,21 +139,48 @@ Reproduced with `mtcars`, `aes(colour = cyl)` and with `facet_wrap(~cyl)` + `geo
 
 ## 5. README / vignette / docs
 
-- [ ] README.Rmd: the "What's inside" section dumps the R source files and the "Packaging" section
-  uses `knitrExtra::` (EvaMaeRey's PR #3 workflow). Useful for development, wrong for the CRAN README.
-  Move it to a dev note or drop it. Fix `remotes::install.github` → `remotes::install_github`. Update the
-  TODO list (move it here).
+- [x] README.Rmd rewritten (2026-11-28) as a user-facing README: motivation, install, live examples
+  (mean, centroid, residual springs, groups, weights), aesthetics, learn more, inspiration (Loftus
+  images, PCA animation), acknowledgments. Dropped "What's inside" source dumps, `knitrExtra::`
+  packaging notes, the vignette-as-child, and the TODO list (folded in below). The potential-energy
+  figure is now generated from `vignettes/potential-diagram.R` (its label was fixed: F(x) = -X, not 2X).
+  - [ ] **Later:** revisit the spring-shape examples in the README ("Spring aesthetics" chunk: lengths
+    vs. coils, and the weighted-LS example where stiff, short springs become dense blobs). The
+    `aesthetics` chunk in README.Rmd was edited but README.md has **not** been re-knit since.
+  - [ ] Check the acknowledgment names (EvaMaeRey = Gina Reynolds; teunbrand = Teun van den Brand).
 - [ ] Vignette `least-squares.Rmd`: verify that it builds from the installed package (it currently
   relies on functions that aren't exported). Resolve the in-text `**TODO**` (weights, line 584). Replace the
   "ggsmoothfit / statexpress" paragraph (now in-package). Consider a second, short "Getting started"
-  vignette on aesthetics (diameter/tension/colour, groups, facets).
+  vignette on aesthetics (diameter/coils/weight/colour, groups, facets).
 - [ ] Hex logo (`man/figures/spring-icon.png` exists; make a proper `logo.png`).
+
+From the **old README TODO list** (Apr 2025):
+
+- [x] Finish documenting the package (ggproto docs, `@inheritParams`); now done, all roxygen markdown.
+- [ ] Add more examples illustrating spring aesthetics and features (see README "Later" item above
+  and the "Getting started" vignette idea).
+- [ ] Use the package to re-create the [gapminder example](../examples/gapminder-ex.R) (Loftus
+  plot) — with `geom_residual_springs()` this should now be short; it could replace the static
+  `loftus-springs-ex1.png` in the README.
+- [ ] Try `gganimate` for an animated example (e.g. the line/rod settling to the LS solution, or
+  the PCA line rotating as in the Matlab animation).
+- [ ] Make a hex logo (same as above).
+- [ ] Vignette: explain the connection between least squares and springs better.
+  - [x] Illustrate a sample mean by springs: $\Sigma (x - \bar{x}) = 0$ and minimizes $\Sigma (x - \bar{x})^2$
+    (in vignette and README).
+  - [ ] Illustrate least squares regression in relation to the normal equations (the vignette
+    derives them from force/torque balance around line 410; a figure showing the two balances
+    would complete this).
+- [ ] PCA by springs (perpendicular springs to the major axis): no function yet. Would need a stat
+  computing orthogonal projections onto the first PC (e.g. `geom_pca_springs()`), cf. the Loftus
+  image and discussion #83.
 - [x] pkgdown site: `_pkgdown.yml` (house style: BS5, Roboto/Roboto Slab/JetBrains Mono), built to
   `docs/` (2026-11-28). Vignette gets `pkgdown: as_is: true` so bookdown cross-refs work.
   Still to do:
-  - [ ] Turn on GitHub Pages (from `master` /docs) so <https://friendly.github.io/ggsprings> is live.
-  - [ ] README references `man/figures/potential-energy.png`, which doesn't exist (only
-    `README-fig-potential-1.png` does). Fix the image path.
+  - [x] Turn on GitHub Pages (from `master` /docs) so <https://friendly.github.io/ggsprings> is live
+    (done 2026-11-28 via `gh api`).
+  - [x] README referenced a missing `man/figures/potential-energy.png`; the new README generates
+    the figure from `vignettes/potential-diagram.R` instead.
   - [ ] Add alt text to README/vignette images (pkgdown accessibility warnings).
   - [ ] Vignette: refs to `fig:levi-least-sq-springs` and `fig:least-squares-geometry` still
     unresolved ("label(s) not found"), unlike `fig:Gaines-fig1`. Check those chunks' captions.

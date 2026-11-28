@@ -154,8 +154,9 @@ makeContent.springGrob <- function(x) {
 # ---- geometry -------------------------------------------------------------
 
 # Path of a single spring from (x0, y0) to (x1, y1), in whatever (isotropic)
-# units the coordinates are given. The coil is a circle of the given diameter
-# rolled along the axis of the spring; the first and last half-coil taper so
+# units the coordinates are given. A compressed coil is a circle of the given
+# diameter rolled along the axis of the spring; a stretched one becomes a wave
+# of the same width. The first and last half-coil taper so
 # the spring starts and ends exactly at its endpoints.
 # Returns NULL for a zero-length (or non-finite) spring.
 spring_path <- function(x0, y0, x1, y1, diameter = 1, coils = 10, n = 50) {
@@ -174,8 +175,18 @@ spring_path <- function(x0, y0, x1, y1, diameter = 1, coils = 10, n = 50) {
   r <- diameter / 2
   env <- pmin(1, 2 * coils * t, 2 * coils * (1 - t))
 
+  # How much the coil loops back on itself. A compressed spring (pitch at most
+  # pi * diameter / 2) is drawn with full circular loops; a stretched spring
+  # (pitch at least pi * diameter / 1.4) is drawn as a sine wave, as a real
+  # stretched spring looks from the side. In between, blend smoothly; the
+  # narrow ramp keeps the transition free of cusps.
+  pitch <- len / coils
+  loopiness <- pi * diameter / pitch
+  s <- min(1, max(0, (loopiness - 1.4) / 0.6))
+  s <- s * s * (3 - 2 * s)
+
   perp  <- env * r * sin(theta)
-  along <- t * len + env * r * (cos(theta) - 1)
+  along <- t * len + env * s * r * (cos(theta) - 1)
 
   data.frame(
     x = x0 + along * ux + perp * px,

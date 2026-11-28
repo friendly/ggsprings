@@ -28,3 +28,12 @@ test_that("create_spring() validates its arguments", {
   expect_error(create_spring(0, 0, 1, 1, n = 0), "`n`")
   expect_error(create_spring(0, 0, 1, c(1, 2)), "single")
 })
+
+test_that("stretched springs are waves; compressed springs loop back", {
+  # along a horizontal spring, x never decreases once the pitch is large
+  stretched <- create_spring(0, 0, 100, 0, diameter = 2, coils = 5)
+  expect_true(all(diff(stretched$x) >= -1e-9))
+  # a compressed spring doubles back on itself
+  compressed <- create_spring(0, 0, 5, 0, diameter = 2, coils = 5)
+  expect_true(any(diff(compressed$x) < 0))
+})

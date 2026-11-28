@@ -1,7 +1,5 @@
 ---
-output: 
-  github_document:
-    toc: TRUE
+output: github_document
 ---
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
@@ -13,399 +11,192 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
   fig.path = "man/figures/README-",
-  out.width = "100%"
+  dpi = 96
 )
-
-options(digits=3)
-
-library(tidyverse)
+options(digits = 3)
 ```
 
 <!-- badges: start -->
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
-# ggsprings
+# ggsprings <img src="man/figures/spring-icon.png" align="right" height="100" alt="" />
 
+`ggsprings` is a `ggplot2` extension that draws springs, instead of straight lines,
+between pairs of points. Aside from possible artistic use, the main impetus for this is to
+illustrate statistical ideas by their physical analogs: least squares problems such as the
+sample mean, the multivariate centroid, linear and non-linear regression and principal
+components analysis are all "solved" by a system of springs coming to rest.
 
-`ggsprings` is designed to
-implement an extension of `geom_path` which draws paths as springs instead of straight lines.
-Aside from possible artistic use, the main impetus for this is to draw points connected by springs,
-with properties of length, diameter and tension. The initial code for this comes from
-[ggplot2: Elegant Graphics for Data Analysis (3e), Ch. 21: A Case Study (springs) ](https://ggplot2-book.org/ext-springs)
-
-A leading example is to illustrate how least squares regression
-is "solved" by connecting data points to a rod, where the springs are constrained to be vertical.
-The mathematics behind this are well-described in this [Math Stackexchange post](https://math.stackexchange.com/questions/2369673/proving-linear-regression-by-using-physical-springs-model),
-where the least squares estimates of intercept and slope are shown to be the equilibrium position that minimized the sum of forces
-and torques exerted by springs.
-
-![](man/figures/potential-energy.png)
-
-If the springs are allowed to be free, the physical solution is the major PCA axis.
-
-
-How to do this is described in the `ggplot2` book, https://ggplot2-book.org/ext-springs.
-The current version here was copied/pasted from the book.
-
-A blog post by Joshua Loftus, [Least squares by springs](https://joshualoftus.com/posts/2020-11-23-least-squares-as-springs/least-squares-as-springs.html)
-illustrates this, citing [code from Thomas Lin Pederson](https://twitter.com/thomasp85/status/1331338379636649986).
-Code to reproduce the first example is contained in `examples/springs.R` and `examples/gapminder-ex.R`.
-
-### Illustrations
-
-These images show the intent of  `ggsprings` package.
-
-**Least squares regression**
-
-A plot of `lifeExp` vs. `gdpPercap` from the `gapminder` data, with `gdpPercap` on a log10 scale, using the code in the `examples/` folder.
-Springs are connected between the observed value `y = lifeExp` and the fitted value on the regression line, `yend = yhat`, computed
-with `predict()` for the linear model.
-`tension` was set to `5 + (lifeExp - yhat)^2)`.
-Code for this is in [examples/gapminder-ex.R](examples/gapminder-ex.R)
-
-```
-spring_plot <- simple_plot +
-  geom_spring(aes(x = gdpPercap,
-                  xend = gdpPercap,
-                  y = lifeExp,
-                  yend = yhat,
-                  diameter = diameter,
-                  tension = tension), color = "darkgray") +
-  stat_smooth(method = "lm", se = FALSE) +
-  geom_point(size = 2)
-
-spring_plot
-```
-
-![](man/figures/loftus-springs-ex1.png){width=60%}
-
-**Principal components analysis**
-
-In PCA, the first principal component maximizes the variance of the linear combination, or equivalently,
-minimizes the sum of squares of **perpendicular** distances of the points to the line.
-
-
-![](man/figures/loftus-springs-ex2.png){width=60%}
-
-**Animated version**
-
-This [StatsExchange post](https://stats.stackexchange.com/questions/2691/making-sense-of-principal-component-analysis-eigenvectors-eigenvalues/140579#140579)
-show an animation of the process of fitting PCA by springs.
-
-It doesn't actually draw springs, but it gets the animation right. You can see that the forces of the
-springs initially produce large changes in the fitted line, these cause the line to swing back and forth
-across it's final position, and shortly the forces begin to balance out.
-
-This animation is written in Matlib, using the code in [pca_animmation.m](https://gist.github.com/anonymous/7d888663c6ec679ea65428715b99bfdd).
-
-![](man/figures/pca-springs-cropped.gif)
-
+The initial code came from the springs case study in
+[ggplot2: Elegant Graphics for Data Analysis (3e), Ch. 21](https://ggplot2-book.org/ext-springs).
 
 ## Installation
 
-You can install the current version of `ggsprings` from this repo,
+`ggsprings` is not yet on CRAN. Install the development version from GitHub with:
 
-```
-remotes::install.github("friendly/ggsprings")
-```
-
-## TODO
-
-* Finish documenting the package. I don't quite know how to document a `ggproto` or to use `@inheritParams` for ggplot2 extensions. Add some more examples illustrating spring aesthetics and
-features.
-
-* Use the package to re-create the [gapminder example](examples/gapminder-ex.R).
-
-* Try to use `gganimate` for an animated example.
-
-* Make a hex logo
-
-* [begun] Write a vignette explaining the connection between least squares and springs better. In particular,
-
-  + Illustrate a sample mean by springs: This is the point where positive and negative deviations
-  sum to zero $\Sigma (x - \bar{x}) = 0$, and also minimizes the sum of squares, $\Sigma (x - \bar{x})^2$.
-  + Illustrate least squares regression in relation to the the normal equations, 
-
-
----
-
-## What's inside
-
-### create_spring.R
-
-```{r, code = readLines("R/create_spring.R")}
-
-
-
+```r
+remotes::install_github("friendly/ggsprings")
 ```
 
-### StatSpring.R
+## Least squares by springs
 
-```{r, code = readLines("R/StatSpring.R")}
+A leading example is to illustrate how least squares regression
+is "solved" by connecting data points to a rod, where the springs are constrained to be vertical.
+The mathematics behind this are well-described in this
+[Math Stackexchange post](https://math.stackexchange.com/questions/2369673/proving-linear-regression-by-using-physical-springs-model),
+where the least squares estimates of intercept and slope are shown to be the equilibrium position
+that minimizes the sum of forces and torques exerted by the springs.
 
+By Hooke's law, a spring stretched a distance $x$ exerts a force proportional to $x$ and stores
+potential energy proportional to $x^2$. The system comes to rest where the total potential
+energy, the sum of squared residuals, is a minimum.
 
-
+```{r fig-potential, echo = FALSE, out.width = "50%", fig.align = "center", fig.alt = "Potential energy of a spring as a quadratic function of its extension, with the force given by the negative slope of the tangent line."}
+source("vignettes/potential-diagram.R")
 ```
 
+If the springs are allowed to be free, rather than vertical, the physical solution is the major
+axis of a principal components analysis.
 
+## Examples
 
-
-### GeomSpring.R 
-
-[Documentation Q&A from ](https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83#discussioncomment-12480523) @friendly and @teunbrand
-
-> I don't quite know how to document a ggproto
-
-They are usually accompanied by @export, @format NULL and @usage NULL roxygen tags and refer with @rdname to a pretty generic piece of documentation stating that these are ggproto classes used for extending ggplot2 and are not intended to be used by users directly.
-An example of that from one of my extensions can be found here: https://github.com/teunbrand/ggh4x/blob/main/R/ggh4x_extensions.R
-
-
-```{r, code = readLines("R/GeomSpring.R")}
-
-
-
-```
-
-
-### geom_spring.R (contains `stat_spring()`) 
-
-[Documentation Q&A from ](https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83#discussioncomment-12480523) @friendly and @teunbrand
-
-> to use @inheritParams for ggplot2 extensions
-
-If you're going for a geom_spring(), you can use something like @inheritParams ggplot2::geom_path or other geom that maximises overlap between arguments.
-
-
-```{r, code = readLines("R/geom_spring.R")}
-
-
-
-```
-
-
-### StatSmoothFit
-
-```{r compute_group_smooth_fit}
-compute_group_smooth_fit <- function(data, scales, method = NULL, formula = NULL,
-                           xseq = NULL,
-                           level = 0.95, method.args = list(),
-                           na.rm = FALSE, flipped_aes = NA){
-  
-  if(is.null(xseq)){ # predictions based on observations 
-
-  StatSmooth$compute_group(data = data, scales = scales, 
-                       method = method, formula = formula, 
-                       se = FALSE, n= 80, span = 0.75, fullrange = FALSE,
-                       xseq = data$x, 
-                       level = .95, method.args = method.args, 
-                       na.rm = na.rm, flipped_aes = flipped_aes) |>
-      dplyr::mutate(xend = data$x,
-                    yend = data$y)
-  
-  }else{  # predict specific input values
-    
-  StatSmooth$compute_group(data = data, scales = scales, 
-                       method = method, formula = formula, 
-                       se = FALSE, n= 80, span = 0.75, fullrange = FALSE,
-                       xseq = xseq, 
-                       level = .95, method.args = method.args, 
-                       na.rm = na.rm, flipped_aes = flipped_aes)   
-    
-  }
-  
-}
-```
-
-```{r}
+```{r setup}
 library(ggplot2)
-cars |>
-  select(x = speed, y = dist) |>
-  compute_group_smooth_fit(method = lm, formula = y~ x) |>
-  head()
-```
-
-```{r layer_smooth_fit}
-
-StatSmoothFit <- ggplot2::ggproto("StatSmoothFit", 
-                                  ggplot2::StatSmooth,
-                                  compute_group = compute_group_smooth_fit,
-                                  required_aes = c("x", "y"))
-
-aes_color_accent <- GeomSmooth$default_aes[c("colour")]
-
-GeomPointAccent <- ggproto("GeomPointAccent", GeomPoint, 
-              default_aes = modifyList(GeomPoint$default_aes, 
-                                       aes_color_accent))
-
-GeomSegmentAccent <- ggproto("GeomSegmentAccent", GeomSegment,
-                           default_aes = modifyList(GeomSegment$default_aes, 
-                                                    aes_color_accent))
-
-GeomSpringAccent <- ggproto("GeomSpringAccent", GeomSpring,
-                           default_aes = modifyList(GeomSpring$default_aes,
-                                                    aes_color_accent))
-
-
-#' @export
-layer_smooth_fit <- function (mapping = NULL, data = NULL, stat = StatSmoothFit, geom = GeomPointAccent, position = "identity", 
-    ..., show.legend = NA, inherit.aes = TRUE) 
-{
-    layer(data = data, mapping = mapping, stat = stat, 
-        geom = geom, position = position, show.legend = show.legend, 
-        inherit.aes = inherit.aes, params = rlang::list2(na.rm = FALSE, 
-            ...))
-}
-
-#' @export
-stat_smooth_fit <- function(...){layer_smooth_fit(stat = StatSmoothFit, ...)}
-
-#' @export
-geom_smooth_fit <- function(...){layer_smooth_fit(geom = GeomPointAccent, ...)}
-
-#' @export
-geom_residuals <- function(...){layer_smooth_fit(geom = GeomSegmentAccent, ...)}
-
-#' @export
-geom_residual_springs <- function(...){layer_smooth_fit(geom = GeomSpringAccent, ...)}
-
-```
-
-
-
-```{r}
 library(ggsprings)
-p <- mtcars %>% 
-  ggplot() + 
-  aes(x = wt, y = mpg) + 
-  geom_point() + 
-  geom_smooth(method = lm) + 
-  geom_smooth_fit(method = lm)
-
-p + 
-  geom_residuals(method = lm) + 
-  geom_smooth_fit(method = lm, xseq = c(0,2:3), 
-                  color = "red", size = 3)
-
-p + 
-  geom_residual_springs(method = lm)
-  
-mtcars %>% 
-  ggplot() + 
-  aes(x = wt, y = mpg) + 
-  geom_point() + 
-  geom_smooth(method = lm, formula = y ~ 1) + 
-  geom_residual_springs(method = lm, formula = y ~ 1) 
-
+theme_set(theme_bw(base_size = 14))
 ```
 
+### The mean
 
-## Example
+The sample mean is the point where springs attached to each observation come to rest.
+Each spring has the same number of coils, so a spring is drawn more stretched the further its
+observation is from the mean: the picture shows the tension in each spring directly.
 
-Some basic examples top show what is working:
-
-
-```{r example1, eval = T}
-# library(ggsprings)
-library(ggplot2)
-library(tibble)
-#library(dplyr)
-
-set.seed(421)
-df <- tibble(
-  x = runif(5, max = 10),
-  y = runif(5, max = 10),
-  xend = runif(5, max = 10),
-  yend = runif(5, max = 10),
-  class = sample(letters[1:2], 5, replace = TRUE)
-)
-
-ggplot(df) +
-  geom_spring(aes(x = x, y = y,
-                  xend = xend, yend = yend,
-                  color = class),
-              linewidth = 2) 
-
-```
-
-Using tension and diameter as aesthetics
-
-```{r example2, eval = T}
-df <- tibble(
-  x = runif(5, max = 10),
-  y = runif(5, max = 10),
-  xend = runif(5, max = 10),
-  yend = runif(5, max = 10),
-  class = sample(letters[1:2], 5, replace = TRUE),
-  tension = runif(5),
-  diameter = runif(5, 0.25, 0.75)
-)
-
-ggplot(df, aes(x, y, xend = xend, yend = yend)) +
-  geom_spring(aes(tension = tension,
-                  diameter = diameter,
-                  color = class),
-              linewidth = 1.2) 
-```
-
-
-
-
-# Packaging
-
-```{r, eval = F}
-knitrExtra::chunk_names_get()
-knitrExtra::chunk_to_dir(c("compute_group_smooth_fit", "layer_smooth_fit"))
-
-
-```
-
-
-```{r, eval = F}
-devtools::check(".")
-devtools::install(pkg = ".", upgrade = "never") 
-```
-
-
-
-
-# Vignettes
-
-## vignettes/least-squares.Rmd
-
-```{r, child = "vignettes/least-squares.Rmd"}
-
-```
-
-Using tension and diameter defaults
-
-```{r}
+```{r mean, fig.width = 7, fig.height = 4, fig.alt = "Ten points connected by horizontal springs to a vertical rod at their mean."}
 set.seed(1234)
 N <- 10
-df <- tibble(
-  x = runif(N, 1, 10),
-  y = runif(N, 1, 10)
-)
+df <- data.frame(x = runif(N, 1, 10), y = 1:N)
+xbar <- mean(df$x)
 
-ggplot(df) +
-  aes(x = x, y = y,
-      xend = mean(x),
-      yend = mean(y)) +
-  geom_point(size = 5, color = "red") +
-  geom_spring(color = "blue",
-              linewidth = 1.2) +
-  geom_point(aes(x = mean(x), y = mean(y)), 
-             size = 7,
-             shape = 15,
-             color = "black") +
-  scale_x_continuous(breaks = 1:10) +
-  scale_y_continuous(breaks = 1:10) +
-  theme_minimal(base_size = 15) 
-
-
+ggplot(df, aes(x, y)) +
+  geom_vline(xintercept = xbar, linewidth = 2) +
+  geom_spring(aes(xend = xbar, yend = y), colour = "blue", diameter = 4) +
+  geom_point(size = 4, colour = "red") +
+  scale_y_continuous(breaks = 1:N) +
+  labs(x = "Value (x)", y = "Observation")
 ```
 
-## Related 
+### The bivariate centroid
 
-* An [interactive demo](https://www.desmos.com/calculator/90vaqtqpx6) by Trey Goesh allows you to 
-visualize the effect of moving points, changing spring parameters, etc.
+For points in two dimensions, the centroid $(\bar{x}, \bar{y})$ is where a free point attached by
+springs to all the observations comes to rest.
+
+```{r centroid, fig.width = 5, fig.height = 5, fig.alt = "Ten points connected by springs to their centroid, shown as a black square."}
+set.seed(1234)
+df <- data.frame(x = runif(N, 1, 10), y = runif(N, 1, 10))
+xbar <- mean(df$x)
+ybar <- mean(df$y)
+
+ggplot(df, aes(x, y)) +
+  geom_spring(aes(xend = xbar, yend = ybar), colour = "blue") +
+  geom_point(size = 4, colour = "red") +
+  annotate("point", x = xbar, y = ybar, size = 6, shape = 15) +
+  coord_equal()
+```
+
+### Regression: residual springs
+
+`geom_residual_springs()` fits the same model as `geom_smooth()` and draws a spring from each
+observation to its fitted value. Any `method` and `formula` that `geom_smooth()` accepts can be used.
+
+```{r residuals, fig.width = 7, fig.height = 5, fig.alt = "Scatterplot of mpg against weight with a regression line; each point is connected to the line by a vertical spring."}
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
+  geom_residual_springs(method = lm, formula = y ~ x) +
+  geom_point(size = 2)
+```
+
+Fits are computed separately for each group (or facet panel), as with `geom_smooth()`, and the
+springs look the same whatever the scales of `x` and `y`:
+
+```{r groups, fig.width = 7, fig.height = 5, fig.alt = "Separate regression lines and residual springs for cars with 4, 6 and 8 cylinders."}
+ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+  geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
+  geom_residual_springs(method = lm, formula = y ~ x) +
+  geom_point(size = 2) +
+  labs(colour = "Cylinders")
+```
+
+A `weight` aesthetic is used as case weights in the fit and as the stiffness of each spring,
+so weighted least squares can be shown too. Stiffer springs are drawn thicker.
+
+```{r weights, fig.width = 7, fig.height = 5, fig.alt = "A weighted regression fit; observations with larger weights have thicker springs and pull the line closer."}
+set.seed(42)
+d <- data.frame(x = 1:12, w = rep(c(1, 6), 6))
+d$y <- d$x + rnorm(12, sd = 2)
+
+ggplot(d, aes(x, y, weight = w)) +
+  geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
+  geom_residual_springs(method = lm, formula = y ~ x) +
+  geom_point(aes(size = w)) +
+  scale_size(range = c(1.5, 4), guide = "none")
+```
+
+## Spring aesthetics
+
+Besides the usual `colour`, `linewidth`, `linetype` and `alpha`, `geom_spring()` understands:
+
+* `diameter`: the diameter of the coils, in mm (default 3);
+* `coils`: the number of coils in each spring (default 10);
+* `weight`: the stiffness of each spring (default 1); the line width is scaled by `sqrt(weight)`.
+
+With a fixed number of coils, a short spring is drawn compressed into tight loops and a long
+one is stretched out into a wave:
+
+```{r aesthetics, fig.width = 7, fig.height = 3.5, fig.alt = "Five horizontal springs with 10 coils each and lengths from 1 to 10; the short ones are tight coils and the long ones are stretched into waves."}
+df <- data.frame(x = 0, y = 1:5, xend = c(1, 2.5, 4, 6.5, 10))
+
+ggplot(df, aes(x, y, xend = xend, yend = y)) +
+  geom_spring(diameter = 5) +
+  labs(x = "length", y = NULL)
+```
+
+## Learn more
+
+* The vignette, [Least squares by springs](https://friendly.github.io/ggsprings/articles/least-squares.html),
+  describes the physics of springs, the history of mechanical least squares machines, and the
+  relation to the geometry and algebra of least squares.
+* The [package website](https://friendly.github.io/ggsprings/) has the full documentation.
+
+## Inspiration
+
+A blog post by Joshua Loftus,
+[Least squares by springs](https://joshualoftus.com/posts/2020-11-23-least-squares-as-springs/least-squares-as-springs.html),
+illustrates this, citing code from Thomas Lin Pedersen. Here is his plot of `lifeExp` against
+`gdpPercap` from the `gapminder` data, with springs from each observation to the regression line:
+
+![Gapminder life expectancy versus GDP per capita, with springs connecting each country to the regression line.](man/figures/loftus-springs-ex1.png){width=60%}
+
+In PCA, the first principal component minimizes the sum of squares of **perpendicular** distances
+of the points to the line:
+
+![Principal components line with perpendicular springs to each point.](man/figures/loftus-springs-ex2.png){width=60%}
+
+This [Cross Validated answer](https://stats.stackexchange.com/questions/2691/making-sense-of-principal-component-analysis-eigenvectors-eigenvalues/140579#140579)
+shows an animation of fitting PCA by springs. The forces of the springs initially produce large
+changes in the fitted line, which swings back and forth across its final position until the
+forces balance out. (It is written in Matlab, using the code in
+[pca_animation.m](https://gist.github.com/anonymous/7d888663c6ec679ea65428715b99bfdd).)
+
+![Animation of a line rotating to its principal component position as springs pull on it.](man/figures/pca-springs-cropped.gif)
+
+An [interactive demo](https://www.desmos.com/calculator/90vaqtqpx6) by Trey Goesh lets you
+move points and change spring parameters to see the effect.
+
+## Acknowledgments
+
+Thanks to the [ggplot2 extenders club](https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83),
+particularly Gina Reynolds (@EvaMaeRey), who contributed the functions for fitted values and
+residual springs (adapted from [ggsmoothfit](https://github.com/EvaMaeRey/ggsmoothfit)), and
+Teun van den Brand (@teunbrand), who helped with the documentation.

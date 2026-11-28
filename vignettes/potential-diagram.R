@@ -36,7 +36,7 @@ lines(pts, col = "blue", lwd = 3)
 points(pts[2,], pch = 16, cex= 2.3, col = "red")
 
 text(-3, 14, expression(P(x) == frac(1,2) * X^2), cex = 1.2)
-text(-2.8, 12, expression(F(x) == 2 * X), cex = 1.2)
+text(-2.8, 12, expression(F(x) == -X), cex = 1.2)
 #text(-2.8, 12, expression(paste(F(x) == -P), "'", sep=""), cex = 1.2)
 
 #plot(1,1,xlab=expression(paste(K,"'",(t),sep="")))
