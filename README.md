@@ -20,6 +20,8 @@ the multivariate centroid, linear and non-linear regression and
 principal components analysis are all “solved” by a system of springs
 coming to rest.
 
+<img src="vignettes/figures/least-squares-springs.gif" alt="Animation of a rod pulled by springs attached to data points; it swings and settles on the least squares regression line." width="60%" style="display: block; margin: auto;" />
+
 The goal of the package is to make this idea into something concrete you
 can play with, use for your own examples and perhaps extend. The initial
 idea and code came from the springs case study in [ggplot2: Elegant
@@ -43,16 +45,14 @@ took many iterations:
   this into a package. The vignette, [Least squares by
   springs](https://friendly.github.io/ggsprings/articles/least-squares.html),
   now has two animations. Both are small simulations of the physics,
-  drawn with `geom_spring()` and animated with `gganimate`. In the
-  first, a rod is released from the wrong position and settles where the
-  forces and torques of the springs balance: the least squares
-  regression line. In the second, the springs are perpendicular to the
-  rod, which then settles on the first principal component. The only
-  difference between the two is the direction of the springs. The
+  drawn with `geom_spring()` and animated with `gganimate`. In the first
+  (shown at the top), a rod is released from the wrong position and
+  settles where the forces and torques of the springs balance: the least
+  squares regression line. In the second, the springs are perpendicular
+  to the rod, which then settles on the first principal component. The
+  only difference between the two is the direction of the springs. The
   [Inspiration](#inspiration) section below describes the plots and
   animation that got this started.
-
-<img src="vignettes/figures/least-squares-springs.gif" alt="Animation of a rod pulled by springs attached to data points; it swings and settles on the least squares regression line." width="60%" style="display: block; margin: auto;" />
 
 ## Installation
 
