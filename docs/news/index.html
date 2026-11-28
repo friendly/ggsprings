@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,44 @@
       <small>Source: <a href="https://github.com/friendly/ggsprings/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.5.0" id="ggsprings-050">ggsprings 0.5.0<a class="anchor" aria-label="anchor" href="#ggsprings-050"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-0-5-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-5-0"></a></h3>
+<ul><li>
+<code><a href="../reference/geom_spring.html">geom_spring()</a></code> has been redesigned. Coils are now computed when the plot is drawn, in physical units, so springs look the same in every group and facet panel, whatever the scales of <code>x</code> and <code>y</code>. This fixes the long-standing problems with grouping and faceting.
+<ul><li>
+<code>diameter</code> is now in mm (default 3), not data units.</li>
+<li>
+<code>tension</code> is replaced by <code>coils</code>, the number of coils in each spring (default 10). With a fixed number of coils, longer springs are drawn more stretched (Hooke’s law), so <code>tension</code> no longer needs to be set by hand.</li>
+</ul></li>
+<li>
+<code>stat_spring()</code> and <code>StatSpring</code> have been removed.</li>
+<li>
+<code>GeomSmoothSpring</code> and the exported <code>qstat*()</code>, <code>qlayer()</code> and <code>proto_update()</code> helpers have been removed. Use <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code> instead.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-0-5-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-5-0"></a></h3>
+<ul><li>New <code>weight</code> aesthetic: the stiffness of a spring, shown by a line width of <code>linewidth * sqrt(weight)</code>. In <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code> it is also used as case weights in the fit, to show weighted least squares.</li>
+<li>Stretched springs are drawn as smooth waves; compressed springs as tight coils.</li>
+<li>New <code><a href="../reference/draw_key_spring.html">draw_key_spring()</a></code> legend key.</li>
+<li>
+<code><a href="../reference/smooth_fit.html">geom_smooth_fit()</a></code>, <code><a href="../reference/smooth_fit.html">geom_residuals()</a></code>, <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code>, <code><a href="../reference/smooth_fit.html">stat_smooth_fit()</a></code> and <code><a href="../reference/smooth_fit.html">layer_smooth_fit()</a></code> (from <code>ggsmoothfit</code>, thx: <a href="https://github.com/EvaMaeRey" class="external-link">@EvaMaeRey</a>) are now exported and documented.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-5-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-5-0"></a></h3>
+<ul><li>
+<code>geom_spring(n = )</code> is now passed through to the drawing code.</li>
+<li>Zero-length springs are dropped instead of causing an error.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-0-5-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-5-0"></a></h3>
+<ul><li>pkgdown site at <a href="https://friendly.github.io/ggsprings/" class="uri">https://friendly.github.io/ggsprings/</a>.</li>
+<li>The vignette now includes animations of a regression line and of the first principal component settling under the forces of the springs (code in <code>examples/</code>), and a section on principal components.</li>
+<li>README rewritten. All roxygen documentation now uses markdown.</li>
+<li>Added testthat tests.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="ggsprings-010">ggsprings 0.1.0<a class="anchor" aria-label="anchor" href="#ggsprings-010"></a></h2>
 <ul><li>Completed vignette on least squares by springs.</li>

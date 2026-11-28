@@ -24,7 +24,12 @@ code is consolidated in `R/layer_smooth_fit.R`. Added `draw_key_spring()`, testt
 pkgdown site. `R CMD check --as-cran`: 0 E / 0 W / 1 NOTE (pkgdown URL 404 until Pages is on).
 Vignette examples are updated to the new API. **README.Rmd is not updated** (see §5).
 
-Open visual question: very stretched springs (few coils, long length) draw as cusped arcs rather than
+**2026-11-28 (later): version bumped to 0.5.0** with a NEWS.md entry. Since the first log entry:
+stretched springs drawn as waves; README rewritten (home page rebuilt); gapminder example recreated
+with `geom_residual_springs()`; gganimate animations of the regression line and of PC1 settling,
+both in the vignette (new "Principal components" section).
+
+Open visual question (**resolved: they're waves now**): very stretched springs (few coils, long length) draw as cusped arcs rather than
 a gentle wave. A real stretched spring seen from the side looks more like a sine wave. Could fade the
 looping as pitch/diameter grows.
 

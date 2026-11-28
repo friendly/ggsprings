@@ -342,6 +342,24 @@ intercept, \\A\\ in the diagram is also zero.
 \sum_i x_i F_i = 0 & \implies & \sum_i x_i e_i = 0 \tag{2}
 \end{eqnarray}\\
 
+The animation in Figure [5](#fig:ls-springs-anim) shows this mechanical
+solution in action. The rod is released from a wrong position. The net
+force of the springs moves it up or down, and their net torque rotates
+it. With a little friction, it swings back and forth until it comes to
+rest where the forces and torques balance: the least squares line
+(dashed). The code for this is in `examples/animate-regression.R` in the
+package source, using
+[`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
+and `gganimate`.
+
+![Least squares by springs, animated. The rod (black) is pulled by
+springs attached to the data points and settles on the least squares
+line (dashed).](../reference/figures/least-squares-springs.gif)
+
+Figure 5: Least squares by springs, animated. The rod (black) is pulled
+by springs attached to the data points and settles on the least squares
+line (dashed).
+
 Substituting \\e_i = y_i - (a + b x_i)\\ gives what are recognized as
 the “normal equations” for the least squares solution,
 
@@ -371,7 +389,7 @@ as long as \\(\mathbf{X}^\top \mathbf{X})^{-1}\\ exists, i.e.,
 ### Geometric solution
 
 It is of interest to see how the solution using springs is equivalent to
-a geometric argument. [5](#fig:least-squares-geometry) shows the vector
+a geometric argument. [6](#fig:least-squares-geometry) shows the vector
 space representation of a vector \$ of three observations. Any possible
 regression line corresponds to a vector \\\boldsymbol{\beta} = (a, b)\\
 in the dashed plane that represents linear combinations of \\\mathbf{X}
@@ -383,7 +401,7 @@ minimizes the length of the residual vector \\\mathbf{y} -
 \$\mathbf{y}\$ to point A represents the data for three
 observations](../reference/figures/least-squares-geometry.png)
 
-Figure 5: Geometrical interpretation of least squares regression. The
+Figure 6: Geometrical interpretation of least squares regression. The
 vector \\\mathbf{y}\\ to point A represents the data for three
 observations
 
@@ -534,7 +552,7 @@ method* that can be represented by
   `y ~ x` or `y ~ poly(x, 2)` or even `y ~ splines::ns(x, df =)`
 
 For example Gaines and Palfrey (1932) actually constructed the machine
-shown in the figure [6](#fig:Gaines-fig1) for fitting the relation \\y =
+shown in the figure [7](#fig:Gaines-fig1) for fitting the relation \\y =
 A \\ e^{-k x}\\ This solved a practical agricultural problem:
 
 > Breeders of dairy cattle are accumulating a large body of yearly
@@ -548,11 +566,47 @@ A \\ e^{-k x}\\ This solved a practical agricultural problem:
 ![A mechanical spring-driven curve fitting
 machine,](../reference/figures/Gaines-fig1.png)
 
-Figure 6: A mechanical spring-driven curve fitting machine,
+Figure 7: A mechanical spring-driven curve fitting machine,
 
 For this figure, they say, “When the eleven stops, representing the
 observed y’s, are set the machine immediately indicates the fitted \\A\\
 and \\k\\ constants”.
+
+## Principal components
+
+In least squares regression, the springs are constrained to be vertical,
+because only the errors in \\y\\ count. If, instead, the springs are
+attached **perpendicular** to the rod, and their feet are free to slide
+along it, they measure the perpendicular distances \\d_i\\ of the points
+to the line. The rod then comes to rest where the potential energy,
+\\\frac{k}{2} \sum_i d_i^2\\, is a minimum. The line that minimizes the
+sum of squared perpendicular distances is the first principal component,
+the major axis of the data ellipse.
+
+At equilibrium the rod must pass through the centroid, \\(\bar{x},
+\bar{y})\\, where the forces of the springs balance. If the rod makes an
+angle \\\theta\\ with the \\x\\ axis and \\p_i\\ is the position of the
+foot of spring \\i\\ along it, the springs exert a torque \\k \sum_i d_i
+\\ p_i\\ about the centroid. This is zero only when the rod lies along
+one of the eigenvectors of the covariance matrix; the rod is stable
+along the first and balanced only precariously along the second.
+
+Figure [8](#fig:pca-springs-anim) shows the rod released at an angle far
+from the first principal component. The code for this is in
+`examples/animate-pca.R` in the package source. Comparing this with
+Figure [5](#fig:ls-springs-anim), the only difference is the direction
+of the springs: vertical springs give the regression line; perpendicular
+springs give the principal axis.
+
+![Principal components by springs, animated. The rod (black) pivots
+about the centroid (white circle), pulled by springs perpendicular to
+it, and settles on the first principal component
+(dashed).](../reference/figures/pca-springs.gif)
+
+Figure 8: Principal components by springs, animated. The rod (black)
+pivots about the centroid (white circle), pulled by springs
+perpendicular to it, and settles on the first principal component
+(dashed).
 
 ## References
 
