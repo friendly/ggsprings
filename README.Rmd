@@ -151,16 +151,19 @@ Besides the usual `colour`, `linewidth`, `linetype` and `alpha`, `geom_spring()`
 * `coils`: the number of coils in each spring (default 10);
 * `weight`: the stiffness of each spring (default 1); the line width is scaled by `sqrt(weight)`.
 
-With a fixed number of coils, a short spring is drawn compressed into tight loops and a long
-one is stretched out into a wave:
+Every spring has the same number of coils, so a short spring is drawn with its coils close
+together and a long one is stretched out:
 
-```{r aesthetics, fig.width = 7, fig.height = 3.5, fig.alt = "Five horizontal springs with 10 coils each and lengths from 1 to 10; the short ones are tight coils and the long ones are stretched into waves."}
+```{r aesthetics, fig.width = 7, fig.height = 3.5, fig.alt = "Five horizontal zigzag springs with 10 coils each and lengths from 1 to 10; the coils of the short springs are close together, those of the long springs spread out."}
 df <- data.frame(x = 0, y = 1:5, xend = c(1, 2.5, 4, 6.5, 10))
 
 ggplot(df, aes(x, y, xend = xend, yend = y)) +
   geom_spring(diameter = 5) +
   labs(x = "length", y = NULL)
 ```
+
+The `shape` argument changes how springs are drawn: `"zigzag"` (the default), `"wave"`, or
+`"coil"`, with round coils that open into a wave as the spring is stretched.
 
 ## Learn more
 

@@ -13,7 +13,16 @@ and
 ## Usage
 
 ``` r
-create_spring(x, y, xend, yend, diameter = 1, coils = 10, n = 50)
+create_spring(
+  x,
+  y,
+  xend,
+  yend,
+  diameter = 1,
+  coils = 10,
+  n = 50,
+  shape = c("zigzag", "wave", "coil")
+)
 ```
 
 ## Arguments
@@ -37,6 +46,11 @@ create_spring(x, y, xend, yend, diameter = 1, coils = 10, n = 50)
 - n:
 
   Number of points used to draw each coil.
+
+- shape:
+
+  How the spring is drawn: `"zigzag"`, `"wave"` or `"coil"`. See
+  [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md).
 
 ## Value
 

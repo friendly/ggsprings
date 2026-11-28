@@ -165,8 +165,8 @@ understands:
 - `weight`: the stiffness of each spring (default 1); the line width is
   scaled by `sqrt(weight)`.
 
-With a fixed number of coils, a short spring is drawn compressed into
-tight loops and a long one is stretched out into a wave:
+Every spring has the same number of coils, so a short spring is drawn
+with its coils close together and a long one is stretched out:
 
 ``` r
 df <- data.frame(x = 0, y = 1:5, xend = c(1, 2.5, 4, 6.5, 10))
@@ -176,9 +176,13 @@ ggplot(df, aes(x, y, xend = xend, yend = y)) +
   labs(x = "length", y = NULL)
 ```
 
-![Five horizontal springs with 10 coils each and lengths from 1 to 10;
-the short ones are tight coils and the long ones are stretched into
-waves.](reference/figures/README-aesthetics-1.png)
+![Five horizontal zigzag springs with 10 coils each and lengths from 1
+to 10; the coils of the short springs are close together, those of the
+long springs spread out.](reference/figures/README-aesthetics-1.png)
+
+The `shape` argument changes how springs are drawn: `"zigzag"` (the
+default), `"wave"`, or `"coil"`, with round coils that open into a wave
+as the spring is stretched.
 
 ## Learn more
 

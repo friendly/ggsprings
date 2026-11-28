@@ -18,7 +18,10 @@
 * New `weight` aesthetic: the stiffness of a spring, shown by a line width of
   `linewidth * sqrt(weight)`. In `geom_residual_springs()` it is also used as case weights in the
   fit, to show weighted least squares.
-* Stretched springs are drawn as smooth waves; compressed springs as tight coils.
+* New `shape` argument to `geom_spring()` and `create_spring()`: `"zigzag"` (the default, the
+  classic textbook spring), `"wave"`, or `"coil"` (round coils that open into a wave when
+  stretched). With `"zigzag"` and `"wave"`, springs of different lengths have the same form, so
+  only the spacing of the coils shows how far each is stretched.
 * New `draw_key_spring()` legend key.
 * `geom_smooth_fit()`, `geom_residuals()`, `geom_residual_springs()`, `stat_smooth_fit()` and
   `layer_smooth_fit()` (from `ggsmoothfit`, thx: @EvaMaeRey) are now exported and documented.

@@ -26,7 +26,7 @@ test_that("geom_spring() has the expected defaults and aesthetics", {
 
 test_that("geom_spring() passes n through to the drawing", {
   p <- ggplot(df, aes(x, y, xend = xend, yend = yend)) +
-    geom_spring(n = 10, coils = 3)
+    geom_spring(n = 10, coils = 3, shape = "wave")
   expect_equal(spring_children(p)$id.lengths, rep(31L, 3))
 })
 
@@ -65,6 +65,14 @@ test_that("coils have the same physical size in every facet panel", {
   }, numeric(1))
   expect_equal(widths[1], widths[2], tolerance = 0.05)
   expect_lte(widths[1], 2 + 1e-6)
+})
+
+test_that("geom_spring() checks its shape", {
+  expect_error(geom_spring(shape = "spiral"), "should be one of")
+  for (shape in c("zigzag", "wave", "coil")) {
+    p <- ggplot(df, aes(x, y, xend = xend, yend = yend)) + geom_spring(shape = shape)
+    expect_no_error(ggplotGrob(p))
+  }
 })
 
 test_that("the legend key is a spring", {

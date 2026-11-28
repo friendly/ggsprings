@@ -12,7 +12,10 @@ test_that("coils stay within the spring diameter of its axis", {
 })
 
 test_that("number of points scales with coils and n", {
-  expect_equal(nrow(create_spring(0, 0, 1, 1, coils = 4, n = 10)), 41)
+  expect_equal(nrow(create_spring(0, 0, 1, 1, coils = 4, n = 10, shape = "coil")), 41)
+  expect_equal(nrow(create_spring(0, 0, 1, 1, coils = 4, n = 10, shape = "wave")), 41)
+  # a zigzag needs only its 4 turning points per coil
+  expect_equal(nrow(create_spring(0, 0, 1, 1, coils = 4, n = 10)), 17)
 })
 
 test_that("zero-length springs give an empty data frame", {
@@ -29,11 +32,32 @@ test_that("create_spring() validates its arguments", {
   expect_error(create_spring(0, 0, 1, c(1, 2)), "single")
 })
 
-test_that("stretched springs are waves; compressed springs loop back", {
+test_that("coil: stretched springs are waves; compressed springs loop back", {
   # along a horizontal spring, x never decreases once the pitch is large
-  stretched <- create_spring(0, 0, 100, 0, diameter = 2, coils = 5)
+  stretched <- create_spring(0, 0, 100, 0, diameter = 2, coils = 5, shape = "coil")
   expect_true(all(diff(stretched$x) >= -1e-9))
   # a compressed spring doubles back on itself
-  compressed <- create_spring(0, 0, 5, 0, diameter = 2, coils = 5)
+  compressed <- create_spring(0, 0, 5, 0, diameter = 2, coils = 5, shape = "coil")
   expect_true(any(diff(compressed$x) < 0))
+})
+
+test_that("zigzag and wave have the same form at every length", {
+  for (shape in c("zigzag", "wave")) {
+    short <- create_spring(0, 0, 5, 0, diameter = 2, coils = 5, shape = shape)
+    long <- create_spring(0, 0, 50, 0, diameter = 2, coils = 5, shape = shape)
+    # never doubles back, and a long spring is the short one stretched along x
+    expect_true(all(diff(short$x) >= -1e-9))
+    expect_equal(long$y, short$y)
+    expect_equal(long$x, 10 * short$x)
+  }
+})
+
+test_that("zigzag turning points reach the full width of the spring", {
+  z <- create_spring(0, 0, 10, 0, diameter = 2, coils = 5)
+  expect_equal(max(z$y), 1)
+  expect_equal(min(z$y), -1)
+})
+
+test_that("an unknown shape is an error", {
+  expect_error(create_spring(0, 0, 1, 1, shape = "spiral"), "should be one of")
 })

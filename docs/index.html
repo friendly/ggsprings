@@ -162,14 +162,15 @@
 <li>
 <code>weight</code>: the stiffness of each spring (default 1); the line width is scaled by <code>sqrt(weight)</code>.</li>
 </ul>
-<p>With a fixed number of coils, a short spring is drawn compressed into tight loops and a long one is stretched out into a wave:</p>
+<p>Every spring has the same number of coils, so a short spring is drawn with its coils close together and a long one is stretched out:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">0</span>, y <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, xend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2.5</span>, <span class="fl">4</span>, <span class="fl">6.5</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, xend <span class="op">=</span> <span class="va">xend</span>, yend <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="reference/geom_spring.html">geom_spring</a></span><span class="op">(</span>diameter <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"length"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-aesthetics-1.png" alt="Five horizontal springs with 10 coils each and lengths from 1 to 10; the short ones are tight coils and the long ones are stretched into waves."></p>
+<p><img src="reference/figures/README-aesthetics-1.png" alt="Five horizontal zigzag springs with 10 coils each and lengths from 1 to 10; the coils of the short springs are close together, those of the long springs spread out."></p>
+<p>The <code>shape</code> argument changes how springs are drawn: <code>"zigzag"</code> (the default), <code>"wave"</code>, or <code>"coil"</code>, with round coils that open into a wave as the spring is stretched.</p>
 </div>
 <div class="section level2">
 <h2 id="learn-more">Learn more<a class="anchor" aria-label="anchor" href="#learn-more"></a>

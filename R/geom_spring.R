@@ -18,7 +18,16 @@
 #' screen.
 #'
 #' @inheritParams ggplot2::geom_segment
-#' @param n Number of points used to draw each coil of a spring.
+#' @param shape How each spring is drawn:
+#'   - `"zigzag"` (the default): the classic textbook spring.
+#'   - `"wave"`: a smooth wave, a coil seen exactly from the side.
+#'   - `"coil"`: round coils when compressed, opening into a wave when stretched.
+#'
+#'   With `"zigzag"` and `"wave"` every spring has the same form, so only the
+#'   spacing of its coils shows how far it is stretched. This makes springs of
+#'   different lengths easy to compare.
+#' @param n Number of points used to draw each coil of a spring (ignored for
+#'   `"zigzag"`, which needs only its turning points).
 #'
 #' @section Aesthetics:
 #' `geom_spring()` understands the following aesthetics (required aesthetics are in bold):
@@ -75,11 +84,19 @@
 #' ggplot(df, aes(x, y, xend = xend, yend = yend, colour = class)) +
 #'   geom_spring(aes(coils = coils), diameter = 4) +
 #'   facet_wrap(~class)
+#'
+#' # spring shapes
+#' df <- data.frame(x = 0, xend = c(2, 5, 10), y = 1:3)
+#' p <- ggplot(df, aes(x, y, xend = xend, yend = y))
+#' p + geom_spring(diameter = 5)
+#' p + geom_spring(diameter = 5, shape = "wave")
+#' p + geom_spring(diameter = 5, shape = "coil")
 geom_spring <- function(mapping = NULL,
                         data = NULL,
                         stat = "identity",
                         position = "identity",
                         ...,
+                        shape = c("zigzag", "wave", "coil"),
                         n = 50,
                         arrow = NULL,
                         lineend = "butt",
@@ -87,6 +104,7 @@ geom_spring <- function(mapping = NULL,
                         na.rm = FALSE,
                         show.legend = NA,
                         inherit.aes = TRUE) {
+  shape <- match.arg(shape)
   ggplot2::layer(
     data = data,
     mapping = mapping,
@@ -96,6 +114,7 @@ geom_spring <- function(mapping = NULL,
     show.legend = show.legend,
     inherit.aes = inherit.aes,
     params = rlang::list2(
+      shape = shape,
       n = n,
       arrow = arrow,
       lineend = lineend,

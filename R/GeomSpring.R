@@ -10,6 +10,9 @@
 #   visual analog of Hooke's law -- with no tuning needed.
 # * `weight` is the spring constant (stiffness). Line width is scaled by sqrt(weight),
 #   so stiffer springs are drawn thicker.
+# * `shape` (a layer parameter) chooses how a spring is drawn: "zigzag" (default),
+#   "coil" or "wave". Zigzag and wave have the same form at every length, so
+#   only their spacing shows the stretch.
 
 #' @name ggSpring
 #'
@@ -43,6 +46,7 @@ GeomSpring <- ggplot2::ggproto("GeomSpring", ggplot2::Geom,
   },
 
   draw_panel = function(data, panel_params, coord,
+                        shape = "zigzag",
                         n = 50,
                         arrow = NULL,
                         lineend = "butt",
@@ -70,6 +74,7 @@ GeomSpring <- ggplot2::ggproto("GeomSpring", ggplot2::Geom,
       x1 = ends$x, y1 = ends$y,
       diameter = data$diameter,
       coils = data$coils,
+      shape = shape,
       n = n,
       default.units = "npc",
       arrow = arrow,
@@ -96,6 +101,7 @@ GeomSpring <- ggplot2::ggproto("GeomSpring", ggplot2::Geom,
 #' @param x0,y0,x1,y1 Start and end coordinates (numeric or units).
 #' @param diameter Diameter of each spring, in mm.
 #' @param coils Number of coils (turns) in each spring.
+#' @param shape One of `"zigzag"`, `"coil"` or `"wave"`.
 #' @param n Number of points used to draw each coil.
 #' @param default.units Units for `x0`, `y0`, `x1`, `y1` when they are numeric.
 #' @param arrow An optional [grid::arrow()].
@@ -105,14 +111,16 @@ GeomSpring <- ggplot2::ggproto("GeomSpring", ggplot2::Geom,
 #' @return A grob of class `springGrob`.
 #' @keywords internal
 #' @noRd
-springGrob <- function(x0, y0, x1, y1, diameter = 3, coils = 10, n = 50,
+springGrob <- function(x0, y0, x1, y1, diameter = 3, coils = 10,
+                       shape = "zigzag", n = 50,
                        default.units = "npc", arrow = NULL,
                        gp = grid::gpar(), name = NULL, vp = NULL) {
   as_unit <- function(v) if (grid::is.unit(v)) v else grid::unit(v, default.units)
   k <- length(x0)
   grid::gTree(
     x0 = as_unit(x0), y0 = as_unit(y0), x1 = as_unit(x1), y1 = as_unit(y1),
-    diameter = rep_len(diameter, k), coils = rep_len(coils, k), n = n,
+    diameter = rep_len(diameter, k), coils = rep_len(coils, k),
+    shape = shape, n = n,
     arrow = arrow, gp = gp, name = name, vp = vp, cl = "springGrob"
   )
 }
@@ -126,7 +134,8 @@ makeContent.springGrob <- function(x) {
 
   paths <- lapply(seq_along(x0), function(i) {
     spring_path(x0[i], y0[i], x1[i], y1[i],
-                diameter = x$diameter[i], coils = x$coils[i], n = x$n)
+                diameter = x$diameter[i], coils = x$coils[i],
+                shape = x$shape, n = x$n)
   })
   len <- vapply(paths, function(p) if (is.null(p)) 0L else nrow(p), integer(1))
   keep <- len > 0
@@ -154,12 +163,18 @@ makeContent.springGrob <- function(x) {
 # ---- geometry -------------------------------------------------------------
 
 # Path of a single spring from (x0, y0) to (x1, y1), in whatever (isotropic)
-# units the coordinates are given. A compressed coil is a circle of the given
-# diameter rolled along the axis of the spring; a stretched one becomes a wave
-# of the same width. The first and last half-coil taper so
-# the spring starts and ends exactly at its endpoints.
+# units the coordinates are given. The spring has `coils` turns of width
+# `diameter`; the first and last half-coil taper so the spring starts and ends
+# exactly at its endpoints. Shapes:
+# * "zigzag": the textbook spring, straight segments between the turning points.
+# * "wave":   a coil seen exactly from the side, a sine wave.
+# * "coil":   a compressed coil is a circle rolled along the axis; a stretched
+#             one becomes a wave of the same width.
+# Zigzag and wave have the same form at every length; only the spacing changes.
 # Returns NULL for a zero-length (or non-finite) spring.
-spring_path <- function(x0, y0, x1, y1, diameter = 1, coils = 10, n = 50) {
+spring_path <- function(x0, y0, x1, y1, diameter = 1, coils = 10, n = 50,
+                        shape = c("zigzag", "coil", "wave")) {
+  shape <- match.arg(shape)
   dx <- x1 - x0
   dy <- y1 - y0
   len <- sqrt(dx^2 + dy^2)
@@ -169,24 +184,32 @@ spring_path <- function(x0, y0, x1, y1, diameter = 1, coils = 10, n = 50) {
   ux <- dx / len; uy <- dy / len     # unit vector along the spring
   px <- -uy;      py <- ux           # unit vector perpendicular to it
 
-  npts <- max(2L, as.integer(ceiling(n * coils))) + 1L
+  # a zigzag needs only its turning points (4 per coil); curves need n per coil
+  per_coil <- if (shape == "zigzag") 4 else n
+  npts <- max(2L, as.integer(ceiling(per_coil * coils))) + 1L
   t <- seq(0, 1, length.out = npts)
   theta <- 2 * pi * coils * t
   r <- diameter / 2
   env <- pmin(1, 2 * coils * t, 2 * coils * (1 - t))
 
-  # How much the coil loops back on itself. A compressed spring (pitch at most
-  # pi * diameter / 2) is drawn with full circular loops; a stretched spring
-  # (pitch at least pi * diameter / 1.4) is drawn as a sine wave, as a real
-  # stretched spring looks from the side. In between, blend smoothly; the
-  # narrow ramp keeps the transition free of cusps.
-  pitch <- len / coils
-  loopiness <- pi * diameter / pitch
-  s <- min(1, max(0, (loopiness - 1.4) / 0.6))
-  s <- s * s * (3 - 2 * s)
+  wiggle <- switch(shape,
+    zigzag = 2 / pi * asin(sin(theta)),   # triangle wave in [-1, 1]
+    sin(theta)
+  )
+  perp <- env * r * wiggle
+  along <- t * len
 
-  perp  <- env * r * sin(theta)
-  along <- t * len + env * s * r * (cos(theta) - 1)
+  if (shape == "coil") {
+    # How much the coil loops back on itself. A compressed spring (pitch at
+    # most pi * diameter / 2) is drawn with full circular loops; a stretched
+    # spring (pitch at least pi * diameter / 1.4) as a sine wave. In between,
+    # blend smoothly; the narrow ramp keeps the transition free of cusps.
+    pitch <- len / coils
+    loopiness <- pi * diameter / pitch
+    s <- min(1, max(0, (loopiness - 1.4) / 0.6))
+    s <- s * s * (3 - 2 * s)
+    along <- along + env * s * r * (cos(theta) - 1)
+  }
 
   data.frame(
     x = x0 + along * ux + perp * px,
@@ -213,6 +236,7 @@ draw_key_spring <- function(data, params, size) {
     x0 = 0.1, y0 = 0.5, x1 = 0.9, y1 = 0.5,
     diameter = min(data$diameter %||% 3, 3),
     coils = 4, n = 20,
+    shape = params$shape %||% "zigzag",
     gp = grid::gpar(
       col = ggplot2::alpha(data$colour %||% "black", data$alpha),
       lwd = (data$linewidth %||% 0.5) * sqrt(data$weight %||% 1) * ggplot2::.pt,

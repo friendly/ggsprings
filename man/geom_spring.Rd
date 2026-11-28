@@ -10,6 +10,7 @@ geom_spring(
   stat = "identity",
   position = "identity",
   ...,
+  shape = c("zigzag", "wave", "coil"),
   n = 50,
   arrow = NULL,
   lineend = "butt",
@@ -94,7 +95,19 @@ lists which parameters it can accept.
 \link[ggplot2:draw_key]{key glyphs}, to change the display of the layer in the legend.
 }}
 
-\item{n}{Number of points used to draw each coil of a spring.}
+\item{shape}{How each spring is drawn:
+\itemize{
+\item \code{"zigzag"} (the default): the classic textbook spring.
+\item \code{"wave"}: a smooth wave, a coil seen exactly from the side.
+\item \code{"coil"}: round coils when compressed, opening into a wave when stretched.
+}
+
+With \code{"zigzag"} and \code{"wave"} every spring has the same form, so only the
+spacing of its coils shows how far it is stretched. This makes springs of
+different lengths easy to compare.}
+
+\item{n}{Number of points used to draw each coil of a spring (ignored for
+\code{"zigzag"}, which needs only its turning points).}
 
 \item{arrow}{specification for arrow heads, as created by \code{\link[grid:arrow]{grid::arrow()}}.}
 
@@ -194,6 +207,13 @@ df <- data.frame(
 ggplot(df, aes(x, y, xend = xend, yend = yend, colour = class)) +
   geom_spring(aes(coils = coils), diameter = 4) +
   facet_wrap(~class)
+
+# spring shapes
+df <- data.frame(x = 0, xend = c(2, 5, 10), y = 1:3)
+p <- ggplot(df, aes(x, y, xend = xend, yend = y))
+p + geom_spring(diameter = 5)
+p + geom_spring(diameter = 5, shape = "wave")
+p + geom_spring(diameter = 5, shape = "coil")
 }
 \seealso{
 \code{\link[=geom_residual_springs]{geom_residual_springs()}} to draw springs from the observations to

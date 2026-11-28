@@ -4,7 +4,16 @@
 \alias{create_spring}
 \title{Create the path of a spring}
 \usage{
-create_spring(x, y, xend, yend, diameter = 1, coils = 10, n = 50)
+create_spring(
+  x,
+  y,
+  xend,
+  yend,
+  diameter = 1,
+  coils = 10,
+  n = 50,
+  shape = c("zigzag", "wave", "coil")
+)
 }
 \arguments{
 \item{x, y}{Starting coordinates.}
@@ -16,6 +25,9 @@ create_spring(x, y, xend, yend, diameter = 1, coils = 10, n = 50)
 \item{coils}{Number of coils (turns) in the spring.}
 
 \item{n}{Number of points used to draw each coil.}
+
+\item{shape}{How the spring is drawn: \code{"zigzag"}, \code{"wave"} or \code{"coil"}.
+See \code{\link[=geom_spring]{geom_spring()}}.}
 }
 \value{
 A data frame with columns \code{x} and \code{y}. It has zero rows when the

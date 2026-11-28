@@ -11,6 +11,8 @@
 #' @param diameter Diameter of the coils, in the units of `x` and `y`.
 #' @param coils Number of coils (turns) in the spring.
 #' @param n Number of points used to draw each coil.
+#' @param shape How the spring is drawn: `"zigzag"`, `"wave"` or `"coil"`.
+#'   See [geom_spring()].
 #'
 #' @return A data frame with columns `x` and `y`. It has zero rows when the
 #'   spring has zero length.
@@ -27,7 +29,9 @@
 create_spring <- function(x, y, xend, yend,
                           diameter = 1,
                           coils = 10,
-                          n = 50) {
+                          n = 50,
+                          shape = c("zigzag", "wave", "coil")) {
+  shape <- match.arg(shape)
   check_scalar_number <- function(v, arg) {
     if (!is.numeric(v) || length(v) != 1 || !is.finite(v)) {
       rlang::abort(sprintf("`%s` must be a single finite number.", arg))
@@ -40,6 +44,7 @@ create_spring <- function(x, y, xend, yend,
   if (coils <= 0)    rlang::abort("`coils` must be larger than zero.")
   if (n < 1)         rlang::abort("`n` must be at least 1.")
 
-  path <- spring_path(x, y, xend, yend, diameter = diameter, coils = coils, n = n)
+  path <- spring_path(x, y, xend, yend, diameter = diameter, coils = coils, n = n,
+                      shape = shape)
   path %||% data.frame(x = numeric(0), y = numeric(0))
 }

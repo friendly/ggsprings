@@ -149,7 +149,14 @@ Reproduced with `mtcars`, `aes(colour = cyl)` and with `facet_wrap(~cyl)` + `geo
   images, PCA animation), acknowledgments. Dropped "What's inside" source dumps, `knitrExtra::`
   packaging notes, the vignette-as-child, and the TODO list (folded in below). The potential-energy
   figure is now generated from `vignettes/potential-diagram.R` (its label was fixed: F(x) = -X, not 2X).
-  - [ ] **Later:** revisit the spring-shape examples in the README ("Spring aesthetics" chunk: lengths
+  - [x] README figures had been knitted in RStudio with the *installed* ggsprings 0.1.0 (old
+    data-unit diameter → quarter-turn arcs). Re-knitted with `devtools::build_readme()`. **Reinstall
+    the package before knitting in RStudio.**
+  - [x] (2026-11-28) Spring shapes: added `shape = c("zigzag", "wave", "coil")`, default zigzag, so
+    springs of different lengths have the same form and only spacing shows stretch (the "coil" look
+    changed style with length, which made the mean example look wrong). Remaining: short, stiff
+    springs in the weighted-LS example are still dense.
+  - [ ] **Later (was):** revisit the spring-shape examples in the README ("Spring aesthetics" chunk: lengths
     vs. coils, and the weighted-LS example where stiff, short springs become dense blobs). The
     `aesthetics` chunk in README.Rmd was edited but README.md has **not** been re-knit since.
   - [ ] Check the acknowledgment names (EvaMaeRey = Gina Reynolds; teunbrand = Teun van den Brand).

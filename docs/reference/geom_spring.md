@@ -14,6 +14,7 @@ geom_spring(
   stat = "identity",
   position = "identity",
   ...,
+  shape = c("zigzag", "wave", "coil"),
   n = 50,
   arrow = NULL,
   lineend = "butt",
@@ -130,9 +131,25 @@ geom_spring(
     glyphs](https://ggplot2.tidyverse.org/reference/draw_key.html), to
     change the display of the layer in the legend.
 
+- shape:
+
+  How each spring is drawn:
+
+  - `"zigzag"` (the default): the classic textbook spring.
+
+  - `"wave"`: a smooth wave, a coil seen exactly from the side.
+
+  - `"coil"`: round coils when compressed, opening into a wave when
+    stretched.
+
+  With `"zigzag"` and `"wave"` every spring has the same form, so only
+  the spacing of its coils shows how far it is stretched. This makes
+  springs of different lengths easy to compare.
+
 - n:
 
-  Number of points used to draw each coil of a spring.
+  Number of points used to draw each coil of a spring (ignored for
+  `"zigzag"`, which needs only its turning points).
 
 - arrow:
 
@@ -262,4 +279,14 @@ df <- data.frame(
 ggplot(df, aes(x, y, xend = xend, yend = yend, colour = class)) +
   geom_spring(aes(coils = coils), diameter = 4) +
   facet_wrap(~class)
+
+
+# spring shapes
+df <- data.frame(x = 0, xend = c(2, 5, 10), y = 1:3)
+p <- ggplot(df, aes(x, y, xend = xend, yend = y))
+p + geom_spring(diameter = 5)
+
+p + geom_spring(diameter = 5, shape = "wave")
+
+p + geom_spring(diameter = 5, shape = "coil")
 ```

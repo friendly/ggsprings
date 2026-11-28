@@ -27,8 +27,15 @@
   [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md)
   it is also used as case weights in the fit, to show weighted least
   squares.
-- Stretched springs are drawn as smooth waves; compressed springs as
-  tight coils.
+- New `shape` argument to
+  [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
+  and
+  [`create_spring()`](https://friendly.github.io/ggsprings/reference/create_spring.md):
+  `"zigzag"` (the default, the classic textbook spring), `"wave"`, or
+  `"coil"` (round coils that open into a wave when stretched). With
+  `"zigzag"` and `"wave"`, springs of different lengths have the same
+  form, so only the spacing of the coils shows how far each is
+  stretched.
 - New
   [`draw_key_spring()`](https://friendly.github.io/ggsprings/reference/draw_key_spring.md)
   legend key.
