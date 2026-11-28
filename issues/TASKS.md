@@ -1,12 +1,24 @@
 # ggsprings — TASKS toward CRAN
 
-**Status (2026-11-28): version 0.5.0.** `R CMD check --as-cran`: 0 errors, 0 warnings, 1 NOTE
-("New submission"). 56 testthat tests pass. Site: <https://friendly.github.io/ggsprings/>.
-GitHub Actions `check-standard` passes on all five platforms. win-builder (devel, release)
-submitted 2026-11-28, results by email. **Not yet submitted to CRAN: waiting for replies** to the
-0.5.0 update posted on discussion #83
+**Status: 0.5.0 SUBMITTED to CRAN 2026-11-28** (confirmation email clicked). Next: CRAN's
+automatic incoming checks, then the "newbies" queue for manual review (new packages; typically a few
+days to a couple of weeks). Before submitting: `R CMD check --as-cran` 0 E / 0 W / 1 NOTE ("New
+submission"); 58 testthat tests; GitHub Actions `check-standard` on five platforms; win-builder
+release and devel (each 1 NOTE, New submission); R-universe builds pass on all platforms
+(<https://friendly.r-universe.dev/ggsprings>). No replies yet on the discussion #83 update
 (<https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83#discussioncomment-19984309>).
-Remaining work is some visual polish and vignette decisions; see **Open** below.
+Site: <https://friendly.github.io/ggsprings/>.
+
+**Checking the submission's progress:**
+- CRAN's incoming folders: <https://cran.r-project.org/incoming/>. A submission moves through
+  sub-folders such as `pretest/` → `newbies/` (manual review of new packages) → `pending/` or
+  `waiting/` (waiting on the maintainer or CRAN) → `publish/` → `archive/`. Look for
+  `ggsprings_0.5.0.tar.gz`.
+- The same as a dashboard: cransays, <https://r-hub.github.io/cransays/articles/dashboard.html>
+  (refreshed hourly; search for ggsprings).
+- From R: `foghorn::cran_incoming("ggsprings")` (install foghorn first).
+- A reply from a CRAN reviewer comes by email; answer it by email, and resubmit with an increased
+  version number only if they ask for changes.
 
 Background thread: ggplot2-extenders discussion #83, "ggSprings package: Help wanted"
 <https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83>
@@ -36,9 +48,12 @@ Still to do before submitting:
   - [x] R-release result (R 4.6.2): Status 1 NOTE, "New submission" only; in `cran-comments.md`.
   - [x] R-devel result (2026-11-17 r90926): Status 1 NOTE, "New submission" only; in `cran-comments.md`.
   - [ ] Optionally `devtools::check_mac_release()`.
-- [ ] Consider replies to the discussion #83 update (API names/defaults, `geom_pca_springs()`,
-  the grob implementation) before submitting.
-- [ ] Submit: `devtools::submit_cran()`.
+- [x] Submitted 2026-11-28 (`devtools::submit_cran()`; confirmation email clicked). Didn't wait
+  for replies on #83; any suggestions there can go into a later version.
+- [ ] **After acceptance:** CRAN badge (`usethis::use_cran_badge()`) and the CRAN install line
+  (`install.packages("ggsprings")`) in the README; tag the release
+  (`usethis::use_github_release()`); bump to the development version (`usethis::use_dev_version()`,
+  0.5.0.9000) with a new NEWS heading.
 - [x] (done 2026-11-28: registry commit 61be92c; README has the install line) **Put it on R-universe now** (no need to wait for CRAN): add
   `{"package": "ggsprings", "url": "https://github.com/friendly/ggsprings"}` to `packages.json` in
   <https://github.com/friendly/friendly.r-universe.dev> (it has 20 packages, not yet ggsprings).
