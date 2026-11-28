@@ -17,14 +17,51 @@ the multivariate centroid, linear and non-linear regression and
 principal components analysis are all “solved” by a system of springs
 coming to rest.
 
-The initial code came from the springs case study in [ggplot2: Elegant
+The goal of the package is to make this idea into something concrete you
+can play with, use for your own examples and perhaps extend. The initial
+idea and code came from the springs case study in [ggplot2: Elegant
 Graphics for Data Analysis (3e), Ch.
-21](https://ggplot2-book.org/ext-springs).
+21](https://ggplot2-book.org/ext-springs). But actually making that work
+took many iterations:
+
+- **the physics had to work**: How to characterize a spring, with it’s
+  properties of length, stiffness, and the forces it exerts, in a
+  graphic analog of a physical system.
+
+- **the ggplot implementation had to work**: What appeared in the ggplot
+  case study was just a basic sketch, suggesting `stat_spring()`,
+  `geom_spring()` and some infrastructure to show how something like
+  this could be done in `ggplot2`. But, the devil is always in the
+  details, and the most work in this release was how to make that work
+  with grouping and faceting by factors, and their legends.
+
+- **Animate This!**: A further challenge was how to use this to make
+  animated graphics, which was the thought I had that motivated making
+  this into a package. The vignette, [Least squares by
+  springs](https://friendly.github.io/ggsprings/articles/least-squares.html),
+  now has two animations. Both are small simulations of the physics,
+  drawn with `geom_spring()` and animated with `gganimate`. In the
+  first, a rod is released from the wrong position and settles where the
+  forces and torques of the springs balance: the least squares
+  regression line. In the second, the springs are perpendicular to the
+  rod, which then settles on the first principal component. The only
+  difference between the two is the direction of the springs. The
+  [Inspiration](#inspiration) section below describes the plots and
+  animation that got this started.
+
+<img src="vignettes/figures/least-squares-springs.gif" alt="Animation of a rod pulled by springs attached to data points; it swings and settles on the least squares regression line." width="60%" style="display: block; margin: auto;" />
 
 ## Installation
 
 `ggsprings` is not yet on CRAN. Install the development version from
-GitHub with:
+[R-universe](https://friendly.r-universe.dev/ggsprings) with:
+
+``` r
+install.packages("ggsprings",
+                 repos = c("https://friendly.r-universe.dev", "https://cloud.r-project.org"))
+```
+
+or from GitHub with:
 
 ``` r
 remotes::install_github("friendly/ggsprings")
@@ -174,7 +211,25 @@ ggplot(df, aes(x, y, xend = xend, yend = y)) +
 
 The `shape` argument changes how springs are drawn: `"zigzag"` (the
 default), `"wave"`, or `"coil"`, with round coils that open into a wave
-as the spring is stretched.
+as the spring is stretched. Here are a short and a long spring in each
+shape:
+
+``` r
+shapes <- c("zigzag", "wave", "coil")
+df <- data.frame(shape = rep(shapes, each = 2),
+                 y = rep(3:1, each = 2) + c(0.15, -0.15),
+                 x = 0, xend = c(3, 9))
+
+p <- ggplot(df, aes(x, y, xend = xend, yend = y)) +
+  scale_y_continuous(breaks = 3:1, labels = shapes, limits = c(0.6, 3.4)) +
+  labs(x = "length", y = "shape")
+for (s in shapes) {
+  p <- p + geom_spring(data = df[df$shape == s, ], shape = s, diameter = 4)
+}
+p
+```
+
+<img src="man/figures/README-shapes-1.png" alt="A short and a long spring drawn in each of the three shapes: zigzag, wave and coil."  />
 
 ## Learn more
 

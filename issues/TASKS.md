@@ -38,6 +38,11 @@ Still to do before submitting:
 - [ ] Consider replies to the discussion #83 update (API names/defaults, `geom_pca_springs()`,
   the grob implementation) before submitting.
 - [ ] Submit: `devtools::submit_cran()`.
+- [x] (done 2026-11-28: registry commit 61be92c; README has the install line) **Put it on R-universe now** (no need to wait for CRAN): add
+  `{"package": "ggsprings", "url": "https://github.com/friendly/ggsprings"}` to `packages.json` in
+  <https://github.com/friendly/friendly.r-universe.dev> (it has 20 packages, not yet ggsprings).
+  Then add the R-universe install line to the README
+  (`install.packages("ggsprings", repos = c("https://friendly.r-universe.dev", "https://cloud.r-project.org"))`).
 - [x] Unused images in `man/figures` (`spring-diagram.png`, `horizontal-spring.jpg`,
   `least-squares-geometry.gif`, `least-squares-geometry2.webp`, `spring-icon.png`): **kept on
   purpose**, as candidates for vignettes. If one is used in a vignette, put it (or a copy) in
