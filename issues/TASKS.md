@@ -30,9 +30,10 @@ Still to do before submitting:
 - [ ] Check that the GitHub Actions run passes on all five platforms.
 - [ ] `devtools::check_win_devel()` and `check_win_release()` (results come by email), and
   optionally `devtools::check_mac_release()`. Update the test environments in `cran-comments.md`.
-- [x] (moved to `dev/`) Unused images still in `man/figures` (your own assets, so not deleted): `spring-diagram.png`
-  (236K), `horizontal-spring.jpg`, `least-squares-geometry.gif`, `least-squares-geometry2.webp`,
-  `spring-icon.png`. They go into the package tarball (3.6 MB); move them to `dev/` or delete.
+- [x] Unused images in `man/figures` (`spring-diagram.png`, `horizontal-spring.jpg`,
+  `least-squares-geometry.gif`, `least-squares-geometry2.webp`, `spring-icon.png`): **kept on
+  purpose**, as candidates for vignettes. If one is used in a vignette, put it (or a copy) in
+  `vignettes/figures/` and use a relative path; vignettes can't rely on `man/figures`.
 - [x] (reworded) Description still says "with properties of length and tension"; `tension` is now `coils` and
   `weight`. Reword, e.g. "springs whose stretch shows the size of each residual".
 - [ ] After acceptance: `usethis::use_cran_badge()`.
