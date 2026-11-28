@@ -407,6 +407,21 @@ in the diagram is also zero.
 \sum_i x_i F_i = 0 & \implies & \sum_i x_i e_i = 0  (\#eq:torque)
 \end{eqnarray}
 
+The animation in Figure \@ref(fig:ls-springs-anim) shows this mechanical solution in action.
+The rod is released from a wrong position. The net force of the springs moves it up or down,
+and their net torque rotates it. With a little friction, it swings back and forth until it comes to rest
+where the forces and torques balance: the least squares line (dashed). The code for this is in
+`examples/animate-regression.R` in the package source, using `geom_spring()` and `gganimate`.
+
+```{r}
+#| label: ls-springs-anim
+#| echo: false
+#| out-width: "70%"
+#| fig-align: center
+#| fig-cap: "Least squares by springs, animated. The rod (black) is pulled by springs attached to the data points and settles on the least squares line (dashed)."
+knitr::include_graphics(here::here("man/figures/least-squares-springs.gif"))
+```
+
 Substituting $e_i = y_i - (a + b x_i)$ gives what are recognized as the "normal equations" for the least squares solution,
 
 \begin{eqnarray*}

@@ -163,7 +163,9 @@ From the **old README TODO list** (Apr 2025):
   plot): done 2026-11-28 with `geom_residual_springs()` + `scale_x_log10()`; no model fitting or
   `tension` needed. Could replace the static `loftus-springs-ex1.png` in the README (later, with the
   spring-shape pass).
-- [ ] Try `gganimate` for an animated example (e.g. the line/rod settling to the LS solution, or
+- [x] (2026-11-28: `examples/animate-regression.R` simulates a damped rod pulled by Hooke's-law
+  springs; it settles on the LS line. GIF in `man/figures/least-squares-springs.gif`, added to the vignette
+  (Figure 5). Next: README; maybe the PCA version with perpendicular springs.) Try `gganimate` for an animated example (e.g. the line/rod settling to the LS solution, or
   the PCA line rotating as in the Matlab animation).
 - [ ] Make a hex logo (same as above).
 - [ ] Vignette: explain the connection between least squares and springs better.
@@ -183,9 +185,10 @@ From the **old README TODO list** (Apr 2025):
   - [x] README referenced a missing `man/figures/potential-energy.png`; the new README generates
     the figure from `vignettes/potential-diagram.R` instead.
   - [ ] Add alt text to README/vignette images (pkgdown accessibility warnings).
-  - [ ] Vignette: refs to `fig:levi-least-sq-springs` and `fig:least-squares-geometry` still
-    unresolved ("label(s) not found"), unlike `fig:Gaines-fig1`. Check those chunks' captions.
-    Also replace `here::here("man/figures/...")` with paths that work in R CMD check.
+  - [x] Vignette figure refs: all resolve in the rendered article. The "label(s) not found"
+    warnings come from pkgdown's asset-finding pre-render (`vignettes/--find-assets.html`), not the
+    final render -- harmless. Still TODO: replace `here::here("man/figures/...")` with paths that
+    work in R CMD check.
   - [ ] Add a logo (`man/figures/logo.png`) → pkgdown favicons via `pkgdown::build_favicons()`.
   - [ ] Drop the "Internal helpers" (`qlayer`) section once `R/qstat.R` is removed.
 - [ ] Clean up `examples/`: `gapminder-ex.R` (README TODO: recreate it), `spring-network.R` (new,
