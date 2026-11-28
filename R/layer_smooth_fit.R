@@ -61,7 +61,8 @@ GeomSpringAccent <- accent("GeomSpringAccent", GeomSpring)
 #'
 #' A `weight` aesthetic is used as case weights in the fit (as in
 #' [ggplot2::geom_smooth()]) and, in `geom_residual_springs()`, as the
-#' stiffness of each spring, so that a weighted least squares fit can be shown.
+#' stiffness of each spring (fewer, thicker coils; see [geom_spring()]), so
+#' that a weighted least squares fit can be shown.
 #'
 #' @param mapping,data,position,show.legend,inherit.aes See [ggplot2::layer()].
 #' @param stat The stat; defaults to `StatSmoothFit`.

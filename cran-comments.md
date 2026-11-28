@@ -17,4 +17,4 @@ components) by their physical analog.
 * local: Windows 11, R 4.6.2
 * GitHub Actions (check-standard): windows-latest (release), macos-latest (release),
   ubuntu-latest (devel, release, oldrel-1)
-* win-builder: R-devel, R-release
+* win-builder: R-release (R 4.6.2, x86_64-w64-mingw32): 1 NOTE (New submission); R-devel

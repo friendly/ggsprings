@@ -80,3 +80,12 @@ test_that("the legend key is a spring", {
                          list(), c(10, 10))
   expect_s3_class(key, "springGrob")
 })
+
+test_that("stiffer springs (larger weight) have fewer coils, at least one", {
+  expect_equal(ggsprings:::spring_coils(10, c(1, 2, 5, 20)), c(10, 5, 2, 1))
+  d1 <- data.frame(x = 0, y = c(0, 1), xend = 10, yend = c(0, 1), w = c(1, 5))
+  p <- ggplot(d1, aes(x, y, xend = xend, yend = yend)) +
+    geom_spring(aes(weight = w), coils = 10, shape = "zigzag")
+  # zigzag has 4 points per coil: 10 coils -> 41 points; 2 coils -> 9 points
+  expect_equal(spring_children(p)$id.lengths, c(41L, 9L))
+})

@@ -50,9 +50,11 @@
 #' - `coils`: Number of coils (turns) in each spring (default `10`). Need not
 #'   be a whole number.
 #' - `weight`: The stiffness (spring constant) of each spring (default `1`).
-#'   The line width of the spring is `linewidth * sqrt(weight)`, so stiffer springs
-#'   are drawn thicker. Used with a weighted fit, this shows weighted least
-#'   squares.
+#'   As with a real spring, whose stiffness is inversely proportional to its
+#'   number of coils, a stiffer spring is drawn with fewer coils
+#'   (`coils / weight`, but at least 1), and thicker (`linewidth * sqrt(weight)`).
+#'   Used with a weighted fit, this shows weighted least squares: the heavily
+#'   weighted observations have short residuals, drawn as short, stiff springs.
 #'
 #' @return A ggplot2 layer
 #' @seealso [geom_residual_springs()] to draw springs from the observations to

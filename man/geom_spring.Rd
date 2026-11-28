@@ -176,9 +176,11 @@ The spring-specific aesthetics are:
 \item \code{coils}: Number of coils (turns) in each spring (default \code{10}). Need not
 be a whole number.
 \item \code{weight}: The stiffness (spring constant) of each spring (default \code{1}).
-The line width of the spring is \code{linewidth * sqrt(weight)}, so stiffer springs
-are drawn thicker. Used with a weighted fit, this shows weighted least
-squares.
+As with a real spring, whose stiffness is inversely proportional to its
+number of coils, a stiffer spring is drawn with fewer coils
+(\code{coils / weight}, but at least 1), and thicker (\code{linewidth * sqrt(weight)}).
+Used with a weighted fit, this shows weighted least squares: the heavily
+weighted observations have short residuals, drawn as short, stiff springs.
 }
 }
 

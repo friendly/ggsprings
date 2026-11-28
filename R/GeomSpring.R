@@ -8,8 +8,10 @@
 # * `diameter` is in mm (like `linewidth`), and `coils` is the number of turns.
 #   With a fixed number of coils, a longer spring looks more stretched -- the
 #   visual analog of Hooke's law -- with no tuning needed.
-# * `weight` is the spring constant (stiffness). Line width is scaled by sqrt(weight),
-#   so stiffer springs are drawn thicker.
+# * `weight` is the spring constant (stiffness). As in a real spring, whose
+#   stiffness is inversely proportional to its number of coils, a stiffer spring
+#   has fewer coils (coils / weight, at least 1), and it is drawn thicker
+#   (linewidth * sqrt(weight)). So short, stiff springs stay readable.
 # * `shape` (a layer parameter) chooses how a spring is drawn: "zigzag" (default),
 #   "coil" or "wave". Zigzag and wave have the same form at every length, so
 #   only their spacing shows the stretch.
@@ -73,7 +75,7 @@ GeomSpring <- ggplot2::ggproto("GeomSpring", ggplot2::Geom,
       x0 = starts$x, y0 = starts$y,
       x1 = ends$x, y1 = ends$y,
       diameter = data$diameter,
-      coils = data$coils,
+      coils = spring_coils(data$coils, data$weight),
       shape = shape,
       n = n,
       default.units = "npc",
@@ -217,6 +219,13 @@ spring_path <- function(x0, y0, x1, y1, diameter = 1, coils = 10, n = 50,
   )
 }
 
+# Number of coils drawn for a spring of the given stiffness: a stiffer spring
+# has fewer coils (a spring's stiffness is inversely proportional to its number
+# of coils), but always at least one.
+spring_coils <- function(coils, weight = 1) {
+  pmax(1, coils / weight)
+}
+
 # ---- legend key -----------------------------------------------------------
 
 #' Legend key for springs
@@ -235,7 +244,7 @@ draw_key_spring <- function(data, params, size) {
   springGrob(
     x0 = 0.1, y0 = 0.5, x1 = 0.9, y1 = 0.5,
     diameter = min(data$diameter %||% 3, 3),
-    coils = 4, n = 20,
+    coils = spring_coils(4, data$weight %||% 1), n = 20,
     shape = params$shape %||% "zigzag",
     gp = grid::gpar(
       col = ggplot2::alpha(data$colour %||% "black", data$alpha),

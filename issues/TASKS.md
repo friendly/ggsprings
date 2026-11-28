@@ -33,7 +33,8 @@ Suggests; 18 stale `README-*.png` removed from `man/figures`. Local `--as-cran`:
 Still to do before submitting:
 - [x] GitHub Actions run passes on all five platforms (macOS, Windows, Ubuntu devel/release/oldrel-1).
 - [x] `devtools::check_win_devel()` and `check_win_release()` submitted 2026-11-28.
-  - [ ] Read the emailed results; update the test environments in `cran-comments.md`.
+  - [x] R-release result (R 4.6.2): Status 1 NOTE, "New submission" only; in `cran-comments.md`.
+  - [ ] R-devel result: read the email; update `cran-comments.md`.
   - [ ] Optionally `devtools::check_mac_release()`.
 - [ ] Consider replies to the discussion #83 update (API names/defaults, `geom_pca_springs()`,
   the grob implementation) before submitting.
@@ -56,7 +57,10 @@ Still to do before submitting:
 - [x] **Hex logo** (2026-11-28): variant A (regression), name in Cooper Black, transparent outside
   the hex. Source `dev/hex-logo.R` (drafts `dev/logo-[ABC].png`); final `man/figures/logo.png`
   (the only `logo.*` there, for hexsession); in the README heading; pkgdown favicons built.
-- [ ] Weighted-LS example (README and docs): short, stiff springs are dense columns of zigzags.
+- [x] Weighted-LS example: short, stiff springs were dense blocks. Fixed 2026-11-28 by making
+  `weight` divide the number of coils (at least 1) as well as thicken the line (a real spring's
+  stiffness is inversely proportional to its coils), plus a new README example (two heavy points
+  off the trend; unweighted fit dashed for comparison; colour by weight).
 - [ ] Alt text for vignette images (pkgdown accessibility warnings); the README already has it.
 - [ ] `vdiffr` snapshot tests: grouped colour, `facet_wrap` with fixed/free scales, `coord_flip`, a
   single vertical spring, each `shape`.

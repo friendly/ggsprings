@@ -53,7 +53,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-0-5-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-5-0"></a></h3>
-<ul><li>New <code>weight</code> aesthetic: the stiffness of a spring, shown by a line width of <code>linewidth * sqrt(weight)</code>. In <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code> it is also used as case weights in the fit, to show weighted least squares.</li>
+<ul><li>New <code>weight</code> aesthetic: the stiffness of a spring. As with a real spring, a stiffer spring has fewer coils (<code>coils / weight</code>, at least 1) and is drawn thicker (<code>linewidth * sqrt(weight)</code>). In <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code> it is also used as case weights in the fit, to show weighted least squares.</li>
 <li>New <code>shape</code> argument to <code><a href="../reference/geom_spring.html">geom_spring()</a></code> and <code><a href="../reference/create_spring.html">create_spring()</a></code>: <code>"zigzag"</code> (the default, the classic textbook spring), <code>"wave"</code>, or <code>"coil"</code> (round coils that open into a wave when stretched). With <code>"zigzag"</code> and <code>"wave"</code>, springs of different lengths have the same form, so only the spacing of the coils shows how far each is stretched.</li>
 <li>New <code><a href="../reference/draw_key_spring.html">draw_key_spring()</a></code> legend key.</li>
 <li>

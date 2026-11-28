@@ -229,9 +229,11 @@ screen.</p>
 <li><p><code>coils</code>: Number of coils (turns) in each spring (default <code>10</code>). Need not
 be a whole number.</p></li>
 <li><p><code>weight</code>: The stiffness (spring constant) of each spring (default <code>1</code>).
-The line width of the spring is <code>linewidth * sqrt(weight)</code>, so stiffer springs
-are drawn thicker. Used with a weighted fit, this shows weighted least
-squares.</p></li>
+As with a real spring, whose stiffness is inversely proportional to its
+number of coils, a stiffer spring is drawn with fewer coils
+(<code>coils / weight</code>, but at least 1), and thicker (<code>linewidth * sqrt(weight)</code>).
+Used with a weighted fit, this shows weighted least squares: the heavily
+weighted observations have short residuals, drawn as short, stiff springs.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

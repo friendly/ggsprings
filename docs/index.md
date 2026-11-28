@@ -8,14 +8,55 @@ the multivariate centroid, linear and non-linear regression and
 principal components analysis are all “solved” by a system of springs
 coming to rest.
 
-The initial code came from the springs case study in [ggplot2: Elegant
+The goal of the package is to make this idea into something concrete you
+can play with, use for your own examples and perhaps extend. The initial
+idea and code came from the springs case study in [ggplot2: Elegant
 Graphics for Data Analysis (3e), Ch.
-21](https://ggplot2-book.org/ext-springs).
+21](https://ggplot2-book.org/ext-springs). But actually making that work
+took many iterations:
+
+- **the physics had to work**: How to characterize a spring, with it’s
+  properties of length, stiffness, and the forces it exerts, in a
+  graphic analog of a physical system.
+
+- **the ggplot implementation had to work**: What appeared in the ggplot
+  case study was just a basic sketch, suggesting `stat_spring()`,
+  [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
+  and some infrastructure to show how something like this could be done
+  in `ggplot2`. But, the devil is always in the details, and the most
+  work in this release was how to make that work with grouping and
+  faceting by factors, and their legends.
+
+- **Animate This!**: A further challenge was how to use this to make
+  animated graphics, which was the thought I had that motivated making
+  this into a package. The vignette, [Least squares by
+  springs](https://friendly.github.io/ggsprings/articles/least-squares.html),
+  now has two animations. Both are small simulations of the physics,
+  drawn with
+  [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
+  and animated with `gganimate`. In the first, a rod is released from
+  the wrong position and settles where the forces and torques of the
+  springs balance: the least squares regression line. In the second, the
+  springs are perpendicular to the rod, which then settles on the first
+  principal component. The only difference between the two is the
+  direction of the springs. The [Inspiration](#inspiration) section
+  below describes the plots and animation that got this started.
+
+![Animation of a rod pulled by springs attached to data points; it
+swings and settles on the least squares regression
+line.](articles/figures/least-squares-springs.gif)
 
 ## Installation
 
 `ggsprings` is not yet on CRAN. Install the development version from
-GitHub with:
+[R-universe](https://friendly.r-universe.dev/ggsprings) with:
+
+``` r
+install.packages("ggsprings",
+                 repos = c("https://friendly.r-universe.dev", "https://cloud.r-project.org"))
+```
+
+or from GitHub with:
 
 ``` r
 remotes::install_github("friendly/ggsprings")
@@ -135,24 +176,31 @@ ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
 8 cylinders.](reference/figures/README-groups-1.png)
 
 A `weight` aesthetic is used as case weights in the fit and as the
-stiffness of each spring, so weighted least squares can be shown too.
-Stiffer springs are drawn thicker.
+stiffness of each spring, so weighted least squares can be shown too. As
+with a real spring, a stiffer spring has fewer coils, and it is drawn
+thicker. Here two observations (red) have weight 5. They pull the
+weighted fit (solid) toward them, away from the unweighted fit (dashed),
+so their residuals are small: short, stiff springs.
 
 ``` r
-set.seed(42)
-d <- data.frame(x = 1:12, w = rep(c(1, 6), 6))
-d$y <- d$x + rnorm(12, sd = 2)
+set.seed(3)
+d <- data.frame(x = 1:10, w = c(1, 1, 1, 5, 1, 1, 5, 1, 1, 1))
+d$y <- 2 + 0.8 * d$x + rnorm(10, sd = 1.2) + ifelse(d$w == 5, 2.2, 0)
 
 ggplot(d, aes(x, y, weight = w)) +
-  geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
-  geom_residual_springs(method = lm, formula = y ~ x) +
-  geom_point(aes(size = w)) +
-  scale_size(range = c(1.5, 4), guide = "none")
+  geom_smooth(aes(weight = NULL, linetype = "unweighted"),
+              method = lm, formula = y ~ x, se = FALSE, colour = "grey50") +
+  geom_smooth(aes(linetype = "weighted"), method = lm, formula = y ~ x, se = FALSE) +
+  geom_residual_springs(aes(colour = after_stat(factor(weight))),
+                        method = lm, formula = y ~ x, coils = 6, diameter = 3.5) +
+  geom_point(aes(colour = factor(w)), size = 3) +
+  scale_colour_manual(values = c("1" = "#4A90D9", "5" = "#D9534F"), name = "weight") +
+  scale_linetype_manual(values = c(unweighted = "dashed", weighted = "solid"), name = "fit")
 ```
 
-![A weighted regression fit; observations with larger weights have
-thicker springs and pull the line
-closer.](reference/figures/README-weights-1.png)
+![Weighted and unweighted regression lines; two heavily weighted points,
+in red, are attached by short, thick springs with few coils and pull the
+weighted line toward them.](reference/figures/README-weights-1.png)
 
 ## Spring aesthetics
 
@@ -182,7 +230,26 @@ long springs spread out.](reference/figures/README-aesthetics-1.png)
 
 The `shape` argument changes how springs are drawn: `"zigzag"` (the
 default), `"wave"`, or `"coil"`, with round coils that open into a wave
-as the spring is stretched.
+as the spring is stretched. Here are a short and a long spring in each
+shape:
+
+``` r
+shapes <- c("zigzag", "wave", "coil")
+df <- data.frame(shape = rep(shapes, each = 2),
+                 y = rep(3:1, each = 2) + c(0.15, -0.15),
+                 x = 0, xend = c(3, 9))
+
+p <- ggplot(df, aes(x, y, xend = xend, yend = y)) +
+  scale_y_continuous(breaks = 3:1, labels = shapes, limits = c(0.6, 3.4)) +
+  labs(x = "length", y = "shape")
+for (s in shapes) {
+  p <- p + geom_spring(data = df[df$shape == s, ], shape = s, diameter = 4)
+}
+p
+```
+
+![A short and a long spring drawn in each of the three shapes: zigzag,
+wave and coil.](reference/figures/README-shapes-1.png)
 
 ## Learn more
 

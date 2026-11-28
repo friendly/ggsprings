@@ -57,7 +57,8 @@ from any smoothing \code{method} and \code{formula} as points, segments or sprin
 
 A \code{weight} aesthetic is used as case weights in the fit (as in
 \code{\link[ggplot2:geom_smooth]{ggplot2::geom_smooth()}}) and, in \code{geom_residual_springs()}, as the
-stiffness of each spring, so that a weighted least squares fit can be shown.
+stiffness of each spring (fewer, thicker coils; see \code{\link[=geom_spring]{geom_spring()}}), so
+that a weighted least squares fit can be shown.
 }
 \examples{
 library(ggplot2)

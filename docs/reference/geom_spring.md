@@ -242,9 +242,12 @@ The spring-specific aesthetics are:
   not be a whole number.
 
 - `weight`: The stiffness (spring constant) of each spring (default
-  `1`). The line width of the spring is `linewidth * sqrt(weight)`, so
-  stiffer springs are drawn thicker. Used with a weighted fit, this
-  shows weighted least squares.
+  `1`). As with a real spring, whose stiffness is inversely proportional
+  to its number of coils, a stiffer spring is drawn with fewer coils
+  (`coils / weight`, but at least 1), and thicker
+  (`linewidth * sqrt(weight)`). Used with a weighted fit, this shows
+  weighted least squares: the heavily weighted observations have short
+  residuals, drawn as short, stiff springs.
 
 ## See also
 
@@ -287,8 +290,6 @@ p <- ggplot(df, aes(x, y, xend = xend, yend = y))
 p + geom_spring(diameter = 5)
 
 p + geom_spring(diameter = 5, shape = "wave")
-#> Warning: Ignoring unknown parameters: `shape`
 
 p + geom_spring(diameter = 5, shape = "coil")
-#> Warning: Ignoring unknown parameters: `shape`
 ```

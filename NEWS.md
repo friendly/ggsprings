@@ -15,9 +15,10 @@
 
 ## New features
 
-* New `weight` aesthetic: the stiffness of a spring, shown by a line width of
-  `linewidth * sqrt(weight)`. In `geom_residual_springs()` it is also used as case weights in the
-  fit, to show weighted least squares.
+* New `weight` aesthetic: the stiffness of a spring. As with a real spring, a stiffer spring has
+  fewer coils (`coils / weight`, at least 1) and is drawn thicker (`linewidth * sqrt(weight)`).
+  In `geom_residual_springs()` it is also used as case weights in the fit, to show weighted least
+  squares.
 * New `shape` argument to `geom_spring()` and `create_spring()`: `"zigzag"` (the default, the
   classic textbook spring), `"wave"`, or `"coil"` (round coils that open into a wave when
   stretched). With `"zigzag"` and `"wave"`, springs of different lengths have the same form, so

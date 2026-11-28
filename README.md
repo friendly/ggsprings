@@ -169,22 +169,29 @@ ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
 <img src="man/figures/README-groups-1.png" alt="Separate regression lines and residual springs for cars with 4, 6 and 8 cylinders."  />
 
 A `weight` aesthetic is used as case weights in the fit and as the
-stiffness of each spring, so weighted least squares can be shown too.
-Stiffer springs are drawn thicker.
+stiffness of each spring, so weighted least squares can be shown too. As
+with a real spring, a stiffer spring has fewer coils, and it is drawn
+thicker. Here two observations (red) have weight 5. They pull the
+weighted fit (solid) toward them, away from the unweighted fit (dashed),
+so their residuals are small: short, stiff springs.
 
 ``` r
-set.seed(42)
-d <- data.frame(x = 1:12, w = rep(c(1, 6), 6))
-d$y <- d$x + rnorm(12, sd = 2)
+set.seed(3)
+d <- data.frame(x = 1:10, w = c(1, 1, 1, 5, 1, 1, 5, 1, 1, 1))
+d$y <- 2 + 0.8 * d$x + rnorm(10, sd = 1.2) + ifelse(d$w == 5, 2.2, 0)
 
 ggplot(d, aes(x, y, weight = w)) +
-  geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
-  geom_residual_springs(method = lm, formula = y ~ x) +
-  geom_point(aes(size = w)) +
-  scale_size(range = c(1.5, 4), guide = "none")
+  geom_smooth(aes(weight = NULL, linetype = "unweighted"),
+              method = lm, formula = y ~ x, se = FALSE, colour = "grey50") +
+  geom_smooth(aes(linetype = "weighted"), method = lm, formula = y ~ x, se = FALSE) +
+  geom_residual_springs(aes(colour = after_stat(factor(weight))),
+                        method = lm, formula = y ~ x, coils = 6, diameter = 3.5) +
+  geom_point(aes(colour = factor(w)), size = 3) +
+  scale_colour_manual(values = c("1" = "#4A90D9", "5" = "#D9534F"), name = "weight") +
+  scale_linetype_manual(values = c(unweighted = "dashed", weighted = "solid"), name = "fit")
 ```
 
-<img src="man/figures/README-weights-1.png" alt="A weighted regression fit; observations with larger weights have thicker springs and pull the line closer."  />
+<img src="man/figures/README-weights-1.png" alt="Weighted and unweighted regression lines; two heavily weighted points, in red, are attached by short, thick springs with few coils and pull the weighted line toward them."  />
 
 ## Spring aesthetics
 

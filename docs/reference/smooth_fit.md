@@ -67,8 +67,10 @@ A ggplot2 layer
 
 A `weight` aesthetic is used as case weights in the fit (as in
 [`ggplot2::geom_smooth()`](https://ggplot2.tidyverse.org/reference/geom_smooth.html))
-and, in `geom_residual_springs()`, as the stiffness of each spring, so
-that a weighted least squares fit can be shown.
+and, in `geom_residual_springs()`, as the stiffness of each spring
+(fewer, thicker coils; see
+[`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)),
+so that a weighted least squares fit can be shown.
 
 ## Examples
 
