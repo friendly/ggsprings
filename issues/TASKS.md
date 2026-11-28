@@ -34,7 +34,7 @@ Still to do before submitting:
 - [x] GitHub Actions run passes on all five platforms (macOS, Windows, Ubuntu devel/release/oldrel-1).
 - [x] `devtools::check_win_devel()` and `check_win_release()` submitted 2026-11-28.
   - [x] R-release result (R 4.6.2): Status 1 NOTE, "New submission" only; in `cran-comments.md`.
-  - [ ] R-devel result: read the email; update `cran-comments.md`.
+  - [x] R-devel result (2026-11-17 r90926): Status 1 NOTE, "New submission" only; in `cran-comments.md`.
   - [ ] Optionally `devtools::check_mac_release()`.
 - [ ] Consider replies to the discussion #83 update (API names/defaults, `geom_pca_springs()`,
   the grob implementation) before submitting.
