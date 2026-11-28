@@ -612,4 +612,33 @@ For this figure, they say, "When the eleven stops, representing the observed
 y's, are set the machine immediately indicates
 the fitted $A$ and $k$ constants".
 
+## Principal components
+
+In least squares regression, the springs are constrained to be vertical, because only the
+errors in $y$ count. If, instead, the springs are attached **perpendicular** to the rod, and their
+feet are free to slide along it, they measure the perpendicular distances $d_i$ of the points to the line.
+The rod then comes to rest where the potential energy, $\frac{k}{2} \sum_i d_i^2$, is a minimum.
+The line that minimizes the sum of squared perpendicular distances is the first principal component,
+the major axis of the data ellipse.
+
+At equilibrium the rod must pass through the centroid, $(\bar{x}, \bar{y})$, where the forces of the springs
+balance. If the rod makes an angle $\theta$ with the $x$ axis and $p_i$ is the position of the foot of
+spring $i$ along it, the springs exert a torque $k \sum_i d_i \, p_i$ about the centroid.
+This is zero only when the rod lies along one of the eigenvectors of the covariance matrix; the rod is
+stable along the first and balanced only precariously along the second.
+
+Figure \@ref(fig:pca-springs-anim) shows the rod released at an angle far from the
+first principal component. The code for this is in `examples/animate-pca.R` in the package source.
+Comparing this with Figure \@ref(fig:ls-springs-anim), the only difference is the direction of
+the springs: vertical springs give the regression line; perpendicular springs give the principal axis.
+
+```{r}
+#| label: pca-springs-anim
+#| echo: false
+#| out-width: "70%"
+#| fig-align: center
+#| fig-cap: "Principal components by springs, animated. The rod (black) pivots about the centroid (white circle), pulled by springs perpendicular to it, and settles on the first principal component (dashed)."
+knitr::include_graphics(here::here("man/figures/pca-springs.gif"))
+```
+
 ## References

@@ -153,6 +153,10 @@ Reproduced with `mtcars`, `aes(colour = cyl)` and with `facet_wrap(~cyl)` + `geo
   "ggsmoothfit / statexpress" paragraph (now in-package). Consider a second, short "Getting started"
   vignette on aesthetics (diameter/coils/weight/colour, groups, facets).
 - [ ] Hex logo (`man/figures/spring-icon.png` exists; make a proper `logo.png`).
+- [ ] **Think about splitting the vignette.** `least-squares.Rmd` now covers history, Hooke's law,
+  mean, centroid, regression (with animation), residual springs for smoothers, and PCA (with
+  animation). Possibly too much for one vignette, e.g. (a) physics + mean/centroid, (b) regression
+  and smoothers, (c) PCA; or a short "Getting started" plus the long "Least squares by springs".
 
 From the **old README TODO list** (Apr 2025):
 
@@ -174,7 +178,10 @@ From the **old README TODO list** (Apr 2025):
   - [ ] Illustrate least squares regression in relation to the normal equations (the vignette
     derives them from force/torque balance around line 410; a figure showing the two balances
     would complete this).
-- [ ] PCA by springs (perpendicular springs to the major axis): no function yet. Would need a stat
+- [ ] PCA by springs (perpendicular springs to the major axis). Animation done 2026-11-28:
+  `examples/animate-pca.R` (rod pivoting at the centroid, perpendicular springs; settles on PC1,
+  checked against `prcomp()`), GIF `man/figures/pca-springs.gif`, added to the vignette (new "Principal components" section).
+  No *function* yet. Would need a stat
   computing orthogonal projections onto the first PC (e.g. `geom_pca_springs()`), cf. the Loftus
   image and discussion #83.
 - [x] pkgdown site: `_pkgdown.yml` (house style: BS5, Roboto/Roboto Slab/JetBrains Mono), built to
