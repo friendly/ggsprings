@@ -1,5 +1,5 @@
 Package: ggsprings
-Title: ggplot2 Extension to Draw Spring Paths
+Title: Draw Springs in 'ggplot2' to Illustrate Least Squares
 Version: 0.5.0
 Authors@R: 
     person("Michael", "Friendly", , "friendly@yorku.ca", 
@@ -13,7 +13,9 @@ Description: Implements an extension of 'ggplot2' which draws springs
     linear and non-linear regression and principal components analysis.
 Encoding: UTF-8
 Language: en-US
-Depends: ggplot2
+Depends:
+    R (>= 4.1.0),
+    ggplot2 (>= 4.0.0)
 Imports:
     grid,
     utils,
@@ -22,10 +24,7 @@ Suggests:
     testthat (>= 3.0.0),
     knitr,
     rmarkdown,
-    tibble,
-    dplyr,
     tinytable,
-    here,
     matlib,
     bookdown,
     broom

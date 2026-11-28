@@ -10,11 +10,12 @@
 Source:
 [`DESCRIPTION`](https://github.com/friendly/ggsprings/blob/HEAD/DESCRIPTION)
 
-Friendly M (2026). *ggsprings: ggplot2 Extension to Draw Spring Paths*.
-R package version 0.5.0, <https://github.com/friendly/ggsprings>.
+Friendly M (2026). *ggsprings: Draw Springs in 'ggplot2' to Illustrate
+Least Squares*. R package version 0.5.0,
+<https://github.com/friendly/ggsprings>.
 
     @Manual{,
-      title = {ggsprings: ggplot2 Extension to Draw Spring Paths},
+      title = {ggsprings: Draw Springs in 'ggplot2' to Illustrate Least Squares},
       author = {Michael Friendly},
       year = {2026},
       note = {R package version 0.5.0},

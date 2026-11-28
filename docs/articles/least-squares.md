@@ -1,6 +1,6 @@
 # Least Squares By Springs
 
-![](../reference/figures/horizontal-spring2.png)
+![](figures/horizontal-spring2.png)
 
 ## Introduction
 
@@ -51,7 +51,7 @@ wheel one can read the slope, \\b = 0\\.
 regression relation. Left: all observed \$y\$ values are the same (\$y =
 5\$); right: \$y_i = \\9, 6, 8, 4, 4, 1, 3\\\$. The equation of the line
 can be read from the scale at the left for the intercept and the scale
-on the wheel for the slope.](../reference/figures/Gaines-fig2.png)
+on the wheel for the slope.](figures/Gaines-fig2.png)
 
 Figure 1: Diagrams to illustrate the use of springs in fitting a linear
 regression relation. Left: all observed \\y\\ values are the same (\\y =
@@ -138,7 +138,7 @@ below, where \\x\\ indicates the stretching of a spring.
 ![Hooke's Law for springs. The force required to stretch the spring is
 proportional to the extension, \$x\$, represented by the weights.
 \_Source\_:
-\[Wikipedia\](https://en.wikipedia.org/wiki/Hooke%27s_law)](../reference/figures/Hookes-law-springs.png)
+\[Wikipedia\](https://en.wikipedia.org/wiki/Hooke%27s_law)](figures/Hookes-law-springs.png)
 
 Figure 2: Hooke’s Law for springs. The force required to stretch the
 spring is proportional to the extension, \\x\\, represented by the
@@ -213,7 +213,7 @@ Create a set of observations, sampled randomly on \[1, 10\]
 ``` r
 set.seed(1234)
 N <- 8
-df <- tibble(
+df <- data.frame(
   x = runif(N, 1, 10),
   y = seq(1, N)
 )
@@ -274,7 +274,7 @@ Set this up for a sample of 10 points, uniformly distributed on (1, 10).
 ``` r
 set.seed(1234)
 N <- 10
-df <- tibble(
+df <- data.frame(
   x = runif(N, 1, 10),
   y = runif(N, 1, 10)
 )
@@ -327,8 +327,7 @@ small ovals, connected to the fitted points on the line \\y = a + b
 represent vertical channels that force the springs to work only up or
 down in the vertical direction.
 
-![ \_Source\_: \[@Levi2009, p.
-33\]](../reference/figures/levi-least-sq-springs.png)
+![ \_Source\_: \[@Levi2009, p. 33\]](figures/levi-least-sq-springs.png)
 
 Figure 4: *Source*: (Levi 2009, 33)
 
@@ -354,7 +353,7 @@ and `gganimate`.
 
 ![Least squares by springs, animated. The rod (black) is pulled by
 springs attached to the data points and settles on the least squares
-line (dashed).](../reference/figures/least-squares-springs.gif)
+line (dashed).](figures/least-squares-springs.gif)
 
 Figure 5: Least squares by springs, animated. The rod (black) is pulled
 by springs attached to the data points and settles on the least squares
@@ -399,7 +398,7 @@ minimizes the length of the residual vector \\\mathbf{y} -
 
 ![Geometrical interpretation of least squares regression. The vector
 \$\mathbf{y}\$ to point A represents the data for three
-observations](../reference/figures/least-squares-geometry.png)
+observations](figures/least-squares-geometry.png)
 
 Figure 6: Geometrical interpretation of least squares regression. The
 vector \\\mathbf{y}\\ to point A represents the data for three
@@ -452,8 +451,7 @@ that value as `yend` in the call to
 ``` r
 model <- lm(y1 ~ x1, data = anscombe)
 
-anscombe <- anscombe |>
-  mutate(fitted = predict(model))
+anscombe$fitted <- predict(model)
 
 simple_plot +
   geom_spring(data=anscombe,
@@ -564,7 +562,7 @@ A \\ e^{-k x}\\ This solved a practical agricultural problem:
 > in months with origin at one month after calving.
 
 ![A mechanical spring-driven curve fitting
-machine,](../reference/figures/Gaines-fig1.png)
+machine,](figures/Gaines-fig1.png)
 
 Figure 7: A mechanical spring-driven curve fitting machine,
 
@@ -601,7 +599,7 @@ springs give the principal axis.
 ![Principal components by springs, animated. The rod (black) pivots
 about the centroid (white circle), pulled by springs perpendicular to
 it, and settles on the first principal component
-(dashed).](../reference/figures/pca-springs.gif)
+(dashed).](figures/pca-springs.gif)
 
 Figure 8: Principal components by springs, animated. The rod (black)
 pivots about the centroid (white circle), pulled by springs

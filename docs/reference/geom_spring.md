@@ -287,6 +287,8 @@ p <- ggplot(df, aes(x, y, xend = xend, yend = y))
 p + geom_spring(diameter = 5)
 
 p + geom_spring(diameter = 5, shape = "wave")
+#> Warning: Ignoring unknown parameters: `shape`
 
 p + geom_spring(diameter = 5, shape = "coil")
+#> Warning: Ignoring unknown parameters: `shape`
 ```

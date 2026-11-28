@@ -34,9 +34,7 @@ options(tinytable_html_mathjax = TRUE)
 
 ```{r setup, include=FALSE}
 library(ggsprings)
-library(tibble)
 library(tinytable)
-library(dplyr)
 library(matlib)
 # set basic theme
 theme_set(theme_minimal(base_size = 16))
@@ -63,7 +61,7 @@ MathJax = {
 #| echo: false
 #| out-width: "70%"
 #| fig-align: center
-knitr::include_graphics(here::here("man/figures/horizontal-spring2.png"))
+knitr::include_graphics("figures/horizontal-spring2.png")
 ```
 
 ## Introduction
@@ -107,7 +105,7 @@ one can read the slope, $b = 0$.
 #| fig-cap: "Diagrams to illustrate the use of springs in fitting a linear regression relation. Left: all observed $y$
 #|       values are the same ($y = 5$); right: $y_i = \\{9, 6, 8, 4, 4, 1, 3\\}$. The equation of the line can be read
 #|       from the scale at the left for the intercept and the scale on the wheel for the slope."
-knitr::include_graphics(here::here("man/figures/Gaines-fig2.png"))
+knitr::include_graphics("figures/Gaines-fig2.png")
 ```
 
 In the figure at the right the $y$ values are $y_i = \{9, 6, 8, 4, 4, 1, 3\}$ which has the same sum, $\Sigma y = 35$
@@ -169,7 +167,7 @@ requires a force $- k\;x$. This is illustrated in the figure below, where $x$ in
 #| out-width: "50%"
 #| fig-align: center
 #| fig-cap: "Hooke's Law for springs. The force required to stretch the spring is proportional to the extension, $x$, represented by the weights. _Source_: [Wikipedia](https://en.wikipedia.org/wiki/Hooke%27s_law)"
-knitr::include_graphics(here::here("man/figures/Hookes-law-springs.png"))
+knitr::include_graphics("figures/Hookes-law-springs.png")
 ```
 
 
@@ -197,13 +195,14 @@ A spring is at equilibrium when the potential energy is minimized, or the force 
 The general relations between mathematics and physics are shown in the table below [@Levi2009, p.27].
 
 ```{r echo = FALSE}
-tbl <- tibble::tribble(
-  ~Mathematics,   ~Physics,
-  "function, $f (x)$",          "potential energy, $P(x)$",
-  "derivative, $f\\prime (x)$",  "force, $F(x) = -P\\prime(x)$",
-  "$\\min_x f(x) \\implies f\\prime (x) = 0$",
-          "equilibrium, $\\min_x P(x) \\implies F (x) = 0$"
-  )
+tbl <- data.frame(
+  Mathematics = c("function, $f (x)$",
+                  "derivative, $f\\prime (x)$",
+                  "$\\min_x f(x) \\implies f\\prime (x) = 0$"),
+  Physics     = c("potential energy, $P(x)$",
+                  "force, $F(x) = -P\\prime(x)$",
+                  "equilibrium, $\\min_x P(x) \\implies F (x) = 0$")
+)
 
 tt(tbl)
 ```
@@ -287,7 +286,7 @@ Create a set of observations, sampled randomly on [1, 10]
 ```{r mean1}
 set.seed(1234)
 N <- 8
-df <- tibble(
+df <- data.frame(
   x = runif(N, 1, 10),
   y = seq(1, N)
 )
@@ -336,7 +335,7 @@ Set this up for a sample of 10 points, uniformly distributed on (1, 10).
 ```{r cent1}
 set.seed(1234)
 N <- 10
-df <- tibble(
+df <- data.frame(
   x = runif(N, 1, 10),
   y = runif(N, 1, 10)
 )
@@ -393,7 +392,7 @@ channels that force the springs to work only up or down in the vertical directio
 #| out-width: "70%"
 #| fig-align: center
 #| fig-cap: " _Source_: [@Levi2009, p. 33]"
-knitr::include_graphics(here::here("man/figures/levi-least-sq-springs.png"))
+knitr::include_graphics("figures/levi-least-sq-springs.png")
 ```
 
 Minimizing the sum of squares of the spring lengths means minimizing the potential energy
@@ -419,7 +418,7 @@ where the forces and torques balance: the least squares line (dashed). The code 
 #| out-width: "70%"
 #| fig-align: center
 #| fig-cap: "Least squares by springs, animated. The rod (black) is pulled by springs attached to the data points and settles on the least squares line (dashed)."
-knitr::include_graphics(here::here("man/figures/least-squares-springs.gif"))
+knitr::include_graphics("figures/least-squares-springs.gif")
 ```
 
 Substituting $e_i = y_i - (a + b x_i)$ gives what are recognized as the "normal equations" for the least squares solution,
@@ -483,7 +482,7 @@ $\mathbf{y} - \widehat{\mathbf{y}} = \mathbf{e}$.
 #| fig-align: center
 #| fig-cap: "Geometrical interpretation of least squares regression. The vector $\\mathbf{y}$ to point A
 #| represents the data for three observations"
-knitr::include_graphics(here::here("man/figures/least-squares-geometry.png"))
+knitr::include_graphics("figures/least-squares-geometry.png")
 ```
 
 From this diagram it can be seen that the residual vector must be orthogonal to $\mathbf{X} = [\mathbf{1}, \mathbf{x}]$, so,
@@ -528,8 +527,7 @@ add the predicted value of `y1` to the dataset and use that value as `yend` in t
 ```{r anscombe2}
 model <- lm(y1 ~ x1, data = anscombe)
 
-anscombe <- anscombe |>
-  mutate(fitted = predict(model))
+anscombe$fitted <- predict(model)
 
 simple_plot +
   geom_spring(data=anscombe,
@@ -605,7 +603,7 @@ for fitting the relation $y = A \; e^{-k x}$ This solved a practical agricultura
 #| out-width: "60%"
 #| fig-align: center
 #| fig-cap: "A mechanical spring-driven curve fitting machine,"
-knitr::include_graphics(here::here("man/figures/Gaines-fig1.png"))
+knitr::include_graphics("figures/Gaines-fig1.png")
 ```
 
 For this figure, they say, "When the eleven stops, representing the observed
@@ -638,7 +636,7 @@ the springs: vertical springs give the regression line; perpendicular springs gi
 #| out-width: "70%"
 #| fig-align: center
 #| fig-cap: "Principal components by springs, animated. The rod (black) pivots about the centroid (white circle), pulled by springs perpendicular to it, and settles on the first principal component (dashed)."
-knitr::include_graphics(here::here("man/figures/pca-springs.gif"))
+knitr::include_graphics("figures/pca-springs.gif")
 ```
 
 ## References

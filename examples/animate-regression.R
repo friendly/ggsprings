@@ -92,4 +92,4 @@ anim <- animate(p, nframes = nrow(rod) + 30, fps = 20, width = 600, height = 450
                 end_pause = 30,
                 renderer = gifski_renderer())
 anim
-# anim_save("man/figures/least-squares-springs.gif", anim)
+# anim_save("vignettes/figures/least-squares-springs.gif", anim)

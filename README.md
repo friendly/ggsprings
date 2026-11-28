@@ -4,9 +4,10 @@
 
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![R-CMD-check](https://github.com/friendly/ggsprings/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/friendly/ggsprings/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-# ggsprings <img src="man/figures/spring-icon.png" align="right" height="100" alt="" />
+# ggsprings <img src="man/figures/logo.png" align="right" height="138" alt="ggsprings hex logo" />
 
 `ggsprings` is a `ggplot2` extension that draws springs, instead of
 straight lines, between pairs of points. Aside from possible artistic

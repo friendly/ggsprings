@@ -1,4 +1,4 @@
-# ggsprings ![](reference/figures/spring-icon.png)
+# ggsprings
 
 `ggsprings` is a `ggplot2` extension that draws springs, instead of
 straight lines, between pairs of points. Aside from possible artistic

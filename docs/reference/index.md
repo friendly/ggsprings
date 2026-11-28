@@ -34,4 +34,4 @@ directly.
   : ggSprings extensions to ggplot2
 - [`ggsprings`](https://friendly.github.io/ggsprings/reference/ggsprings-package.md)
   [`ggsprings-package`](https://friendly.github.io/ggsprings/reference/ggsprings-package.md)
-  : ggsprings: ggplot2 Extension to Draw Spring Paths
+  : ggsprings: Draw Springs in 'ggplot2' to Illustrate Least Squares

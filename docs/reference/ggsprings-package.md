@@ -1,4 +1,4 @@
-# ggsprings: ggplot2 Extension to Draw Spring Paths
+# ggsprings: Draw Springs in 'ggplot2' to Illustrate Least Squares
 
 Implements an extension of 'ggplot2' which draws springs instead of
 straight lines between pairs of points. Aside from possible artistic

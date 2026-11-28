@@ -1,7 +1,7 @@
 ^ggsprings\.Rproj$
 ^\.Rproj\.user$
-examples/
-README.*
+^examples$
+^README\.Rmd$
 ^LICENSE\.md$
 ^doc$
 ^Meta$
@@ -9,3 +9,7 @@ README.*
 ^docs$
 ^pkgdown$
 ^issues$
+^dev$
+^cran-comments\.md$
+^\.github$
+^\.Rhistory$
