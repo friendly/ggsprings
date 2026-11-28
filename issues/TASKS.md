@@ -159,9 +159,10 @@ From the **old README TODO list** (Apr 2025):
 - [x] Finish documenting the package (ggproto docs, `@inheritParams`); now done, all roxygen markdown.
 - [ ] Add more examples illustrating spring aesthetics and features (see README "Later" item above
   and the "Getting started" vignette idea).
-- [ ] Use the package to re-create the [gapminder example](../examples/gapminder-ex.R) (Loftus
-  plot) — with `geom_residual_springs()` this should now be short; it could replace the static
-  `loftus-springs-ex1.png` in the README.
+- [x] Use the package to re-create the [gapminder example](../examples/gapminder-ex.R) (Loftus
+  plot): done 2026-11-28 with `geom_residual_springs()` + `scale_x_log10()`; no model fitting or
+  `tension` needed. Could replace the static `loftus-springs-ex1.png` in the README (later, with the
+  spring-shape pass).
 - [ ] Try `gganimate` for an animated example (e.g. the line/rod settling to the LS solution, or
   the PCA line rotating as in the Matlab animation).
 - [ ] Make a hex logo (same as above).

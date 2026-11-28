@@ -1,44 +1,27 @@
+# Least squares by springs: gapminder, Asia 2007
+# Recreates the plot from Joshua Loftus' blog post "Least squares by springs"
+# (man/figures/loftus-springs-ex1.png) using geom_residual_springs().
+#
+# geom_residual_springs() fits the same model as geom_smooth(), on the scale
+# of the axes. With scale_x_log10(), that is lm(lifeExp ~ log10(gdpPercap)),
+# so there is no need to fit the model and add fitted values to the data.
+
 library(ggplot2)
-library(dplyr)
-
-
-source(here::here("examples/springs.R"))
+library(ggsprings)
 
 data(gapminder, package = "gapminder")
-gm2007 <- gapminder |>
-  filter(year == 2007, continent == "Asia")
+gm2007 <- subset(gapminder, year == 2007 & continent == "Asia")
 
-regression_model <- lm(lifeExp ~ log10(gdpPercap), gm2007)
-
-
-# get fitted values, and set diameters and tension for springs
-gm2007 <- gm2007 |>
-  mutate(yhat = predict(regression_model),
-          diameter = .02,
-          tension = 5 + (lifeExp - yhat)^2)
-
-# means of X and Y
+# the line passes through the means of log10(x) and y
 xbar <- 10^mean(log10(gm2007$gdpPercap))
 ybar <- mean(gm2007$lifeExp)
 
-# plot gdpPercap vs. lifeExp
-simple_plot <- ggplot(gm2007, aes(x = gdpPercap, y = lifeExp)) +
+ggplot(gm2007, aes(x = gdpPercap, y = lifeExp)) +
+  geom_residual_springs(method = lm, formula = y ~ x,
+                        colour = "darkgray", diameter = 2) +
+  geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
   geom_point(size = 2) +
-  geom_point(aes(x = xbar, y = ybar), color = "blue", size = 3) +
+  annotate("point", x = xbar, y = ybar, colour = "blue", size = 3) +
   scale_x_log10() +
-  ylim(c(40, 85))
-
-# add springs
-spring_plot <- simple_plot +
-  geom_spring(aes(x = gdpPercap,
-                  xend = gdpPercap,
-                  y = lifeExp,
-                  yend = yhat,
-                  diameter = diameter,
-                  tension = tension), color = "darkgray") +
-  stat_smooth(method = "lm", se = FALSE) +
-  geom_point(size = 2)
-
-spring_plot
-
-
+  ylim(40, 85) +
+  theme_minimal(base_size = 14)
