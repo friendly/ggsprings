@@ -84,7 +84,7 @@ p <- ggplot() +
   geom_abline(intercept = ybar - tan(theta_pc1) * xbar, slope = tan(theta_pc1),
               colour = "grey70", linetype = "dashed") +
   geom_spring(data = springs, aes(x = x, y = y, xend = xend, yend = yend),
-              colour = "blue", diameter = 3) +
+              colour = "blue", diameter = 3, shape = "coil") +
   geom_segment(data = rods, aes(x = x, y = y, xend = xend, yend = yend),
                linewidth = 2, lineend = "round") +
   geom_point(data = df, aes(x, y), size = 3, colour = "red") +
