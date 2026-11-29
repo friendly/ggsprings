@@ -150,10 +150,10 @@ that characterizes a particular spring. A small \\k\\ means a lax
 spring, while a large \\k\\ means a stiff spring. By convention, the
 unstretched length of such a spring is zero.
 
-In the ggSprings package to date, all observations are considered to
-have the same, arbitrary spring constant. Allowing these to vary, with a
-`weight` aesthetic would be a natural way to implement weighted least
-squares.
+By default, `ggsprings` gives all observations the same, arbitrary
+spring constant. The `weight` aesthetic allows these to vary, which
+gives weighted least squares (see [Weighted least
+squares](#weighted-least-squares) below).
 
 ### Functions, energy, force
 
@@ -362,13 +362,13 @@ line (dashed).
 Substituting \\e_i = y_i - (a + b x_i)\\ gives what are recognized as
 the “normal equations” for the least squares solution,
 
-\\\begin{eqnarray\*} \sum y_i - a \sum x_i - n b & = & 0 \\ \sum x_i
-y_i - a \sum x_i^2 - b \sum x_i & = & 0 \end{eqnarray\*}\\
+\\\begin{eqnarray\*} \sum y_i - n a - b \sum x_i & = & 0 \\ \sum x_i
+y_i - a \sum x_i - b \sum x_i^2 & = & 0 \end{eqnarray\*}\\
 
 or, rearranging terms,
 
-\\\begin{eqnarray\*} a \sum x_i - n b & = & \sum y_i \\ a \sum x_i^2 - b
-\sum x_i & = & \sum x_i y_i \end{eqnarray\*}\\
+\\\begin{eqnarray\*} n a + b \sum x_i & = & \sum y_i \\ a \sum x_i + b
+\sum x_i^2 & = & \sum x_i y_i \end{eqnarray\*}\\
 
 These equations may be more recognizable in matrix form. Letting
 \\\mathbf{X} = \[\mathbf{1}, \mathbf{x}\]\\ and \\\mathbf{b} =
@@ -388,13 +388,13 @@ as long as \\(\mathbf{X}^\top \mathbf{X})^{-1}\\ exists, i.e.,
 ### Geometric solution
 
 It is of interest to see how the solution using springs is equivalent to
-a geometric argument. [6](#fig:least-squares-geometry) shows the vector
-space representation of a vector \$ of three observations. Any possible
-regression line corresponds to a vector \\\boldsymbol{\beta} = (a, b)\\
-in the dashed plane that represents linear combinations of \\\mathbf{X}
-= \[\mathbf{1}, \mathbf{x}\]\\. The least squares solution is that which
-minimizes the length of the residual vector \\\mathbf{y} -
-\widehat{\mathbf{y}} = \mathbf{e}\\.
+a geometric argument. Figure [6](#fig:least-squares-geometry) shows the
+vector space representation of a vector \\\mathbf{y}\\ of three
+observations. Any possible regression line corresponds to a vector
+\\\boldsymbol{\beta} = (a, b)\\ in the dashed plane that represents
+linear combinations of \\\mathbf{X} = \[\mathbf{1}, \mathbf{x}\]\\. The
+least squares solution is that which minimizes the length of the
+residual vector \\\mathbf{y} - \widehat{\mathbf{y}} = \mathbf{e}\\.
 
 ![Geometrical interpretation of least squares regression. The vector
 \$\mathbf{y}\$ to point A represents the data for three
@@ -412,7 +412,7 @@ orthogonal to \\\mathbf{X} = \[\mathbf{1}, \mathbf{x}\]\\, so,
 (\mathbf{y}-\mathbf{X}\\\widehat{\mathbf{b}}) = 0 \\ & \implies
 &\mathbf{X}^\top \mathbf{y} = \mathbf{X}^\top \mathbf{X}\\
 \widehat{\mathbf{b}} \\ & \implies &\widehat{\mathbf{b}} =
-(\mathbf{X}^\top \mathbf{X}) ^\top \mathbf{X}^\top \mathbf{y}
+(\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}
 \end{eqnarray\*}\\
 
 We can also note that the orthogonality condition, \\\mathbf{X} =
@@ -466,6 +466,114 @@ Note that `diameter` and `coils` are not specified here. By default,
 [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
 draws springs with 10 coils, 3 mm in diameter, so each spring is
 stretched in proportion to its residual.
+
+### The data ellipse and the geometry of least squares
+
+The least squares line depends on the data only through the means,
+variances and covariance of \\x\\ and \\y\\. These are summarized
+visually by the *data ellipse* (Friendly, Monette, and Fox 2013), the
+set of points \\\mathbf{z} = (x, y)\\ satisfying \\(\mathbf{z} -
+\bar{\mathbf{z}})^\top \mathbf{S}^{-1} (\mathbf{z} - \bar{\mathbf{z}})
+\le c^2\\, where \\\bar{\mathbf{z}}\\ is the centroid and \\\mathbf{S}\\
+is the sample covariance matrix. The *standard* data ellipse, with \\c =
+1\\, has a “shadow” on each axis of \\\pm 1\\ standard deviation around
+the mean.
+
+The geometry of the least squares line can be read from the ellipse:
+
+- The line passes through the centroid \\(\bar{x}, \bar{y})\\. This is
+  the force balance, [(1)](#eq:force): \\\Sigma e_i = 0\\ requires
+  \\\bar{y} = a + b \bar{x}\\.
+- It also passes through the two points where the ellipse has vertical
+  tangents, at \\x = \bar{x} \pm s_x\\, so its slope is \\b = r \\ s_y /
+  s_x = s\_{xy} / s_x^2\\. This is the torque balance,
+  [(2)](#eq:torque).
+
+A small function computes the points on the ellipse, as the image of a
+circle of radius \\c\\ under the Cholesky factor of \\\mathbf{S}\\:
+
+``` r
+data_ellipse <- function(x, y, radius = 1, n = 100) {
+  S <- cov(cbind(x, y))
+  theta <- seq(0, 2 * pi, length.out = n)
+  circle <- radius * cbind(cos(theta), sin(theta))
+  pts <- circle %*% chol(S)
+  data.frame(x = mean(x) + pts[, 1], y = mean(y) + pts[, 2])
+}
+```
+
+Figure [7](#fig:anscombe-ellipse) shows the standard data ellipse for
+`x1, y1`, with the regression line, its residual springs and the
+vertical tangents (dashed) at \\\bar{x} \pm s_x\\.
+
+``` r
+ell <- data_ellipse(anscombe$x1, anscombe$y1)
+names(ell) <- c("x1", "y1")
+
+xbar <- mean(anscombe$x1)
+ybar <- mean(anscombe$y1)
+sx   <- sd(anscombe$x1)
+b    <- coef(model)[2]
+tangents <- data.frame(x1 = xbar + c(-1, 1) * sx,
+                       y1 = ybar + c(-1, 1) * b * sx)
+
+ggplot(anscombe, aes(x = x1, y = y1)) +
+  geom_polygon(data = ell, fill = "skyblue", alpha = 0.3, colour = "blue") +
+  geom_vline(xintercept = tangents$x1, linetype = "dashed", colour = "grey40") +
+  geom_abline(intercept = coef(model)[1], slope = b, linewidth = 1.2) +
+  geom_spring(aes(xend = x1, yend = fitted), colour = "blue", linewidth = 0.8) +
+  geom_point(size = 3, colour = "red") +
+  geom_point(data = tangents, shape = 21, size = 4, fill = "white", stroke = 1.5) +
+  annotate("point", x = xbar, y = ybar, shape = 23, size = 5, fill = "white", stroke = 1.5)
+```
+
+![Standard data ellipse for the \`x1, y1\` data, with the least squares
+line and residual springs. The line passes through the centroid (white
+diamond) and through the points of vertical tangency (white circles) at
+\$\bar{x} \pm s_x\$ (dashed
+lines).](least-squares_files/figure-html/anscombe-ellipse-1.png)
+
+Figure 7: Standard data ellipse for the `x1, y1` data, with the least
+squares line and residual springs. The line passes through the centroid
+(white diamond) and through the points of vertical tangency (white
+circles) at \\\bar{x} \pm s_x\\ (dashed lines).
+
+This is the point of Anscombe’s famous quartet (Anscombe 1973): the four
+data sets in `anscombe` have (nearly) the same means, standard
+deviations and correlation, so they have the same data ellipse and the
+same least squares line. But the springs, which show the residuals, are
+very different (Figure [8](#fig:anscombe-quartet)). Only for set I do
+the springs look like random scatter about a line. In set II the
+relation is curved; in set III one outlier stretches its spring and
+tilts the line; in set IV a single observation at \\x = 19\\ determines
+the slope entirely, and its spring has length zero.
+
+``` r
+quartet <- data.frame(
+  set = rep(c("I", "II", "III", "IV"), each = nrow(anscombe)),
+  x = unlist(anscombe[paste0("x", 1:4)]),
+  y = unlist(anscombe[paste0("y", 1:4)])
+)
+ells <- do.call(rbind, lapply(split(quartet, quartet$set), function(d)
+  data.frame(set = d$set[1], data_ellipse(d$x, d$y))))
+
+ggplot(quartet, aes(x = x, y = y)) +
+  geom_polygon(data = ells, fill = "skyblue", alpha = 0.3, colour = "blue") +
+  geom_smooth(method = lm, formula = y ~ x, se = FALSE, fullrange = TRUE,
+              colour = "black", linewidth = 1) +
+  geom_residual_springs(method = lm, formula = y ~ x, colour = "blue") +
+  geom_point(size = 2.5, colour = "red") +
+  facet_wrap(~ set, labeller = label_both) +
+  theme_minimal(base_size = 14)
+```
+
+![Anscombe's quartet: the four data sets have the same data ellipse and
+least squares line, but the residual springs are very
+different.](least-squares_files/figure-html/anscombe-quartet-1.png)
+
+Figure 8: Anscombe’s quartet: the four data sets have the same data
+ellipse and least squares line, but the residual springs are very
+different.
 
 ## Residual springs from any smoother
 
@@ -543,14 +651,14 @@ method* that can be represented by
   function, such as [`MASS::rlm`](https://rdrr.io/pkg/MASS/man/rlm.html)
   for robust fits or
   [`mgcv::gam`](https://rdrr.io/pkg/mgcv/man/gam.html) for generalized
-  additive models, (**TODO**: Another reason to implement an observation
-  `weight` aesthetic param.)
+  additive models; a `weight` aesthetic supplies case weights to the fit
+  (see [Weighted least squares](#weighted-least-squares) below).
 
 - `formula` can be any model formula involving only `y` and `x`, such as
   `y ~ x` or `y ~ poly(x, 2)` or even `y ~ splines::ns(x, df =)`
 
 For example Gaines and Palfrey (1932) actually constructed the machine
-shown in the figure [7](#fig:Gaines-fig1) for fitting the relation \\y =
+shown in the figure [9](#fig:Gaines-fig1) for fitting the relation \\y =
 A \\ e^{-k x}\\ This solved a practical agricultural problem:
 
 > Breeders of dairy cattle are accumulating a large body of yearly
@@ -564,11 +672,90 @@ A \\ e^{-k x}\\ This solved a practical agricultural problem:
 ![A mechanical spring-driven curve fitting
 machine,](figures/Gaines-fig1.png)
 
-Figure 7: A mechanical spring-driven curve fitting machine,
+Figure 9: A mechanical spring-driven curve fitting machine,
 
 For this figure, they say, “When the eleven stops, representing the
 observed y’s, are set the machine immediately indicates the fitted \\A\\
 and \\k\\ constants”.
+
+## Weighted least squares
+
+Newcomb’s rod was attracted to each point “with a force proportional to
+the weight of the corresponding observation” (see [Early
+history](#early-history)). In spring terms, observation \\i\\ gets its
+own spring constant, \\k_i = w_i\\. A stiff spring (large \\w_i\\) is
+costly to stretch, so the rod comes to rest closer to that point. The
+potential energy of the system is now \\ P = \frac12 \sum_i w_i \\ e_i^2
+\\ , \\ and the force and torque balances, [(1)](#eq:force) and
+[(2)](#eq:torque), become \\\sum_i w_i e_i = 0\\ and \\\sum_i w_i x_i
+e_i = 0\\. With \\\mathbf{W} = \text{diag}(w_i)\\, these are the
+weighted normal equations, \\\mathbf{X}^\top \mathbf{W} \mathbf{X}
+\mathbf{b} = \mathbf{X}^\top \mathbf{W} \mathbf{y}\\, so \\
+\widehat{\mathbf{b}} = (\mathbf{X}^\top \mathbf{W} \mathbf{X})^{-1} \\
+\mathbf{X}^\top \mathbf{W} \mathbf{y} \\ . \\
+
+The usual reason to weight is that some observations are more reliable
+than others. When the residual variance is not constant, the optimal
+weights are \\w_i = 1 / \sigma^2_i\\. The data below are generated from
+the line \\y = 1 + x\\, with a standard deviation that increases with
+\\x\\, \\\sigma_i \propto x_i\\, so the weights are \\w_i \propto 1 /
+x_i^2\\, scaled here to have a mean of 1.
+
+``` r
+set.seed(8)
+wls <- data.frame(x = seq(1, 5, length.out = 20))
+wls$y <- 1 + 1 * wls$x + rnorm(20, sd = 0.4 * wls$x)
+wls$w <- 1 / wls$x^2
+wls$w <- wls$w / mean(wls$w)
+```
+
+In `ggsprings`, the `weight` aesthetic does two things. In
+[`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md)
+(and
+[`geom_smooth()`](https://ggplot2.tidyverse.org/reference/geom_smooth.html)),
+it is passed to the fitting function as case weights. In
+[`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md),
+it is the stiffness of each spring. As with a real spring, a stiffer
+spring is drawn with fewer coils (`coils / weight`) and thicker
+(`linewidth * sqrt(weight)`).
+
+``` r
+ggplot(wls, aes(x = x, y = y, weight = w)) +
+  geom_smooth(aes(weight = NULL, linetype = "unweighted"),
+              method = lm, formula = y ~ x, se = FALSE, colour = "grey50") +
+  geom_smooth(aes(linetype = "weighted"),
+              method = lm, formula = y ~ x, se = FALSE, colour = "black") +
+  geom_residual_springs(method = lm, formula = y ~ x, colour = "blue", coils = 6) +
+  geom_point(size = 3, colour = "red") +
+  scale_linetype_manual(values = c(unweighted = "dashed", weighted = "solid"),
+                        name = "fit") +
+  theme(legend.position = "inside", legend.position.inside = c(0.15, 0.85))
+```
+
+![Weighted least squares by springs. The weights decrease with \$x\$:
+springs at the left are stiff (thick, few coils) and those at the right
+are lax. The weighted fit (solid) follows the precise observations at
+the left more closely than the unweighted fit
+(dashed).](least-squares_files/figure-html/wls-springs-1.png)
+
+Figure 10: Weighted least squares by springs. The weights decrease with
+\\x\\: springs at the left are stiff (thick, few coils) and those at the
+right are lax. The weighted fit (solid) follows the precise observations
+at the left more closely than the unweighted fit (dashed).
+
+The weighted fit is the same as from
+[`lm()`](https://rdrr.io/r/stats/lm.html) with `weights`. Here it is
+much closer to the true line, \\y = 1 + x\\, because it discounts the
+noisy observations at large \\x\\:
+
+``` r
+rbind(unweighted = coef(lm(y ~ x, data = wls)),
+      weighted   = coef(lm(y ~ x, data = wls, weights = w)))
+```
+
+    ##            (Intercept)      x
+    ## unweighted      0.2029 1.2085
+    ## weighted        1.0482 0.8997
 
 ## Principal components
 
@@ -589,8 +776,8 @@ foot of spring \\i\\ along it, the springs exert a torque \\k \sum_i d_i
 one of the eigenvectors of the covariance matrix; the rod is stable
 along the first and balanced only precariously along the second.
 
-Figure [8](#fig:pca-springs-anim) shows the rod released at an angle far
-from the first principal component. The code for this is in
+Figure [11](#fig:pca-springs-anim) shows the rod released at an angle
+far from the first principal component. The code for this is in
 `examples/animate-pca.R` in the package source. Comparing this with
 Figure [5](#fig:ls-springs-anim), the only difference is the direction
 of the springs: vertical springs give the regression line; perpendicular
@@ -601,12 +788,15 @@ about the centroid (white circle), pulled by springs perpendicular to
 it, and settles on the first principal component
 (dashed).](figures/pca-springs.gif)
 
-Figure 8: Principal components by springs, animated. The rod (black)
+Figure 11: Principal components by springs, animated. The rod (black)
 pivots about the centroid (white circle), pulled by springs
 perpendicular to it, and settles on the first principal component
 (dashed).
 
 ## References
+
+Anscombe, F. J. 1973. “Graphs in Statistical Analysis.” *The American
+Statistician* 27: 17–21.
 
 Donkin, William Fishburn. 1844. “An Essay on the Theory of the
 Combinations of Observations.” *Transactions of the Ashmoleon Society* 2
@@ -616,6 +806,11 @@ Farebrother, Richard William. 1999. “Mechanical Analogies for the Method
 of Least Squares.” In *Fitting Linear Relationships: A History of the
 Calculus of Observations 1750–1900*, 163–89. New York, NY: Springer New
 York. <https://doi.org/10.1007/978-1-4612-0545-6_12>.
+
+Friendly, Michael, Georges Monette, and John Fox. 2013. “Elliptical
+Insights: Understanding Statistical Methods Through Elliptical
+Geometry.” *Statistical Science* 28 (1): 1–39.
+<https://doi.org/10.1214/12-STS402>.
 
 Gaines, W. L., and J. R. Palfrey. 1932. “A Least-Squares Curve-Fitting
 Machine, Using Springs.” *Science* 76 (1977): 472–74.

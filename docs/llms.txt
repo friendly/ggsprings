@@ -8,6 +8,15 @@ the multivariate centroid, linear and non-linear regression and
 principal components analysis are all “solved” by a system of springs
 coming to rest.
 
+> *Just connect your observations to what you want to estimate with
+> springs, and bingo!, let the springs give the answer.*
+>
+> — Gina Reynolds
+
+![Animation of a rod pulled by springs attached to data points; it
+swings and settles on the least squares regression
+line.](articles/figures/least-squares-springs.gif)
+
 The goal of the package is to make this idea into something concrete you
 can play with, use for your own examples and perhaps extend. The initial
 idea and code came from the springs case study in [ggplot2: Elegant
@@ -34,17 +43,14 @@ took many iterations:
   now has two animations. Both are small simulations of the physics,
   drawn with
   [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
-  and animated with `gganimate`. In the first, a rod is released from
-  the wrong position and settles where the forces and torques of the
-  springs balance: the least squares regression line. In the second, the
-  springs are perpendicular to the rod, which then settles on the first
-  principal component. The only difference between the two is the
-  direction of the springs. The [Inspiration](#inspiration) section
-  below describes the plots and animation that got this started.
-
-![Animation of a rod pulled by springs attached to data points; it
-swings and settles on the least squares regression
-line.](articles/figures/least-squares-springs.gif)
+  and animated with `gganimate`. In the first (shown at the top), a rod
+  is released from the wrong position and settles where the forces and
+  torques of the springs balance: the least squares regression line. In
+  the second, the springs are perpendicular to the rod, which then
+  settles on the first principal component. The only difference between
+  the two is the direction of the springs. The
+  [Inspiration](#inspiration) section below describes the plots and
+  animation that got this started.
 
 ## Installation
 
@@ -108,7 +114,7 @@ xbar <- mean(df$x)
 
 ggplot(df, aes(x, y)) +
   geom_vline(xintercept = xbar, linewidth = 2) +
-  geom_spring(aes(xend = xbar, yend = y), colour = "blue", diameter = 4) +
+  geom_spring(aes(xend = xbar, yend = y), colour = "blue", diameter = 4, linewidth = 0.6) +
   geom_point(size = 4, colour = "red") +
   scale_y_continuous(breaks = 1:N) +
   labs(x = "Value (x)", y = "Observation")
@@ -130,7 +136,7 @@ xbar <- mean(df$x)
 ybar <- mean(df$y)
 
 ggplot(df, aes(x, y)) +
-  geom_spring(aes(xend = xbar, yend = ybar), colour = "blue") +
+  geom_spring(aes(xend = xbar, yend = ybar), colour = "blue", linewidth = 0.6) +
   geom_point(size = 4, colour = "red") +
   annotate("point", x = xbar, y = ybar, size = 6, shape = 15) +
   coord_equal()
@@ -220,7 +226,7 @@ with its coils close together and a long one is stretched out:
 df <- data.frame(x = 0, y = 1:5, xend = c(1, 2.5, 4, 6.5, 10))
 
 ggplot(df, aes(x, y, xend = xend, yend = y)) +
-  geom_spring(diameter = 5) +
+  geom_spring(diameter = 5, linewidth = 0.625) +
   labs(x = "length", y = NULL)
 ```
 
@@ -243,7 +249,7 @@ p <- ggplot(df, aes(x, y, xend = xend, yend = y)) +
   scale_y_continuous(breaks = 3:1, labels = shapes, limits = c(0.6, 3.4)) +
   labs(x = "length", y = "shape")
 for (s in shapes) {
-  p <- p + geom_spring(data = df[df$shape == s, ], shape = s, diameter = 4)
+  p <- p + geom_spring(data = df[df$shape == s, ], shape = s, diameter = 4, linewidth = 0.625)
 }
 p
 ```
