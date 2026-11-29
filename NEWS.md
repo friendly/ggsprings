@@ -5,6 +5,9 @@
 * Vignette "Least Squares By Springs": new section on weighted least squares (spring constants
   as case weights); the data ellipse and the geometry of least squares, with Anscombe's quartet;
   larger figures; corrected normal equations.
+* The vignette is split in two: "Least Squares by Springs" (mean, centroid, regression,
+  geometry) and a new "Beyond Simple Regression" (smoothers, weighted least squares, principal
+  components).
 * PCA animation (`examples/animate-pca.R`): less damping, so the rod swings longer before
   settling on the first principal component.
 

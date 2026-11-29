@@ -35,3 +35,4 @@ articles:
   navbar: ~
   contents:
   - least-squares
+  - beyond-regression

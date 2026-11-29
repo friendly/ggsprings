@@ -42,6 +42,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/least-squares.html">Least Squares By Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -186,7 +187,8 @@ Figure 2: Hooke’s Law for springs. The force required to stretch the spring is
 <p>Here the multiplier <span class="math inline">\(k\)</span> is a constant (called the Hooke’s constant) that characterizes a particular spring. A small <span class="math inline">\(k\)</span>
 means a lax spring, while a large <span class="math inline">\(k\)</span> means a stiff spring. By convention, the unstretched length of such a spring is zero.</p>
 <p>By default, <code>ggsprings</code> gives all observations the same, arbitrary spring constant. The <code>weight</code> aesthetic
-allows these to vary, which gives weighted least squares (see <a href="#weighted-least-squares">Weighted least squares</a> below).</p>
+allows these to vary, which gives weighted least squares (see <a href="beyond-regression.html#weighted-least-squares">Weighted least squares</a> in the vignette
+“Beyond Simple Regression”).</p>
 </div>
 <div class="section level3">
 <h3 id="functions-energy-force">Functions, energy, force<a class="anchor" aria-label="anchor" href="#functions-energy-force"></a>
@@ -216,30 +218,30 @@ The general relations between mathematics and physics are shown in the table bel
     };
     </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_rsff4xir9guvd8tkg2yl = TinyTable.createTableFunctions("tinytable_rsff4xir9guvd8tkg2yl");
+      const tableFns_5squ5j21mdu4zdwncr2g = TinyTable.createTableFunctions("tinytable_5squ5j21mdu4zdwncr2g");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '3', j: 1 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_364md7q93jjxfe28a6e0',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_wepmnyjdb4yjpr70pjic',}, 
+          { positions: [ { i: '3', j: 1 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_3iioberetc823ojs0blq',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_c7pxokqxudhf9fkp04x3',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_rsff4xir9guvd8tkg2yl.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_5squ5j21mdu4zdwncr2g.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_rsff4xir9guvd8tkg2yl td.tinytable_css_364md7q93jjxfe28a6e0, #tinytable_rsff4xir9guvd8tkg2yl th.tinytable_css_364md7q93jjxfe28a6e0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_rsff4xir9guvd8tkg2yl td.tinytable_css_wepmnyjdb4yjpr70pjic, #tinytable_rsff4xir9guvd8tkg2yl th.tinytable_css_wepmnyjdb4yjpr70pjic {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_5squ5j21mdu4zdwncr2g td.tinytable_css_3iioberetc823ojs0blq, #tinytable_5squ5j21mdu4zdwncr2g th.tinytable_css_3iioberetc823ojs0blq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_5squ5j21mdu4zdwncr2g td.tinytable_css_c7pxokqxudhf9fkp04x3, #tinytable_5squ5j21mdu4zdwncr2g th.tinytable_css_c7pxokqxudhf9fkp04x3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_rsff4xir9guvd8tkg2yl" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_5squ5j21mdu4zdwncr2g" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">Mathematics</th>
                 <th scope="col" data-row="0" data-col="2">Physics</th>
@@ -591,159 +593,11 @@ Figure 8: Anscombe’s quartet: the four data sets have the same data ellipse an
 </div>
 </div>
 <div class="section level2">
-<h2 id="residual-springs-from-any-smoother">Residual springs from any smoother<a class="anchor" aria-label="anchor" href="#residual-springs-from-any-smoother"></a>
+<h2 id="what-next">What next?<a class="anchor" aria-label="anchor" href="#what-next"></a>
 </h2>
-<p>For regression problems, it is inconvenient to have to fit the same model that has been constructed by <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth()</a></code>
-and add the <code>fitted</code> value to the dataset. <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code>, adapted from the
-<a href="https://github.com/EvaMaeRey/ggsmoothfit/" class="external-link">ggsmoothfit repo</a>, does this for you: it uses the same <code>method</code>
-and <code>formula</code> as <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth()</a></code> and draws springs from each observation to its fitted value.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">anscombe</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">y1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/smooth_fit.html">geom_residual_springs</a></span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, color <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="least-squares_files/figure-html/residual-springs-1.png"><!-- --></p>
-<p>One way to simplify spring plots for models
-is to use <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">broom::augment()</a></code> for a fitted model to get the data.frame containing all necessary information.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">broom</span><span class="fu">::</span><span class="fu"><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 11 × 8</span></span></span>
-<span><span class="co">##       y1    x1 .fitted  .resid   .hat .sigma   .cooksd .std.resid</span></span>
-<span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 1</span>  8.04    10    8.00  0.039<span style="text-decoration: underline;">0</span> 0.100    1.31 0.000<span style="text-decoration: underline;">061</span>4     0.033<span style="text-decoration: underline;">2</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 2</span>  6.95     8    7.00 -<span style="color: #BB0000;">0.050</span><span style="color: #BB0000; text-decoration: underline;">8</span> 0.1      1.31 0.000<span style="text-decoration: underline;">104</span>     -<span style="color: #BB0000;">0.043</span><span style="color: #BB0000; text-decoration: underline;">3</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 3</span>  7.58    13    9.50 -<span style="color: #BB0000;">1.92</span>   0.236    1.06 0.489        -<span style="color: #BB0000;">1.78</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 4</span>  8.81     9    7.50  1.31   0.090<span style="text-decoration: underline;">9</span>   1.22 0.061<span style="text-decoration: underline;">6</span>        1.11  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 5</span>  8.33    11    8.50 -<span style="color: #BB0000;">0.171</span>  0.127    1.31 0.001<span style="text-decoration: underline;">60</span>      -<span style="color: #BB0000;">0.148</span> </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 6</span>  9.96    14   10.0  -<span style="color: #BB0000;">0.041</span><span style="color: #BB0000; text-decoration: underline;">4</span> 0.318    1.31 0.000<span style="text-decoration: underline;">383</span>     -<span style="color: #BB0000;">0.040</span><span style="color: #BB0000; text-decoration: underline;">5</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 7</span>  7.24     6    6.00  1.24   0.173    1.22 0.127         1.10  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 8</span>  4.26     4    5.00 -<span style="color: #BB0000;">0.740</span>  0.318    1.27 0.123        -<span style="color: #BB0000;">0.725</span> </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 9</span> 10.8     12    9.00  1.84   0.173    1.10 0.279         1.63  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">10</span>  4.82     7    6.50 -<span style="color: #BB0000;">1.68</span>   0.127    1.15 0.154        -<span style="color: #BB0000;">1.45</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">11</span>  5.68     5    5.50  0.179  0.236    1.31 0.004<span style="text-decoration: underline;">27</span>       0.166</span></span></code></pre>
-<p>Then, the anscombe example can be re-created as follows:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ans_mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">y1</span> <span class="op">~</span> <span class="va">x1</span>, data <span class="op">=</span> <span class="va">anscombe</span><span class="op">)</span></span>
-<span><span class="va">ans_aug</span> <span class="op">&lt;-</span> <span class="fu">broom</span><span class="fu">::</span><span class="fu"><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment</a></span><span class="op">(</span><span class="va">ans_mod</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">ans_aug</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">y1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span><span class="op">~</span><span class="va">x</span>,</span>
-<span>              se <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>              linewidth <span class="op">=</span> <span class="fl">1.4</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span></span>
-<span>            <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x1</span>, yend <span class="op">=</span> <span class="va">.fitted</span><span class="op">)</span>,</span>
-<span>            color <span class="op">=</span> <span class="st">"blue"</span>,</span>
-<span>            linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="least-squares_files/figure-html/anscombe3-1.png"><!-- --></p>
-<div class="section level3">
-<h3 id="smoothing-methods-families">Smoothing methods &amp; families<a class="anchor" aria-label="anchor" href="#smoothing-methods-families"></a>
-</h3>
-<p>It is also important to be able to construct spring plots for <em>any model method</em> that can be represented
-by <code>geom_smooth(method = AA, formula = y ~ BB)</code>, where:</p>
-<ul>
-<li><p><code>method</code> can be: <code>lm</code>, <code>glm</code>, <code>loess</code> or nearly any other fitting function, such as <code><a href="https://rdrr.io/pkg/MASS/man/rlm.html" class="external-link">MASS::rlm</a></code> for robust fits
-or <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">mgcv::gam</a></code> for generalized additive models; a <code>weight</code> aesthetic supplies case weights to the fit
-(see <a href="#weighted-least-squares">Weighted least squares</a> below).</p></li>
-<li><p><code>formula</code> can be any model formula involving only <code>y</code> and <code>x</code>, such as <code>y ~ x</code> or <code>y ~ poly(x, 2)</code> or even <code>y ~ splines::ns(x, df =)</code></p></li>
-</ul>
-<p>For example <span class="citation">Gaines and Palfrey (1932)</span> actually constructed the machine shown in the figure <a href="#fig:Gaines-fig1">9</a>
-for fitting the relation <span class="math inline">\(y = A \; e^{-k x}\)</span> This solved a practical agricultural problem:</p>
-<blockquote>
-<p>Breeders of dairy cattle are accumulating a large body of yearly records of production based on the milk yield and fat test of individual cows by calendar months. The problem is to measure the rate of milk secretion for each cow by fitting the data of the first <em>eleven</em> full months of lactation with the equation <span class="math inline">\(y = A \; e^{-k x}\)</span>, in which <span class="math inline">\(y\)</span> is milk-energy yield per day, and <span class="math inline">\(x\)</span> is time in months with origin at one month after calving.</p>
-</blockquote>
-<div class="figure" style="text-align: center">
-<span style="display:block;" id="fig:Gaines-fig1"></span>
-<img src="figures/Gaines-fig1.png" alt="A mechanical spring-driven curve fitting machine," width="60%"><p class="caption">
-Figure 9: A mechanical spring-driven curve fitting machine,
-</p>
-</div>
-<p>For this figure, they say, “When the eleven stops, representing the observed
-y’s, are set the machine immediately indicates
-the fitted <span class="math inline">\(A\)</span> and <span class="math inline">\(k\)</span> constants”.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="weighted-least-squares">Weighted least squares<a class="anchor" aria-label="anchor" href="#weighted-least-squares"></a>
-</h2>
-<p>Newcomb’s rod was attracted to each point “with a force proportional to the weight of the corresponding
-observation” (see <a href="#early-history">Early history</a>). In spring terms, observation <span class="math inline">\(i\)</span> gets its own spring constant, <span class="math inline">\(k_i = w_i\)</span>.
-A stiff spring (large <span class="math inline">\(w_i\)</span>) is costly to stretch, so the rod comes to rest closer to that point.
-The potential energy of the system is now
-<span class="math display">\[
-P = \frac12 \sum_i w_i \, e_i^2 \; ,
-\]</span>
-and the force and torque balances, <a href="#eq:force">(1)</a> and <a href="#eq:torque">(2)</a>, become
-<span class="math inline">\(\sum_i w_i e_i = 0\)</span> and <span class="math inline">\(\sum_i w_i x_i e_i = 0\)</span>. With <span class="math inline">\(\mathbf{W} = \text{diag}(w_i)\)</span>, these are
-the weighted normal equations, <span class="math inline">\(\mathbf{X}^\top \mathbf{W} \mathbf{X} \mathbf{b} = \mathbf{X}^\top \mathbf{W} \mathbf{y}\)</span>, so
-<span class="math display">\[
-\widehat{\mathbf{b}} = (\mathbf{X}^\top \mathbf{W} \mathbf{X})^{-1} \; \mathbf{X}^\top \mathbf{W} \mathbf{y} \; .
-\]</span></p>
-<p>The usual reason to weight is that some observations are more reliable than others. When the residual
-variance is not constant, the optimal weights are <span class="math inline">\(w_i = 1 / \sigma^2_i\)</span>. The data below are generated
-from the line <span class="math inline">\(y = 1 + x\)</span>, with a standard deviation that increases with <span class="math inline">\(x\)</span>, <span class="math inline">\(\sigma_i \propto x_i\)</span>,
-so the weights are <span class="math inline">\(w_i \propto 1 / x_i^2\)</span>, scaled here to have a mean of 1.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span>
-<span><span class="va">wls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span>, length.out <span class="op">=</span> <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">wls</span><span class="op">$</span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">+</span> <span class="fl">1</span> <span class="op">*</span> <span class="va">wls</span><span class="op">$</span><span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">20</span>, sd <span class="op">=</span> <span class="fl">0.4</span> <span class="op">*</span> <span class="va">wls</span><span class="op">$</span><span class="va">x</span><span class="op">)</span></span>
-<span><span class="va">wls</span><span class="op">$</span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">wls</span><span class="op">$</span><span class="va">x</span><span class="op">^</span><span class="fl">2</span></span>
-<span><span class="va">wls</span><span class="op">$</span><span class="va">w</span> <span class="op">&lt;-</span> <span class="va">wls</span><span class="op">$</span><span class="va">w</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">wls</span><span class="op">$</span><span class="va">w</span><span class="op">)</span></span></code></pre></div>
-<p>In <code>ggsprings</code>, the <code>weight</code> aesthetic does two things. In <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code> (and <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth()</a></code>),
-it is passed to the fitting function as case weights. In <code><a href="../reference/geom_spring.html">geom_spring()</a></code>, it is the stiffness of each spring.
-As with a real spring, a stiffer spring is drawn with fewer coils (<code>coils / weight</code>) and thicker
-(<code>linewidth * sqrt(weight)</code>).</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">wls</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, weight <span class="op">=</span> <span class="va">w</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="st">"unweighted"</span><span class="op">)</span>,</span>
-<span>              method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span>, colour <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>linetype <span class="op">=</span> <span class="st">"weighted"</span><span class="op">)</span>,</span>
-<span>              method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span>, colour <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/smooth_fit.html">geom_residual_springs</a></span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, colour <span class="op">=</span> <span class="st">"blue"</span>, coils <span class="op">=</span> <span class="fl">6</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">3</span>, colour <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_linetype_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>unweighted <span class="op">=</span> <span class="st">"dashed"</span>, weighted <span class="op">=</span> <span class="st">"solid"</span><span class="op">)</span>,</span>
-<span>                        name <span class="op">=</span> <span class="st">"fit"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"inside"</span>, legend.position.inside <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="fl">0.85</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="figure" style="text-align: center">
-<span style="display:block;" id="fig:wls-springs"></span>
-<img src="least-squares_files/figure-html/wls-springs-1.png" alt="Weighted least squares by springs. The weights decrease with $x$: springs at the left are stiff (thick, few coils) and those at the right are lax. The weighted fit (solid) follows the precise observations at the left more closely than the unweighted fit (dashed)." width="85%"><p class="caption">
-Figure 10: Weighted least squares by springs. The weights decrease with <span class="math inline">\(x\)</span>: springs at the left are stiff (thick, few coils) and those at the right are lax. The weighted fit (solid) follows the precise observations at the left more closely than the unweighted fit (dashed).
-</p>
-</div>
-<p>The weighted fit is the same as from <code><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm()</a></code> with <code>weights</code>. Here it is much closer to the true
-line, <span class="math inline">\(y = 1 + x\)</span>, because it discounts the noisy observations at large <span class="math inline">\(x\)</span>:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>unweighted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">wls</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      weighted   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">wls</span>, weights <span class="op">=</span> <span class="va">w</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##            (Intercept)      x</span></span>
-<span><span class="co">## unweighted      0.2029 1.2085</span></span>
-<span><span class="co">## weighted        1.0482 0.8997</span></span></code></pre>
-</div>
-<div class="section level2">
-<h2 id="principal-components">Principal components<a class="anchor" aria-label="anchor" href="#principal-components"></a>
-</h2>
-<p>In least squares regression, the springs are constrained to be vertical, because only the
-errors in <span class="math inline">\(y\)</span> count. If, instead, the springs are attached <strong>perpendicular</strong> to the rod, and their
-feet are free to slide along it, they measure the perpendicular distances <span class="math inline">\(d_i\)</span> of the points to the line.
-The rod then comes to rest where the potential energy, <span class="math inline">\(\frac{k}{2} \sum_i d_i^2\)</span>, is a minimum.
-The line that minimizes the sum of squared perpendicular distances is the first principal component,
-the major axis of the data ellipse.</p>
-<p>At equilibrium the rod must pass through the centroid, <span class="math inline">\((\bar{x}, \bar{y})\)</span>, where the forces of the springs
-balance. If the rod makes an angle <span class="math inline">\(\theta\)</span> with the <span class="math inline">\(x\)</span> axis and <span class="math inline">\(p_i\)</span> is the position of the foot of
-spring <span class="math inline">\(i\)</span> along it, the springs exert a torque <span class="math inline">\(k \sum_i d_i \, p_i\)</span> about the centroid.
-This is zero only when the rod lies along one of the eigenvectors of the covariance matrix; the rod is
-stable along the first and balanced only precariously along the second.</p>
-<p>Figure <a href="#fig:pca-springs-anim">11</a> shows the rod released at an angle far from the
-first principal component. The code for this is in <code>examples/animate-pca.R</code> in the package source.
-Comparing this with Figure <a href="#fig:ls-springs-anim">5</a>, the only difference is the direction of
-the springs: vertical springs give the regression line; perpendicular springs give the principal axis.</p>
-<div class="figure" style="text-align: center">
-<span style="display:block;" id="fig:pca-springs-anim"></span>
-<img src="figures/pca-springs.gif" alt="Principal components by springs, animated. The rod (black) pivots about the centroid (white circle), pulled by springs perpendicular to it, and settles on the first principal component (dashed)." width="70%"><p class="caption">
-Figure 11: Principal components by springs, animated. The rod (black) pivots about the centroid (white circle), pulled by springs perpendicular to it, and settles on the first principal component (dashed).
-</p>
-</div>
+<p>The vignette <a href="beyond-regression.html">Beyond Simple Regression</a> extends these ideas: springs to the
+fitted values from any smoother (<code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code>), springs of different stiffness for
+weighted least squares, and springs perpendicular to the rod, which find the first principal component.</p>
 </div>
 <div class="section level2 unnumbered">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

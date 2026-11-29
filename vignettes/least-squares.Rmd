@@ -175,7 +175,8 @@ Here the multiplier $k$ is a constant (called the Hooke’s constant) that chara
 means a lax spring, while a large $k$ means a stiff spring. By convention, the unstretched length of such a spring is zero.
 
 By default, `ggsprings` gives all observations the same, arbitrary spring constant. The `weight` aesthetic
-allows these to vary, which gives weighted least squares (see [Weighted least squares] below).
+allows these to vary, which gives weighted least squares (see [Weighted least squares](beyond-regression.html#weighted-least-squares) in the vignette
+"Beyond Simple Regression").
 
 ### Functions, energy, force
 
@@ -634,167 +635,10 @@ ggplot(quartet, aes(x = x, y = y)) +
   theme_minimal(base_size = 14)
 ```
 
-## Residual springs from any smoother
+## What next?
 
-For regression problems, it is inconvenient to have to fit the same model that has been constructed by `geom_smooth()`
-and add the `fitted` value to the dataset. `geom_residual_springs()`, adapted from the
-[ggsmoothfit repo](https://github.com/EvaMaeRey/ggsmoothfit/), does this for you: it uses the same `method`
-and `formula` as `geom_smooth()` and draws springs from each observation to its fitted value.
-
-```{r residual-springs}
-ggplot(anscombe, aes(x = x1, y = y1)) +
-  geom_point(size = 4, color = "red") +
-  geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
-  geom_residual_springs(method = lm, formula = y ~ x, color = "blue")
-```
-
-
-One way to simplify spring plots for models
-is to use `broom::augment()` for a fitted model to get the data.frame containing all necessary information.
-
-```{r augment}
-broom::augment(model)
-```
-
-Then, the anscombe example can be re-created as follows:
-
-```{r anscombe3}
-ans_mod <- lm(y1 ~ x1, data = anscombe)
-ans_aug <- broom::augment(ans_mod)
-
-ggplot(ans_aug) +
-  aes(x = x1, y = y1) +
-  geom_point(size = 4, color = "red") +
-  geom_smooth(method = lm, formula = y~x,
-              se = FALSE,
-              linewidth = 1.4) +
-  geom_spring(
-            aes(xend = x1, yend = .fitted),
-            color = "blue",
-            linewidth = 1)
-```
-
-### Smoothing methods & families
-It is also important to be able to construct spring plots for _any model method_ that can be represented
-by `geom_smooth(method = AA, formula = y ~ BB)`, where:
-
-* `method` can be: `lm`, `glm`, `loess` or nearly any other fitting function, such as `MASS::rlm` for robust fits
-or `mgcv::gam` for generalized additive models; a `weight` aesthetic supplies case weights to the fit
-(see [Weighted least squares] below).
-
-* `formula` can be any model formula involving only `y` and `x`, such as `y ~ x` or `y ~ poly(x, 2)` or even `y ~ splines::ns(x, df =)`
-
-
-
-For example @GainesPalphrey:1932 actually constructed the machine shown in the figure \@ref(fig:Gaines-fig1)
-for fitting the relation $y = A \; e^{-k x}$ This solved a practical agricultural problem:
-
-> Breeders of dairy cattle are accumulating a large body of yearly records of production based on the milk yield and fat test of individual cows by calendar months. The problem is to measure the rate of milk secretion for each cow by fitting the data of the first _eleven_ full months of lactation with the equation $y = A \; e^{-k x}$, in which $y$ is milk-energy yield per day, and $x$ is time in months with origin at one month after calving.
-
-
-```{r}
-#| label: Gaines-fig1
-#| echo: false
-#| out-width: "60%"
-#| fig-align: center
-#| fig-cap: "A mechanical spring-driven curve fitting machine,"
-knitr::include_graphics("figures/Gaines-fig1.png")
-```
-
-For this figure, they say, "When the eleven stops, representing the observed
-y's, are set the machine immediately indicates
-the fitted $A$ and $k$ constants".
-
-## Weighted least squares
-
-Newcomb's rod was attracted to each point "with a force proportional to the weight of the corresponding
-observation" (see [Early history]). In spring terms, observation $i$ gets its own spring constant, $k_i = w_i$.
-A stiff spring (large $w_i$) is costly to stretch, so the rod comes to rest closer to that point.
-The potential energy of the system is now
-$$
-P = \frac12 \sum_i w_i \, e_i^2 \; ,
-$$
-and the force and torque balances, \@ref(eq:force) and \@ref(eq:torque), become
-$\sum_i w_i e_i = 0$ and $\sum_i w_i x_i e_i = 0$. With $\mathbf{W} = \text{diag}(w_i)$, these are
-the weighted normal equations, $\mathbf{X}^\top \mathbf{W} \mathbf{X} \mathbf{b} = \mathbf{X}^\top \mathbf{W} \mathbf{y}$, so
-$$
-\widehat{\mathbf{b}} = (\mathbf{X}^\top \mathbf{W} \mathbf{X})^{-1} \; \mathbf{X}^\top \mathbf{W} \mathbf{y} \; .
-$$
-
-The usual reason to weight is that some observations are more reliable than others. When the residual
-variance is not constant, the optimal weights are $w_i = 1 / \sigma^2_i$. The data below are generated
-from the line $y = 1 + x$, with a standard deviation that increases with $x$, $\sigma_i \propto x_i$,
-so the weights are $w_i \propto 1 / x_i^2$, scaled here to have a mean of 1.
-
-```{r wls-data}
-set.seed(8)
-wls <- data.frame(x = seq(1, 5, length.out = 20))
-wls$y <- 1 + 1 * wls$x + rnorm(20, sd = 0.4 * wls$x)
-wls$w <- 1 / wls$x^2
-wls$w <- wls$w / mean(wls$w)
-```
-
-In `ggsprings`, the `weight` aesthetic does two things. In `geom_residual_springs()` (and `geom_smooth()`),
-it is passed to the fitting function as case weights. In `geom_spring()`, it is the stiffness of each spring.
-As with a real spring, a stiffer spring is drawn with fewer coils (`coils / weight`) and thicker
-(`linewidth * sqrt(weight)`).
-
-```{r}
-#| label: wls-springs
-#| fig-width: 7
-#| fig-height: 5
-#| out-width: "85%"
-#| fig-align: center
-#| fig-cap: "Weighted least squares by springs. The weights decrease with $x$: springs at the left are stiff
-#|   (thick, few coils) and those at the right are lax. The weighted fit (solid) follows the
-#|   precise observations at the left more closely than the unweighted fit (dashed)."
-ggplot(wls, aes(x = x, y = y, weight = w)) +
-  geom_smooth(aes(weight = NULL, linetype = "unweighted"),
-              method = lm, formula = y ~ x, se = FALSE, colour = "grey50") +
-  geom_smooth(aes(linetype = "weighted"),
-              method = lm, formula = y ~ x, se = FALSE, colour = "black") +
-  geom_residual_springs(method = lm, formula = y ~ x, colour = "blue", coils = 6) +
-  geom_point(size = 3, colour = "red") +
-  scale_linetype_manual(values = c(unweighted = "dashed", weighted = "solid"),
-                        name = "fit") +
-  theme(legend.position = "inside", legend.position.inside = c(0.15, 0.85))
-```
-
-The weighted fit is the same as from `lm()` with `weights`. Here it is much closer to the true
-line, $y = 1 + x$, because it discounts the noisy observations at large $x$:
-
-```{r wls-coef}
-rbind(unweighted = coef(lm(y ~ x, data = wls)),
-      weighted   = coef(lm(y ~ x, data = wls, weights = w)))
-```
-
-## Principal components
-
-In least squares regression, the springs are constrained to be vertical, because only the
-errors in $y$ count. If, instead, the springs are attached **perpendicular** to the rod, and their
-feet are free to slide along it, they measure the perpendicular distances $d_i$ of the points to the line.
-The rod then comes to rest where the potential energy, $\frac{k}{2} \sum_i d_i^2$, is a minimum.
-The line that minimizes the sum of squared perpendicular distances is the first principal component,
-the major axis of the data ellipse.
-
-At equilibrium the rod must pass through the centroid, $(\bar{x}, \bar{y})$, where the forces of the springs
-balance. If the rod makes an angle $\theta$ with the $x$ axis and $p_i$ is the position of the foot of
-spring $i$ along it, the springs exert a torque $k \sum_i d_i \, p_i$ about the centroid.
-This is zero only when the rod lies along one of the eigenvectors of the covariance matrix; the rod is
-stable along the first and balanced only precariously along the second.
-
-Figure \@ref(fig:pca-springs-anim) shows the rod released at an angle far from the
-first principal component. The code for this is in `examples/animate-pca.R` in the package source.
-Comparing this with Figure \@ref(fig:ls-springs-anim), the only difference is the direction of
-the springs: vertical springs give the regression line; perpendicular springs give the principal axis.
-
-```{r}
-#| label: pca-springs-anim
-#| echo: false
-#| out-width: "70%"
-#| fig-align: center
-#| fig-cap: "Principal components by springs, animated. The rod (black) pivots about the centroid (white circle), pulled by springs perpendicular to it, and settles on the first principal component (dashed)."
-knitr::include_graphics("figures/pca-springs.gif")
-```
+The vignette [Beyond Simple Regression](beyond-regression.html) extends these ideas: springs to the
+fitted values from any smoother (`geom_residual_springs()`), springs of different stiffness for
+weighted least squares, and springs perpendicular to the rod, which find the first principal component.
 
 ## References
