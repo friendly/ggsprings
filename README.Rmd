@@ -32,6 +32,10 @@ illustrate statistical ideas by their physical analogs: least squares problems s
 sample mean, the multivariate centroid, linear and non-linear regression and principal
 components analysis are all "solved" by a system of springs coming to rest.
 
+> _Just connect your observations to what you want to estimate with springs, and bingo!, let the springs give the answer._
+>
+> --- Gina Reynolds
+
 ```{r anim-regression, echo = FALSE, out.width = "60%", fig.align = "center", fig.alt = "Animation of a rod pulled by springs attached to data points; it swings and settles on the least squares regression line."}
 knitr::include_graphics("vignettes/figures/least-squares-springs.gif")
 ```

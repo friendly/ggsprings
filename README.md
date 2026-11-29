@@ -20,6 +20,11 @@ the multivariate centroid, linear and non-linear regression and
 principal components analysis are all “solved” by a system of springs
 coming to rest.
 
+> *Just connect your observations to what you want to estimate with
+> springs, and bingo!, let the springs give the answer.*
+>
+> — Gina Reynolds
+
 <img src="vignettes/figures/least-squares-springs.gif" alt="Animation of a rod pulled by springs attached to data points; it swings and settles on the least squares regression line." width="60%" style="display: block; margin: auto;" />
 
 The goal of the package is to make this idea into something concrete you
