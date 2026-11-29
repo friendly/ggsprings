@@ -6,6 +6,9 @@ pretest passed** (2026-11-28,
 (R-devel 2026-11-17 r90926) and Debian (R-devel 2026-11-27 r91004) each `Status: 1 NOTE`, "New
 submission" only; no WARNINGs or ERRORs; examples, tests, vignettes and manual OK. Next: the
 "newbies" queue for manual review (new packages; typically a few days to a couple of weeks).
+**Queue status 2026-11-29** (`foghorn::cran_incoming()`): in `newbies/` since 2026-11-28 23:21;
+532 packages in `newbies/`, ggsprings 525th oldest; oldest waiting was submitted 2026-11-09
+(20 days). Review not strictly first in, first out, but expect roughly 2–3 weeks (mid-December).
 Before submitting: `R CMD check --as-cran` 0 E / 0 W / 1 NOTE ("New
 submission"); 58 testthat tests; GitHub Actions `check-standard` on five platforms; win-builder
 release and devel (each 1 NOTE, New submission); R-universe builds pass on all platforms
