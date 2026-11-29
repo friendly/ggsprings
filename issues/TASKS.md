@@ -94,7 +94,12 @@ Still to do before submitting:
   stiffness is inversely proportional to its coils), plus a new README example (two heavy points
   off the trend; unweighted fit dashed for comparison; colour by weight).
 - [ ] Alt text for vignette images (pkgdown accessibility warnings, in `least-squares` and
-  `beyond-regression`); the README already has it. Add `fig-alt` to the uncaptioned plot chunks.
+  `beyond-regression`); the README already has it. knitr uses `fig-cap` as the alt text when there is
+  no `fig-alt`, so captioned figures are covered; pkgdown only flags the uncaptioned chunks
+  (`mean-springs`, `centroid-springs`, `anscombe1`, `anscombe2`, `residual-springs`, `anscombe3`,
+  and the opening `horizontal-spring2.png`). Either add `fig-alt` to these or give them captions
+  (which also numbers them). Also: the Levi figure's caption is only "_Source_: ...", so it needs a
+  real `fig-alt`; and long captions make poor alt text, so a short `fig-alt` can help there too.
 - [ ] `vdiffr` snapshot tests: grouped colour, `facet_wrap` with fixed/free scales, `coord_flip`, a
   single vertical spring, each `shape`.
 - [ ] Check the acknowledgment names in the README (EvaMaeRey = Gina Reynolds; teunbrand = Teun
