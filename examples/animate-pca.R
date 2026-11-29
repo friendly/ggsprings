@@ -36,7 +36,7 @@ yc <- df$y - ybar
 
 # ---- simulate the rod -------------------------------------------------------
 simulate_pca_rod <- function(xc, yc, theta0, k = 1, inertia = NULL,
-                             damping = 0.4, dt = 0.05, steps = 600) {
+                             damping = 0.15, dt = 0.05, steps = 1100) {
   if (is.null(inertia)) inertia <- mean(xc^2 + yc^2)  # rod's moment of inertia
   theta <- theta0; omega <- 0
   out <- data.frame(step = 0:steps, theta = NA_real_)

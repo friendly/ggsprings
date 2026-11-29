@@ -64,7 +64,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Least Squares By Springs</h1>
                         <h4 data-toc-skip class="author">Michael Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-11-28</h4>
+            <h4 data-toc-skip class="date">2026-11-29</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/ggsprings/blob/HEAD/vignettes/least-squares.Rmd" class="external-link"><code>vignettes/least-squares.Rmd</code></a></small>
       <div class="d-none name"><code>least-squares.Rmd</code></div>
@@ -185,8 +185,8 @@ Figure 2: Hooke’s Law for springs. The force required to stretch the spring is
 </div>
 <p>Here the multiplier <span class="math inline">\(k\)</span> is a constant (called the Hooke’s constant) that characterizes a particular spring. A small <span class="math inline">\(k\)</span>
 means a lax spring, while a large <span class="math inline">\(k\)</span> means a stiff spring. By convention, the unstretched length of such a spring is zero.</p>
-<p>In the ggSprings package to date, all observations are considered to have the same, arbitrary spring constant. Allowing these
-to vary, with a <code>weight</code> aesthetic would be a natural way to implement weighted least squares.</p>
+<p>By default, <code>ggsprings</code> gives all observations the same, arbitrary spring constant. The <code>weight</code> aesthetic
+allows these to vary, which gives weighted least squares (see <a href="#weighted-least-squares">Weighted least squares</a> below).</p>
 </div>
 <div class="section level3">
 <h3 id="functions-energy-force">Functions, energy, force<a class="anchor" aria-label="anchor" href="#functions-energy-force"></a>
@@ -216,30 +216,30 @@ The general relations between mathematics and physics are shown in the table bel
     };
     </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_aelj56s87tx8n500s6n3 = TinyTable.createTableFunctions("tinytable_aelj56s87tx8n500s6n3");
+      const tableFns_yxp2jxciu84oowzffnw3 = TinyTable.createTableFunctions("tinytable_yxp2jxciu84oowzffnw3");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '3', j: 1 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_l3z57uad42rd312it9iq',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_owlye2dh2hqij5uedyzj',}, 
+          { positions: [ { i: '3', j: 1 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_4lhvxtsmuhlzw7g6ztjv',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_sfyyna3xr6ylm60d7lbg',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_aelj56s87tx8n500s6n3.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_yxp2jxciu84oowzffnw3.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_aelj56s87tx8n500s6n3 td.tinytable_css_l3z57uad42rd312it9iq, #tinytable_aelj56s87tx8n500s6n3 th.tinytable_css_l3z57uad42rd312it9iq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_aelj56s87tx8n500s6n3 td.tinytable_css_owlye2dh2hqij5uedyzj, #tinytable_aelj56s87tx8n500s6n3 th.tinytable_css_owlye2dh2hqij5uedyzj {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_yxp2jxciu84oowzffnw3 td.tinytable_css_4lhvxtsmuhlzw7g6ztjv, #tinytable_yxp2jxciu84oowzffnw3 th.tinytable_css_4lhvxtsmuhlzw7g6ztjv {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_yxp2jxciu84oowzffnw3 td.tinytable_css_sfyyna3xr6ylm60d7lbg, #tinytable_yxp2jxciu84oowzffnw3 th.tinytable_css_sfyyna3xr6ylm60d7lbg {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_aelj56s87tx8n500s6n3" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_yxp2jxciu84oowzffnw3" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">Mathematics</th>
                 <th scope="col" data-row="0" data-col="2">Physics</th>
@@ -268,7 +268,7 @@ The line through <span class="math inline">\((3, 4.5)\)</span> tangent to the cu
 so the force the spring exerts is <span class="math inline">\(F(x) = -3\)</span>, where the negative sign means a force in the direction of <span class="math inline">\(x=0\)</span>.</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:fig-potential"></span>
-<img src="least-squares_files/figure-html/fig-potential-1.png" alt="Potential energy and force of a spring." width="50%"><p class="caption">
+<img src="least-squares_files/figure-html/fig-potential-1.png" alt="Potential energy and force of a spring." width="75%"><p class="caption">
 Figure 3: Potential energy and force of a spring.
 </p>
 </div>
@@ -307,21 +307,21 @@ without having to calculate it.</p>
 from the value of <code>x</code> to <code>xend = xbar</code>, while setting <code>y</code> and <code>yend</code> to the value of <code>y</code>. A lot of code is devoted
 to making this a pretty figure.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">x</span>, y<span class="op">=</span><span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html" class="external-link">geom_segment</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">xbar</span>, xend <span class="op">=</span> <span class="va">xbar</span>,</span>
+<code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">df</span>, <span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">x</span>, y<span class="op">=</span><span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_segment</span><span class="op">(</span>x <span class="op">=</span> <span class="va">xbar</span>, xend <span class="op">=</span> <span class="va">xbar</span>,</span>
 <span>               y <span class="op">=</span> <span class="fl">1</span><span class="op">/</span><span class="fl">2</span>,  yend <span class="op">=</span> <span class="va">N</span> <span class="op">+</span> <span class="fl">1</span><span class="op">/</span><span class="fl">2</span>,</span>
 <span>               linewidth <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, xend <span class="op">=</span> <span class="va">xbar</span>,</span>
+<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, xend <span class="op">=</span> <span class="va">xbar</span>,</span>
 <span>                  y <span class="op">=</span> <span class="va">y</span>, yend <span class="op">=</span> <span class="va">y</span><span class="op">)</span>,</span>
 <span>              color <span class="op">=</span> <span class="st">"blue"</span>,</span>
 <span>              diameter <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>              linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Value (x)"</span>,</span>
+<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Value (x)"</span>,</span>
 <span>       y <span class="op">=</span> <span class="st">"Observation number"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/lims.html" class="external-link">ylim</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">N</span><span class="op">+</span><span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">N</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html" class="external-link">annotate</a></span><span class="op">(</span><span class="st">"text"</span>, x <span class="op">=</span> <span class="va">xbar</span>, y <span class="op">=</span> <span class="va">N</span> <span class="op">+</span> <span class="fl">1</span>,</span>
+<span>  <span class="fu">ylim</span><span class="op">(</span><span class="fl">0</span>, <span class="va">N</span><span class="op">+</span><span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">scale_y_continuous</span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">N</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">annotate</span><span class="op">(</span><span class="st">"text"</span>, x <span class="op">=</span> <span class="va">xbar</span>, y <span class="op">=</span> <span class="va">N</span> <span class="op">+</span> <span class="fl">1</span>,</span>
 <span>           label <span class="op">=</span> <span class="st">"Movable\nrod"</span>, size <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>           lineheight <span class="op">=</span> <span class="fl">3</span><span class="op">/</span><span class="fl">4</span><span class="op">)</span> </span></code></pre></div>
 <p><img src="least-squares_files/figure-html/mean-springs-1.png"><!-- --></p>
@@ -350,19 +350,19 @@ these now as <code>xbar</code>, <code>ybar</code>.</p>
 <span><span class="va">xbar</span> <span class="op">&lt;-</span> <span class="va">means</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>; <span class="va">ybar</span> <span class="op">&lt;-</span> <span class="va">means</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span></code></pre></div>
 <p>Visualize the springs:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">x</span>, y<span class="op">=</span><span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, xend <span class="op">=</span> <span class="va">xbar</span>,</span>
+<code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">df</span>, <span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">x</span>, y<span class="op">=</span><span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, xend <span class="op">=</span> <span class="va">xbar</span>,</span>
 <span>                  y <span class="op">=</span> <span class="va">y</span>, yend <span class="op">=</span> <span class="va">ybar</span><span class="op">)</span>,</span>
 <span>              color <span class="op">=</span> <span class="st">"blue"</span>,</span>
 <span>              diameter <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>              linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">xbar</span>, y <span class="op">=</span> <span class="va">ybar</span>, </span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>x <span class="op">=</span> <span class="va">xbar</span>, y <span class="op">=</span> <span class="va">ybar</span>, </span>
 <span>             size <span class="op">=</span> <span class="fl">7</span>,</span>
 <span>             shape <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>             color <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span> </span></code></pre></div>
+<span>  <span class="fu">scale_x_continuous</span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">scale_y_continuous</span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span> </span></code></pre></div>
 <p><img src="least-squares_files/figure-html/centroid-springs-1.png"><!-- --></p>
 <div class="section level3">
 <h3 id="animate-this">Animate this?<a class="anchor" aria-label="anchor" href="#animate-this"></a>
@@ -387,7 +387,7 @@ The Guides represent vertical
 channels that force the springs to work only up or down in the vertical direction.</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:levi-least-sq-springs"></span>
-<img src="figures/levi-least-sq-springs.png" alt=" _Source_: [@Levi2009, p. 33]" width="70%"><p class="caption">
+<img src="figures/levi-least-sq-springs.png" alt=" _Source_: [@Levi2009, p. 33]" width="100%"><p class="caption">
 Figure 4:  <em>Source</em>: <span class="citation">(Levi 2009, 33)</span>
 </p>
 </div>
@@ -413,13 +413,13 @@ Figure 5: Least squares by springs, animated. The rod (black) is pulled by sprin
 </div>
 <p>Substituting <span class="math inline">\(e_i = y_i - (a + b x_i)\)</span> gives what are recognized as the “normal equations” for the least squares solution,</p>
 <p><span class="math display">\[\begin{eqnarray*}
-\sum y_i - a \sum x_i - n b &amp; = &amp; 0 \\
-\sum x_i y_i - a \sum x_i^2 - b \sum x_i &amp; = &amp; 0
+\sum y_i - n a - b \sum x_i &amp; = &amp; 0 \\
+\sum x_i y_i - a \sum x_i - b \sum x_i^2 &amp; = &amp; 0
 \end{eqnarray*}\]</span></p>
 <p>or, rearranging terms,</p>
 <p><span class="math display">\[\begin{eqnarray*}
-a \sum x_i - n b          &amp; = &amp; \sum y_i \\
-a \sum x_i^2 - b \sum x_i &amp; = &amp; \sum x_i y_i
+n a + b \sum x_i          &amp; = &amp; \sum y_i \\
+a \sum x_i + b \sum x_i^2 &amp; = &amp; \sum x_i y_i
 \end{eqnarray*}\]</span></p>
 <p>These equations may be more recognizable in matrix form.
 Letting <span class="math inline">\(\mathbf{X} = [\mathbf{1}, \mathbf{x}]\)</span>
@@ -448,7 +448,7 @@ b \\
 <h3 id="geometric-solution">Geometric solution<a class="anchor" aria-label="anchor" href="#geometric-solution"></a>
 </h3>
 <p>It is of interest to see how the solution using springs is equivalent to a geometric argument.
-<a href="#fig:least-squares-geometry">6</a> shows the vector space representation of a vector $ of three observations.
+Figure <a href="#fig:least-squares-geometry">6</a> shows the vector space representation of a vector <span class="math inline">\(\mathbf{y}\)</span> of three observations.
 Any possible regression line corresponds to a vector <span class="math inline">\(\boldsymbol{\beta} = (a, b)\)</span> in the dashed plane
 that represents linear combinations of <span class="math inline">\(\mathbf{X} = [\mathbf{1}, \mathbf{x}]\)</span>.
 The least squares solution is that which minimizes the length of the residual vector
@@ -465,7 +465,7 @@ Figure 6: Geometrical interpretation of least squares regression. The vector <sp
 &amp; \implies &amp; \mathbf{X}^\top \mathbf{e} = 0 \\
 &amp; \implies &amp;\mathbf{X}^\top (\mathbf{y}-\mathbf{X}\;\widehat{\mathbf{b}}) = 0 \\
 &amp; \implies &amp;\mathbf{X}^\top \mathbf{y} = \mathbf{X}^\top \mathbf{X}\; \widehat{\mathbf{b}} \\
-&amp; \implies &amp;\widehat{\mathbf{b}} = (\mathbf{X}^\top \mathbf{X}) ^\top \mathbf{X}^\top \mathbf{y}
+&amp; \implies &amp;\widehat{\mathbf{b}} = (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}
 \end{eqnarray*}\]</span></p>
 <p>We can also note that the orthogonality condition, <span class="math inline">\(\mathbf{X} = [\mathbf{1}, \mathbf{x}] \perp \mathbf{e}\)</span> means that</p>
 <p><span class="math display">\[\begin{eqnarray*}
@@ -481,10 +481,10 @@ Figure 6: Geometrical interpretation of least squares regression. The vector <sp
 <code>anscombe</code> data set, together with the linear regression line.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">simple_plot</span> <span class="op">&lt;-</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">anscombe</span>,</span>
-<span>         <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">y1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span><span class="op">~</span><span class="va">x</span>, </span>
+<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="va">anscombe</span>,</span>
+<span>         <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">y1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_smooth</span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span><span class="op">~</span><span class="va">x</span>, </span>
 <span>              se <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>              linewidth <span class="op">=</span> <span class="fl">1.4</span><span class="op">)</span> </span>
 <span><span class="va">simple_plot</span></span></code></pre></div>
@@ -498,30 +498,114 @@ add the predicted value of <code>y1</code> to the dataset and use that value as 
 <span></span>
 <span><span class="va">simple_plot</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span>data<span class="op">=</span><span class="va">anscombe</span>,</span>
-<span>              <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x1</span>, yend <span class="op">=</span> <span class="va">fitted</span><span class="op">)</span>,</span>
+<span>              <span class="fu">aes</span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x1</span>, yend <span class="op">=</span> <span class="va">fitted</span><span class="op">)</span>,</span>
 <span>              color <span class="op">=</span> <span class="st">"blue"</span>,</span>
 <span>              linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p><img src="least-squares_files/figure-html/anscombe2-1.png"><!-- --></p>
 <p>Note that <code>diameter</code> and <code>coils</code> are not specified here. By default, <code><a href="../reference/geom_spring.html">geom_spring()</a></code> draws springs with
 10 coils, 3 mm in diameter, so each spring is stretched in proportion to its residual.</p>
 </div>
+<div class="section level3">
+<h3 id="the-data-ellipse-and-the-geometry-of-least-squares">The data ellipse and the geometry of least squares<a class="anchor" aria-label="anchor" href="#the-data-ellipse-and-the-geometry-of-least-squares"></a>
+</h3>
+<p>The least squares line depends on the data only through the means, variances and covariance
+of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>. These are summarized visually by the <em>data ellipse</em> <span class="citation">(Friendly, Monette, and Fox 2013)</span>,
+the set of points <span class="math inline">\(\mathbf{z} = (x, y)\)</span> satisfying
+<span class="math inline">\((\mathbf{z} - \bar{\mathbf{z}})^\top \mathbf{S}^{-1} (\mathbf{z} - \bar{\mathbf{z}}) \le c^2\)</span>, where
+<span class="math inline">\(\bar{\mathbf{z}}\)</span> is the centroid and <span class="math inline">\(\mathbf{S}\)</span> is the sample covariance matrix. The <em>standard</em> data ellipse,
+with <span class="math inline">\(c = 1\)</span>, has a “shadow” on each axis of <span class="math inline">\(\pm 1\)</span> standard deviation around the mean.</p>
+<p>The geometry of the least squares line can be read from the ellipse:</p>
+<ul>
+<li>The line passes through the centroid <span class="math inline">\((\bar{x}, \bar{y})\)</span>. This is the force balance,
+<a href="#eq:force">(1)</a>: <span class="math inline">\(\Sigma e_i = 0\)</span> requires <span class="math inline">\(\bar{y} = a + b \bar{x}\)</span>.</li>
+<li>It also passes through the two points where the ellipse has vertical tangents, at
+<span class="math inline">\(x = \bar{x} \pm s_x\)</span>, so its slope is <span class="math inline">\(b = r \, s_y / s_x = s_{xy} / s_x^2\)</span>. This is the torque balance,
+<a href="#eq:torque">(2)</a>.</li>
+</ul>
+<p>A small function computes the points on the ellipse, as the image of a circle of radius <span class="math inline">\(c\)</span> under the
+Cholesky factor of <span class="math inline">\(\mathbf{S}\)</span>:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">data_ellipse</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">radius</span> <span class="op">=</span> <span class="fl">1</span>, <span class="va">n</span> <span class="op">=</span> <span class="fl">100</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">S</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cov</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">theta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span>, length.out <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
+<span>  <span class="va">circle</span> <span class="op">&lt;-</span> <span class="va">radius</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">cos</a></span><span class="op">(</span><span class="va">theta</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="va">theta</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">pts</span> <span class="op">&lt;-</span> <span class="va">circle</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/chol.html" class="external-link">chol</a></span><span class="op">(</span><span class="va">S</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">+</span> <span class="va">pts</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">+</span> <span class="va">pts</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>Figure <a href="#fig:anscombe-ellipse">7</a> shows the standard data ellipse for <code>x1, y1</code>, with the regression line,
+its residual springs and the vertical tangents (dashed) at <span class="math inline">\(\bar{x} \pm s_x\)</span>.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ell</span> <span class="op">&lt;-</span> <span class="fu">data_ellipse</span><span class="op">(</span><span class="va">anscombe</span><span class="op">$</span><span class="va">x1</span>, <span class="va">anscombe</span><span class="op">$</span><span class="va">y1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ell</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x1"</span>, <span class="st">"y1"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">xbar</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">anscombe</span><span class="op">$</span><span class="va">x1</span><span class="op">)</span></span>
+<span><span class="va">ybar</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">anscombe</span><span class="op">$</span><span class="va">y1</span><span class="op">)</span></span>
+<span><span class="va">sx</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">anscombe</span><span class="op">$</span><span class="va">x1</span><span class="op">)</span></span>
+<span><span class="va">b</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
+<span><span class="va">tangents</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x1 <span class="op">=</span> <span class="va">xbar</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">*</span> <span class="va">sx</span>,</span>
+<span>                       y1 <span class="op">=</span> <span class="va">ybar</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">*</span> <span class="va">b</span> <span class="op">*</span> <span class="va">sx</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">anscombe</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">y1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_polygon</span><span class="op">(</span>data <span class="op">=</span> <span class="va">ell</span>, fill <span class="op">=</span> <span class="st">"skyblue"</span>, alpha <span class="op">=</span> <span class="fl">0.3</span>, colour <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_vline</span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">tangents</span><span class="op">$</span><span class="va">x1</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, colour <span class="op">=</span> <span class="st">"grey40"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_abline</span><span class="op">(</span>intercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, slope <span class="op">=</span> <span class="va">b</span>, linewidth <span class="op">=</span> <span class="fl">1.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x1</span>, yend <span class="op">=</span> <span class="va">fitted</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"blue"</span>, linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">3</span>, colour <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>data <span class="op">=</span> <span class="va">tangents</span>, shape <span class="op">=</span> <span class="fl">21</span>, size <span class="op">=</span> <span class="fl">4</span>, fill <span class="op">=</span> <span class="st">"white"</span>, stroke <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">annotate</span><span class="op">(</span><span class="st">"point"</span>, x <span class="op">=</span> <span class="va">xbar</span>, y <span class="op">=</span> <span class="va">ybar</span>, shape <span class="op">=</span> <span class="fl">23</span>, size <span class="op">=</span> <span class="fl">5</span>, fill <span class="op">=</span> <span class="st">"white"</span>, stroke <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:anscombe-ellipse"></span>
+<img src="least-squares_files/figure-html/anscombe-ellipse-1.png" alt="Standard data ellipse for the `x1, y1` data, with the least squares line and residual springs. The line passes through the centroid (white diamond) and through the points of vertical tangency (white circles) at $\bar{x} \pm s_x$ (dashed lines)." width="75%"><p class="caption">
+Figure 7: Standard data ellipse for the <code>x1, y1</code> data, with the least squares line and residual springs. The line passes through the centroid (white diamond) and through the points of vertical tangency (white circles) at <span class="math inline">\(\bar{x} \pm s_x\)</span> (dashed lines).
+</p>
+</div>
+<p>This is the point of Anscombe’s famous quartet <span class="citation">(Anscombe 1973)</span>: the four data sets in <code>anscombe</code>
+have (nearly) the same means, standard deviations and correlation, so they have the same data ellipse and the
+same least squares line. But the springs, which show the residuals, are very different
+(Figure <a href="#fig:anscombe-quartet">8</a>). Only for set I do the springs look like random scatter about a line.
+In set II the relation is curved; in set III one outlier stretches its spring and tilts the line;
+in set IV a single observation at <span class="math inline">\(x = 19\)</span> determines the slope entirely, and its spring has length zero.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">quartet</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  set <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"I"</span>, <span class="st">"II"</span>, <span class="st">"III"</span>, <span class="st">"IV"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">anscombe</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">anscombe</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">anscombe</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"y"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">ells</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="va">quartet</span>, <span class="va">quartet</span><span class="op">$</span><span class="va">set</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>set <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">set</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="fu">data_ellipse</span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">x</span>, <span class="va">d</span><span class="op">$</span><span class="va">y</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">quartet</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_polygon</span><span class="op">(</span>data <span class="op">=</span> <span class="va">ells</span>, fill <span class="op">=</span> <span class="st">"skyblue"</span>, alpha <span class="op">=</span> <span class="fl">0.3</span>, colour <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_smooth</span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span>, fullrange <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>              colour <span class="op">=</span> <span class="st">"black"</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/smooth_fit.html">geom_residual_springs</a></span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, colour <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span>, colour <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">facet_wrap</span><span class="op">(</span><span class="op">~</span> <span class="va">set</span>, labeller <span class="op">=</span> <span class="va">label_both</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">theme_minimal</span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">14</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:anscombe-quartet"></span>
+<img src="least-squares_files/figure-html/anscombe-quartet-1.png" alt="Anscombe's quartet: the four data sets have the same data ellipse and least squares line, but the residual springs are very different." width="100%"><p class="caption">
+Figure 8: Anscombe’s quartet: the four data sets have the same data ellipse and least squares line, but the residual springs are very different.
+</p>
+</div>
+</div>
 </div>
 <div class="section level2">
 <h2 id="residual-springs-from-any-smoother">Residual springs from any smoother<a class="anchor" aria-label="anchor" href="#residual-springs-from-any-smoother"></a>
 </h2>
-<p>For regression problems, it is inconvenient to have to fit the same model that has been constructed by <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth()</a></code>
+<p>For regression problems, it is inconvenient to have to fit the same model that has been constructed by <code>geom_smooth()</code>
 and add the <code>fitted</code> value to the dataset. <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code>, adapted from the
 <a href="https://github.com/EvaMaeRey/ggsmoothfit/" class="external-link">ggsmoothfit repo</a>, does this for you: it uses the same <code>method</code>
-and <code>formula</code> as <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth()</a></code> and draws springs from each observation to its fitted value.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">anscombe</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">y1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
+and <code>formula</code> as <code>geom_smooth()</code> and draws springs from each observation to its fitted value.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">anscombe</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">y1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_smooth</span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/smooth_fit.html">geom_residual_springs</a></span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, color <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="least-squares_files/figure-html/residual-springs-1.png"><!-- --></p>
 <p>One way to simplify spring plots for models
 is to use <code><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">broom::augment()</a></code> for a fitted model to get the data.frame containing all necessary information.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">broom</span><span class="fu">::</span><span class="fu"><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 11 × 8</span></span></span>
 <span><span class="co">##       y1    x1 .fitted  .resid   .hat .sigma   .cooksd .std.resid</span></span>
@@ -538,18 +622,18 @@ is to use <code><a href="https://generics.r-lib.org/reference/augment.html" clas
 <span><span class="co">## <span style="color: #BCBCBC;">10</span>  4.82     7    6.50 -<span style="color: #BB0000;">1.68</span>   0.127    1.15 0.154        -<span style="color: #BB0000;">1.45</span>  </span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">11</span>  5.68     5    5.50  0.179  0.236    1.31 0.004<span style="text-decoration: underline;">27</span>       0.166</span></span></code></pre>
 <p>Then, the anscombe example can be re-created as follows:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ans_mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">y1</span> <span class="op">~</span> <span class="va">x1</span>, data <span class="op">=</span> <span class="va">anscombe</span><span class="op">)</span></span>
 <span><span class="va">ans_aug</span> <span class="op">&lt;-</span> <span class="fu">broom</span><span class="fu">::</span><span class="fu"><a href="https://generics.r-lib.org/reference/augment.html" class="external-link">augment</a></span><span class="op">(</span><span class="va">ans_mod</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">ans_aug</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">y1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span><span class="op">~</span><span class="va">x</span>,</span>
+<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">ans_aug</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">y1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_smooth</span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span><span class="op">~</span><span class="va">x</span>,</span>
 <span>              se <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>              linewidth <span class="op">=</span> <span class="fl">1.4</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span></span>
-<span>            <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x1</span>, yend <span class="op">=</span> <span class="va">.fitted</span><span class="op">)</span>,</span>
+<span>            <span class="fu">aes</span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x1</span>, yend <span class="op">=</span> <span class="va">.fitted</span><span class="op">)</span>,</span>
 <span>            color <span class="op">=</span> <span class="st">"blue"</span>,</span>
 <span>            linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p><img src="least-squares_files/figure-html/anscombe3-1.png"><!-- --></p>
@@ -560,11 +644,11 @@ is to use <code><a href="https://generics.r-lib.org/reference/augment.html" clas
 by <code>geom_smooth(method = AA, formula = y ~ BB)</code>, where:</p>
 <ul>
 <li><p><code>method</code> can be: <code>lm</code>, <code>glm</code>, <code>loess</code> or nearly any other fitting function, such as <code><a href="https://rdrr.io/pkg/MASS/man/rlm.html" class="external-link">MASS::rlm</a></code> for robust fits
-or <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">mgcv::gam</a></code> for generalized additive models,
-(<strong>TODO</strong>: Another reason to implement an observation <code>weight</code> aesthetic param.)</p></li>
+or <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">mgcv::gam</a></code> for generalized additive models; a <code>weight</code> aesthetic supplies case weights to the fit
+(see <a href="#weighted-least-squares">Weighted least squares</a> below).</p></li>
 <li><p><code>formula</code> can be any model formula involving only <code>y</code> and <code>x</code>, such as <code>y ~ x</code> or <code>y ~ poly(x, 2)</code> or even <code>y ~ splines::ns(x, df =)</code></p></li>
 </ul>
-<p>For example <span class="citation">Gaines and Palfrey (1932)</span> actually constructed the machine shown in the figure <a href="#fig:Gaines-fig1">7</a>
+<p>For example <span class="citation">Gaines and Palfrey (1932)</span> actually constructed the machine shown in the figure <a href="#fig:Gaines-fig1">9</a>
 for fitting the relation <span class="math inline">\(y = A \; e^{-k x}\)</span> This solved a practical agricultural problem:</p>
 <blockquote>
 <p>Breeders of dairy cattle are accumulating a large body of yearly records of production based on the milk yield and fat test of individual cows by calendar months. The problem is to measure the rate of milk secretion for each cow by fitting the data of the first <em>eleven</em> full months of lactation with the equation <span class="math inline">\(y = A \; e^{-k x}\)</span>, in which <span class="math inline">\(y\)</span> is milk-energy yield per day, and <span class="math inline">\(x\)</span> is time in months with origin at one month after calving.</p>
@@ -572,13 +656,69 @@ for fitting the relation <span class="math inline">\(y = A \; e^{-k x}\)</span> 
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:Gaines-fig1"></span>
 <img src="figures/Gaines-fig1.png" alt="A mechanical spring-driven curve fitting machine," width="60%"><p class="caption">
-Figure 7: A mechanical spring-driven curve fitting machine,
+Figure 9: A mechanical spring-driven curve fitting machine,
 </p>
 </div>
 <p>For this figure, they say, “When the eleven stops, representing the observed
 y’s, are set the machine immediately indicates
 the fitted <span class="math inline">\(A\)</span> and <span class="math inline">\(k\)</span> constants”.</p>
 </div>
+</div>
+<div class="section level2">
+<h2 id="weighted-least-squares">Weighted least squares<a class="anchor" aria-label="anchor" href="#weighted-least-squares"></a>
+</h2>
+<p>Newcomb’s rod was attracted to each point “with a force proportional to the weight of the corresponding
+observation” (see <a href="#early-history">Early history</a>). In spring terms, observation <span class="math inline">\(i\)</span> gets its own spring constant, <span class="math inline">\(k_i = w_i\)</span>.
+A stiff spring (large <span class="math inline">\(w_i\)</span>) is costly to stretch, so the rod comes to rest closer to that point.
+The potential energy of the system is now
+<span class="math display">\[
+P = \frac12 \sum_i w_i \, e_i^2 \; ,
+\]</span>
+and the force and torque balances, <a href="#eq:force">(1)</a> and <a href="#eq:torque">(2)</a>, become
+<span class="math inline">\(\sum_i w_i e_i = 0\)</span> and <span class="math inline">\(\sum_i w_i x_i e_i = 0\)</span>. With <span class="math inline">\(\mathbf{W} = \text{diag}(w_i)\)</span>, these are
+the weighted normal equations, <span class="math inline">\(\mathbf{X}^\top \mathbf{W} \mathbf{X} \mathbf{b} = \mathbf{X}^\top \mathbf{W} \mathbf{y}\)</span>, so
+<span class="math display">\[
+\widehat{\mathbf{b}} = (\mathbf{X}^\top \mathbf{W} \mathbf{X})^{-1} \; \mathbf{X}^\top \mathbf{W} \mathbf{y} \; .
+\]</span></p>
+<p>The usual reason to weight is that some observations are more reliable than others. When the residual
+variance is not constant, the optimal weights are <span class="math inline">\(w_i = 1 / \sigma^2_i\)</span>. The data below are generated
+from the line <span class="math inline">\(y = 1 + x\)</span>, with a standard deviation that increases with <span class="math inline">\(x\)</span>, <span class="math inline">\(\sigma_i \propto x_i\)</span>,
+so the weights are <span class="math inline">\(w_i \propto 1 / x_i^2\)</span>, scaled here to have a mean of 1.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span>
+<span><span class="va">wls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span>, length.out <span class="op">=</span> <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">wls</span><span class="op">$</span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">+</span> <span class="fl">1</span> <span class="op">*</span> <span class="va">wls</span><span class="op">$</span><span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">20</span>, sd <span class="op">=</span> <span class="fl">0.4</span> <span class="op">*</span> <span class="va">wls</span><span class="op">$</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="va">wls</span><span class="op">$</span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">wls</span><span class="op">$</span><span class="va">x</span><span class="op">^</span><span class="fl">2</span></span>
+<span><span class="va">wls</span><span class="op">$</span><span class="va">w</span> <span class="op">&lt;-</span> <span class="va">wls</span><span class="op">$</span><span class="va">w</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">wls</span><span class="op">$</span><span class="va">w</span><span class="op">)</span></span></code></pre></div>
+<p>In <code>ggsprings</code>, the <code>weight</code> aesthetic does two things. In <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code> (and <code>geom_smooth()</code>),
+it is passed to the fitting function as case weights. In <code><a href="../reference/geom_spring.html">geom_spring()</a></code>, it is the stiffness of each spring.
+As with a real spring, a stiffer spring is drawn with fewer coils (<code>coils / weight</code>) and thicker
+(<code>linewidth * sqrt(weight)</code>).</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">wls</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, weight <span class="op">=</span> <span class="va">w</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_smooth</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>weight <span class="op">=</span> <span class="cn">NULL</span>, linetype <span class="op">=</span> <span class="st">"unweighted"</span><span class="op">)</span>,</span>
+<span>              method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span>, colour <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_smooth</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>linetype <span class="op">=</span> <span class="st">"weighted"</span><span class="op">)</span>,</span>
+<span>              method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span>, colour <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/smooth_fit.html">geom_residual_springs</a></span><span class="op">(</span>method <span class="op">=</span> <span class="va">lm</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, colour <span class="op">=</span> <span class="st">"blue"</span>, coils <span class="op">=</span> <span class="fl">6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">3</span>, colour <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">scale_linetype_manual</span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>unweighted <span class="op">=</span> <span class="st">"dashed"</span>, weighted <span class="op">=</span> <span class="st">"solid"</span><span class="op">)</span>,</span>
+<span>                        name <span class="op">=</span> <span class="st">"fit"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">theme</span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"inside"</span>, legend.position.inside <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="fl">0.85</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:wls-springs"></span>
+<img src="least-squares_files/figure-html/wls-springs-1.png" alt="Weighted least squares by springs. The weights decrease with $x$: springs at the left are stiff (thick, few coils) and those at the right are lax. The weighted fit (solid) follows the precise observations at the left more closely than the unweighted fit (dashed)." width="85%"><p class="caption">
+Figure 10: Weighted least squares by springs. The weights decrease with <span class="math inline">\(x\)</span>: springs at the left are stiff (thick, few coils) and those at the right are lax. The weighted fit (solid) follows the precise observations at the left more closely than the unweighted fit (dashed).
+</p>
+</div>
+<p>The weighted fit is the same as from <code><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm()</a></code> with <code>weights</code>. Here it is much closer to the true
+line, <span class="math inline">\(y = 1 + x\)</span>, because it discounts the noisy observations at large <span class="math inline">\(x\)</span>:</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>unweighted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">wls</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      weighted   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">wls</span>, weights <span class="op">=</span> <span class="va">w</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##            (Intercept)      x</span></span>
+<span><span class="co">## unweighted      0.2029 1.2085</span></span>
+<span><span class="co">## weighted        1.0482 0.8997</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="principal-components">Principal components<a class="anchor" aria-label="anchor" href="#principal-components"></a>
@@ -594,14 +734,14 @@ balance. If the rod makes an angle <span class="math inline">\(\theta\)</span> w
 spring <span class="math inline">\(i\)</span> along it, the springs exert a torque <span class="math inline">\(k \sum_i d_i \, p_i\)</span> about the centroid.
 This is zero only when the rod lies along one of the eigenvectors of the covariance matrix; the rod is
 stable along the first and balanced only precariously along the second.</p>
-<p>Figure <a href="#fig:pca-springs-anim">8</a> shows the rod released at an angle far from the
+<p>Figure <a href="#fig:pca-springs-anim">11</a> shows the rod released at an angle far from the
 first principal component. The code for this is in <code>examples/animate-pca.R</code> in the package source.
 Comparing this with Figure <a href="#fig:ls-springs-anim">5</a>, the only difference is the direction of
 the springs: vertical springs give the regression line; perpendicular springs give the principal axis.</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:pca-springs-anim"></span>
 <img src="figures/pca-springs.gif" alt="Principal components by springs, animated. The rod (black) pivots about the centroid (white circle), pulled by springs perpendicular to it, and settles on the first principal component (dashed)." width="70%"><p class="caption">
-Figure 8: Principal components by springs, animated. The rod (black) pivots about the centroid (white circle), pulled by springs perpendicular to it, and settles on the first principal component (dashed).
+Figure 11: Principal components by springs, animated. The rod (black) pivots about the centroid (white circle), pulled by springs perpendicular to it, and settles on the first principal component (dashed).
 </p>
 </div>
 </div>
@@ -609,11 +749,17 @@ Figure 8: Principal components by springs, animated. The rod (black) pivots abou
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Anscombe:73" class="csl-entry">
+Anscombe, F. J. 1973. <span>“Graphs in Statistical Analysis.”</span> <em>The American Statistician</em> 27: 17–21.
+</div>
 <div id="ref-Donkin-1844" class="csl-entry">
 Donkin, William Fishburn. 1844. <span>“An Essay on the Theory of the Combinations of Observations.”</span> <em>Transactions of the Ashmoleon Society</em> 2 (18): 1–71.
 </div>
 <div id="ref-Farebrother1999a" class="csl-entry">
 Farebrother, Richard William. 1999. <span>“Mechanical Analogies for the Method of Least Squares.”</span> In <em>Fitting Linear Relationships: A History of the Calculus of Observations 1750–1900</em>, 163–89. New York, NY: Springer New York. <a href="https://doi.org/10.1007/978-1-4612-0545-6_12" class="external-link">https://doi.org/10.1007/978-1-4612-0545-6_12</a>.
+</div>
+<div id="ref-Friendly-etal:ellipses:2012" class="csl-entry">
+Friendly, Michael, Georges Monette, and John Fox. 2013. <span>“Elliptical Insights: Understanding Statistical Methods Through Elliptical Geometry.”</span> <em>Statistical Science</em> 28 (1): 1–39. <a href="https://doi.org/10.1214/12-STS402" class="external-link">https://doi.org/10.1214/12-STS402</a>.
 </div>
 <div id="ref-GainesPalphrey:1932" class="csl-entry">
 Gaines, W. L., and J. R. Palfrey. 1932. <span>“A Least-Squares Curve-Fitting Machine, Using Springs.”</span> <em>Science</em> 76 (1977): 472–74. <a href="http://www.jstor.org/stable/1658643" class="external-link">http://www.jstor.org/stable/1658643</a>.
