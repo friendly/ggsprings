@@ -6,3 +6,8 @@
   Springs](https://friendly.github.io/ggsprings/articles/least-squares.md):
 - [Beyond Simple
   Regression](https://friendly.github.io/ggsprings/articles/beyond-regression.md):
+
+### How it works
+
+- [Animating
+  Springs](https://friendly.github.io/ggsprings/articles/animating-springs.md):

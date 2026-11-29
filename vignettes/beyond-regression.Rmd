@@ -8,9 +8,7 @@ output:
     number_sections: false
     toc: true
     self_contained: true
-    math_method:
-      engine: mathjax
-      url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+    math_method: katex
 pkgdown:
   as_is: true
 bibliography: "references.bib"

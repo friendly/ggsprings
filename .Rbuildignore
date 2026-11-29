@@ -14,3 +14,4 @@
 ^\.github$
 ^\.Rhistory$
 ^CRAN-SUBMISSION$
+^vignettes/articles$

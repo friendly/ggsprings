@@ -1,6 +1,7 @@
 url: https://friendly.github.io/ggsprings
 
 template:
+  math-rendering: katex
   bootstrap: 5
   bslib:
     base_font: {google: "Roboto"}
@@ -36,3 +37,7 @@ articles:
   contents:
   - least-squares
   - beyond-regression
+- title: How it works
+  navbar: How it works
+  contents:
+  - articles/animating-springs

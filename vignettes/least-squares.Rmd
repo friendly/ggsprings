@@ -8,9 +8,7 @@ output:
     number_sections: false
     toc: true
     self_contained: true
-    math_method:
-      engine: mathjax
-      url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+    math_method: katex
 pkgdown:
   as_is: true
 bibliography: "references.bib"
@@ -29,32 +27,14 @@ knitr::opts_chunk$set(
 )
 options(digits=4)
 par(mar=c(3,3,1,1)+.1)
-options(tinytable_html_mathjax = TRUE)
 ```
 
 ```{r setup, include=FALSE}
 library(ggsprings)
-library(tinytable)
 library(matlib)
 # set basic theme
 theme_set(theme_minimal(base_size = 16))
 ```
-
-<!--
-```{=html}
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-<script>
-MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']]
-  },
-  svg: {
-    fontCache: 'global'
-  }
-};
-</script>
-```
--->
 
 
 ```{r}
@@ -205,7 +185,7 @@ tbl <- data.frame(
                   "equilibrium, $\\min_x P(x) \\implies F (x) = 0$")
 )
 
-tt(tbl)
+knitr::kable(tbl)
 ```
 
 These relations are illustrated in the figure below, where positive $x$ means the spring is stretched and negative $x$
@@ -402,10 +382,10 @@ equilibrium. This implies that the sum of (vertical) forces $F_i$ is zero,
 and that the sum of rotational forces, or torques around the intercept, $A$
 in the diagram is also zero.
 
-\begin{eqnarray}
-\sum_i F_i = 0     & \implies & \sum_i e_i = 0      (\#eq:force) \\
-\sum_i x_i F_i = 0 & \implies & \sum_i x_i e_i = 0  (\#eq:torque)
-\end{eqnarray}
+\begin{align}
+\sum_i F_i = 0     & \implies \sum_i e_i = 0      (\#eq:force) \\
+\sum_i x_i F_i = 0 & \implies \sum_i x_i e_i = 0  (\#eq:torque)
+\end{align}
 
 The animation in Figure \@ref(fig:ls-springs-anim) shows this mechanical solution in action.
 The rod is released from a wrong position. The net force of the springs moves it up or down,
@@ -424,17 +404,17 @@ knitr::include_graphics("figures/least-squares-springs.gif")
 
 Substituting $e_i = y_i - (a + b x_i)$ gives what are recognized as the "normal equations" for the least squares solution,
 
-\begin{eqnarray*}
-\sum y_i - n a - b \sum x_i & = & 0 \\
-\sum x_i y_i - a \sum x_i - b \sum x_i^2 & = & 0
-\end{eqnarray*}
+\begin{align*}
+\sum y_i - n a - b \sum x_i & = 0 \\
+\sum x_i y_i - a \sum x_i - b \sum x_i^2 & = 0
+\end{align*}
 
 or, rearranging terms,
 
-\begin{eqnarray*}
-n a + b \sum x_i          & = & \sum y_i \\
-a \sum x_i + b \sum x_i^2 & = & \sum x_i y_i
-\end{eqnarray*}
+\begin{align*}
+n a + b \sum x_i          & = \sum y_i \\
+a \sum x_i + b \sum x_i^2 & = \sum x_i y_i
+\end{align*}
 
 These equations may be more recognizable in matrix form. 
 Letting $\mathbf{X} = [\mathbf{1},  \mathbf{x}]$
@@ -488,20 +468,20 @@ knitr::include_graphics("figures/least-squares-geometry.png")
 
 From this diagram it can be seen that the residual vector must be orthogonal to $\mathbf{X} = [\mathbf{1}, \mathbf{x}]$, so,
 
-\begin{eqnarray*}
-\mathbf{X} \perp \mathbf{e} 
- & \implies & \mathbf{X}^\top \mathbf{e} = 0 \\
- & \implies &\mathbf{X}^\top (\mathbf{y}-\mathbf{X}\;\widehat{\mathbf{b}}) = 0 \\
- & \implies &\mathbf{X}^\top \mathbf{y} = \mathbf{X}^\top \mathbf{X}\; \widehat{\mathbf{b}} \\
- & \implies &\widehat{\mathbf{b}} = (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}
-\end{eqnarray*}
+\begin{align*}
+\mathbf{X} \perp \mathbf{e}
+ & \implies \mathbf{X}^\top \mathbf{e} = 0 \\
+ & \implies \mathbf{X}^\top (\mathbf{y}-\mathbf{X}\;\widehat{\mathbf{b}}) = 0 \\
+ & \implies \mathbf{X}^\top \mathbf{y} = \mathbf{X}^\top \mathbf{X}\; \widehat{\mathbf{b}} \\
+ & \implies \widehat{\mathbf{b}} = (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}
+\end{align*}
 
 We can also note that the orthogonality condition, $\mathbf{X} = [\mathbf{1}, \mathbf{x}] \perp \mathbf{e}$ means that 
 
-\begin{eqnarray*}
+\begin{align*}
 \mathbf{1}^\top \mathbf{e} &= \Sigma e_i = 0 \\
 \mathbf{x}^\top \mathbf{e} &= \Sigma x_i e_i = 0  \;\; ,
-\end{eqnarray*}
+\end{align*}
 
 which are the same as \@ref(eq:force) and \@ref(eq:torque).
 
