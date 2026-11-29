@@ -18,6 +18,12 @@ follow-up comment (on R-universe, submitted to CRAN, pretest passed) posted 2026
 (<https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83#discussioncomment-19989020>).
 Site: <https://friendly.github.io/ggsprings/>.
 
+**Development while waiting (since 2026-11-29):** tag `v0.5.0` marks the commit actually submitted
+(`be0264a`, the SHA in `CRAN-SUBMISSION`); `master` is now `0.5.0.9000` and carries new vignette work,
+so the site shows it. **If the CRAN reviewer asks for changes**, do not resubmit `master`: branch from
+the tag (`git switch -c cran-fix v0.5.0`), fix, bump to 0.5.1, resubmit, then merge the fix back into
+`master`.
+
 **Checking the submission's progress:**
 - CRAN's incoming folders: <https://cran.r-project.org/incoming/>. A submission moves through
   sub-folders such as `pretest/` → `newbies/` (manual review of new packages) → `pending/` or
@@ -62,9 +68,9 @@ Still to do before submitting:
   - [x] CRAN incoming pretest (Windows + Debian, R-devel): 1 NOTE each, "New submission" only.
   - [ ] Manual review (newbies queue); answer any reviewer email.
 - [ ] **After acceptance:** CRAN badge (`usethis::use_cran_badge()`) and the CRAN install line
-  (`install.packages("ggsprings")`) in the README; tag the release
-  (`usethis::use_github_release()`); bump to the development version (`usethis::use_dev_version()`,
-  0.5.0.9000) with a new NEWS heading.
+  (`install.packages("ggsprings")`) in the README; make a GitHub release from the existing `v0.5.0`
+  tag (`usethis::use_github_release()`, or by hand on GitHub). (Already done 2026-11-29: tag
+  `v0.5.0`; dev version 0.5.0.9000 with a NEWS heading.)
 - [x] (done 2026-11-28: registry commit 61be92c; README has the install line) **Put it on R-universe now** (no need to wait for CRAN): add
   `{"package": "ggsprings", "url": "https://github.com/friendly/ggsprings"}` to `packages.json` in
   <https://github.com/friendly/friendly.r-universe.dev> (it has 20 packages, not yet ggsprings).
@@ -87,7 +93,8 @@ Still to do before submitting:
   `weight` divide the number of coils (at least 1) as well as thicken the line (a real spring's
   stiffness is inversely proportional to its coils), plus a new README example (two heavy points
   off the trend; unweighted fit dashed for comparison; colour by weight).
-- [ ] Alt text for vignette images (pkgdown accessibility warnings); the README already has it.
+- [ ] Alt text for vignette images (pkgdown accessibility warnings, in `least-squares` and
+  `beyond-regression`); the README already has it. Add `fig-alt` to the uncaptioned plot chunks.
 - [ ] `vdiffr` snapshot tests: grouped colour, `facet_wrap` with fixed/free scales, `coord_flip`, a
   single vertical spring, each `shape`.
 - [ ] Check the acknowledgment names in the README (EvaMaeRey = Gina Reynolds; teunbrand = Teun
@@ -95,14 +102,22 @@ Still to do before submitting:
 
 ### C. Vignette and documentation
 
-- [ ] **Think about splitting the vignette.** `least-squares.Rmd` now covers history, Hooke's law,
-  mean, centroid, regression (with animation), residual springs for smoothers, and PCA (with
-  animation). E.g. (a) physics + mean/centroid, (b) regression and smoothers, (c) PCA; or a short
-  "Getting started" (aesthetics, shapes, groups, facets) plus the long "Least squares by springs".
-- [ ] Resolve the in-text `**TODO**` about weights (vignette line ~590): `weight` now exists, so
-  show a weighted-LS example there.
+- [x] Split the vignette (2026-11-29): "Least Squares by Springs" (`least-squares.Rmd`: history,
+  Hooke's law, mean, centroid, regression, geometry, data ellipse/Anscombe) and "Beyond Simple
+  Regression" (`beyond-regression.Rmd`: residual springs for smoothers, Gaines' machine, weighted LS,
+  PCA). Still possible: a short "Getting started" vignette (aesthetics, shapes, groups, facets).
+- [x] Weights `**TODO**` resolved: new "Weighted least squares" section (2026-11-29).
+- [x] Animation article "Animating Springs" (2026-11-29), pkgdown only.
 - [ ] Normal equations: the vignette derives them from force and torque balance; a figure showing
-  the two balances would complete this. (The regression animation is now Figure 5, next to it.)
+  the two balances would complete this. (The regression animation is Figure 5, next to it.)
+- [ ] `examples/animate-*.R` now duplicate the code in `vignettes/articles/animating-springs.Rmd`;
+  could be cut down to the code, pointing to the article for the explanation.
+- [ ] Anscombe quartet figure (`least-squares`, Fig 8): the 10 short springs at x = 8 in set IV
+  crowd into a blob; maybe a smaller `diameter` for the faceted plot.
+- [ ] Math: keep pkgdown `math-rendering: mathjax`. KaTeX breaks the bookdown equation labels
+  (`(\#eq:...)` become `\tag{}` only under MathJax). After changing math or the template, check
+  the built pages in headless Chrome (`chrome --headless=new --dump-dom`): every `.math` span should
+  contain an `mjx-container`.
 - [ ] Optionally put one of the animations in the README (it currently shows the Matlab PCA GIF
   under "Inspiration"); the recreated gapminder plot could replace the static Loftus image.
 
@@ -128,6 +143,37 @@ Still to do before submitting:
 ---
 
 ## Done — log
+
+**2026-11-29.** Moved the working copy from Dropbox to `C:\R\Projects\ggsprings` (fresh clone; the
+Dropbox copy had no unique work). Then:
+
+- **README:** thicker springs in the mean, centroid, aesthetics and shapes figures, rendered with
+  ragg; quote from Gina Reynolds.
+- **CRAN queue:** in `newbies/`, 525th of 532 (see status above); `foghorn` installed.
+- **Branching for development:** tag `v0.5.0` on the submitted commit `be0264a`; a `vignettes` branch
+  was merged into `master` and deleted; version 0.5.0.9000 with a NEWS heading.
+- **Vignette `least-squares`:** new subsection "The data ellipse and the geometry of least squares":
+  the standard data ellipse for Anscombe `x1, y1`, the LS line through the centroid and the points of
+  vertical tangency (Fig 7), and the whole quartet with the same ellipse and line but different
+  springs (Fig 8). Potential-energy figure 50% → 75%, Levi figure 70% → 100%. Fixed: normal
+  equations (`a`, `b` swapped), `(X'X)^{-1}` in the geometric derivation, a missing `$`.
+  `eqnarray` → `align`; force and torque are separate labelled equations. Physics table via
+  `knitr::kable()`; `tinytable` dropped from Suggests. Cites Friendly, Monette & Fox (2013) and
+  Anscombe (1973) (copied from `vita.bib`, `graphics.bib`).
+- **Weighted least squares** section: spring constants k_i = w_i give the weighted normal
+  equations; heteroscedastic example (σ ∝ x, w ∝ 1/x²) with weighted vs unweighted fits.
+- **Vignette split** into `least-squares` and `beyond-regression` (cross-references become links
+  between the two).
+- **PCA animation:** damping 0.4 → 0.15, steps 600 → 1100, so the rod swings longer
+  (GIF ~12 s, 454 KB).
+- **New pkgdown-only article** `vignettes/articles/animating-springs.Rmd` ("How it works" in the
+  navbar; `.Rbuildignore`d; `Config/Needs/website: gganimate, gifski`): physics of the rod,
+  simulation (semi-implicit Euler), traces of a(t), b(t), damping regimes, laying out frames,
+  `transition_manual()`, the PCA rod, things to try. GIFs rendered live (`animate(units = "px")`
+  is needed inside knitr).
+- **Math rendering:** the new articles loaded no math engine (pkgdown drops a vignette's own MathJax
+  script with `as_is: true`). Tried KaTeX; it broke the equation labels, so the site now uses pkgdown
+  `math-rendering: mathjax`. Verified with headless Chrome: all math renders on every page.
 
 **2026-11-28.** Survey, then:
 
