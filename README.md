@@ -114,7 +114,7 @@ xbar <- mean(df$x)
 
 ggplot(df, aes(x, y)) +
   geom_vline(xintercept = xbar, linewidth = 2) +
-  geom_spring(aes(xend = xbar, yend = y), colour = "blue", diameter = 4) +
+  geom_spring(aes(xend = xbar, yend = y), colour = "blue", diameter = 4, linewidth = 0.6) +
   geom_point(size = 4, colour = "red") +
   scale_y_continuous(breaks = 1:N) +
   labs(x = "Value (x)", y = "Observation")
@@ -134,7 +134,7 @@ xbar <- mean(df$x)
 ybar <- mean(df$y)
 
 ggplot(df, aes(x, y)) +
-  geom_spring(aes(xend = xbar, yend = ybar), colour = "blue") +
+  geom_spring(aes(xend = xbar, yend = ybar), colour = "blue", linewidth = 0.6) +
   geom_point(size = 4, colour = "red") +
   annotate("point", x = xbar, y = ybar, size = 6, shape = 15) +
   coord_equal()
@@ -213,7 +213,7 @@ with its coils close together and a long one is stretched out:
 df <- data.frame(x = 0, y = 1:5, xend = c(1, 2.5, 4, 6.5, 10))
 
 ggplot(df, aes(x, y, xend = xend, yend = y)) +
-  geom_spring(diameter = 5) +
+  geom_spring(diameter = 5, linewidth = 0.625) +
   labs(x = "length", y = NULL)
 ```
 
@@ -234,7 +234,7 @@ p <- ggplot(df, aes(x, y, xend = xend, yend = y)) +
   scale_y_continuous(breaks = 3:1, labels = shapes, limits = c(0.6, 3.4)) +
   labs(x = "length", y = "shape")
 for (s in shapes) {
-  p <- p + geom_spring(data = df[df$shape == s, ], shape = s, diameter = 4)
+  p <- p + geom_spring(data = df[df$shape == s, ], shape = s, diameter = 4, linewidth = 0.625)
 }
 p
 ```
