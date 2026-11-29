@@ -14,11 +14,11 @@ are associated with this discovery: Newton, Laplace, Legendre, Gauss.
 Stigler (1981) recounts some of this history.
 
 It’s original application was to justify the use of the arithmetic
-average \bar{x} as the value that gave the smallest sum of squares of
-errors \text{SSE} =\Sigma (x - \bar{x})^2, but the same principle gives
-solutions for linear least squares regression, multiple regression,
-smoothing splines and non-linear models, all the way to exploratory
-factor analysis.
+average \\\bar{x}\\ as the value that gave the smallest sum of squares
+of errors \\\text{SSE} =\Sigma (x - \bar{x})^2\\, but the same principle
+gives solutions for linear least squares regression, multiple
+regression, smoothing splines and non-linear models, all the way to
+exploratory factor analysis.
 
 As a mathematical method of estimation, least squares is also remarkably
 versatile in the variety of methods of proof that can justify it’s
@@ -38,13 +38,14 @@ give the answer.
 Among the earliest physical realizations of solving least squares
 problems by springs, Gaines and Palfrey (1932) included the following
 figures to illustrate a remarkable physical device for fitting a linear
-relation y = a + b x to observations. In the left figure, seven uniform
-springs placed at x = 0 : 6 are suspended from the observed values y_i =
-5 and from these light bands are connected to a heavy stepped plumb
-wheel. The dotted horizontal line represented the least squares fit; it
-goes through the mean \bar{y} = 5 and has the equation \hat{y} = 5 + 0
-x. The number gauge at the left allows one to read the intercept, a = 5
-and from the scale markings on the wheel one can read the slope, b = 0.
+relation \\y = a + b x\\ to observations. In the left figure, seven
+uniform springs placed at \\x = 0 : 6\\ are suspended from the observed
+values \\y_i = 5\\ and from these light bands are connected to a heavy
+stepped plumb wheel. The dotted horizontal line represented the least
+squares fit; it goes through the mean \\\bar{y} = 5\\ and has the
+equation \\\hat{y} = 5 + 0 x\\. The number gauge at the left allows one
+to read the intercept, \\a = 5\\ and from the scale markings on the
+wheel one can read the slope, \\b = 0\\.
 
 ![Diagrams to illustrate the use of springs in fitting a linear
 regression relation. Left: all observed \$y\$ values are the same (\$y =
@@ -53,23 +54,24 @@ can be read from the scale at the left for the intercept and the scale
 on the wheel for the slope.](figures/Gaines-fig2.png)
 
 Figure 1: Diagrams to illustrate the use of springs in fitting a linear
-regression relation. Left: all observed y values are the same (y = 5);
-right: y_i = \\9, 6, 8, 4, 4, 1, 3\\. The equation of the line can be
-read from the scale at the left for the intercept and the scale on the
-wheel for the slope.
+regression relation. Left: all observed \\y\\ values are the same (\\y =
+5\\); right: \\y_i = \\9, 6, 8, 4, 4, 1, 3\\\\. The equation of the line
+can be read from the scale at the left for the intercept and the scale
+on the wheel for the slope.
 
-In the figure at the right the y values are y_i = \\9, 6, 8, 4, 4, 1,
-3\\ which has the same sum, \Sigma y = 35 The dotted fitted line again
-passes through the mean \bar{y} = 5. The springs connecting the points
-to the fitted line are stretched or compressed by their deviations, e_i
-= y_i - \hat{y}, and for equilibrium these deviations must sum to zero,
-\Sigma e_i = 0. Each spring stores potential energy proportional to
-e_i^2 and the system is in equilibrium when the sum of energies, \Sigma
-e_i^2 is at its minimum.
+In the figure at the right the \\y\\ values are \\y_i = \\9, 6, 8, 4, 4,
+1, 3\\\\ which has the same sum, \\\Sigma y = 35\\ The dotted fitted
+line again passes through the mean \\\bar{y} = 5\\. The springs
+connecting the points to the fitted line are stretched or compressed by
+their deviations, \\e_i = y_i - \hat{y}\\, and for equilibrium these
+deviations must sum to zero, \\\Sigma e_i = 0\\. Each spring stores
+potential energy proportional to \\e_i^2\\ and the system is in
+equilibrium when the sum of energies, \\\Sigma e_i^2\\ is at its
+minimum.
 
 For this problem, [`lm()`](https://rdrr.io/r/stats/lm.html) gives
-\hat{y} = 8.43 - 1.143 \\x and these values can be read approximately
-from the device.
+\\\hat{y} = 8.43 - 1.143 \\x\\ and these values can be read
+approximately from the device.
 
 ``` r
 x <- 0:6
@@ -81,28 +83,28 @@ lm(y~x) |> coef()
     ##       8.429      -1.143
 
 In reaching equilibrium, the weighted wheel is rotated through an angle
-proportional to the slope, b, whose value is shown on the scale for the
-wheel. The intercept is the value shown on the scale at the left for the
-line at x=0.
+proportional to the slope, \\b\\, whose value is shown on the scale for
+the wheel. The intercept is the value shown on the scale at the left for
+the line at \\x=0\\.
 
 Thus, the spring diagram illustrates mechanically the properties of the
 least squares solution:
 
-1.  The fitted line passes through the central value \bar{x} at the
-    value of the mean \bar{y} of the y_i.
-2.  The algebraic sum of the deviations from the line is zero, \Sigma
-    e_i = \Sigma (y_i - \bar{y}) = 0.
-3.  The sum of squares of the deviations \Sigma e_i^2 is minimum.
+1.  The fitted line passes through the central value \\\bar{x}\\ at the
+    value of the mean \\\bar{y}\\ of the \\y_i\\.
+2.  The algebraic sum of the deviations from the line is zero, \\\Sigma
+    e_i = \Sigma (y_i - \bar{y}) = 0\\.
+3.  The sum of squares of the deviations \\\Sigma e_i^2\\ is minimum.
 
 ### Early history
 
 The idea of a mechanical analog of least squares by springs actually
 goes back almost to the initial ideas stated in Gauss’ *Theoria Motus*
 (1809), as detailed by Farebrother (1999). Donkin (1844) was the first
-to suggest that in finding the best measure of location \tilde{x} in a
-sample, an observation x_0 of weight g exerts a force proportional to g
-\cdot (\tilde{x} - x_0) and equilibrium requires \Sigma g \cdot
-(\tilde{x} - x_0) = 0.
+to suggest that in finding the best measure of location \\\tilde{x}\\ in
+a sample, an observation \\x_0\\ of weight \\g\\ exerts a force
+proportional to \\g \cdot (\tilde{x} - x_0)\\ and equilibrium requires
+\\\Sigma g \cdot (\tilde{x} - x_0) = 0\\.
 
 Simon Newcomb (Newcomb 1873a, 1873b) shortly extended this to the
 problem of finding, by least squares, the best position of a line
@@ -128,10 +130,10 @@ physical objects and how these can balance in a state of equilibrium.
 ### Linear springs
 
 A linear spring is the one whose tension is directly proportional to its
-length: stretching such a spring to a length x requires the force F(x) =
-k\\x. Force acts in a given direction, so compressing a spring requires
-a force - k\\x. This is illustrated in the figure below, where x
-indicates the stretching of a spring.
+length: stretching such a spring to a length \\x\\ requires the force
+\\F(x) = k\\x\\. Force acts in a given direction, so compressing a
+spring requires a force \\- k\\x\\. This is illustrated in the figure
+below, where \\x\\ indicates the stretching of a spring.
 
 ![Hooke's Law for springs. The force required to stretch the spring is
 proportional to the extension, \$x\$, represented by the weights.
@@ -139,13 +141,14 @@ proportional to the extension, \$x\$, represented by the weights.
 \[Wikipedia\](https://en.wikipedia.org/wiki/Hooke%27s_law)](figures/Hookes-law-springs.png)
 
 Figure 2: Hooke’s Law for springs. The force required to stretch the
-spring is proportional to the extension, x, represented by the weights.
-*Source*: [Wikipedia](https://en.wikipedia.org/wiki/Hooke%27s_law)
+spring is proportional to the extension, \\x\\, represented by the
+weights. *Source*:
+[Wikipedia](https://en.wikipedia.org/wiki/Hooke%27s_law)
 
-Here the multiplier k is a constant (called the Hooke’s constant) that
-characterizes a particular spring. A small k means a lax spring, while a
-large k means a stiff spring. By convention, the unstretched length of
-such a spring is zero.
+Here the multiplier \\k\\ is a constant (called the Hooke’s constant)
+that characterizes a particular spring. A small \\k\\ means a lax
+spring, while a large \\k\\ means a stiff spring. By convention, the
+unstretched length of such a spring is zero.
 
 By default, `ggsprings` gives all observations the same, arbitrary
 spring constant. The `weight` aesthetic allows these to vary, which
@@ -160,47 +163,49 @@ A spring is something that acts elastically, meaning that it stores
 energy it stores is proportional to the square of the distance it is
 stretched or compressed.
 
-P(x) = \frac12 k \\ x^2 In this notation, the force exerted by a spring,
-F(x) can be seen as the (negative) derivative, or slope at x of
-potential energy,
+\\ P(x) = \frac12 k \\ x^2 \\ In this notation, the force exerted by a
+spring, \\F(x)\\ can be seen as the (negative) derivative, or slope at
+\\x\\ of potential energy,
 
-F(x) = -\frac{d}{dx} \left( \frac12 k \\ x^2 \right)= -k \\ x A spring
-is at equilibrium when the potential energy is minimized, or the force
-exerted is zero. The general relations between mathematics and physics
-are shown in the table below (Levi 2009, 27).
+\\ F(x) = -\frac{d}{dx} \left( \frac12 k \\ x^2 \right)= -k \\ x \\ A
+spring is at equilibrium when the potential energy is minimized, or the
+force exerted is zero. The general relations between mathematics and
+physics are shown in the table below (Levi 2009, 27).
 
-| Mathematics                          | Physics                                     |
-|:-------------------------------------|:--------------------------------------------|
-| function, f (x)                      | potential energy, P(x)                      |
-| derivative, f\prime (x)              | force, F(x) = -P\prime(x)                   |
-| \min_x f(x) \implies f\prime (x) = 0 | equilibrium, \min_x P(x) \implies F (x) = 0 |
+| Mathematics                              | Physics                                         |
+|:-----------------------------------------|:------------------------------------------------|
+| function, \\f (x)\\                      | potential energy, \\P(x)\\                      |
+| derivative, \\f\prime (x)\\              | force, \\F(x) = -P\prime(x)\\                   |
+| \\\min_x f(x) \implies f\prime (x) = 0\\ | equilibrium, \\\min_x P(x) \implies F (x) = 0\\ |
 
-These relations are illustrated in the figure below, where positive x
-means the spring is stretched and negative x represents compression.
-When the spring is stretched to x = 3, the potential energy is P(x) =
-\frac12 (3^2) = 4.5. The line through (3, 4.5) tangent to the curve has
-slope P^\prime (x) = x = 3 so the force the spring exerts is F(x) = -3,
-where the negative sign means a force in the direction of x=0.
+These relations are illustrated in the figure below, where positive
+\\x\\ means the spring is stretched and negative \\x\\ represents
+compression. When the spring is stretched to \\x = 3\\, the potential
+energy is \\P(x) = \frac12 (3^2) = 4.5\\. The line through \\(3, 4.5)\\
+tangent to the curve has slope \\P^\prime (x) = x = 3\\ so the force the
+spring exerts is \\F(x) = -3\\, where the negative sign means a force in
+the direction of \\x=0\\.
 
 ![Potential energy and force of a
 spring.](least-squares_files/figure-html/fig-potential-1.png)
 
 Figure 3: Potential energy and force of a spring.
 
-The horizontal line through (0, 0), that is, when x = 0 illustrates
-equilibrium where potential energy is minimized, and the force (slope)
-is F(0) = 0.
+The horizontal line through \\(0, 0)\\, that is, when \\x = 0\\
+illustrates equilibrium where potential energy is minimized, and the
+force (slope) is \\F(0) = 0\\.
 
 ## Mean of a sample
 
 The sample mean has several nice physical analogs, which stem from the
 properties that
 
-- the sum of deviations (e_i) of observations (x_i) from the mean
-  \bar{x} equals 0: \Sigma_i e_i =\Sigma_i ( x_i - \bar{x} ) = 0.
+- the sum of deviations (\\e_i\\) of observations (\\x_i\\) from the
+  mean \\\bar{x}\\ equals 0: \\\Sigma_i e_i =\Sigma_i ( x_i - \bar{x} )
+  = 0\\.
 
 - the sum of squared deviations is the smallest for any choice of
-  \bar{x} = \min\_{\bar{x}} ( x_i - \bar{x} )^2
+  \\\bar{x} = \min\_{\bar{x}} ( x_i - \bar{x} )^2\\
 
 ### Demonstration using springs
 
@@ -257,8 +262,8 @@ ggplot(df, aes(x=x, y=y)) +
 
 ## Bivariate centroid
 
-For a bivariate sample, (x_i, y_i), the centroid point, (\bar{x},
-\bar{y}) is realized physically as the result of attaching springs
+For a bivariate sample, \\(x_i, y_i)\\, the centroid point, \\(\bar{x},
+\bar{y})\\ is realized physically as the result of attaching springs
 between the fixed points and a free, movable point. If we make the
 tension on the spring proportional to it’s length or the distance to the
 centroid, each point will have potential energy proportional to its
@@ -276,8 +281,8 @@ df <- data.frame(
 )
 ```
 
-The springs go from each point to the centroid, (\bar{x}, \bar{y}), so
-calculate these now as `xbar`, `ybar`.
+The springs go from each point to the centroid, \\(\bar{x}, \bar{y})\\,
+so calculate these now as `xbar`, `ybar`.
 
 ``` r
 means <- colMeans(df)
@@ -313,13 +318,13 @@ until nothing changes. Not sure how to program this with `gganimate`.
 ## Least squares regression
 
 For linear least squares regression, we have a collection of points
-(x_i, y_i), and it is desired to fit a “best” line y = a + b \times x
-that makes the sum of squares of errors, \text{RSS} (a,b) = \sum_i \\
-\left\[y_i - (a + b \times x_i) \right\]^2 = \sum_i e_i^2 as small as
-possible. The representation by springs is shown in
+\\(x_i, y_i)\\, and it is desired to fit a “best” line \\y = a + b
+\times x\\ that makes the sum of squares of errors, \\ \text{RSS} (a,b)
+= \sum_i \\ \left\[y_i - (a + b \times x_i) \right\]^2 = \sum_i e_i^2 \\
+as small as possible. The representation by springs is shown in
 [4](#fig:levi-least-sq-springs) where the observations are drawn as
-small ovals, connected to the fitted points on the line y = a + b \times
-x, realized by a rigid rod in the mechanical analog. The Guides
+small ovals, connected to the fitted points on the line \\y = a + b
+\times x\\, realized by a rigid rod in the mechanical analog. The Guides
 represent vertical channels that force the springs to work only up or
 down in the vertical direction.
 
@@ -329,13 +334,15 @@ Figure 4: *Source*: (Levi 2009, 33)
 
 Minimizing the sum of squares of the spring lengths means minimizing the
 potential energy of the mechanical system, and consequently the rod is
-in equilibrium. This implies that the sum of (vertical) forces F_i is
-zero, and that the sum of rotational forces, or torques around the
-intercept, A in the diagram is also zero.
+in equilibrium. This implies that the sum of (vertical) forces \\F_i\\
+is zero, and that the sum of rotational forces, or torques around the
+intercept, \\A\\ in the diagram is also zero.
 
-\begin{align} \sum_i F_i = 0 & \implies \sum_i e_i = 0 (\\eq:force) \\
-\sum_i x_i F_i = 0 & \implies \sum_i x_i e_i = 0 (\\eq:torque)
-\end{align}
+\\\begin{equation} \sum_i F_i = 0 \quad \implies \quad \sum_i e_i = 0
+\tag{1} \end{equation}\\
+
+\\\begin{equation} \sum_i x_i F_i = 0 \quad \implies \quad \sum_i x_i
+e_i = 0 \tag{2} \end{equation}\\
 
 The animation in Figure [5](#fig:ls-springs-anim) shows this mechanical
 solution in action. The rod is released from a wrong position. The net
@@ -355,68 +362,69 @@ Figure 5: Least squares by springs, animated. The rod (black) is pulled
 by springs attached to the data points and settles on the least squares
 line (dashed).
 
-Substituting e_i = y_i - (a + b x_i) gives what are recognized as the
-“normal equations” for the least squares solution,
+Substituting \\e_i = y_i - (a + b x_i)\\ gives what are recognized as
+the “normal equations” for the least squares solution,
 
-\begin{align\*} \sum y_i - n a - b \sum x_i & = 0 \\ \sum x_i y_i - a
-\sum x_i - b \sum x_i^2 & = 0 \end{align\*}
+\\\begin{align\*} \sum y_i - n a - b \sum x_i & = 0 \\ \sum x_i y_i - a
+\sum x_i - b \sum x_i^2 & = 0 \end{align\*}\\
 
 or, rearranging terms,
 
-\begin{align\*} n a + b \sum x_i & = \sum y_i \\ a \sum x_i + b \sum
-x_i^2 & = \sum x_i y_i \end{align\*}
+\\\begin{align\*} n a + b \sum x_i & = \sum y_i \\ a \sum x_i + b \sum
+x_i^2 & = \sum x_i y_i \end{align\*}\\
 
 These equations may be more recognizable in matrix form. Letting
-\mathbf{X} = \[\mathbf{1}, \mathbf{x}\] and \mathbf{b} = \begin{pmatrix}
-a \\ b \\ \end{pmatrix}, we arrive at
+\\\mathbf{X} = \[\mathbf{1}, \mathbf{x}\]\\ and \\\mathbf{b} =
+\begin{pmatrix} a \\ b \\ \end{pmatrix}\\, we arrive at
 
-\begin{align\*} \begin{bmatrix} n & \sum x \\ \sum x & \sum x^2 \\
+\\\begin{align\*} \begin{bmatrix} n & \sum x \\ \sum x & \sum x^2 \\
 \end{bmatrix} \begin{pmatrix} a \\ b \\ \end{pmatrix} & =\begin{pmatrix}
 \sum y \\ \sum x y \\ \end{pmatrix} \\ \mathbf{X}^\top \mathbf{X}
-\mathbf{b} & =\mathbf{X}^\top \mathbf{y}\end{align\*}
+\mathbf{b} & =\mathbf{X}^\top \mathbf{y}\end{align\*}\\
 
-from which the matrix solution is \widehat{\mathbf{b}} = (
-\mathbf{X}^\top \mathbf{X})^{-1} \\ \mathbf{X}^\top \mathbf{y} \\ ,
+from which the matrix solution is \\ \widehat{\mathbf{b}} = (
+\mathbf{X}^\top \mathbf{X})^{-1} \\ \mathbf{X}^\top \mathbf{y} \\ , \\
 
-as long as (\mathbf{X}^\top \mathbf{X})^{-1} exists, i.e.,
-\text{det}(\mathbf{X}^\top \mathbf{X}) \ne 0.
+as long as \\(\mathbf{X}^\top \mathbf{X})^{-1}\\ exists, i.e.,
+\\\text{det}(\mathbf{X}^\top \mathbf{X}) \ne 0\\.
 
 ### Geometric solution
 
 It is of interest to see how the solution using springs is equivalent to
 a geometric argument. Figure [6](#fig:least-squares-geometry) shows the
-vector space representation of a vector \mathbf{y} of three
+vector space representation of a vector \\\mathbf{y}\\ of three
 observations. Any possible regression line corresponds to a vector
-\boldsymbol{\beta} = (a, b) in the dashed plane that represents linear
-combinations of \mathbf{X} = \[\mathbf{1}, \mathbf{x}\]. The least
-squares solution is that which minimizes the length of the residual
-vector \mathbf{y} - \widehat{\mathbf{y}} = \mathbf{e}.
+\\\boldsymbol{\beta} = (a, b)\\ in the dashed plane that represents
+linear combinations of \\\mathbf{X} = \[\mathbf{1}, \mathbf{x}\]\\. The
+least squares solution is that which minimizes the length of the
+residual vector \\\mathbf{y} - \widehat{\mathbf{y}} = \mathbf{e}\\.
 
 ![Geometrical interpretation of least squares regression. The vector
 \$\mathbf{y}\$ to point A represents the data for three
 observations](figures/least-squares-geometry.png)
 
 Figure 6: Geometrical interpretation of least squares regression. The
-vector \mathbf{y} to point A represents the data for three observations
+vector \\\mathbf{y}\\ to point A represents the data for three
+observations
 
 From this diagram it can be seen that the residual vector must be
-orthogonal to \mathbf{X} = \[\mathbf{1}, \mathbf{x}\], so,
+orthogonal to \\\mathbf{X} = \[\mathbf{1}, \mathbf{x}\]\\, so,
 
-\begin{align\*} \mathbf{X} \perp \mathbf{e} & \implies \mathbf{X}^\top
+\\\begin{align\*} \mathbf{X} \perp \mathbf{e} & \implies \mathbf{X}^\top
 \mathbf{e} = 0 \\ & \implies \mathbf{X}^\top
 (\mathbf{y}-\mathbf{X}\\\widehat{\mathbf{b}}) = 0 \\ & \implies
 \mathbf{X}^\top \mathbf{y} = \mathbf{X}^\top \mathbf{X}\\
 \widehat{\mathbf{b}} \\ & \implies \widehat{\mathbf{b}} =
 (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}
-\end{align\*}
+\end{align\*}\\
 
-We can also note that the orthogonality condition, \mathbf{X} =
-\[\mathbf{1}, \mathbf{x}\] \perp \mathbf{e} means that
+We can also note that the orthogonality condition, \\\mathbf{X} =
+\[\mathbf{1}, \mathbf{x}\] \perp \mathbf{e}\\ means that
 
-\begin{align\*} \mathbf{1}^\top \mathbf{e} &= \Sigma e_i = 0 \\
-\mathbf{x}^\top \mathbf{e} &= \Sigma x_i e_i = 0 \\\\ , \end{align\*}
+\\\begin{align\*} \mathbf{1}^\top \mathbf{e} &= \Sigma e_i = 0 \\
+\mathbf{x}^\top \mathbf{e} &= \Sigma x_i e_i = 0 \\\\ , \end{align\*}\\
 
-which are the same as [(**??**)](#eq:force) and [(**??**)](#eq:torque).
+which are the same as [(1)](#eq:force) and [(2)](#eq:torque).
 
 ### Example
 
@@ -464,25 +472,27 @@ stretched in proportion to its residual.
 ### The data ellipse and the geometry of least squares
 
 The least squares line depends on the data only through the means,
-variances and covariance of x and y. These are summarized visually by
-the *data ellipse* (Friendly, Monette, and Fox 2013), the set of points
-\mathbf{z} = (x, y) satisfying (\mathbf{z} - \bar{\mathbf{z}})^\top
-\mathbf{S}^{-1} (\mathbf{z} - \bar{\mathbf{z}}) \le c^2, where
-\bar{\mathbf{z}} is the centroid and \mathbf{S} is the sample covariance
-matrix. The *standard* data ellipse, with c = 1, has a “shadow” on each
-axis of \pm 1 standard deviation around the mean.
+variances and covariance of \\x\\ and \\y\\. These are summarized
+visually by the *data ellipse* (Friendly, Monette, and Fox 2013), the
+set of points \\\mathbf{z} = (x, y)\\ satisfying \\(\mathbf{z} -
+\bar{\mathbf{z}})^\top \mathbf{S}^{-1} (\mathbf{z} - \bar{\mathbf{z}})
+\le c^2\\, where \\\bar{\mathbf{z}}\\ is the centroid and \\\mathbf{S}\\
+is the sample covariance matrix. The *standard* data ellipse, with \\c =
+1\\, has a “shadow” on each axis of \\\pm 1\\ standard deviation around
+the mean.
 
 The geometry of the least squares line can be read from the ellipse:
 
-- The line passes through the centroid (\bar{x}, \bar{y}). This is the
-  force balance, [(**??**)](#eq:force): \Sigma e_i = 0 requires \bar{y}
-  = a + b \bar{x}.
+- The line passes through the centroid \\(\bar{x}, \bar{y})\\. This is
+  the force balance, [(1)](#eq:force): \\\Sigma e_i = 0\\ requires
+  \\\bar{y} = a + b \bar{x}\\.
 - It also passes through the two points where the ellipse has vertical
-  tangents, at x = \bar{x} \pm s_x, so its slope is b = r \\ s_y / s_x =
-  s\_{xy} / s_x^2. This is the torque balance, [(**??**)](#eq:torque).
+  tangents, at \\x = \bar{x} \pm s_x\\, so its slope is \\b = r \\ s_y /
+  s_x = s\_{xy} / s_x^2\\. This is the torque balance,
+  [(2)](#eq:torque).
 
 A small function computes the points on the ellipse, as the image of a
-circle of radius c under the Cholesky factor of \mathbf{S}:
+circle of radius \\c\\ under the Cholesky factor of \\\mathbf{S}\\:
 
 ``` r
 data_ellipse <- function(x, y, radius = 1, n = 100) {
@@ -496,7 +506,7 @@ data_ellipse <- function(x, y, radius = 1, n = 100) {
 
 Figure [7](#fig:anscombe-ellipse) shows the standard data ellipse for
 `x1, y1`, with the regression line, its residual springs and the
-vertical tangents (dashed) at \bar{x} \pm s_x.
+vertical tangents (dashed) at \\\bar{x} \pm s_x\\.
 
 ``` r
 ell <- data_ellipse(anscombe$x1, anscombe$y1)
@@ -528,7 +538,7 @@ lines).](least-squares_files/figure-html/anscombe-ellipse-1.png)
 Figure 7: Standard data ellipse for the `x1, y1` data, with the least
 squares line and residual springs. The line passes through the centroid
 (white diamond) and through the points of vertical tangency (white
-circles) at \bar{x} \pm s_x (dashed lines).
+circles) at \\\bar{x} \pm s_x\\ (dashed lines).
 
 This is the point of Anscombe’s famous quartet (Anscombe 1973): the four
 data sets in `anscombe` have (nearly) the same means, standard
@@ -537,8 +547,8 @@ same least squares line. But the springs, which show the residuals, are
 very different (Figure [8](#fig:anscombe-quartet)). Only for set I do
 the springs look like random scatter about a line. In set II the
 relation is curved; in set III one outlier stretches its spring and
-tilts the line; in set IV a single observation at x = 19 determines the
-slope entirely, and its spring has length zero.
+tilts the line; in set IV a single observation at \\x = 19\\ determines
+the slope entirely, and its spring has length zero.
 
 ``` r
 quartet <- data.frame(

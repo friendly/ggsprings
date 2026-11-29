@@ -8,7 +8,9 @@ output:
     number_sections: false
     toc: true
     self_contained: true
-    math_method: katex
+    math_method:
+      engine: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 pkgdown:
   as_is: true
 bibliography: "references.bib"
@@ -382,10 +384,13 @@ equilibrium. This implies that the sum of (vertical) forces $F_i$ is zero,
 and that the sum of rotational forces, or torques around the intercept, $A$
 in the diagram is also zero.
 
-\begin{align}
-\sum_i F_i = 0     & \implies \sum_i e_i = 0      (\#eq:force) \\
-\sum_i x_i F_i = 0 & \implies \sum_i x_i e_i = 0  (\#eq:torque)
-\end{align}
+\begin{equation}
+\sum_i F_i = 0 \quad \implies \quad \sum_i e_i = 0  (\#eq:force)
+\end{equation}
+
+\begin{equation}
+\sum_i x_i F_i = 0 \quad \implies \quad \sum_i x_i e_i = 0  (\#eq:torque)
+\end{equation}
 
 The animation in Figure \@ref(fig:ls-springs-anim) shows this mechanical solution in action.
 The rod is released from a wrong position. The net force of the springs moves it up or down,

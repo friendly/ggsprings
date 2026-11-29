@@ -11,8 +11,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
-<!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="../katex-auto.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
+  window.MathJax = {
+    chtml: {
+      fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
+    }
+  };
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
@@ -98,33 +103,33 @@ with <code><a href="https://gganimate.com/reference/transition_manual.html" clas
 <div class="section level2">
 <h2 id="regression-the-physics-of-the-rod">Regression: the physics of the rod<a class="anchor" aria-label="anchor" href="#regression-the-physics-of-the-rod"></a>
 </h2>
-<p>Write the rod as the line <span class="math inline">y = a + b \, (x - \bar{x})</span>. Centering <span class="math inline">x</span> makes <span class="math inline">a</span> the height of the rod at
-its middle, <span class="math inline">\bar{x}</span>, and <span class="math inline">b</span> its slope. Each data point <span class="math inline">(x_i, y_i)</span> is attached to the rod by a vertical spring,
+<p>Write the rod as the line <span class="math inline">\(y = a + b \, (x - \bar{x})\)</span>. Centering <span class="math inline">\(x\)</span> makes <span class="math inline">\(a\)</span> the height of the rod at
+its middle, <span class="math inline">\(\bar{x}\)</span>, and <span class="math inline">\(b\)</span> its slope. Each data point <span class="math inline">\((x_i, y_i)\)</span> is attached to the rod by a vertical spring,
 stretched by the residual
-<span class="math display">
+<span class="math display">\[
 e_i = a + b \, (x_i - \bar{x}) - y_i \; .
-</span></p>
-<p>By Hooke’s law, spring <span class="math inline">i</span> pulls on the rod with force <span class="math inline">-k \, e_i</span>. Summing over the springs gives a net
+\]</span></p>
+<p>By Hooke’s law, spring <span class="math inline">\(i\)</span> pulls on the rod with force <span class="math inline">\(-k \, e_i\)</span>. Summing over the springs gives a net
 <strong>force</strong>, which moves the rod up or down, and a net <strong>torque</strong> about its middle, which rotates it:
-<span class="math display">
+<span class="math display">\[
 F = -k \sum_i e_i \; , \qquad T = -k \sum_i (x_i - \bar{x}) \, e_i \; .
-</span>
-The rod is at rest when <span class="math inline">F = 0</span> and <span class="math inline">T = 0</span>: these are the normal equations, so the resting position is the
+\]</span>
+The rod is at rest when <span class="math inline">\(F = 0\)</span> and <span class="math inline">\(T = 0\)</span>: these are the normal equations, so the resting position is the
 least squares line.</p>
-<p>To see the rod <em>move</em> there, we need Newton’s second law. With mass <span class="math inline">M</span> and moment of inertia <span class="math inline">I</span>, and
-a little friction, or <strong>damping</strong>, <span class="math inline">c</span>, that opposes the motion,
-<span class="math display">
+<p>To see the rod <em>move</em> there, we need Newton’s second law. With mass <span class="math inline">\(M\)</span> and moment of inertia <span class="math inline">\(I\)</span>, and
+a little friction, or <strong>damping</strong>, <span class="math inline">\(c\)</span>, that opposes the motion,
+<span class="math display">\[
 M \, \ddot{a} = F - c \, M \, \dot{a} \; , \qquad I \, \ddot{b} = T - c \, I \, \dot{b} \; ,
-</span>
+\]</span>
 where dots are derivatives with respect to time. Without damping, the rod would oscillate forever about the
 least squares line; damping makes the oscillations die out.</p>
-<p>Because <span class="math inline">x</span> is centered, <span class="math inline">\sum_i (x_i - \bar{x}) = 0</span>, so the force depends only on <span class="math inline">a</span> and the torque
-only on <span class="math inline">b</span>. The up-and-down motion and the rotation are two independent damped oscillators.</p>
+<p>Because <span class="math inline">\(x\)</span> is centered, <span class="math inline">\(\sum_i (x_i - \bar{x}) = 0\)</span>, so the force depends only on <span class="math inline">\(a\)</span> and the torque
+only on <span class="math inline">\(b\)</span>. The up-and-down motion and the rotation are two independent damped oscillators.</p>
 </div>
 <div class="section level2">
 <h2 id="simulating-the-motion">Simulating the motion<a class="anchor" aria-label="anchor" href="#simulating-the-motion"></a>
 </h2>
-<p>The simulation steps time forward in small increments, <span class="math inline">\Delta t</span>. At each step it computes the force and
+<p>The simulation steps time forward in small increments, <span class="math inline">\(\Delta t\)</span>. At each step it computes the force and
 torque at the current position, updates the velocities, and then updates the position using the <em>new</em>
 velocities. This is the semi-implicit (or symplectic) Euler method; it is as simple as the ordinary Euler
 method, but does not gain energy over time, so the simulated rod doesn’t fly off.</p>
@@ -183,19 +188,19 @@ oscillations die out.</p>
 <div class="figure">
 <span style="display:block;" id="fig:reg-trace"></span>
 <img src="animating-springs_files/figure-html/reg-trace-1.png" alt="Height ($a$) and slope ($b$) of the rod over time. The dashed lines are the least squares values." width="100%"><p class="caption">
-Figure 1: Height (<span class="math inline">a</span>) and slope (<span class="math inline">b</span>) of the rod over time. The dashed lines are the least squares values.
+Figure 1: Height (<span class="math inline">\(a\)</span>) and slope (<span class="math inline">\(b\)</span>) of the rod over time. The dashed lines are the least squares values.
 </p>
 </div>
 <div class="section level3">
 <h3 id="damping">Damping<a class="anchor" aria-label="anchor" href="#damping"></a>
 </h3>
 <p>The <code>damping</code> constant controls how quickly the motion dies out, not how fast the rod swings. In
-<code>simulate_rod()</code> the rod’s mass is <span class="math inline">M = n m</span>, <span class="math inline">m</span> for each spring, and its moment of inertia is
-<span class="math inline">I = M \cdot \overline{(x - \bar{x})^2}</span>. Then both oscillators swing with the same angular frequency,
-<span class="math inline">\omega = \sqrt{k/m}</span>, whatever the data. Here <span class="math inline">k = m = 1</span>, so <span class="math inline">\omega = 1</span>, a period of
-<span class="math inline">2 \pi \approx 6.3</span> time units. With damping <span class="math inline">c</span> the amplitude decays as <span class="math inline">e^{-c t / 2}</span>.
-With <span class="math inline">c &lt; 2\omega</span> (underdamped), the rod overshoots and swings back and forth; at <span class="math inline">c = 2 \omega</span> (critically damped)
-it moves to rest as fast as possible without overshooting; with <span class="math inline">c &gt; 2 \omega</span> (overdamped) it creeps there slowly
+<code>simulate_rod()</code> the rod’s mass is <span class="math inline">\(M = n m\)</span>, <span class="math inline">\(m\)</span> for each spring, and its moment of inertia is
+<span class="math inline">\(I = M \cdot \overline{(x - \bar{x})^2}\)</span>. Then both oscillators swing with the same angular frequency,
+<span class="math inline">\(\omega = \sqrt{k/m}\)</span>, whatever the data. Here <span class="math inline">\(k = m = 1\)</span>, so <span class="math inline">\(\omega = 1\)</span>, a period of
+<span class="math inline">\(2 \pi \approx 6.3\)</span> time units. With damping <span class="math inline">\(c\)</span> the amplitude decays as <span class="math inline">\(e^{-c t / 2}\)</span>.
+With <span class="math inline">\(c &lt; 2\omega\)</span> (underdamped), the rod overshoots and swings back and forth; at <span class="math inline">\(c = 2 \omega\)</span> (critically damped)
+it moves to rest as fast as possible without overshooting; with <span class="math inline">\(c &gt; 2 \omega\)</span> (overdamped) it creeps there slowly
 (Figure <a href="#fig:damping">2</a>).</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">damp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.35</span>, <span class="fl">2</span>, <span class="fl">6</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">c</span><span class="op">)</span> <span class="op">{</span></span>
@@ -222,7 +227,7 @@ the rod comes to rest in a reasonable time. The regression animation uses <code>
 <h2 id="laying-out-the-frames">Laying out the frames<a class="anchor" aria-label="anchor" href="#laying-out-the-frames"></a>
 </h2>
 <p>The simulation has 601 time steps; every 5th is enough for smooth motion. Each frame needs one row per
-spring, with its two ends: the data point <span class="math inline">(x_i, y_i)</span> and the point directly above or below it on the rod.
+spring, with its two ends: the data point <span class="math inline">\((x_i, y_i)\)</span> and the point directly above or below it on the rod.
 <code><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge()</a></code> with <code>by = NULL</code> forms all combinations of frames and data points.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rod</span> <span class="op">&lt;-</span> <span class="va">rod</span><span class="op">[</span><span class="va">rod</span><span class="op">$</span><span class="va">step</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html" class="external-link">%%</a></span> <span class="fl">5</span> <span class="op">==</span> <span class="fl">0</span>, <span class="op">]</span></span>
@@ -289,12 +294,12 @@ Figure 3: Least squares by springs, animated.
 </h2>
 <p>For principal components the springs are attached <strong>perpendicular</strong> to the rod, and their feet slide freely
 along it. The springs’ forces balance only when the rod passes through the centroid, so we can fix the rod
-there and let it only rotate. If the rod makes angle <span class="math inline">\theta</span> with the <span class="math inline">x</span> axis, the centered point
-<span class="math inline">(x_i, y_i)</span> has its foot at position <span class="math inline">p_i</span> along the rod and is at perpendicular distance <span class="math inline">d_i</span> from it:
-<span class="math display">
+there and let it only rotate. If the rod makes angle <span class="math inline">\(\theta\)</span> with the <span class="math inline">\(x\)</span> axis, the centered point
+<span class="math inline">\((x_i, y_i)\)</span> has its foot at position <span class="math inline">\(p_i\)</span> along the rod and is at perpendicular distance <span class="math inline">\(d_i\)</span> from it:
+<span class="math display">\[
 p_i = x_i \cos \theta + y_i \sin \theta \; , \qquad d_i = -x_i \sin \theta + y_i \cos \theta \; .
-</span>
-The springs exert a torque <span class="math inline">T = k \sum_i d_i \, p_i</span> about the centroid. This is zero when the rod lies
+\]</span>
+The springs exert a torque <span class="math inline">\(T = k \sum_i d_i \, p_i\)</span> about the centroid. This is zero when the rod lies
 along either eigenvector of the covariance matrix; the rod is stable only along the first.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">simulate_pca_rod</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">xc</span>, <span class="va">yc</span>, <span class="va">theta0</span>, <span class="va">k</span> <span class="op">=</span> <span class="fl">1</span>, <span class="va">inertia</span> <span class="op">=</span> <span class="cn">NULL</span>,</span>

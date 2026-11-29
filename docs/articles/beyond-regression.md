@@ -4,11 +4,12 @@ The vignette [Least Squares by
 Springs](https://friendly.github.io/ggsprings/articles/least-squares.md)
 shows how a system of springs coming to rest solves least squares
 problems: the mean, the bivariate centroid and simple linear regression.
-At equilibrium the springs’ forces balance, \sum_i e_i = 0, and so do
-their torques, \sum_i x_i e_i = 0; these are the normal equations. This
-vignette carries the idea further: springs to the fitted values from any
-smoother, springs of different stiffness for weighted least squares, and
-springs perpendicular to the rod for principal components.
+At equilibrium the springs’ forces balance, \\\sum_i e_i = 0\\, and so
+do their torques, \\\sum_i x_i e_i = 0\\; these are the normal
+equations. This vignette carries the idea further: springs to the fitted
+values from any smoother, springs of different stiffness for weighted
+least squares, and springs perpendicular to the rod for principal
+components.
 
 ## Residual springs from any smoother
 
@@ -96,16 +97,16 @@ method* that can be represented by
   `y ~ x` or `y ~ poly(x, 2)` or even `y ~ splines::ns(x, df =)`
 
 For example Gaines and Palfrey (1932) actually constructed the machine
-shown in the figure [1](#fig:Gaines-fig1) for fitting the relation y = A
-\\ e^{-k x} This solved a practical agricultural problem:
+shown in the figure [1](#fig:Gaines-fig1) for fitting the relation \\y =
+A \\ e^{-k x}\\ This solved a practical agricultural problem:
 
 > Breeders of dairy cattle are accumulating a large body of yearly
 > records of production based on the milk yield and fat test of
 > individual cows by calendar months. The problem is to measure the rate
 > of milk secretion for each cow by fitting the data of the first
-> *eleven* full months of lactation with the equation y = A \\ e^{-k x},
-> in which y is milk-energy yield per day, and x is time in months with
-> origin at one month after calving.
+> *eleven* full months of lactation with the equation \\y = A \\ e^{-k
+> x}\\, in which \\y\\ is milk-energy yield per day, and \\x\\ is time
+> in months with origin at one month after calving.
 
 ![A mechanical spring-driven curve fitting
 machine,](figures/Gaines-fig1.png)
@@ -113,31 +114,32 @@ machine,](figures/Gaines-fig1.png)
 Figure 1: A mechanical spring-driven curve fitting machine,
 
 For this figure, they say, “When the eleven stops, representing the
-observed y’s, are set the machine immediately indicates the fitted A and
-k constants”.
+observed y’s, are set the machine immediately indicates the fitted \\A\\
+and \\k\\ constants”.
 
 ## Weighted least squares
 
 Newcomb’s rod was attracted to each point “with a force proportional to
 the weight of the corresponding observation” (see [Early
 history](https://friendly.github.io/ggsprings/articles/least-squares.html#early-history)).
-In spring terms, observation i gets its own spring constant, k_i = w_i.
-A stiff spring (large w_i) is costly to stretch, so the rod comes to
-rest closer to that point. The potential energy of the system is now P =
-\frac12 \sum_i w_i \\ e_i^2 \\ , and the force and torque balances,
-\sum_i e_i = 0 and \sum_i x_i e_i = 0, become \sum_i w_i e_i = 0 and
-\sum_i w_i x_i e_i = 0. With \mathbf{W} = \text{diag}(w_i), these are
-the weighted normal equations, \mathbf{X}^\top \mathbf{W} \mathbf{X}
-\mathbf{b} = \mathbf{X}^\top \mathbf{W} \mathbf{y}, so
-\widehat{\mathbf{b}} = (\mathbf{X}^\top \mathbf{W} \mathbf{X})^{-1} \\
-\mathbf{X}^\top \mathbf{W} \mathbf{y} \\ .
+In spring terms, observation \\i\\ gets its own spring constant, \\k_i =
+w_i\\. A stiff spring (large \\w_i\\) is costly to stretch, so the rod
+comes to rest closer to that point. The potential energy of the system
+is now \\ P = \frac12 \sum_i w_i \\ e_i^2 \\ , \\ and the force and
+torque balances, \\\sum_i e_i = 0\\ and \\\sum_i x_i e_i = 0\\, become
+\\\sum_i w_i e_i = 0\\ and \\\sum_i w_i x_i e_i = 0\\. With \\\mathbf{W}
+= \text{diag}(w_i)\\, these are the weighted normal equations,
+\\\mathbf{X}^\top \mathbf{W} \mathbf{X} \mathbf{b} = \mathbf{X}^\top
+\mathbf{W} \mathbf{y}\\, so \\ \widehat{\mathbf{b}} = (\mathbf{X}^\top
+\mathbf{W} \mathbf{X})^{-1} \\ \mathbf{X}^\top \mathbf{W} \mathbf{y} \\
+. \\
 
 The usual reason to weight is that some observations are more reliable
 than others. When the residual variance is not constant, the optimal
-weights are w_i = 1 / \sigma^2_i. The data below are generated from the
-line y = 1 + x, with a standard deviation that increases with x,
-\sigma_i \propto x_i, so the weights are w_i \propto 1 / x_i^2, scaled
-here to have a mean of 1.
+weights are \\w_i = 1 / \sigma^2_i\\. The data below are generated from
+the line \\y = 1 + x\\, with a standard deviation that increases with
+\\x\\, \\\sigma_i \propto x_i\\, so the weights are \\w_i \propto 1 /
+x_i^2\\, scaled here to have a mean of 1.
 
 ``` r
 set.seed(8)
@@ -177,14 +179,14 @@ the left more closely than the unweighted fit
 (dashed).](beyond-regression_files/figure-html/wls-springs-1.png)
 
 Figure 2: Weighted least squares by springs. The weights decrease with
-x: springs at the left are stiff (thick, few coils) and those at the
+\\x\\: springs at the left are stiff (thick, few coils) and those at the
 right are lax. The weighted fit (solid) follows the precise observations
 at the left more closely than the unweighted fit (dashed).
 
 The weighted fit is the same as from
 [`lm()`](https://rdrr.io/r/stats/lm.html) with `weights`. Here it is
-much closer to the true line, y = 1 + x, because it discounts the noisy
-observations at large x:
+much closer to the true line, \\y = 1 + x\\, because it discounts the
+noisy observations at large \\x\\:
 
 ``` r
 rbind(unweighted = coef(lm(y ~ x, data = wls)),
@@ -198,22 +200,22 @@ rbind(unweighted = coef(lm(y ~ x, data = wls)),
 ## Principal components
 
 In least squares regression, the springs are constrained to be vertical,
-because only the errors in y count. If, instead, the springs are
+because only the errors in \\y\\ count. If, instead, the springs are
 attached **perpendicular** to the rod, and their feet are free to slide
-along it, they measure the perpendicular distances d_i of the points to
-the line. The rod then comes to rest where the potential energy,
-\frac{k}{2} \sum_i d_i^2, is a minimum. The line that minimizes the sum
-of squared perpendicular distances is the first principal component, the
-major axis of the [data
+along it, they measure the perpendicular distances \\d_i\\ of the points
+to the line. The rod then comes to rest where the potential energy,
+\\\frac{k}{2} \sum_i d_i^2\\, is a minimum. The line that minimizes the
+sum of squared perpendicular distances is the first principal component,
+the major axis of the [data
 ellipse](https://friendly.github.io/ggsprings/articles/least-squares.html#the-data-ellipse-and-the-geometry-of-least-squares).
 
-At equilibrium the rod must pass through the centroid, (\bar{x},
-\bar{y}), where the forces of the springs balance. If the rod makes an
-angle \theta with the x axis and p_i is the position of the foot of
-spring i along it, the springs exert a torque k \sum_i d_i \\ p_i about
-the centroid. This is zero only when the rod lies along one of the
-eigenvectors of the covariance matrix; the rod is stable along the first
-and balanced only precariously along the second.
+At equilibrium the rod must pass through the centroid, \\(\bar{x},
+\bar{y})\\, where the forces of the springs balance. If the rod makes an
+angle \\\theta\\ with the \\x\\ axis and \\p_i\\ is the position of the
+foot of spring \\i\\ along it, the springs exert a torque \\k \sum_i d_i
+\\ p_i\\ about the centroid. This is zero only when the rod lies along
+one of the eigenvectors of the covariance matrix; the rod is stable
+along the first and balanced only precariously along the second.
 
 Figure [3](#fig:pca-springs-anim) shows the rod released at an angle far
 from the first principal component. The code for this is in

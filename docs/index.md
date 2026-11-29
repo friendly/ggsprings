@@ -79,10 +79,10 @@ where the least squares estimates of intercept and slope are shown to be
 the equilibrium position that minimizes the sum of forces and torques
 exerted by the springs.
 
-By Hooke’s law, a spring stretched a distance x exerts a force
-proportional to x and stores potential energy proportional to x^2. The
-system comes to rest where the total potential energy, the sum of
-squared residuals, is a minimum.
+By Hooke’s law, a spring stretched a distance \\x\\ exerts a force
+proportional to \\x\\ and stores potential energy proportional to
+\\x^2\\. The system comes to rest where the total potential energy, the
+sum of squared residuals, is a minimum.
 
 ![Potential energy of a spring as a quadratic function of its extension,
 with the force given by the negative slope of the tangent
@@ -125,8 +125,9 @@ mean.](reference/figures/README-mean-1.png)
 
 ### The bivariate centroid
 
-For points in two dimensions, the centroid (\bar{x}, \bar{y}) is where a
-free point attached by springs to all the observations comes to rest.
+For points in two dimensions, the centroid \\(\bar{x}, \bar{y})\\ is
+where a free point attached by springs to all the observations comes to
+rest.
 
 ``` r
 set.seed(1234)

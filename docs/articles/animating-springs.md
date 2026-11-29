@@ -31,34 +31,36 @@ The code here is also in `examples/animate-regression.R` and
 
 ## Regression: the physics of the rod
 
-Write the rod as the line y = a + b \\ (x - \bar{x}). Centering x makes
-a the height of the rod at its middle, \bar{x}, and b its slope. Each
-data point (x_i, y_i) is attached to the rod by a vertical spring,
-stretched by the residual e_i = a + b \\ (x_i - \bar{x}) - y_i \\ .
+Write the rod as the line \\y = a + b \\ (x - \bar{x})\\. Centering
+\\x\\ makes \\a\\ the height of the rod at its middle, \\\bar{x}\\, and
+\\b\\ its slope. Each data point \\(x_i, y_i)\\ is attached to the rod
+by a vertical spring, stretched by the residual \\ e_i = a + b \\ (x_i -
+\bar{x}) - y_i \\ . \\
 
-By Hooke’s law, spring i pulls on the rod with force -k \\ e_i. Summing
-over the springs gives a net **force**, which moves the rod up or down,
-and a net **torque** about its middle, which rotates it: F = -k \sum_i
-e_i \\ , \qquad T = -k \sum_i (x_i - \bar{x}) \\ e_i \\ . The rod is at
-rest when F = 0 and T = 0: these are the normal equations, so the
-resting position is the least squares line.
+By Hooke’s law, spring \\i\\ pulls on the rod with force \\-k \\ e_i\\.
+Summing over the springs gives a net **force**, which moves the rod up
+or down, and a net **torque** about its middle, which rotates it: \\ F =
+-k \sum_i e_i \\ , \qquad T = -k \sum_i (x_i - \bar{x}) \\ e_i \\ . \\
+The rod is at rest when \\F = 0\\ and \\T = 0\\: these are the normal
+equations, so the resting position is the least squares line.
 
-To see the rod *move* there, we need Newton’s second law. With mass M
-and moment of inertia I, and a little friction, or **damping**, c, that
-opposes the motion, M \\ \ddot{a} = F - c \\ M \\ \dot{a} \\ , \qquad I
-\\ \ddot{b} = T - c \\ I \\ \dot{b} \\ , where dots are derivatives with
-respect to time. Without damping, the rod would oscillate forever about
-the least squares line; damping makes the oscillations die out.
+To see the rod *move* there, we need Newton’s second law. With mass
+\\M\\ and moment of inertia \\I\\, and a little friction, or
+**damping**, \\c\\, that opposes the motion, \\ M \\ \ddot{a} = F - c \\
+M \\ \dot{a} \\ , \qquad I \\ \ddot{b} = T - c \\ I \\ \dot{b} \\ , \\
+where dots are derivatives with respect to time. Without damping, the
+rod would oscillate forever about the least squares line; damping makes
+the oscillations die out.
 
-Because x is centered, \sum_i (x_i - \bar{x}) = 0, so the force depends
-only on a and the torque only on b. The up-and-down motion and the
-rotation are two independent damped oscillators.
+Because \\x\\ is centered, \\\sum_i (x_i - \bar{x}) = 0\\, so the force
+depends only on \\a\\ and the torque only on \\b\\. The up-and-down
+motion and the rotation are two independent damped oscillators.
 
 ## Simulating the motion
 
-The simulation steps time forward in small increments, \Delta t. At each
-step it computes the force and torque at the current position, updates
-the velocities, and then updates the position using the *new*
+The simulation steps time forward in small increments, \\\Delta t\\. At
+each step it computes the force and torque at the current position,
+updates the velocities, and then updates the position using the *new*
 velocities. This is the semi-implicit (or symplectic) Euler method; it
 is as simple as the ordinary Euler method, but does not gain energy over
 time, so the simulated rod doesn’t fly off.
@@ -133,22 +135,22 @@ ggplot(trace, aes(time, value)) +
 lines are the least squares
 values.](animating-springs_files/figure-html/reg-trace-1.png)
 
-Figure 1: Height (a) and slope (b) of the rod over time. The dashed
-lines are the least squares values.
+Figure 1: Height (\\a\\) and slope (\\b\\) of the rod over time. The
+dashed lines are the least squares values.
 
 ### Damping
 
 The `damping` constant controls how quickly the motion dies out, not how
-fast the rod swings. In `simulate_rod()` the rod’s mass is M = n m, m
-for each spring, and its moment of inertia is I = M \cdot \overline{(x -
-\bar{x})^2}. Then both oscillators swing with the same angular
-frequency, \omega = \sqrt{k/m}, whatever the data. Here k = m = 1, so
-\omega = 1, a period of 2 \pi \approx 6.3 time units. With damping c the
-amplitude decays as e^{-c t / 2}. With c \< 2\omega (underdamped), the
-rod overshoots and swings back and forth; at c = 2 \omega (critically
-damped) it moves to rest as fast as possible without overshooting; with
-c \> 2 \omega (overdamped) it creeps there slowly (Figure
-[2](#fig:damping)).
+fast the rod swings. In `simulate_rod()` the rod’s mass is \\M = n m\\,
+\\m\\ for each spring, and its moment of inertia is \\I = M \cdot
+\overline{(x - \bar{x})^2}\\. Then both oscillators swing with the same
+angular frequency, \\\omega = \sqrt{k/m}\\, whatever the data. Here \\k
+= m = 1\\, so \\\omega = 1\\, a period of \\2 \pi \approx 6.3\\ time
+units. With damping \\c\\ the amplitude decays as \\e^{-c t / 2}\\. With
+\\c \< 2\omega\\ (underdamped), the rod overshoots and swings back and
+forth; at \\c = 2 \omega\\ (critically damped) it moves to rest as fast
+as possible without overshooting; with \\c \> 2 \omega\\ (overdamped) it
+creeps there slowly (Figure [2](#fig:damping)).
 
 ``` r
 damp <- do.call(rbind, lapply(c(0.1, 0.35, 2, 6), function(c) {
@@ -178,9 +180,9 @@ reasonable time. The regression animation uses `damping = 0.35`.
 
 The simulation has 601 time steps; every 5th is enough for smooth
 motion. Each frame needs one row per spring, with its two ends: the data
-point (x_i, y_i) and the point directly above or below it on the rod.
-[`merge()`](https://rdrr.io/r/base/merge.html) with `by = NULL` forms
-all combinations of frames and data points.
+point \\(x_i, y_i)\\ and the point directly above or below it on the
+rod. [`merge()`](https://rdrr.io/r/base/merge.html) with `by = NULL`
+forms all combinations of frames and data points.
 
 ``` r
 rod <- rod[rod$step %% 5 == 0, ]
@@ -263,13 +265,14 @@ To save the animation to a file, use
 For principal components the springs are attached **perpendicular** to
 the rod, and their feet slide freely along it. The springs’ forces
 balance only when the rod passes through the centroid, so we can fix the
-rod there and let it only rotate. If the rod makes angle \theta with the
-x axis, the centered point (x_i, y_i) has its foot at position p_i along
-the rod and is at perpendicular distance d_i from it: p_i = x_i \cos
-\theta + y_i \sin \theta \\ , \qquad d_i = -x_i \sin \theta + y_i \cos
-\theta \\ . The springs exert a torque T = k \sum_i d_i \\ p_i about the
-centroid. This is zero when the rod lies along either eigenvector of the
-covariance matrix; the rod is stable only along the first.
+rod there and let it only rotate. If the rod makes angle \\\theta\\ with
+the \\x\\ axis, the centered point \\(x_i, y_i)\\ has its foot at
+position \\p_i\\ along the rod and is at perpendicular distance \\d_i\\
+from it: \\ p_i = x_i \cos \theta + y_i \sin \theta \\ , \qquad d_i =
+-x_i \sin \theta + y_i \cos \theta \\ . \\ The springs exert a torque
+\\T = k \sum_i d_i \\ p_i\\ about the centroid. This is zero when the
+rod lies along either eigenvector of the covariance matrix; the rod is
+stable only along the first.
 
 ``` r
 simulate_pca_rod <- function(xc, yc, theta0, k = 1, inertia = NULL,

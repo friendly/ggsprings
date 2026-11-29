@@ -1,7 +1,7 @@
 url: https://friendly.github.io/ggsprings
 
 template:
-  math-rendering: katex
+  math-rendering: mathjax
   bootstrap: 5
   bslib:
     base_font: {google: "Roboto"}

@@ -11,8 +11,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
-<!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="../katex-auto.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
+  window.MathJax = {
+    chtml: {
+      fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
+    }
+  };
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
@@ -79,8 +84,8 @@
     
 <p>The vignette <a href="least-squares.html">Least Squares by Springs</a> shows how a system of springs coming to
 rest solves least squares problems: the mean, the bivariate centroid and simple linear regression.
-At equilibrium the springs’ forces balance, <span class="math inline">\sum_i e_i = 0</span>, and so do their torques,
-<span class="math inline">\sum_i x_i e_i = 0</span>; these are the normal equations. This vignette carries the idea further:
+At equilibrium the springs’ forces balance, <span class="math inline">\(\sum_i e_i = 0\)</span>, and so do their torques,
+<span class="math inline">\(\sum_i x_i e_i = 0\)</span>; these are the normal equations. This vignette carries the idea further:
 springs to the fitted values from any smoother, springs of different stiffness for weighted
 least squares, and springs perpendicular to the rod for principal components.</p>
 <div class="section level2">
@@ -142,9 +147,9 @@ or <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">m
 <li><p><code>formula</code> can be any model formula involving only <code>y</code> and <code>x</code>, such as <code>y ~ x</code> or <code>y ~ poly(x, 2)</code> or even <code>y ~ splines::ns(x, df =)</code></p></li>
 </ul>
 <p>For example <span class="citation">Gaines and Palfrey (1932)</span> actually constructed the machine shown in the figure <a href="#fig:Gaines-fig1">1</a>
-for fitting the relation <span class="math inline">y = A \; e^{-k x}</span> This solved a practical agricultural problem:</p>
+for fitting the relation <span class="math inline">\(y = A \; e^{-k x}\)</span> This solved a practical agricultural problem:</p>
 <blockquote>
-<p>Breeders of dairy cattle are accumulating a large body of yearly records of production based on the milk yield and fat test of individual cows by calendar months. The problem is to measure the rate of milk secretion for each cow by fitting the data of the first <em>eleven</em> full months of lactation with the equation <span class="math inline">y = A \; e^{-k x}</span>, in which <span class="math inline">y</span> is milk-energy yield per day, and <span class="math inline">x</span> is time in months with origin at one month after calving.</p>
+<p>Breeders of dairy cattle are accumulating a large body of yearly records of production based on the milk yield and fat test of individual cows by calendar months. The problem is to measure the rate of milk secretion for each cow by fitting the data of the first <em>eleven</em> full months of lactation with the equation <span class="math inline">\(y = A \; e^{-k x}\)</span>, in which <span class="math inline">\(y\)</span> is milk-energy yield per day, and <span class="math inline">\(x\)</span> is time in months with origin at one month after calving.</p>
 </blockquote>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:Gaines-fig1"></span>
@@ -154,29 +159,29 @@ Figure 1: A mechanical spring-driven curve fitting machine,
 </div>
 <p>For this figure, they say, “When the eleven stops, representing the observed
 y’s, are set the machine immediately indicates
-the fitted <span class="math inline">A</span> and <span class="math inline">k</span> constants”.</p>
+the fitted <span class="math inline">\(A\)</span> and <span class="math inline">\(k\)</span> constants”.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="weighted-least-squares">Weighted least squares<a class="anchor" aria-label="anchor" href="#weighted-least-squares"></a>
 </h2>
 <p>Newcomb’s rod was attracted to each point “with a force proportional to the weight of the corresponding
-observation” (see <a href="least-squares.html#early-history">Early history</a>). In spring terms, observation <span class="math inline">i</span> gets its own spring constant, <span class="math inline">k_i = w_i</span>.
-A stiff spring (large <span class="math inline">w_i</span>) is costly to stretch, so the rod comes to rest closer to that point.
+observation” (see <a href="least-squares.html#early-history">Early history</a>). In spring terms, observation <span class="math inline">\(i\)</span> gets its own spring constant, <span class="math inline">\(k_i = w_i\)</span>.
+A stiff spring (large <span class="math inline">\(w_i\)</span>) is costly to stretch, so the rod comes to rest closer to that point.
 The potential energy of the system is now
-<span class="math display">
+<span class="math display">\[
 P = \frac12 \sum_i w_i \, e_i^2 \; ,
-</span>
-and the force and torque balances, <span class="math inline">\sum_i e_i = 0</span> and <span class="math inline">\sum_i x_i e_i = 0</span>, become
-<span class="math inline">\sum_i w_i e_i = 0</span> and <span class="math inline">\sum_i w_i x_i e_i = 0</span>. With <span class="math inline">\mathbf{W} = \text{diag}(w_i)</span>, these are
-the weighted normal equations, <span class="math inline">\mathbf{X}^\top \mathbf{W} \mathbf{X} \mathbf{b} = \mathbf{X}^\top \mathbf{W} \mathbf{y}</span>, so
-<span class="math display">
+\]</span>
+and the force and torque balances, <span class="math inline">\(\sum_i e_i = 0\)</span> and <span class="math inline">\(\sum_i x_i e_i = 0\)</span>, become
+<span class="math inline">\(\sum_i w_i e_i = 0\)</span> and <span class="math inline">\(\sum_i w_i x_i e_i = 0\)</span>. With <span class="math inline">\(\mathbf{W} = \text{diag}(w_i)\)</span>, these are
+the weighted normal equations, <span class="math inline">\(\mathbf{X}^\top \mathbf{W} \mathbf{X} \mathbf{b} = \mathbf{X}^\top \mathbf{W} \mathbf{y}\)</span>, so
+<span class="math display">\[
 \widehat{\mathbf{b}} = (\mathbf{X}^\top \mathbf{W} \mathbf{X})^{-1} \; \mathbf{X}^\top \mathbf{W} \mathbf{y} \; .
-</span></p>
+\]</span></p>
 <p>The usual reason to weight is that some observations are more reliable than others. When the residual
-variance is not constant, the optimal weights are <span class="math inline">w_i = 1 / \sigma^2_i</span>. The data below are generated
-from the line <span class="math inline">y = 1 + x</span>, with a standard deviation that increases with <span class="math inline">x</span>, <span class="math inline">\sigma_i \propto x_i</span>,
-so the weights are <span class="math inline">w_i \propto 1 / x_i^2</span>, scaled here to have a mean of 1.</p>
+variance is not constant, the optimal weights are <span class="math inline">\(w_i = 1 / \sigma^2_i\)</span>. The data below are generated
+from the line <span class="math inline">\(y = 1 + x\)</span>, with a standard deviation that increases with <span class="math inline">\(x\)</span>, <span class="math inline">\(\sigma_i \propto x_i\)</span>,
+so the weights are <span class="math inline">\(w_i \propto 1 / x_i^2\)</span>, scaled here to have a mean of 1.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span>
 <span><span class="va">wls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span>, length.out <span class="op">=</span> <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
@@ -201,11 +206,11 @@ As with a real spring, a stiffer spring is drawn with fewer coils (<code>coils /
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:wls-springs"></span>
 <img src="beyond-regression_files/figure-html/wls-springs-1.png" alt="Weighted least squares by springs. The weights decrease with $x$: springs at the left are stiff (thick, few coils) and those at the right are lax. The weighted fit (solid) follows the precise observations at the left more closely than the unweighted fit (dashed)." width="85%"><p class="caption">
-Figure 2: Weighted least squares by springs. The weights decrease with <span class="math inline">x</span>: springs at the left are stiff (thick, few coils) and those at the right are lax. The weighted fit (solid) follows the precise observations at the left more closely than the unweighted fit (dashed).
+Figure 2: Weighted least squares by springs. The weights decrease with <span class="math inline">\(x\)</span>: springs at the left are stiff (thick, few coils) and those at the right are lax. The weighted fit (solid) follows the precise observations at the left more closely than the unweighted fit (dashed).
 </p>
 </div>
 <p>The weighted fit is the same as from <code><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm()</a></code> with <code>weights</code>. Here it is much closer to the true
-line, <span class="math inline">y = 1 + x</span>, because it discounts the noisy observations at large <span class="math inline">x</span>:</p>
+line, <span class="math inline">\(y = 1 + x\)</span>, because it discounts the noisy observations at large <span class="math inline">\(x\)</span>:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>unweighted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">wls</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>      weighted   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">wls</span>, weights <span class="op">=</span> <span class="va">w</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -217,14 +222,14 @@ line, <span class="math inline">y = 1 + x</span>, because it discounts the noisy
 <h2 id="principal-components">Principal components<a class="anchor" aria-label="anchor" href="#principal-components"></a>
 </h2>
 <p>In least squares regression, the springs are constrained to be vertical, because only the
-errors in <span class="math inline">y</span> count. If, instead, the springs are attached <strong>perpendicular</strong> to the rod, and their
-feet are free to slide along it, they measure the perpendicular distances <span class="math inline">d_i</span> of the points to the line.
-The rod then comes to rest where the potential energy, <span class="math inline">\frac{k}{2} \sum_i d_i^2</span>, is a minimum.
+errors in <span class="math inline">\(y\)</span> count. If, instead, the springs are attached <strong>perpendicular</strong> to the rod, and their
+feet are free to slide along it, they measure the perpendicular distances <span class="math inline">\(d_i\)</span> of the points to the line.
+The rod then comes to rest where the potential energy, <span class="math inline">\(\frac{k}{2} \sum_i d_i^2\)</span>, is a minimum.
 The line that minimizes the sum of squared perpendicular distances is the first principal component,
 the major axis of the <a href="least-squares.html#the-data-ellipse-and-the-geometry-of-least-squares">data ellipse</a>.</p>
-<p>At equilibrium the rod must pass through the centroid, <span class="math inline">(\bar{x}, \bar{y})</span>, where the forces of the springs
-balance. If the rod makes an angle <span class="math inline">\theta</span> with the <span class="math inline">x</span> axis and <span class="math inline">p_i</span> is the position of the foot of
-spring <span class="math inline">i</span> along it, the springs exert a torque <span class="math inline">k \sum_i d_i \, p_i</span> about the centroid.
+<p>At equilibrium the rod must pass through the centroid, <span class="math inline">\((\bar{x}, \bar{y})\)</span>, where the forces of the springs
+balance. If the rod makes an angle <span class="math inline">\(\theta\)</span> with the <span class="math inline">\(x\)</span> axis and <span class="math inline">\(p_i\)</span> is the position of the foot of
+spring <span class="math inline">\(i\)</span> along it, the springs exert a torque <span class="math inline">\(k \sum_i d_i \, p_i\)</span> about the centroid.
 This is zero only when the rod lies along one of the eigenvectors of the covariance matrix; the rod is
 stable along the first and balanced only precariously along the second.</p>
 <p>Figure <a href="#fig:pca-springs-anim">3</a> shows the rod released at an angle far from the
