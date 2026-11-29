@@ -1,12 +1,18 @@
 # ggsprings — TASKS toward CRAN
 
-**Status: 0.5.0 SUBMITTED to CRAN 2026-11-28** (confirmation email clicked). Next: CRAN's
-automatic incoming checks, then the "newbies" queue for manual review (new packages; typically a few
-days to a couple of weeks). Before submitting: `R CMD check --as-cran` 0 E / 0 W / 1 NOTE ("New
+**Status: 0.5.0 SUBMITTED to CRAN 2026-11-28** (confirmation email clicked). **CRAN incoming
+pretest passed** (2026-11-28,
+<https://win-builder.r-project.org/incoming_pretest/ggsprings_0.5.0_20261128_232100/>): Windows
+(R-devel 2026-11-17 r90926) and Debian (R-devel 2026-11-27 r91004) each `Status: 1 NOTE`, "New
+submission" only; no WARNINGs or ERRORs; examples, tests, vignettes and manual OK. Next: the
+"newbies" queue for manual review (new packages; typically a few days to a couple of weeks).
+Before submitting: `R CMD check --as-cran` 0 E / 0 W / 1 NOTE ("New
 submission"); 58 testthat tests; GitHub Actions `check-standard` on five platforms; win-builder
 release and devel (each 1 NOTE, New submission); R-universe builds pass on all platforms
 (<https://friendly.r-universe.dev/ggsprings>). No replies yet on the discussion #83 update
-(<https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83#discussioncomment-19984309>).
+(<https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83#discussioncomment-19984309>);
+follow-up comment (on R-universe, submitted to CRAN, pretest passed) posted 2026-11-28
+(<https://github.com/ggplot2-extenders/ggplot-extension-club/discussions/83#discussioncomment-19989020>).
 Site: <https://friendly.github.io/ggsprings/>.
 
 **Checking the submission's progress:**
@@ -50,6 +56,8 @@ Still to do before submitting:
   - [ ] Optionally `devtools::check_mac_release()`.
 - [x] Submitted 2026-11-28 (`devtools::submit_cran()`; confirmation email clicked). Didn't wait
   for replies on #83; any suggestions there can go into a later version.
+  - [x] CRAN incoming pretest (Windows + Debian, R-devel): 1 NOTE each, "New submission" only.
+  - [ ] Manual review (newbies queue); answer any reviewer email.
 - [ ] **After acceptance:** CRAN badge (`usethis::use_cran_badge()`) and the CRAN install line
   (`install.packages("ggsprings")`) in the README; tag the release
   (`usethis::use_github_release()`); bump to the development version (`usethis::use_dev_version()`,
