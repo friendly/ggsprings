@@ -13,8 +13,11 @@
 #   has fewer coils (coils / weight, at least 1), and it is drawn thicker
 #   (linewidth * sqrt(weight)). So short, stiff springs stay readable.
 # * `shape` (a layer parameter) chooses how a spring is drawn: "zigzag" (default),
-#   "coil" or "wave". Zigzag and wave have the same form at every length, so
+#   "coil", "wave" or "helix". Zigzag and wave have the same form at every length, so
 #   only their spacing shows the stretch.
+# * `outline.colour` draws a wider line under each spring; springs are drawn
+#   one at a time (outline, then wire), so an outline cuts through the springs
+#   drawn before it. A helix is split into back runs (faded) and front runs.
 
 #' @name ggSpring
 #'
@@ -50,6 +53,9 @@ GeomSpring <- ggplot2::ggproto("GeomSpring", ggplot2::Geom,
   draw_panel = function(data, panel_params, coord,
                         shape = "zigzag",
                         n = 50,
+                        outline.colour = NA,
+                        outline.linewidth = 0.3,
+                        back.alpha = 0.5,
                         arrow = NULL,
                         lineend = "butt",
                         linejoin = "round",
@@ -78,6 +84,9 @@ GeomSpring <- ggplot2::ggproto("GeomSpring", ggplot2::Geom,
       coils = spring_coils(data$coils, data$weight),
       shape = shape,
       n = n,
+      outline.colour = outline.colour,
+      outline.linewidth = outline.linewidth,
+      back.alpha = back.alpha,
       default.units = "npc",
       arrow = arrow,
       gp = grid::gpar(
@@ -103,8 +112,9 @@ GeomSpring <- ggplot2::ggproto("GeomSpring", ggplot2::Geom,
 #' @param x0,y0,x1,y1 Start and end coordinates (numeric or units).
 #' @param diameter Diameter of each spring, in mm.
 #' @param coils Number of coils (turns) in each spring.
-#' @param shape One of `"zigzag"`, `"coil"` or `"wave"`.
+#' @param shape One of `"zigzag"`, `"coil"`, `"wave"` or `"helix"`.
 #' @param n Number of points used to draw each coil.
+#' @param outline.colour,outline.linewidth,back.alpha See [geom_spring()].
 #' @param default.units Units for `x0`, `y0`, `x1`, `y1` when they are numeric.
 #' @param arrow An optional [grid::arrow()].
 #' @param gp A [grid::gpar()] object; vectors of length > 1 apply per spring.
@@ -115,6 +125,8 @@ GeomSpring <- ggplot2::ggproto("GeomSpring", ggplot2::Geom,
 #' @noRd
 springGrob <- function(x0, y0, x1, y1, diameter = 3, coils = 10,
                        shape = "zigzag", n = 50,
+                       outline.colour = NA, outline.linewidth = 0.3,
+                       back.alpha = 0.5,
                        default.units = "npc", arrow = NULL,
                        gp = grid::gpar(), name = NULL, vp = NULL) {
   as_unit <- function(v) if (grid::is.unit(v)) v else grid::unit(v, default.units)
@@ -123,6 +135,8 @@ springGrob <- function(x0, y0, x1, y1, diameter = 3, coils = 10,
     x0 = as_unit(x0), y0 = as_unit(y0), x1 = as_unit(x1), y1 = as_unit(y1),
     diameter = rep_len(diameter, k), coils = rep_len(coils, k),
     shape = shape, n = n,
+    outline.colour = outline.colour, outline.linewidth = outline.linewidth,
+    back.alpha = back.alpha,
     arrow = arrow, gp = gp, name = name, vp = vp, cl = "springGrob"
   )
 }
@@ -144,22 +158,119 @@ makeContent.springGrob <- function(x) {
   if (!any(keep)) return(grid::setChildren(x, grid::gList()))
 
   # per-spring graphical parameters, dropping zero-length springs
-  gp <- x$gp
-  gp <- lapply(unclass(gp), function(v) {
-    if (length(v) == length(x0)) v[keep] else v
-  })
-  class(gp) <- "gpar"
+  k <- sum(keep)
+  gp <- subset_gp(x$gp, keep, length(x0))
+  paths <- paths[keep]
+  outline <- has_outline(x$outline.colour)
+  helix <- x$shape == "helix"
 
-  coords <- do.call(rbind, paths[keep])
-  line <- grid::polylineGrob(
-    x = coords$x, y = coords$y,
-    id.lengths = len[keep],
-    default.units = "mm",
-    arrow = x$arrow,
-    gp = gp
-  )
+  # The springs are drawn one after another, each as a sequence of pieces:
+  #   outline: a wider line in the outline colour under the whole spring, so a
+  #            spring cuts through the springs drawn before it;
+  #   back:    (helix) the runs of wire behind the axis, faded;
+  #   halo:    (helix, with an outline) a thin outline under each front run,
+  #            so the front of the wire visibly crosses over its back;
+  #   wire:    the spring itself (for a helix, the runs in front of the axis).
+  # All pieces go in a single polyline, one id per piece, in drawing order.
+  pieces <- vector("list", k)
+  for (i in seq_len(k)) {
+    p <- paths[[i]]
+    pp <- list()
+    if (outline) pp <- c(pp, list(piece(p$x, p$y, "outline", i)))
+    if (helix) {
+      runs <- helix_runs(p)
+      back <- runs[!vapply(runs, `[[`, logical(1), "front")]
+      front <- runs[vapply(runs, `[[`, logical(1), "front")]
+      pp <- c(pp, lapply(back, function(r) piece(r$x, r$y, "back", i)))
+      if (outline) pp <- c(pp, lapply(front, function(r) piece(r$x, r$y, "halo", i)))
+      pp <- c(pp, lapply(front, function(r) piece(r$x, r$y, "wire", i)))
+    } else {
+      pp <- c(pp, list(piece(p$x, p$y, "wire", i)))
+    }
+    pieces[[i]] <- pp
+  }
+  pieces <- unlist(pieces, recursive = FALSE)
+  kind <- vapply(pieces, `[[`, character(1), "kind")
+  spring <- vapply(pieces, `[[`, integer(1), "spring")
+  npts <- vapply(pieces, function(p) length(p$x), integer(1))
+
+  # graphical parameters per piece
+  pgp <- subset_gp(gp, spring, k)
+  col <- rep_len(pgp$col %||% "black", length(pieces))
+  lwd <- rep_len(pgp$lwd %||% 1, length(pieces))
+  lty <- rep_len(pgp$lty %||% 1, length(pieces))
+  wider <- 2 * x$outline.linewidth * ggplot2::.pt
+  is_out <- kind == "outline"
+  col[is_out] <- rep_len(x$outline.colour, k)[spring[is_out]]
+  lwd[is_out] <- lwd[is_out] + wider
+  lty[is_out] <- 1
+  is_halo <- kind == "halo"
+  col[is_halo] <- rep_len(x$outline.colour, k)[spring[is_halo]]
+  lwd[is_halo] <- lwd[is_halo] + wider / 2
+  lty[is_halo] <- 1
+  is_back <- kind == "back"
+  col[is_back] <- fade_colour(col[is_back], x$back.alpha)
+  pgp$col <- col
+  pgp$lwd <- lwd
+  pgp$lty <- lty
+
+  children <- list(grid::polylineGrob(
+    x = unlist(lapply(pieces, `[[`, "x")),
+    y = unlist(lapply(pieces, `[[`, "y")),
+    id = rep(seq_along(pieces), npts),
+    default.units = "mm", gp = pgp, name = "spring"
+  ))
+
+  # arrow heads, on the last segment of each spring
+  if (!is.null(x$arrow)) {
+    last <- lapply(paths, function(p) p[nrow(p) - 1:0, ])
+    children[[2]] <- grid::polylineGrob(
+      x = unlist(lapply(last, `[[`, "x")),
+      y = unlist(lapply(last, `[[`, "y")),
+      id.lengths = rep(2L, k),
+      default.units = "mm", arrow = x$arrow, gp = gp, name = "arrow"
+    )
+  }
   x$gp <- grid::gpar()
-  grid::setChildren(x, grid::gList(line))
+  grid::setChildren(x, do.call(grid::gList, children))
+}
+
+piece <- function(x, y, kind, spring) {
+  list(x = x, y = y, kind = kind, spring = spring)
+}
+
+# Keep the per-spring elements of a gpar (those of length `k`) at index `i`.
+subset_gp <- function(gp, i, k) {
+  gp <- lapply(unclass(gp), function(v) if (length(v) == k) v[i] else v)
+  class(gp) <- "gpar"
+  gp
+}
+
+has_outline <- function(colour) {
+  !is.null(colour) && length(colour) > 0 && !all(is.na(colour))
+}
+
+# Multiply the alpha channel of colours by `f`.
+fade_colour <- function(col, f) {
+  rgba <- grDevices::col2rgb(col, alpha = TRUE)
+  grDevices::rgb(rgba[1, ], rgba[2, ], rgba[3, ], rgba[4, ] * f,
+                 maxColorValue = 255)
+}
+
+# Split the path of a helix into runs of segments on the same side (front or
+# back) of its axis. A segment is in front when the mean depth of its ends is
+# positive. Consecutive runs share their end point, so the wire is continuous.
+# Returns a list of runs, each list(x, y, front).
+helix_runs <- function(p) {
+  m <- nrow(p)
+  seg_front <- (p$depth[-1] + p$depth[-m]) / 2 > 0
+  r <- rle(seg_front)
+  ends <- cumsum(r$lengths)             # last segment of each run
+  starts <- ends - r$lengths + 1
+  lapply(seq_along(ends), function(j) {
+    idx <- starts[j]:(ends[j] + 1)      # segment s joins points s and s + 1
+    list(x = p$x[idx], y = p$y[idx], front = r$values[j])
+  })
 }
 
 # ---- geometry -------------------------------------------------------------
@@ -172,10 +283,13 @@ makeContent.springGrob <- function(x) {
 # * "wave":   a coil seen exactly from the side, a sine wave.
 # * "coil":   a compressed coil is a circle rolled along the axis; a stretched
 #             one becomes a wave of the same width.
+# * "helix":  a 3D helix seen a little off its side; `depth` (cos theta) says
+#             whether the wire is in front of (> 0) or behind the axis.
 # Zigzag and wave have the same form at every length; only the spacing changes.
 # Returns NULL for a zero-length (or non-finite) spring.
 spring_path <- function(x0, y0, x1, y1, diameter = 1, coils = 10, n = 50,
-                        shape = c("zigzag", "coil", "wave")) {
+                        shape = c("zigzag", "coil", "wave", "helix"),
+                        tilt = 0.5) {
   shape <- match.arg(shape)
   dx <- x1 - x0
   dy <- y1 - y0
@@ -213,9 +327,19 @@ spring_path <- function(x0, y0, x1, y1, diameter = 1, coils = 10, n = 50,
     along <- along + env * s * r * (cos(theta) - 1)
   }
 
+  # depth: how far the wire is in front of (> 0) or behind (< 0) the axis
+  depth <- 0
+  if (shape == "helix") {
+    # a helix seen a little off its side: each turn projects to an ellipse,
+    # leaning forward in front of the axis and back behind it
+    depth <- cos(theta)
+    along <- along + env * tilt * r * depth
+  }
+
   data.frame(
     x = x0 + along * ux + perp * px,
-    y = y0 + along * uy + perp * py
+    y = y0 + along * uy + perp * py,
+    depth = depth
   )
 }
 
@@ -246,6 +370,9 @@ draw_key_spring <- function(data, params, size) {
     diameter = min(data$diameter %||% 3, 3),
     coils = spring_coils(4, data$weight %||% 1), n = 20,
     shape = params$shape %||% "zigzag",
+    outline.colour = params$outline.colour %||% NA,
+    outline.linewidth = params$outline.linewidth %||% 0.3,
+    back.alpha = params$back.alpha %||% 0.5,
     gp = grid::gpar(
       col = ggplot2::alpha(data$colour %||% "black", data$alpha),
       lwd = (data$linewidth %||% 0.5) * sqrt(data$weight %||% 1) * ggplot2::.pt,

@@ -2,6 +2,7 @@
 <url><loc>https://friendly.github.io/ggsprings/404.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/articles/animating-springs.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/articles/beyond-regression.html</loc></url>
+<url><loc>https://friendly.github.io/ggsprings/articles/drawing-springs.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/articles/index.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/articles/least-squares.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/authors.html</loc></url>
@@ -13,8 +14,14 @@
 <url><loc>https://friendly.github.io/ggsprings/reference/geom_spring.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/reference/ggsprings-package.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/reference/index.html</loc></url>
+<url><loc>https://friendly.github.io/ggsprings/reference/network_accel.html</loc></url>
+<url><loc>https://friendly.github.io/ggsprings/reference/network_energy.html</loc></url>
+<url><loc>https://friendly.github.io/ggsprings/reference/network_springs.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/reference/qlayer.html</loc></url>
+<url><loc>https://friendly.github.io/ggsprings/reference/random_spring_network.html</loc></url>
+<url><loc>https://friendly.github.io/ggsprings/reference/simulate_network.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/reference/smooth_fit.html</loc></url>
+<url><loc>https://friendly.github.io/ggsprings/reference/spring_network.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/reference/Spring_protos.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/reference/StatSpring.html</loc></url>
 <url><loc>https://friendly.github.io/ggsprings/reference/stat_spring.html</loc></url>

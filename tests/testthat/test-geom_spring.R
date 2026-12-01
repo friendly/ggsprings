@@ -5,8 +5,11 @@ spring_children <- function(p, layer = 1, panel = 1) {
   # return the polyline built by makeContent()
   b <- ggplot_build(p)
   g <- b$plot$layers[[layer]]$draw_geom(b$data[[layer]], b$layout)[[panel]]
-  grid::makeContent(g)$children[[1]]
+  grid::makeContent(g)$children[["spring"]]
 }
+
+# number of points in each piece of the polyline (one id per piece)
+piece_lengths <- function(line) rle(as.vector(line$id))$lengths
 
 df <- data.frame(
   x = c(1, 2, 3), y = c(1, 5, 2),
@@ -27,13 +30,13 @@ test_that("geom_spring() has the expected defaults and aesthetics", {
 test_that("geom_spring() passes n through to the drawing", {
   p <- ggplot(df, aes(x, y, xend = xend, yend = yend)) +
     geom_spring(n = 10, coils = 3, shape = "wave")
-  expect_equal(spring_children(p)$id.lengths, rep(31L, 3))
+  expect_equal(piece_lengths(spring_children(p)), rep(31L, 3))
 })
 
 test_that("zero-length springs are dropped, not an error", {
   d0 <- rbind(df[1:2, ], data.frame(x = 4, y = 4, xend = 4, yend = 4, g = "a"))
   p <- ggplot(d0, aes(x, y, xend = xend, yend = yend)) + geom_spring()
-  expect_length(spring_children(p)$id.lengths, 2)
+  expect_length(piece_lengths(spring_children(p)), 2)
   expect_no_error(ggplotGrob(p))
 })
 
@@ -57,7 +60,7 @@ test_that("coils have the same physical size in every facet panel", {
     grid::pushViewport(grid::viewport(width = grid::unit(50, "mm"),
                                       height = grid::unit(50, "mm")))
     on.exit(grid::popViewport())
-    line <- grid::makeContent(g)$children[[1]]
+    line <- grid::makeContent(g)$children[["spring"]]
     x <- grid::convertX(line$x, "mm", valueOnly = TRUE)
     y <- grid::convertY(line$y, "mm", valueOnly = TRUE)
     # distance of each point from the spring axis (the line y = x in mm here)
@@ -87,5 +90,44 @@ test_that("stiffer springs (larger weight) have fewer coils, at least one", {
   p <- ggplot(d1, aes(x, y, xend = xend, yend = yend)) +
     geom_spring(aes(weight = w), coils = 10, shape = "zigzag")
   # zigzag has 4 points per coil: 10 coils -> 41 points; 2 coils -> 9 points
-  expect_equal(spring_children(p)$id.lengths, c(41L, 9L))
+  expect_equal(piece_lengths(spring_children(p)), c(41L, 9L))
+})
+
+test_that("an outline is drawn under each spring, just before it", {
+  p <- ggplot(df, aes(x, y, xend = xend, yend = yend)) +
+    geom_spring(n = 10, coils = 3, shape = "wave", linewidth = 1,
+                outline.colour = "red", outline.linewidth = 0.5)
+  line <- spring_children(p)
+  # outline, spring, outline, spring, ...: the same path twice per spring
+  expect_equal(piece_lengths(line), rep(31L, 6))
+  expect_equal(line$gp$col[c(1, 3, 5)], rep("red", 3))
+  expect_equal(line$gp$lwd[1] - line$gp$lwd[2], 2 * 0.5 * .pt)
+  # no outline by default
+  p0 <- ggplot(df, aes(x, y, xend = xend, yend = yend)) + geom_spring()
+  expect_length(piece_lengths(spring_children(p0)), 3)
+})
+
+test_that("a helix is split into faded back runs and front runs", {
+  p <- ggplot(df[1, ], aes(x, y, xend = xend, yend = yend)) +
+    geom_spring(shape = "helix", coils = 4, colour = "black", back.alpha = 0.5)
+  line <- spring_children(p)
+  col <- line$gp$col
+  # back runs faded to half alpha, front runs in full colour
+  alpha <- grDevices::col2rgb(col, alpha = TRUE)[4, ]
+  expect_setequal(unique(alpha), c(255, 127))
+  expect_gt(length(col), 6)
+  # all the back runs of a spring are drawn before its front runs
+  nback <- sum(alpha == 127)
+  expect_true(all(alpha[seq_len(nback)] == 127))
+})
+
+test_that("arrows are drawn on the end of each spring", {
+  p <- ggplot(df, aes(x, y, xend = xend, yend = yend)) +
+    geom_spring(arrow = grid::arrow(), outline.colour = "white")
+  b <- ggplot_build(p)
+  g <- b$plot$layers[[1]]$draw_geom(b$data[[1]], b$layout)[[1]]
+  kids <- grid::makeContent(g)$children
+  expect_named(kids, c("spring", "arrow"))
+  expect_null(kids$spring$arrow)
+  expect_s3_class(kids$arrow$arrow, "arrow")
 })

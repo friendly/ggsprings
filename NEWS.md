@@ -9,6 +9,13 @@
   and damping (spring constants and rest lengths per spring; stops when the network is at
   rest); `network_springs()` and `network_masses()` return data frames to draw it with
   `geom_spring()`, or animate it; `network_energy()` gives its kinetic and potential energy.
+* `geom_spring()` has a new shape, `shape = "helix"`: a wire wound in 3D, with the half of
+  each turn behind the axis faded (`back.alpha`). Also in `create_spring()`, which then
+  returns a `front` column.
+* `geom_spring()` can draw an outline under each spring: `outline.colour` (any colour; `NA`,
+  the default, for none) and `outline.linewidth`. Springs are drawn one at a time, so an
+  outline cuts a gap through the springs drawn before it, and you can follow each spring
+  through a crossing.
 
 ## Documentation
 

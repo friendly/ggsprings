@@ -12,7 +12,7 @@ create_spring(
   diameter = 1,
   coils = 10,
   n = 50,
-  shape = c("zigzag", "wave", "coil")
+  shape = c("zigzag", "wave", "coil", "helix")
 )
 }
 \arguments{
@@ -26,11 +26,13 @@ create_spring(
 
 \item{n}{Number of points used to draw each coil.}
 
-\item{shape}{How the spring is drawn: \code{"zigzag"}, \code{"wave"} or \code{"coil"}.
-See \code{\link[=geom_spring]{geom_spring()}}.}
+\item{shape}{How the spring is drawn: \code{"zigzag"}, \code{"wave"}, \code{"coil"} or
+\code{"helix"}. See \code{\link[=geom_spring]{geom_spring()}}.}
 }
 \value{
-A data frame with columns \code{x} and \code{y}. It has zero rows when the
+A data frame with columns \code{x} and \code{y}. For \code{shape = "helix"} it also
+has a logical column \code{front}: \code{TRUE} where the wire is in front of the
+axis of the spring, \code{FALSE} where it is behind. It has zero rows when the
 spring has zero length.
 }
 \description{

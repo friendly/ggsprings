@@ -23,6 +23,25 @@ method.
   [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md)
   : Fitted values, residuals and residual springs from a smoother
 
+## Spring networks
+
+Simulate a network of masses joined by springs, settling to equilibrium
+as in force-directed graph layout, and extract data frames to draw it
+with
+[`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md).
+
+- [`spring_network()`](https://friendly.github.io/ggsprings/reference/spring_network.md)
+  : Create a network of masses connected by springs
+- [`random_spring_network()`](https://friendly.github.io/ggsprings/reference/random_spring_network.md)
+  : Create a random network of springs
+- [`simulate_network()`](https://friendly.github.io/ggsprings/reference/simulate_network.md)
+  : Simulate the motion of a spring network
+- [`network_springs()`](https://friendly.github.io/ggsprings/reference/network_springs.md)
+  [`network_masses()`](https://friendly.github.io/ggsprings/reference/network_springs.md)
+  : Data frames of the springs and masses of a simulated network
+- [`network_energy()`](https://friendly.github.io/ggsprings/reference/network_energy.md)
+  : Energy of a simulated spring network
+
 ## ggproto objects
 
 ggproto classes used for extending ggplot2; not intended to be used

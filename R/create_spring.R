@@ -11,10 +11,12 @@
 #' @param diameter Diameter of the coils, in the units of `x` and `y`.
 #' @param coils Number of coils (turns) in the spring.
 #' @param n Number of points used to draw each coil.
-#' @param shape How the spring is drawn: `"zigzag"`, `"wave"` or `"coil"`.
-#'   See [geom_spring()].
+#' @param shape How the spring is drawn: `"zigzag"`, `"wave"`, `"coil"` or
+#'   `"helix"`. See [geom_spring()].
 #'
-#' @return A data frame with columns `x` and `y`. It has zero rows when the
+#' @return A data frame with columns `x` and `y`. For `shape = "helix"` it also
+#'   has a logical column `front`: `TRUE` where the wire is in front of the
+#'   axis of the spring, `FALSE` where it is behind. It has zero rows when the
 #'   spring has zero length.
 #' @export
 #'
@@ -30,7 +32,7 @@ create_spring <- function(x, y, xend, yend,
                           diameter = 1,
                           coils = 10,
                           n = 50,
-                          shape = c("zigzag", "wave", "coil")) {
+                          shape = c("zigzag", "wave", "coil", "helix")) {
   shape <- match.arg(shape)
   check_scalar_number <- function(v, arg) {
     if (!is.numeric(v) || length(v) != 1 || !is.finite(v)) {
@@ -46,5 +48,10 @@ create_spring <- function(x, y, xend, yend,
 
   path <- spring_path(x, y, xend, yend, diameter = diameter, coils = coils, n = n,
                       shape = shape)
-  path %||% data.frame(x = numeric(0), y = numeric(0))
+  path <- path %||% data.frame(x = numeric(0), y = numeric(0), depth = numeric(0))
+  if (shape == "helix") {
+    path$front <- path$depth > 0
+  }
+  path$depth <- NULL
+  path
 }

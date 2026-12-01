@@ -26,6 +26,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/least-squares.html">Least Squares By Springs</a></li>
     <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
+    <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
     <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
@@ -50,6 +51,10 @@
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li>Spring networks: a small physics engine for masses joined by springs, which settle to equilibrium as in force-directed graph layout (Fruchterman &amp; Reingold). <code><a href="../reference/spring_network.html">spring_network()</a></code> and <code><a href="../reference/random_spring_network.html">random_spring_network()</a></code> create a network (any edges; a mass for each node); <code><a href="../reference/simulate_network.html">simulate_network()</a></code> follows its motion under Hooke’s law, pairwise repulsion and damping (spring constants and rest lengths per spring; stops when the network is at rest); <code><a href="../reference/network_springs.html">network_springs()</a></code> and <code><a href="../reference/network_springs.html">network_masses()</a></code> return data frames to draw it with <code><a href="../reference/geom_spring.html">geom_spring()</a></code>, or animate it; <code><a href="../reference/network_energy.html">network_energy()</a></code> gives its kinetic and potential energy.</li>
+<li>
+<code><a href="../reference/geom_spring.html">geom_spring()</a></code> has a new shape, <code>shape = "helix"</code>: a wire wound in 3D, with the half of each turn behind the axis faded (<code>back.alpha</code>). Also in <code><a href="../reference/create_spring.html">create_spring()</a></code>, which then returns a <code>front</code> column.</li>
+<li>
+<code><a href="../reference/geom_spring.html">geom_spring()</a></code> can draw an outline under each spring: <code>outline.colour</code> (any colour; <code>NA</code>, the default, for none) and <code>outline.linewidth</code>. Springs are drawn one at a time, so an outline cuts a gap through the springs drawn before it, and you can follow each spring through a crossing.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>

@@ -4,8 +4,9 @@ pkgdown_sha: ~
 articles:
   articles/animating-springs: animating-springs.html
   beyond-regression: beyond-regression.html
+  drawing-springs: drawing-springs.html
   least-squares: least-squares.html
-last_built: 2026-11-29T18:01Z
+last_built: 2026-12-01T19:51Z
 urls:
   reference: https://friendly.github.io/ggsprings/reference
   article: https://friendly.github.io/ggsprings/articles

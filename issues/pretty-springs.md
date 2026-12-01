@@ -162,6 +162,17 @@ geom_spring(shape = "helix",
 6. Docs: a gallery figure in the README "Aesthetics and shapes" section, and in `?geom_spring`.
    Then redo the network snapshots and GIF with a preset.
 
+## Vignette: "Drawing Springs" (planned)
+
+When this work is done, it becomes a new vignette, "Drawing Springs". It should cover:
+
+- the shapes (`"zigzag"`, `"wave"`, `"coil"`, `"helix"`);
+- outlines in several colours (white, the background colour, and a contrasting colour such as red);
+- thicker springs;
+- the network example.
+
+Use thick line widths (about 1.3–1.4) in its figures, so the styles are easy to tell apart.
+
 ## Order of work (suggested)
 
 1. Outline/halo plus `lead`: small changes, and the most visible effect on the network plots.

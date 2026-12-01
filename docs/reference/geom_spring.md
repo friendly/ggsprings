@@ -14,8 +14,11 @@ geom_spring(
   stat = "identity",
   position = "identity",
   ...,
-  shape = c("zigzag", "wave", "coil"),
+  shape = c("zigzag", "wave", "coil", "helix"),
   n = 50,
+  outline.colour = NA,
+  outline.linewidth = 0.3,
+  back.alpha = 0.5,
   arrow = NULL,
   lineend = "butt",
   linejoin = "round",
@@ -142,6 +145,10 @@ geom_spring(
   - `"coil"`: round coils when compressed, opening into a wave when
     stretched.
 
+  - `"helix"`: a wire wound in 3D, seen a little off its side. The half
+    of each turn behind the axis is faded (see `back.alpha`), so the
+    front of the wire seems to cross over its back.
+
   With `"zigzag"` and `"wave"` every spring has the same form, so only
   the spacing of its coils shows how far it is stretched. This makes
   springs of different lengths easy to compare.
@@ -150,6 +157,26 @@ geom_spring(
 
   Number of points used to draw each coil of a spring (ignored for
   `"zigzag"`, which needs only its turning points).
+
+- outline.colour:
+
+  Colour of an outline drawn under each spring, or `NA` (the default)
+  for none. The springs are drawn one at a time, each on top of its own
+  outline, so an outline cuts a gap through the springs drawn before it.
+  Where springs cross, you can then follow each one through the
+  crossing. An outline in the background colour (e.g. `"white"`) gives
+  just the gaps; a contrasting colour (e.g. `"red"`, `"grey30"`) gives
+  each spring a coloured edge. With `shape = "helix"`, the front of the
+  wire also gets a thin outline, so it visibly crosses over the back.
+
+- outline.linewidth:
+
+  Width of the outline on each side of the wire, in mm (default `0.3`).
+
+- back.alpha:
+
+  For `shape = "helix"`, the opacity of the half of each turn behind the
+  axis, relative to the front (default `0.5`).
 
 - arrow:
 
@@ -292,4 +319,20 @@ p + geom_spring(diameter = 5)
 p + geom_spring(diameter = 5, shape = "wave")
 
 p + geom_spring(diameter = 5, shape = "coil")
+
+p + geom_spring(diameter = 5, shape = "helix", linewidth = 1)
+
+
+# outlines separate springs that cross
+set.seed(2)
+df <- data.frame(x = runif(12), y = runif(12), xend = runif(12), yend = runif(12))
+p <- ggplot(df, aes(x, y, xend = xend, yend = yend)) + coord_equal()
+p + geom_spring(linewidth = 1, colour = "steelblue4")
+
+p + geom_spring(linewidth = 1, colour = "steelblue4", outline.colour = "white")
+
+p + geom_spring(linewidth = 1, colour = "steelblue4", outline.colour = "red")
+
+p + geom_spring(linewidth = 1, colour = "steelblue4", shape = "helix",
+                outline.colour = "white")
 ```

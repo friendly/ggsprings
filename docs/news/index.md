@@ -2,6 +2,38 @@
 
 ## ggsprings (development version)
 
+### New features
+
+- Spring networks: a small physics engine for masses joined by springs,
+  which settle to equilibrium as in force-directed graph layout
+  (Fruchterman & Reingold).
+  [`spring_network()`](https://friendly.github.io/ggsprings/reference/spring_network.md)
+  and
+  [`random_spring_network()`](https://friendly.github.io/ggsprings/reference/random_spring_network.md)
+  create a network (any edges; a mass for each node);
+  [`simulate_network()`](https://friendly.github.io/ggsprings/reference/simulate_network.md)
+  follows its motion under Hooke’s law, pairwise repulsion and damping
+  (spring constants and rest lengths per spring; stops when the network
+  is at rest);
+  [`network_springs()`](https://friendly.github.io/ggsprings/reference/network_springs.md)
+  and
+  [`network_masses()`](https://friendly.github.io/ggsprings/reference/network_springs.md)
+  return data frames to draw it with
+  [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md),
+  or animate it;
+  [`network_energy()`](https://friendly.github.io/ggsprings/reference/network_energy.md)
+  gives its kinetic and potential energy.
+- [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
+  has a new shape, `shape = "helix"`: a wire wound in 3D, with the half
+  of each turn behind the axis faded (`back.alpha`). Also in
+  [`create_spring()`](https://friendly.github.io/ggsprings/reference/create_spring.md),
+  which then returns a `front` column.
+- [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
+  can draw an outline under each spring: `outline.colour` (any colour;
+  `NA`, the default, for none) and `outline.linewidth`. Springs are
+  drawn one at a time, so an outline cuts a gap through the springs
+  drawn before it, and you can follow each spring through a crossing.
+
 ### Documentation
 
 - Vignette “Least Squares By Springs”: new section on weighted least
@@ -13,6 +45,11 @@
   (smoothers, weighted least squares, principal components).
 - PCA animation (`examples/animate-pca.R`): less damping, so the rod
   swings longer before settling on the first principal component.
+- Article “Animating Springs” (website only): new section “A network of
+  springs”, a random network of masses and springs settling to
+  equilibrium, related to force-directed graph layout (Fruchterman &
+  Reingold). Code in `vignettes/R/spring-network.R`; standalone version
+  in `examples/spring-network.R`.
 
 ## ggsprings 0.5.0
 

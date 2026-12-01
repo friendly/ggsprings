@@ -61,3 +61,13 @@ test_that("zigzag turning points reach the full width of the spring", {
 test_that("an unknown shape is an error", {
   expect_error(create_spring(0, 0, 1, 1, shape = "spiral"), "should be one of")
 })
+
+test_that("a helix has a front column, alternating front and back", {
+  h <- create_spring(0, 0, 10, 0, diameter = 2, coils = 5, n = 20, shape = "helix")
+  expect_named(h, c("x", "y", "front"))
+  expect_equal(unname(unlist(h[1, c("x", "y")])), c(0, 0))
+  expect_equal(unname(unlist(h[nrow(h), c("x", "y")])), c(10, 0))
+  expect_true(all(abs(h$y) <= 1 + 1e-12))
+  # one front and one back half per coil
+  expect_equal(sum(rle(h$front)$values), 6)   # 5 coils -> 6 front runs (cos > 0 at both ends)
+})

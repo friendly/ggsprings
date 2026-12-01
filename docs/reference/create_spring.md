@@ -21,7 +21,7 @@ create_spring(
   diameter = 1,
   coils = 10,
   n = 50,
-  shape = c("zigzag", "wave", "coil")
+  shape = c("zigzag", "wave", "coil", "helix")
 )
 ```
 
@@ -49,13 +49,16 @@ create_spring(
 
 - shape:
 
-  How the spring is drawn: `"zigzag"`, `"wave"` or `"coil"`. See
+  How the spring is drawn: `"zigzag"`, `"wave"`, `"coil"` or `"helix"`.
+  See
   [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md).
 
 ## Value
 
-A data frame with columns `x` and `y`. It has zero rows when the spring
-has zero length.
+A data frame with columns `x` and `y`. For `shape = "helix"` it also has
+a logical column `front`: `TRUE` where the wire is in front of the axis
+of the spring, `FALSE` where it is behind. It has zero rows when the
+spring has zero length.
 
 ## Examples
 

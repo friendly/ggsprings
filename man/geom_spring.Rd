@@ -10,8 +10,11 @@ geom_spring(
   stat = "identity",
   position = "identity",
   ...,
-  shape = c("zigzag", "wave", "coil"),
+  shape = c("zigzag", "wave", "coil", "helix"),
   n = 50,
+  outline.colour = NA,
+  outline.linewidth = 0.3,
+  back.alpha = 0.5,
   arrow = NULL,
   lineend = "butt",
   linejoin = "round",
@@ -100,6 +103,9 @@ lists which parameters it can accept.
 \item \code{"zigzag"} (the default): the classic textbook spring.
 \item \code{"wave"}: a smooth wave, a coil seen exactly from the side.
 \item \code{"coil"}: round coils when compressed, opening into a wave when stretched.
+\item \code{"helix"}: a wire wound in 3D, seen a little off its side. The half of
+each turn behind the axis is faded (see \code{back.alpha}), so the front of
+the wire seems to cross over its back.
 }
 
 With \code{"zigzag"} and \code{"wave"} every spring has the same form, so only the
@@ -108,6 +114,21 @@ different lengths easy to compare.}
 
 \item{n}{Number of points used to draw each coil of a spring (ignored for
 \code{"zigzag"}, which needs only its turning points).}
+
+\item{outline.colour}{Colour of an outline drawn under each spring, or \code{NA}
+(the default) for none. The springs are drawn one at a time, each on top
+of its own outline, so an outline cuts a gap through the springs drawn
+before it. Where springs cross, you can then follow each one through the
+crossing. An outline in the background colour (e.g. \code{"white"}) gives just
+the gaps; a contrasting colour (e.g. \code{"red"}, \code{"grey30"}) gives each spring
+a coloured edge. With \code{shape = "helix"}, the front of the wire also gets a
+thin outline, so it visibly crosses over the back.}
+
+\item{outline.linewidth}{Width of the outline on each side of the wire, in
+mm (default \code{0.3}).}
+
+\item{back.alpha}{For \code{shape = "helix"}, the opacity of the half of each turn
+behind the axis, relative to the front (default \code{0.5}).}
 
 \item{arrow}{specification for arrow heads, as created by \code{\link[grid:arrow]{grid::arrow()}}.}
 
@@ -216,6 +237,17 @@ p <- ggplot(df, aes(x, y, xend = xend, yend = y))
 p + geom_spring(diameter = 5)
 p + geom_spring(diameter = 5, shape = "wave")
 p + geom_spring(diameter = 5, shape = "coil")
+p + geom_spring(diameter = 5, shape = "helix", linewidth = 1)
+
+# outlines separate springs that cross
+set.seed(2)
+df <- data.frame(x = runif(12), y = runif(12), xend = runif(12), yend = runif(12))
+p <- ggplot(df, aes(x, y, xend = xend, yend = yend)) + coord_equal()
+p + geom_spring(linewidth = 1, colour = "steelblue4")
+p + geom_spring(linewidth = 1, colour = "steelblue4", outline.colour = "white")
+p + geom_spring(linewidth = 1, colour = "steelblue4", outline.colour = "red")
+p + geom_spring(linewidth = 1, colour = "steelblue4", shape = "helix",
+                outline.colour = "white")
 }
 \seealso{
 \code{\link[=geom_residual_springs]{geom_residual_springs()}} to draw springs from the observations to

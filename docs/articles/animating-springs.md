@@ -27,7 +27,8 @@ are made. There are three steps:
     [`transition_manual()`](https://gganimate.com/reference/transition_manual.html).
 
 The code here is also in `examples/animate-regression.R` and
-`examples/animate-pca.R` in the package source.
+`examples/animate-pca.R` in the package source. The last section applies
+the same recipe to a whole [network of springs](#a-network-of-springs).
 
 ## Regression: the physics of the rod
 
@@ -381,3 +382,278 @@ Figure 4: Principal components by springs, animated.
   increase `steps` so it still comes to rest before the animation ends.
 - Apply the same recipe to the mean of a sample, or to the bivariate
   centroid.
+
+## A network of springs
+
+The rods above have one or two degrees of freedom. The same recipe works
+for a whole network of masses joined by springs, each mass free to move
+in the plane. This example is adapted from a small R simulation [posted
+on
+Mastodon](https://mastodon.social/@safest_integer/115128042642307128).
+The code is in `vignettes/R/spring-network.R` in the package source; the
+chunks below are read from that file.
+
+### The physics
+
+Start with \\n = 20\\ masses at random positions, and join them with
+random springs until every mass has at least two. Each spring has
+stiffness \\k\\ and rest length \\d_0 = 1\\. Three forces act on mass
+\\i\\, at position \\\mathbf{x}\_i\\:
+
+- **Springs** (Hooke’s law). A spring joining \\i\\ and \\j\\, of length
+  \\d\_{ij} = \\ \mathbf{x}\_i - \mathbf{x}\_j \\\\, pulls \\i\\ towards
+  \\j\\ when it is stretched (\\d\_{ij} \> d_0\\) and pushes it away
+  when it is compressed, with force \\ -k \\ (d\_{ij} - d_0) \\
+  \mathbf{e}\_{ij} , \\ where \\\mathbf{e}\_{ij} = (\mathbf{x}\_i -
+  \mathbf{x}\_j) / d\_{ij}\\ is the unit vector from \\j\\ to \\i\\.
+  Mass \\j\\ feels the equal and opposite force.
+- **Repulsion.** Every pair of masses, joined or not, pushes apart with
+  force \\q / d\_{ij}^2\\ along \\\mathbf{e}\_{ij}\\, like electric
+  charges of the same sign. It is weak (\\q = 0.05\\), but without it
+  the network can satisfy all its springs by folding masses on top of
+  each other.
+- **Damping**, \\-c \\ \mathbf{v}\_i\\, a drag proportional to the
+  velocity, so that the network comes to rest.
+
+By Newton’s second law, the acceleration of mass \\i\\ is the total
+force divided by its mass \\m\\. The spring and repulsion forces are the
+downhill gradient of the potential energy \\ U = \sum\_{\text{springs}}
+\tfrac{k}{2} (d\_{ij} - d_0)^2 + \sum\_{\text{pairs}} \frac{q}{d\_{ij}}
+, \\ and damping steadily removes energy, so the network slides down
+into a minimum of \\U\\: a configuration where the forces on every mass
+balance. It is a *local* minimum, which one depends on where the masses
+start.
+
+### Force-directed graph layout
+
+This is, in essence, the *force-directed* (or “spring embedder”) method
+for drawing network graphs. Eades (1984) proposed treating the nodes of
+a graph as rings and its edges as springs, with a repulsive force
+between nodes that are not joined, and letting the system move to a
+state of minimal energy. Fruchterman and Reingold (1991) refined this
+into the widely used algorithm that bears their names: connected nodes
+attract, all pairs of nodes repel, and the layout is the configuration
+where these forces balance. Edges end up of roughly equal length, and
+nodes are spread out without overlapping.
+
+The forces differ in detail. Fruchterman and Reingold use an attraction
+proportional to \\d^2\\ and a repulsion proportional to \\1/d\\, and
+rather than simulating motion they move each node a limited distance in
+the direction of its net force, shrinking that limit as the layout
+cools. Here the springs obey Hooke’s law, so the network moves as a real
+physical system would, which is what makes it worth animating. Network
+packages such as **igraph** (`layout_with_fr()`) and **ggraph** use the
+Fruchterman–Reingold algorithm to lay out graphs.
+
+### Simulation
+
+`make_network()` creates the random network, storing each spring once as
+a row \\(i, j)\\ of `edges`.
+
+``` r
+# n masses at random positions in a `size` x `size` square, joined by random
+# springs until every mass has at least two. Each spring is one row of
+# `edges`, with i < j.
+make_network <- function(n = 20, size = 3, seed = 42) {
+  set.seed(seed)
+  x0 <- matrix(runif(2 * n, 0, size), n, 2)
+  cc <- replicate(n, integer(0), simplify = FALSE)
+  while (any(lengths(cc) < 2)) {
+    i <- sample(n, 1)
+    j <- sample((1:n)[-i], 1)
+    cc[[i]] <- unique(c(cc[[i]], j))
+    cc[[j]] <- unique(c(cc[[j]], i))
+  }
+  edges <- do.call(rbind, lapply(seq_len(n), \(i) cbind(i = i, j = cc[[i]])))
+  edges <- edges[edges[, "i"] < edges[, "j"], , drop = FALSE]
+  list(x0 = x0, edges = edges)
+}
+```
+
+[`network_accel()`](https://friendly.github.io/ggsprings/reference/network_accel.md)
+computes the acceleration of all masses at once: the spring forces from
+`edges`, and the repulsion from the matrices of differences between all
+pairs.
+
+``` r
+# Acceleration of every mass: spring forces (Hooke's law), repulsion between
+# all pairs of masses, and damping.
+network_accel <- function(xx, vv, edges,
+                          k = 1, d0 = 1, q = 0.05, m = 1, damping = 0.5) {
+  n <- nrow(xx)
+  # springs: force on i is -k (d - d0) times the unit vector from j to i;
+  # j gets the opposite force
+  vd <- xx[edges[, "i"], , drop = FALSE] - xx[edges[, "j"], , drop = FALSE]
+  dd <- sqrt(rowSums(vd^2))
+  ff <- -k * (dd - d0) * vd / dd
+  ftot <- rowsum(rbind(ff, -ff), c(edges[, "i"], edges[, "j"]), reorder = TRUE)
+  fspring <- matrix(0, n, 2)
+  fspring[as.integer(rownames(ftot)), ] <- ftot
+  # repulsion, all pairs: force q / d^2 along the line joining them
+  dx <- outer(xx[, 1], xx[, 1], "-")
+  dy <- outer(xx[, 2], xx[, 2], "-")
+  d3 <- (dx^2 + dy^2)^1.5
+  diag(d3) <- Inf
+  frepel <- q * cbind(rowSums(dx / d3), rowSums(dy / d3))
+  (fspring + frepel) / m - damping * vv
+}
+```
+
+[`simulate_network()`](https://friendly.github.io/ggsprings/reference/simulate_network.md)
+steps through time as for the rods, keeping the positions every 5 steps.
+[`network_springs()`](https://friendly.github.io/ggsprings/reference/network_springs.md)
+and
+[`network_masses()`](https://friendly.github.io/ggsprings/reference/network_springs.md)
+turn those into data frames with one row per spring or mass, per step.
+Each spring gets its `stretch`, \\d\_{ij} - d_0\\, used to colour it.
+
+``` r
+# Semi-implicit Euler: update the velocities, then the positions with the new
+# velocities. Keep the positions every `every` steps, and at the last step.
+simulate_network <- function(net, dt = 0.02, steps = 2500, every = 5, ...) {
+  xx <- net$x0
+  vv <- 0 * xx
+  frames <- list(`0` = xx)
+  for (step in seq_len(steps)) {
+    vv <- vv + dt * network_accel(xx, vv, net$edges, ...)
+    xx <- xx + dt * vv
+    if (step %% every == 0 || step == steps) frames[[as.character(step)]] <- xx
+  }
+  frames
+}
+```
+
+``` r
+# Data frames for plotting: one row per spring, and one row per mass, for each
+# kept step. `stretch` is how far each spring is from its rest length.
+network_springs <- function(frames, edges, d0 = 1) {
+  do.call(rbind, Map(function(xx, step) {
+    xi <- xx[edges[, "i"], , drop = FALSE]
+    xj <- xx[edges[, "j"], , drop = FALSE]
+    data.frame(step = as.integer(step),
+               x = xi[, 1], y = xi[, 2], xend = xj[, 1], yend = xj[, 2],
+               stretch = sqrt(rowSums((xi - xj)^2)) - d0)
+  }, frames, names(frames)))
+}
+network_masses <- function(frames) {
+  do.call(rbind, Map(function(xx, step)
+    data.frame(step = as.integer(step), x = xx[, 1], y = xx[, 2]),
+    frames, names(frames)))
+}
+
+# Springs coloured by stretch: red stretched, blue compressed. The colours
+# saturate beyond |stretch| = 1, so the small stretches at the end still show.
+stretch_colours <- list(
+  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red",
+                         limits = c(-1, 1), oob = scales::squish,
+                         name = "stretch (d - d0)"),
+  guides(colour = guide_colourbar(
+    direction = "horizontal",
+    theme = theme(legend.title.position = "top",
+                  legend.key.width = unit(4, "cm"))))
+)
+```
+
+``` r
+net <- make_network(n = 20, seed = 42)
+frames <- simulate_network(net, steps = 2500)
+springs <- network_springs(frames, net$edges)
+masses  <- network_masses(frames)
+```
+
+### Snapshots
+
+The snapshots in Figure [5](#fig:network-snapshots) show the network
+settling. At the start the masses are packed into a \\3 \times 3\\
+square, and most springs are stretched (red). They pull the masses
+together, overshoot into a tangle of compressed (blue) springs, and then
+the network unfolds and relaxes. At rest most springs are a little
+stretched, holding the network together against the repulsion.
+
+``` r
+show <- c(0, 50, 150, 400, 2500)
+snap <- function(d) transform(d[d$step %in% show, ],
+                              step = factor(step, levels = show,
+                                            labels = paste("step", show)))
+ggplot(snap(springs), aes(x, y)) +
+  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+              diameter = 2, coils = 5, linewidth = 0.6) +
+  geom_point(data = snap(masses), size = 2.5) +
+  stretch_colours +
+  facet_wrap(~ step, nrow = 1) +
+  coord_equal() +
+  theme_void() +
+  theme(strip.text = element_text(size = 12),
+        legend.position = "bottom")
+```
+
+![A random network of springs settling to equilibrium. Springs are
+coloured by how far they are stretched (red) or compressed
+(blue).](animating-springs_files/figure-html/network-snapshots-1.png)
+
+Figure 5: A random network of springs settling to equilibrium. Springs
+are coloured by how far they are stretched (red) or compressed (blue).
+
+### Animation
+
+For the animation, keep every 15th time step. `transition_manual(step)`
+shows one frame per step; the scales are shared by all the frames, so
+the view stays fixed while the network moves.
+
+``` r
+# every third kept step (every 15 time steps), and the last
+keep <- unique(c(seq(0, 2500, by = 15), 2500))
+p <- ggplot(springs[springs$step %in% keep, ], aes(x, y)) +
+  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+              diameter = 2.5, coils = 6, linewidth = 0.7) +
+  geom_point(data = masses[masses$step %in% keep, ], size = 4) +
+  stretch_colours +
+  coord_equal() +
+  theme_void(base_size = 14) +
+  theme(legend.position = "bottom",
+        plot.title = element_text(hjust = 0.5)) +
+  labs(title = "step {current_frame}") +
+  transition_manual(step)
+```
+
+``` r
+animate(p, nframes = length(keep) + 30, fps = 15, width = 600, height = 650,
+        end_pause = 30, units = "px", renderer = gifski_renderer())
+```
+
+![A network of springs,
+animated.](animating-springs_files/figure-html/network-gif-1.gif)
+
+Figure 6: A network of springs, animated.
+
+To explore further, try a different `seed` or more masses in
+`make_network()`, set `q = 0` to see the network collapse onto itself,
+or lower `damping` to watch it oscillate for longer. The complete code
+is in
+[`vignettes/R/spring-network.R`](https://github.com/friendly/ggsprings/blob/master/vignettes/R/spring-network.R).
+
+### Exercise: unequal masses
+
+So far every mass is the same, \\m = 1\\. **What happens if the masses
+differ?** Generalize the simulation so that each mass \\m_i\\ is drawn
+at random from a uniform distribution, \\m_i \sim U\[1, 5\]\\.
+
+- Where in the code does the mass enter? What needs to change so that
+  each mass has its own \\m_i\\?
+- How do the forces on each mass change? How does its acceleration
+  change?
+- Does the network take longer to settle? Do you need more `steps`?
+- Does it come to rest in the same configuration as with equal masses?
+  Why, or why not? (Hint: what determines the equilibrium, and what
+  determines the path the network takes to get there?)
+- Show the masses in the plots, for example by mapping the size of each
+  point to \\m_i\\.
+
+## References
+
+Eades, Peter. 1984. “A Heuristic for Graph Drawing.” *Congressus
+Numerantium* 42: 149–60.
+
+Fruchterman, Thomas M. J., and Edward M. Reingold. 1991. “Graph Drawing
+by Force-Directed Placement.” *Software: Practice and Experience* 21
+(11): 1129–64. <https://doi.org/10.1002/spe.4380211102>.

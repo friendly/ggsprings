@@ -137,9 +137,12 @@ Still to do before submitting:
 
 ### D. Code (can wait until after a first release)
 
-- [ ] Prettier springs: outline/halo, end leads and loops, a 3D `"helix"` shape, and a
-  `spring_style()` object with presets (like `arrow()`). Design notes in `issues/pretty-springs.md`
-  (2026-12-01).
+- [ ] Prettier springs (design notes in `issues/pretty-springs.md`). Outline and `"helix"` are
+  done (2026-12-01); still open:
+  - end leads and loops;
+  - perhaps a `spring_style()` object with presets (for now the options are plain arguments to
+    `geom_spring()`);
+  - perhaps a wider default `outline.linewidth` for thick springs.
 
 - [ ] `compute_group_smooth_fit()`: with `xseq = ...` it returns predictions only (no `xend`/`yend`),
   so springs/residuals can't be drawn at arbitrary x; `orientation = "y"` / `flipped_aes` untested.
@@ -195,6 +198,21 @@ Still to do before submitting:
   could switch to the package functions and add an energy plot; if it does, the exercise needs
   rewording, since `mass` is then just an argument.
 - **Prettier springs:** design notes in `issues/pretty-springs.md`, for a later session.
+- **Prettier springs, first pass:**
+  - **Outline:** `geom_spring(outline.colour =, outline.linewidth =)`, in any colour (none by
+    default). `makeContent.springGrob()` now draws the springs one at a time (outline, then wire)
+    as one polyline with one id per piece, so an outline cuts a gap through the springs drawn
+    before it. Arrows are drawn as a separate grob on each spring's last segment.
+  - **`shape = "helix"`:** each turn is a tilted loop. The back half of each turn is faded
+    (`back.alpha`, default 0.5), and with an outline the front runs get a thin halo, so the front
+    crosses over the back.
+  - **`create_spring(shape = "helix")`** returns a `front` column.
+  - The legend key handles both. Tests were updated and added (the polyline is now the child named
+    `"spring"`). Docs, examples and NEWS done. R CMD check: 0/0/0.
+  - **New vignette "Drawing Springs"** (`vignettes/drawing-springs.Rmd`): the parts of a spring
+    (`diameter`, `coils`, `weight`), a shape gallery, `back.alpha`, outlines (white, grey30, red),
+    the network with zigzag and helix styles, and `create_spring()` with the helix `front` column.
+    Added to `_pkgdown.yml`. It renders in about 5 s.
 
 **2026-11-29.** Moved the working copy from Dropbox to `C:\R\Projects\ggsprings` (fresh clone; the
 Dropbox copy had no unique work). Then:

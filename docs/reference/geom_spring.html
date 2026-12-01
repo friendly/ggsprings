@@ -30,6 +30,7 @@ spring instead of a straight line."><meta property="og:image" content="https://f
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/least-squares.html">Least Squares By Springs</a></li>
     <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
+    <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
     <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
@@ -64,8 +65,11 @@ spring instead of a straight line.</p>
 <span>  stat <span class="op">=</span> <span class="st">"identity"</span>,</span>
 <span>  position <span class="op">=</span> <span class="st">"identity"</span>,</span>
 <span>  <span class="va">...</span>,</span>
-<span>  shape <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"zigzag"</span>, <span class="st">"wave"</span>, <span class="st">"coil"</span><span class="op">)</span>,</span>
+<span>  shape <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"zigzag"</span>, <span class="st">"wave"</span>, <span class="st">"coil"</span>, <span class="st">"helix"</span><span class="op">)</span>,</span>
 <span>  n <span class="op">=</span> <span class="fl">50</span>,</span>
+<span>  outline.colour <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  outline.linewidth <span class="op">=</span> <span class="fl">0.3</span>,</span>
+<span>  back.alpha <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  arrow <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lineend <span class="op">=</span> <span class="st">"butt"</span>,</span>
 <span>  linejoin <span class="op">=</span> <span class="st">"round"</span>,</span>
@@ -158,6 +162,9 @@ lists which parameters it can accept.</p></li>
 <dd><p>How each spring is drawn:</p><ul><li><p><code>"zigzag"</code> (the default): the classic textbook spring.</p></li>
 <li><p><code>"wave"</code>: a smooth wave, a coil seen exactly from the side.</p></li>
 <li><p><code>"coil"</code>: round coils when compressed, opening into a wave when stretched.</p></li>
+<li><p><code>"helix"</code>: a wire wound in 3D, seen a little off its side. The half of
+each turn behind the axis is faded (see <code>back.alpha</code>), so the front of
+the wire seems to cross over its back.</p></li>
 </ul><p>With <code>"zigzag"</code> and <code>"wave"</code> every spring has the same form, so only the
 spacing of its coils shows how far it is stretched. This makes springs of
 different lengths easy to compare.</p></dd>
@@ -166,6 +173,27 @@ different lengths easy to compare.</p></dd>
 <dt id="arg-n">n<a class="anchor" aria-label="anchor" href="#arg-n"></a></dt>
 <dd><p>Number of points used to draw each coil of a spring (ignored for
 <code>"zigzag"</code>, which needs only its turning points).</p></dd>
+
+
+<dt id="arg-outline-colour">outline.colour<a class="anchor" aria-label="anchor" href="#arg-outline-colour"></a></dt>
+<dd><p>Colour of an outline drawn under each spring, or <code>NA</code>
+(the default) for none. The springs are drawn one at a time, each on top
+of its own outline, so an outline cuts a gap through the springs drawn
+before it. Where springs cross, you can then follow each one through the
+crossing. An outline in the background colour (e.g. <code>"white"</code>) gives just
+the gaps; a contrasting colour (e.g. <code>"red"</code>, <code>"grey30"</code>) gives each spring
+a coloured edge. With <code>shape = "helix"</code>, the front of the wire also gets a
+thin outline, so it visibly crosses over the back.</p></dd>
+
+
+<dt id="arg-outline-linewidth">outline.linewidth<a class="anchor" aria-label="anchor" href="#arg-outline-linewidth"></a></dt>
+<dd><p>Width of the outline on each side of the wire, in
+mm (default <code>0.3</code>).</p></dd>
+
+
+<dt id="arg-back-alpha">back.alpha<a class="anchor" aria-label="anchor" href="#arg-back-alpha"></a></dt>
+<dd><p>For <code>shape = "helix"</code>, the opacity of the half of each turn
+behind the axis, relative to the front (default <code>0.5</code>).</p></dd>
 
 
 <dt id="arg-arrow">arrow<a class="anchor" aria-label="anchor" href="#arg-arrow"></a></dt>
@@ -289,6 +317,22 @@ a fitted smooth.</p></div>
 <span class="r-plt img"><img src="geom_spring-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_spring</span><span class="op">(</span>diameter <span class="op">=</span> <span class="fl">5</span>, shape <span class="op">=</span> <span class="st">"coil"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="geom_spring-5.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_spring</span><span class="op">(</span>diameter <span class="op">=</span> <span class="fl">5</span>, shape <span class="op">=</span> <span class="st">"helix"</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="geom_spring-6.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># outlines separate springs that cross</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">12</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">12</span><span class="op">)</span>, xend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">12</span><span class="op">)</span>, yend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, xend <span class="op">=</span> <span class="va">xend</span>, yend <span class="op">=</span> <span class="va">yend</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html" class="external-link">coord_equal</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_spring</span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span>, colour <span class="op">=</span> <span class="st">"steelblue4"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="geom_spring-7.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_spring</span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span>, colour <span class="op">=</span> <span class="st">"steelblue4"</span>, outline.colour <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="geom_spring-8.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_spring</span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span>, colour <span class="op">=</span> <span class="st">"steelblue4"</span>, outline.colour <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="geom_spring-9.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_spring</span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span>, colour <span class="op">=</span> <span class="st">"steelblue4"</span>, shape <span class="op">=</span> <span class="st">"helix"</span>,</span></span>
+<span class="r-in"><span>                outline.colour <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="geom_spring-10.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
