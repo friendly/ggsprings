@@ -50,43 +50,39 @@
 <h2 class="pkg-version" data-toc-text="development version" id="ggsprings-development-version">ggsprings (development version)<a class="anchor" aria-label="anchor" href="#ggsprings-development-version"></a></h2>
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
-<ul><li>Spring networks: a small physics engine for masses joined by springs, which settle to equilibrium as in force-directed graph layout (Fruchterman &amp; Reingold). <code><a href="../reference/spring_network.html">spring_network()</a></code> and <code><a href="../reference/random_spring_network.html">random_spring_network()</a></code> create a network (any edges; a mass for each node); <code><a href="../reference/simulate_network.html">simulate_network()</a></code> follows its motion under Hooke’s law, pairwise repulsion and damping (spring constants and rest lengths per spring; stops when the network is at rest); <code><a href="../reference/network_springs.html">network_springs()</a></code> and <code><a href="../reference/network_springs.html">network_masses()</a></code> return data frames to draw it with <code><a href="../reference/geom_spring.html">geom_spring()</a></code>, or animate it; <code><a href="../reference/network_energy.html">network_energy()</a></code> gives its kinetic and potential energy.</li>
-<li>
-<code><a href="../reference/geom_spring.html">geom_spring()</a></code> has a new shape, <code>shape = "helix"</code>: a wire wound in 3D, with the half of each turn behind the axis faded (<code>back.alpha</code>). Also in <code><a href="../reference/create_spring.html">create_spring()</a></code>, which then returns a <code>front</code> column.</li>
-<li>
-<code><a href="../reference/geom_spring.html">geom_spring()</a></code> can draw an outline under each spring: <code>outline.colour</code> (any colour; <code>NA</code>, the default, for none) and <code>outline.linewidth</code>. Springs are drawn one at a time, so an outline cuts a gap through the springs drawn before it, and you can follow each spring through a crossing.</li>
+<ul><li><p>Spring networks: a small physics engine for masses joined by springs, which settle to equilibrium as in force-directed graph layout (Fruchterman &amp; Reingold). <code><a href="../reference/spring_network.html">spring_network()</a></code> and <code><a href="../reference/random_spring_network.html">random_spring_network()</a></code> create a network (any edges; a mass for each node); <code><a href="../reference/simulate_network.html">simulate_network()</a></code> follows its motion under Hooke’s law, pairwise repulsion and damping (spring constants and rest lengths per spring; stops when the network is at rest); <code><a href="../reference/network_springs.html">network_springs()</a></code> and <code><a href="../reference/network_springs.html">network_masses()</a></code> return data frames to draw it with <code><a href="../reference/geom_spring.html">geom_spring()</a></code>, or animate it; <code><a href="../reference/network_energy.html">network_energy()</a></code> gives its kinetic and potential energy.</p></li>
+<li><p><code><a href="../reference/geom_spring.html">geom_spring()</a></code> has a new shape, <code>shape = "helix"</code>: a wire wound in 3D, with the half of each turn behind the axis faded (<code>back.alpha</code>). Also in <code><a href="../reference/create_spring.html">create_spring()</a></code>, which then returns a <code>front</code> column.</p></li>
+<li><p><code><a href="../reference/geom_spring.html">geom_spring()</a></code> can draw an outline under each spring: <code>outline.colour</code> (any colour; <code>NA</code>, the default, for none) and <code>outline.linewidth</code>. Springs are drawn one at a time, so an outline cuts a gap through the springs drawn before it, and you can follow each spring through a crossing.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
-<ul><li>Vignette “Least Squares By Springs”: new section on weighted least squares (spring constants as case weights); the data ellipse and the geometry of least squares, with Anscombe’s quartet; larger figures; corrected normal equations.</li>
-<li>The vignette is split in two: “Least Squares by Springs” (mean, centroid, regression, geometry) and a new “Beyond Simple Regression” (smoothers, weighted least squares, principal components).</li>
-<li>PCA animation (<code>examples/animate-pca.R</code>): less damping, so the rod swings longer before settling on the first principal component.</li>
-<li>Article “Animating Springs” (website only): new section “A network of springs”, a random network of masses and springs settling to equilibrium, related to force-directed graph layout (Fruchterman &amp; Reingold). Code in <code>vignettes/R/spring-network.R</code>; standalone version in <code>examples/spring-network.R</code>.</li>
+<ul><li><p>Vignette “Least Squares By Springs”: new section on weighted least squares (spring constants as case weights); the data ellipse and the geometry of least squares, with Anscombe’s quartet; larger figures; corrected normal equations.</p></li>
+<li><p>The vignette is split in two: “Least Squares by Springs” (mean, centroid, regression, geometry) and a new “Beyond Simple Regression” (smoothers, weighted least squares, principal components).</p></li>
+<li><p>PCA animation (<code>examples/animate-pca.R</code>): less damping, so the rod swings longer before settling on the first principal component.</p></li>
+<li><p>Article “Animating Springs” (website only): new section “A network of springs”, a random network of masses and springs settling to equilibrium, related to force-directed graph layout (Fruchterman &amp; Reingold). Code in <code>vignettes/R/spring-network.R</code>; standalone version in <code>examples/spring-network.R</code>.</p></li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.0" id="ggsprings-050">ggsprings 0.5.0<a class="anchor" aria-label="anchor" href="#ggsprings-050"></a></h2>
+<p>Submitted to CRAN</p>
 <div class="section level3">
 <h3 id="breaking-changes-0-5-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-5-0"></a></h3>
 <ul><li>
-<code><a href="../reference/geom_spring.html">geom_spring()</a></code> has been redesigned. Coils are now computed when the plot is drawn, in physical units, so springs look the same in every group and facet panel, whatever the scales of <code>x</code> and <code>y</code>. This fixes the long-standing problems with grouping and faceting.
+<p><code><a href="../reference/geom_spring.html">geom_spring()</a></code> has been redesigned. Coils are now computed when the plot is drawn, in physical units, so springs look the same in every group and facet panel, whatever the scales of <code>x</code> and <code>y</code>. This fixes the long-standing problems with grouping and faceting.</p>
 <ul><li>
 <code>diameter</code> is now in mm (default 3), not data units.</li>
 <li>
 <code>tension</code> is replaced by <code>coils</code>, the number of coils in each spring (default 10). With a fixed number of coils, longer springs are drawn more stretched (Hooke’s law), so <code>tension</code> no longer needs to be set by hand.</li>
 </ul></li>
-<li>
-<code>stat_spring()</code> and <code>StatSpring</code> have been removed.</li>
-<li>
-<code>GeomSmoothSpring</code> and the exported <code>qstat*()</code>, <code>qlayer()</code> and <code>proto_update()</code> helpers have been removed. Use <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code> instead.</li>
+<li><p><code>stat_spring()</code> and <code>StatSpring</code> have been removed.</p></li>
+<li><p><code>GeomSmoothSpring</code> and the exported <code>qstat*()</code>, <code>qlayer()</code> and <code>proto_update()</code> helpers have been removed. Use <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code> instead.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-0-5-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-5-0"></a></h3>
-<ul><li>New <code>weight</code> aesthetic: the stiffness of a spring. As with a real spring, a stiffer spring has fewer coils (<code>coils / weight</code>, at least 1) and is drawn thicker (<code>linewidth * sqrt(weight)</code>). In <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code> it is also used as case weights in the fit, to show weighted least squares.</li>
-<li>New <code>shape</code> argument to <code><a href="../reference/geom_spring.html">geom_spring()</a></code> and <code><a href="../reference/create_spring.html">create_spring()</a></code>: <code>"zigzag"</code> (the default, the classic textbook spring), <code>"wave"</code>, or <code>"coil"</code> (round coils that open into a wave when stretched). With <code>"zigzag"</code> and <code>"wave"</code>, springs of different lengths have the same form, so only the spacing of the coils shows how far each is stretched.</li>
-<li>New <code><a href="../reference/draw_key_spring.html">draw_key_spring()</a></code> legend key.</li>
-<li>
-<code><a href="../reference/smooth_fit.html">geom_smooth_fit()</a></code>, <code><a href="../reference/smooth_fit.html">geom_residuals()</a></code>, <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code>, <code><a href="../reference/smooth_fit.html">stat_smooth_fit()</a></code> and <code><a href="../reference/smooth_fit.html">layer_smooth_fit()</a></code> (from <code>ggsmoothfit</code>, thx: <a href="https://github.com/EvaMaeRey" class="external-link">@EvaMaeRey</a>) are now exported and documented.</li>
+<ul><li><p>New <code>weight</code> aesthetic: the stiffness of a spring. As with a real spring, a stiffer spring has fewer coils (<code>coils / weight</code>, at least 1) and is drawn thicker (<code>linewidth * sqrt(weight)</code>). In <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code> it is also used as case weights in the fit, to show weighted least squares.</p></li>
+<li><p>New <code>shape</code> argument to <code><a href="../reference/geom_spring.html">geom_spring()</a></code> and <code><a href="../reference/create_spring.html">create_spring()</a></code>: <code>"zigzag"</code> (the default, the classic textbook spring), <code>"wave"</code>, or <code>"coil"</code> (round coils that open into a wave when stretched). With <code>"zigzag"</code> and <code>"wave"</code>, springs of different lengths have the same form, so only the spacing of the coils shows how far each is stretched.</p></li>
+<li><p>New <code><a href="../reference/draw_key_spring.html">draw_key_spring()</a></code> legend key.</p></li>
+<li><p><code><a href="../reference/smooth_fit.html">geom_smooth_fit()</a></code>, <code><a href="../reference/smooth_fit.html">geom_residuals()</a></code>, <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code>, <code><a href="../reference/smooth_fit.html">stat_smooth_fit()</a></code> and <code><a href="../reference/smooth_fit.html">layer_smooth_fit()</a></code> (from <code>ggsmoothfit</code>, thx: <a href="https://github.com/EvaMaeRey" class="external-link">@EvaMaeRey</a>) are now exported and documented.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-0-5-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-5-0"></a></h3>

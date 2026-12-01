@@ -626,6 +626,8 @@ animated.](animating-springs_files/figure-html/network-gif-1.gif)
 
 Figure 6: A network of springs, animated.
 
+### Exercise: Network parameters
+
 To explore further, try a different `seed` or more masses in
 `make_network()`, set `q = 0` to see the network collapse onto itself,
 or lower `damping` to watch it oscillate for longer. The complete code
@@ -648,6 +650,42 @@ at random from a uniform distribution, \\m_i \sim U\[1, 5\]\\.
   determines the path the network takes to get there?)
 - Show the masses in the plots, for example by mapping the size of each
   point to \\m_i\\.
+
+### Exercise: Spring aesthetics
+
+The animation draws the springs as plain zigzags, and where many of them
+cross in the middle of the network they merge into a tangle.
+[`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
+can draw springs in other styles (see the vignette [Drawing
+Springs](https://friendly.github.io/ggsprings/articles/drawing-springs.md)).
+**Redraw the animation with helical springs and a white outline**, and
+see whether it is easier to follow.
+
+- Which layer in the `network-anim` code draws the springs? Add
+  `shape = "helix"` and `outline.colour = "white"` to it. What happens
+  where two springs cross? (Hint: the springs are drawn one at a time,
+  each on top of its own outline.)
+- With the current `linewidth = 0.7` the helix is hard to see. Try
+  thicker springs, e.g. `linewidth = 1.1` and `diameter = 3`. Why does a
+  helix need a thicker line than a zigzag? (Hint: half of each turn is
+  faded; see `back.alpha`.)
+- Draw the masses as open circles,
+  `geom_point(shape = 21, fill = "white")`, so that the springs visibly
+  attach to them. Why does the order of the layers matter?
+- At step 0 most springs are stretched a lot. How does a stretched helix
+  look, compared with a compressed one? Which shapes, `"zigzag"`,
+  `"wave"`, `"coil"` or `"helix"`, make it easiest to compare how far
+  different springs are stretched?
+- The springs are coloured by `stretch`, from blue to red. Try an
+  outline in a contrasting colour, such as `"grey30"`. Why would a red
+  outline be a poor choice here?
+- Other aesthetics can show the stretch too. Try mapping `linewidth` or
+  `diameter` to `abs(stretch)`. Which mapping shows the forces in the
+  springs best?
+- The GIF gets larger with these styles (more detail in each frame). To
+  keep it small, keep fewer frames (e.g. `seq(0, 2500, by = 20)`) or
+  reduce `width` and `height` in
+  [`animate()`](https://gganimate.com/reference/animate.html).
 
 ## References
 

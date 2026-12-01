@@ -94,8 +94,9 @@ Still to do before submitting:
   stiffness is inversely proportional to its coils), plus a new README example (two heavy points
   off the trend; unweighted fit dashed for comparison; colour by weight).
 - [x] (2026-12-01) `least-squares`: `fig-alt` added to `mean-springs`, `centroid-springs`,
-  `anscombe1`, `anscombe2`, the opening spring image and the Levi figure. pkgdown now reports no
-  missing alt text for any article. Remaining: perhaps short `fig-alt`s for the long captions.
+  `anscombe1`, `anscombe2`, the opening spring image and the Levi figure. Then
+  `beyond-regression`: `residual-springs` and `anscombe3`. pkgdown now reports no missing alt text
+  for any article. Remaining: perhaps short `fig-alt`s for the long captions.
 - [ ] (older note) Alt text for vignette images (pkgdown accessibility warnings, in `least-squares` and
   `beyond-regression`); the README already has it. knitr uses `fig-cap` as the alt text when there is
   no `fig-alt`, so captioned figures are covered; pkgdown only flags the uncaptioned chunks
@@ -139,6 +140,11 @@ Still to do before submitting:
   under "Inspiration"); the recreated gapminder plot could replace the static Loftus image.
 
 ### D. Code (can wait until after a first release)
+
+- [ ] More least squares problems as springs: notes in `issues/more-least-squares.md`
+  (2026-12-01). They cover MDS (a prototype works with `simulate_network(d0 = δ, q = 0)` on
+  `eurodist`), smoothing as a chain of springs (Whittaker, smoothing splines), ridge (one more
+  spring) and robust regression (springs that give way).
 
 - [ ] Prettier springs (design notes in `issues/pretty-springs.md`). Outline and `"helix"` are
   done (2026-12-01); still open:
@@ -221,7 +227,8 @@ Still to do before submitting:
     the pages still resolve.
 - **Alt text, `least-squares.Rmd`:** `fig-alt` for `mean-springs`, `centroid-springs`,
   `anscombe1`, `anscombe2`, the opening spring image and the Levi figure (see section C). pkgdown
-  reports no more missing alt text. Committed `b633019` and pushed.
+  reports no more missing alt text for that vignette. Committed `b633019` and pushed. Later,
+  `beyond-regression` (`residual-springs`, `anscombe3`) too, which leaves none missing.
 - **Skeet on the "Drawing Springs" vignette:** in `tweets.txt`, with the Shapes and Outlines
   figures and ALT text. Trimmed to 297 characters (the posting script counts the URL in full).
   Posted to Bluesky:

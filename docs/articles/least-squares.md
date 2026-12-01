@@ -1,6 +1,7 @@
 # Least Squares By Springs
 
-![](figures/horizontal-spring2.png)
+![Drawing of a coiled spring lying horizontally, with straight
+ends.](figures/horizontal-spring2.png)
 
 ## Introduction
 
@@ -258,7 +259,11 @@ ggplot(df, aes(x=x, y=y)) +
            lineheight = 3/4) 
 ```
 
-![](least-squares_files/figure-html/mean-springs-1.png)
+![Eight red data points, one per row (observation number), each joined
+by a horizontal blue spring to a thick black vertical rod at the mean,
+about 5.1. Points far from the mean, such as observations 5 and 7, have
+long, stretched springs; points near it have short, compressed
+ones.](least-squares_files/figure-html/mean-springs-1.png)
 
 ## Bivariate centroid
 
@@ -307,7 +312,11 @@ ggplot(df, aes(x=x, y=y)) +
   scale_y_continuous(breaks = 1:10) 
 ```
 
-![](least-squares_files/figure-html/centroid-springs-1.png)
+![Scatterplot of ten red points, with x and y from 1 to 10, each joined
+by a blue spring to a black square at their centroid, about (5.4, 5.1).
+The springs radiate from the centroid like spokes; points farther away
+have more stretched
+springs.](least-squares_files/figure-html/centroid-springs-1.png)
 
 ### Animate this?
 
@@ -328,7 +337,11 @@ small ovals, connected to the fitted points on the line \\y = a + b
 represent vertical channels that force the springs to work only up or
 down in the vertical direction.
 
-![ \_Source\_: \[@Levi2009, p. 33\]](figures/levi-least-sq-springs.png)
+![Diagram from Levi (2009): a straight rod, y = ax + b, crosses a
+coordinate plane. Each data point (x_i, y_i) is joined by a vertical
+spring to a collar that slides along the rod, held vertical by a guide.
+Each spring pulls on the rod with a force F_i proportional to the
+vertical residual.](figures/levi-least-sq-springs.png)
 
 Figure 4: *Source*: (Levi 2009, 33)
 
@@ -443,7 +456,9 @@ simple_plot <-
 simple_plot
 ```
 
-![](least-squares_files/figure-html/anscombe1-1.png)
+![Scatterplot of y1 against x1 for the first Anscombe data set: eleven
+red points rising from lower left to upper right, with the blue least
+squares line.](least-squares_files/figure-html/anscombe1-1.png)
 
 The current implementation of `geom_springs()` requires that we fit the
 linear model, add the predicted value of `y1` to the dataset and use
@@ -462,7 +477,11 @@ simple_plot +
               linewidth = 1)
 ```
 
-![](least-squares_files/figure-html/anscombe2-1.png)
+![The same scatterplot of y1 against x1 with its least squares line, now
+with a vertical blue spring from each red point to the line. The spring
+lengths show the residuals: long springs for points far above or below
+the line, such as at x1 = 7, 12 and 13, and almost none for points on
+it.](least-squares_files/figure-html/anscombe2-1.png)
 
 Note that `diameter` and `coils` are not specified here. By default,
 [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)

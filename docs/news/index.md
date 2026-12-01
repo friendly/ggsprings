@@ -23,11 +23,13 @@
   or animate it;
   [`network_energy()`](https://friendly.github.io/ggsprings/reference/network_energy.md)
   gives its kinetic and potential energy.
+
 - [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
   has a new shape, `shape = "helix"`: a wire wound in 3D, with the half
   of each turn behind the axis faded (`back.alpha`). Also in
   [`create_spring()`](https://friendly.github.io/ggsprings/reference/create_spring.md),
   which then returns a `front` column.
+
 - [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
   can draw an outline under each spring: `outline.colour` (any colour;
   `NA`, the default, for none) and `outline.linewidth`. Springs are
@@ -40,11 +42,14 @@
   squares (spring constants as case weights); the data ellipse and the
   geometry of least squares, with Anscombe’s quartet; larger figures;
   corrected normal equations.
+
 - The vignette is split in two: “Least Squares by Springs” (mean,
   centroid, regression, geometry) and a new “Beyond Simple Regression”
   (smoothers, weighted least squares, principal components).
+
 - PCA animation (`examples/animate-pca.R`): less damping, so the rod
   swings longer before settling on the first principal component.
+
 - Article “Animating Springs” (website only): new section “A network of
   springs”, a random network of masses and springs settling to
   equilibrium, related to force-directed graph layout (Fruchterman &
@@ -53,6 +58,8 @@
 
 ## ggsprings 0.5.0
 
+Submitted to CRAN
+
 ### Breaking changes
 
 - [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
@@ -60,12 +67,15 @@
   physical units, so springs look the same in every group and facet
   panel, whatever the scales of `x` and `y`. This fixes the
   long-standing problems with grouping and faceting.
+
   - `diameter` is now in mm (default 3), not data units.
   - `tension` is replaced by `coils`, the number of coils in each spring
     (default 10). With a fixed number of coils, longer springs are drawn
     more stretched (Hooke’s law), so `tension` no longer needs to be set
     by hand.
+
 - `stat_spring()` and `StatSpring` have been removed.
+
 - `GeomSmoothSpring` and the exported `qstat*()`, `qlayer()` and
   `proto_update()` helpers have been removed. Use
   [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md)
@@ -79,6 +89,7 @@
   [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md)
   it is also used as case weights in the fit, to show weighted least
   squares.
+
 - New `shape` argument to
   [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
   and
@@ -88,9 +99,11 @@
   `"zigzag"` and `"wave"`, springs of different lengths have the same
   form, so only the spacing of the coils shows how far each is
   stretched.
+
 - New
   [`draw_key_spring()`](https://friendly.github.io/ggsprings/reference/draw_key_spring.md)
   legend key.
+
 - [`geom_smooth_fit()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md),
   [`geom_residuals()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md),
   [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md),

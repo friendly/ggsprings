@@ -52,6 +52,7 @@ as `yend` in `geom_spring()`. That is inconvenient. `geom_residual_springs()`, a
 and `formula` as `geom_smooth()` and draws springs from each observation to its fitted value.
 
 ```{r residual-springs}
+#| fig-alt: "Scatterplot of y1 against x1 for the first Anscombe data set, with the blue least squares line. Thin blue vertical springs, drawn by geom_residual_springs(), join each red point to the line; their lengths are the residuals, longest at x1 = 7, 12 and 13."
 ggplot(anscombe, aes(x = x1, y = y1)) +
   geom_point(size = 4, color = "red") +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
@@ -71,6 +72,7 @@ ans_aug
 Then, the anscombe example can be re-created as follows:
 
 ```{r anscombe3}
+#| fig-alt: "The same plot made from broom::augment(): the red points of y1 against x1, the least squares line, and a thicker blue vertical spring from each point to its fitted value. It looks the same as the plot from geom_residual_springs()."
 
 ggplot(ans_aug) +
   aes(x = x1, y = y1) +
