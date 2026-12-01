@@ -10,6 +10,10 @@
   components).
 * PCA animation (`examples/animate-pca.R`): less damping, so the rod swings longer before
   settling on the first principal component.
+* Article "Animating Springs" (website only): new section "A network of springs", a random
+  network of masses and springs settling to equilibrium, related to force-directed graph layout
+  (Fruchterman & Reingold). Code in `vignettes/R/spring-network.R`; standalone version in
+  `examples/spring-network.R`.
 
 # ggsprings 0.5.0
 

@@ -15,6 +15,7 @@ vignette: >
   %\VignetteIndexEntry{Animating Springs}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
+bibliography: "`r normalizePath('../references.bib', '/')`"
 pkgdown:
   as_is: true
 ---
@@ -46,6 +47,7 @@ principal component. This article shows how they are made. There are three steps
    with `transition_manual()`.
 
 The code here is also in `examples/animate-regression.R` and `examples/animate-pca.R` in the package source.
+The last section applies the same recipe to a whole [network of springs](#a-network-of-springs).
 
 ## Regression: the physics of the rod
 
@@ -346,3 +348,118 @@ animate(p, nframes = nrow(rod) + 30, fps = 20, width = 600, height = 500,
 * Change `damping` and `steps`. With less damping the rod swings longer; increase `steps` so it still
   comes to rest before the animation ends.
 * Apply the same recipe to the mean of a sample, or to the bivariate centroid.
+
+## A network of springs
+
+The rods above have one or two degrees of freedom. The same recipe works for a whole network of masses
+joined by springs, each mass free to move in the plane. This example is adapted from a small R simulation
+[posted on Mastodon](https://mastodon.social/@safest_integer/115128042642307128).
+The code is in `vignettes/R/spring-network.R` in the package source; the chunks below are read from that file.
+
+### The physics
+
+Start with $n = 20$ masses at random positions, and join them with random springs until every mass has at
+least two. Each spring has stiffness $k$ and rest length $d_0 = 1$. Three forces act on mass $i$, at position
+$\mathbf{x}_i$:
+
+* **Springs** (Hooke's law). A spring joining $i$ and $j$, of length $d_{ij} = \| \mathbf{x}_i - \mathbf{x}_j \|$,
+  pulls $i$ towards $j$ when it is stretched ($d_{ij} > d_0$) and pushes it away when it is compressed,
+  with force
+  $$ -k \, (d_{ij} - d_0) \, \mathbf{e}_{ij} , $$
+  where $\mathbf{e}_{ij} = (\mathbf{x}_i - \mathbf{x}_j) / d_{ij}$ is the unit vector from $j$ to $i$.
+  Mass $j$ feels the equal and opposite force.
+* **Repulsion.** Every pair of masses, joined or not, pushes apart with force $q / d_{ij}^2$ along
+  $\mathbf{e}_{ij}$, like electric charges of the same sign. It is weak ($q = 0.05$), but without it the
+  network can satisfy all its springs by folding masses on top of each other.
+* **Damping**, $-c \, \mathbf{v}_i$, a drag proportional to the velocity, so that the network comes to rest.
+
+By Newton's second law, the acceleration of mass $i$ is the total force divided by its mass $m$.
+The spring and repulsion forces are the downhill gradient of the potential energy
+$$
+U = \sum_{\text{springs}} \tfrac{k}{2} (d_{ij} - d_0)^2 + \sum_{\text{pairs}} \frac{q}{d_{ij}} ,
+$$
+and damping steadily removes energy, so the network slides down into a minimum of $U$: a configuration where
+the forces on every mass balance. It is a _local_ minimum, which one depends on where the masses start.
+
+### Force-directed graph layout
+
+This is, in essence, the _force-directed_ (or "spring embedder") method for drawing network graphs.
+@Eades:1984 proposed treating the nodes of a graph as rings and its edges as springs, with a repulsive force
+between nodes that are not joined, and letting the system move to a state of minimal energy.
+@FruchtermanReingold:1991 refined this into the widely used algorithm that bears their names: connected nodes
+attract, all pairs of nodes repel, and the layout is the configuration where these forces balance. Edges end up of
+roughly equal length, and nodes are spread out without overlapping.
+
+The forces differ in detail. Fruchterman and Reingold use an attraction proportional to $d^2$ and a repulsion
+proportional to $1/d$, and rather than simulating motion they move each node a limited distance in the direction of
+its net force, shrinking that limit as the layout cools. Here the springs obey Hooke's law, so the network moves as
+a real physical system would, which is what makes it worth animating. Network packages such as **igraph**
+(`layout_with_fr()`) and **ggraph** use the Fruchterman–Reingold algorithm to lay out graphs.
+
+### Simulation
+
+`make_network()` creates the random network, storing each spring once as a row $(i, j)$ of `edges`.
+
+```{r network-chunks, include = FALSE, purl = FALSE}
+knitr::read_chunk("../R/spring-network.R")
+```
+
+```{r network-make}
+```
+
+`network_accel()` computes the acceleration of all masses at once: the spring forces from `edges`, and the
+repulsion from the matrices of differences between all pairs.
+
+```{r network-accel}
+```
+
+`simulate_network()` steps through time as for the rods, keeping the positions every 5 steps.
+`network_springs()` and `network_masses()` turn those into data frames with one row per spring or mass,
+per step. Each spring gets its `stretch`, $d_{ij} - d_0$, used to colour it.
+
+```{r network-simulate}
+```
+
+```{r network-data}
+```
+
+```{r network-run}
+```
+
+### Snapshots
+
+The snapshots in Figure \@ref(fig:network-snapshots) show the network settling. At the start the masses are
+packed into a $3 \times 3$ square, and most springs are stretched (red). They pull the masses together, overshoot
+into a tangle of compressed (blue) springs, and then the network unfolds and relaxes. At rest most springs are
+a little stretched, holding the network together against the repulsion.
+
+```{r}
+#| label: network-snapshots
+#| fig-width: 12
+#| fig-height: 3.8
+#| out-width: "100%"
+#| fig-cap: "A random network of springs settling to equilibrium. Springs are coloured by how far they are stretched (red) or compressed (blue)."
+<<network-snapshots-code>>
+```
+
+### Animation
+
+For the animation, keep every 15th time step. `transition_manual(step)` shows one frame per step;
+the scales are shared by all the frames, so the view stays fixed while the network moves.
+
+```{r network-anim}
+```
+
+```{r}
+#| label: network-gif
+#| out-width: "70%"
+#| fig-align: center
+#| fig-cap: "A network of springs, animated."
+animate(p, nframes = length(keep) + 30, fps = 15, width = 600, height = 650,
+        end_pause = 30, units = "px", renderer = gifski_renderer())
+```
+
+To explore further, try a different `seed` or more masses in `make_network()`, set `q = 0` to see
+the network collapse onto itself, or lower `damping` to watch it oscillate for longer.
+
+## References
