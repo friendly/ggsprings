@@ -602,6 +602,10 @@ the scales are shared by all the frames, so the view stays fixed while the netwo
 Figure 6: A network of springs, animated.
 </p>
 </div>
+</div>
+<div class="section level3">
+<h3 id="exercise-network-parameters">Exercise: Network parameters<a class="anchor" aria-label="anchor" href="#exercise-network-parameters"></a>
+</h3>
 <p>To explore further, try a different <code>seed</code> or more masses in <code>make_network()</code>, set <code>q = 0</code> to see
 the network collapse onto itself, or lower <code>damping</code> to watch it oscillate for longer.
 The complete code is in
@@ -619,6 +623,33 @@ that each mass <span class="math inline">\(m_i\)</span> is drawn at random from 
 <li>Does it come to rest in the same configuration as with equal masses? Why, or why not?
 (Hint: what determines the equilibrium, and what determines the path the network takes to get there?)</li>
 <li>Show the masses in the plots, for example by mapping the size of each point to <span class="math inline">\(m_i\)</span>.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="exercise-spring-aesthetics">Exercise: Spring aesthetics<a class="anchor" aria-label="anchor" href="#exercise-spring-aesthetics"></a>
+</h3>
+<p>The animation draws the springs as plain zigzags, and where many of them cross in the middle of the
+network they merge into a tangle. <code><a href="../reference/geom_spring.html">geom_spring()</a></code> can draw springs in other styles (see the
+vignette <a href="drawing-springs.html">Drawing Springs</a>). <strong>Redraw the animation with helical springs and a
+white outline</strong>, and see whether it is easier to follow.</p>
+<ul>
+<li>Which layer in the <code>network-anim</code> code draws the springs? Add <code>shape = "helix"</code> and
+<code>outline.colour = "white"</code> to it. What happens where two springs cross?
+(Hint: the springs are drawn one at a time, each on top of its own outline.)</li>
+<li>With the current <code>linewidth = 0.7</code> the helix is hard to see. Try thicker springs, e.g.
+<code>linewidth = 1.1</code> and <code>diameter = 3</code>. Why does a helix need a thicker line than a zigzag?
+(Hint: half of each turn is faded; see <code>back.alpha</code>.)</li>
+<li>Draw the masses as open circles, <code>geom_point(shape = 21, fill = "white")</code>, so that the springs
+visibly attach to them. Why does the order of the layers matter?</li>
+<li>At step 0 most springs are stretched a lot. How does a stretched helix look, compared with a
+compressed one? Which shapes, <code>"zigzag"</code>, <code>"wave"</code>, <code>"coil"</code> or <code>"helix"</code>, make it easiest to
+compare how far different springs are stretched?</li>
+<li>The springs are coloured by <code>stretch</code>, from blue to red. Try an outline in a contrasting colour,
+such as <code>"grey30"</code>. Why would a red outline be a poor choice here?</li>
+<li>Other aesthetics can show the stretch too. Try mapping <code>linewidth</code> or <code>diameter</code> to
+<code>abs(stretch)</code>. Which mapping shows the forces in the springs best?</li>
+<li>The GIF gets larger with these styles (more detail in each frame). To keep it small, keep fewer
+frames (e.g. <code>seq(0, 2500, by = 20)</code>) or reduce <code>width</code> and <code>height</code> in <code><a href="https://gganimate.com/reference/animate.html" class="external-link">animate()</a></code>.</li>
 </ul>
 </div>
 </div>
