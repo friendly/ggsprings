@@ -9,9 +9,11 @@
   and damping (spring constants and rest lengths per spring; stops when the network is at
   rest); `network_springs()` and `network_masses()` return data frames to draw it with
   `geom_spring()`, or animate it; `network_energy()` gives its kinetic and potential energy.
+  
 * `geom_spring()` has a new shape, `shape = "helix"`: a wire wound in 3D, with the half of
   each turn behind the axis faded (`back.alpha`). Also in `create_spring()`, which then
   returns a `front` column.
+  
 * `geom_spring()` can draw an outline under each spring: `outline.colour` (any colour; `NA`,
   the default, for none) and `outline.linewidth`. Springs are drawn one at a time, so an
   outline cuts a gap through the springs drawn before it, and you can follow each spring
@@ -22,17 +24,22 @@
 * Vignette "Least Squares By Springs": new section on weighted least squares (spring constants
   as case weights); the data ellipse and the geometry of least squares, with Anscombe's quartet;
   larger figures; corrected normal equations.
+  
 * The vignette is split in two: "Least Squares by Springs" (mean, centroid, regression,
   geometry) and a new "Beyond Simple Regression" (smoothers, weighted least squares, principal
   components).
+  
 * PCA animation (`examples/animate-pca.R`): less damping, so the rod swings longer before
   settling on the first principal component.
+  
 * Article "Animating Springs" (website only): new section "A network of springs", a random
   network of masses and springs settling to equilibrium, related to force-directed graph layout
   (Fruchterman & Reingold). Code in `vignettes/R/spring-network.R`; standalone version in
   `examples/spring-network.R`.
 
 # ggsprings 0.5.0
+
+Submitted to CRAN
 
 ## Breaking changes
 
@@ -43,7 +50,9 @@
   * `tension` is replaced by `coils`, the number of coils in each spring (default 10). With a fixed
     number of coils, longer springs are drawn more stretched (Hooke's law), so `tension` no longer
     needs to be set by hand.
+    
 * `stat_spring()` and `StatSpring` have been removed.
+
 * `GeomSmoothSpring` and the exported `qstat*()`, `qlayer()` and `proto_update()` helpers have been
   removed. Use `geom_residual_springs()` instead.
 
@@ -53,11 +62,13 @@
   fewer coils (`coils / weight`, at least 1) and is drawn thicker (`linewidth * sqrt(weight)`).
   In `geom_residual_springs()` it is also used as case weights in the fit, to show weighted least
   squares.
+  
 * New `shape` argument to `geom_spring()` and `create_spring()`: `"zigzag"` (the default, the
   classic textbook spring), `"wave"`, or `"coil"` (round coils that open into a wave when
   stretched). With `"zigzag"` and `"wave"`, springs of different lengths have the same form, so
   only the spacing of the coils shows how far each is stretched.
 * New `draw_key_spring()` legend key.
+
 * `geom_smooth_fit()`, `geom_residuals()`, `geom_residual_springs()`, `stat_smooth_fit()` and
   `layer_smooth_fit()` (from `ggsmoothfit`, thx: @EvaMaeRey) are now exported and documented.
 
