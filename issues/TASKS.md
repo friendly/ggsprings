@@ -113,6 +113,15 @@ Still to do before submitting:
   PCA). Still possible: a short "Getting started" vignette (aesthetics, shapes, groups, facets).
 - [x] Weights `**TODO**` resolved: new "Weighted least squares" section (2026-11-29).
 - [x] Animation article "Animating Springs" (2026-11-29), pkgdown only.
+- [x] "A network of springs", final section of "Animating Springs" (2026-12-01): physics, relation
+  to force-directed layout, snapshots and GIF. Code in `vignettes/R/spring-network.R`.
+- [ ] The network GIF is 1.4 MB (the PCA one is 454 KB); keeping every 25th step instead of every
+  15th in the `network-anim` chunk would shrink it.
+- [ ] Notes for articles that read external files (pkgdown 2.2.1): pkgdown also knits a purl copy
+  from the package root, so a `knitr::read_chunk()` chunk needs `purl = FALSE`, and the purl
+  parser stops at the first `)` in the call, so keep it a plain string path. A chunk must not
+  `<<ref>>` a code chunk of its own label. A `bibliography:` relative path fails (pandoc runs in a
+  temp dir); use `` "`r normalizePath('../references.bib', '/')`" ``.
 - [ ] Normal equations: the vignette derives them from force and torque balance; a figure showing
   the two balances would complete this. (The regression animation is Figure 5, next to it.)
 - [ ] `examples/animate-*.R` now duplicate the code in `vignettes/articles/animating-springs.Rmd`;
@@ -128,6 +137,10 @@ Still to do before submitting:
 
 ### D. Code (can wait until after a first release)
 
+- [ ] Prettier springs: outline/halo, end leads and loops, a 3D `"helix"` shape, and a
+  `spring_style()` object with presets (like `arrow()`). Design notes in `issues/pretty-springs.md`
+  (2026-12-01).
+
 - [ ] `compute_group_smooth_fit()`: with `xseq = ...` it returns predictions only (no `xend`/`yend`),
   so springs/residuals can't be drawn at arbitrary x; `orientation = "y"` / `flipped_aes` untested.
 - [ ] Check the smooth-fit family with `glm`, `loess`, `MASS::rlm`, `mgcv::gam`, and
@@ -142,12 +155,46 @@ Still to do before submitting:
 - [ ] Sort the scripts: keep `animate-regression.R`, `animate-pca.R`, `gapminder-ex.R`;
   `anscombe.R`, `means-by-springs.R`, `normal-eqns.R`, `spring-hex.R` may be obsolete (check against
   the new API, or delete); `springs.R`/`test-springs.R` are the old ggplot2-book code (now covered by
-  tests); `mosaics.R` belongs to the gas/mosaic idea; `spring-network.R` is an unrelated physics
-  simulation (Mastodon link), maybe a fun extra example.
+  tests); `mosaics.R` belongs to the gas/mosaic idea. `spring-network.R` (done 2026-12-01): fixed
+  and reworked as a standalone version of the article's network section (live base-graphics
+  animation, snapshots, GIF); could be cut down to point to `vignettes/R/spring-network.R`.
 
 ---
 
 ## Done — log
+
+**2026-12-01.** A network of springs:
+
+- **`examples/spring-network.R`** (from a Mastodon post) got working. The "Main simulation loop" line
+  was uncommented code. Added a seed, an edge list with all spring forces computed at once, damping,
+  a finite run and axis limits that follow the network. The live base-graphics animation now runs
+  only when the script is run interactively. Added a weak pairwise repulsion (q/d²): without it, the
+  masses folded onto each other at equilibrium (only ~9 of 20 visible). Snapshots and a GIF are drawn
+  with `geom_spring()`, coloured by stretch (saturating at ±1).
+- **Article "Animating Springs":** new final section "A network of springs". It covers the physics
+  (Hooke springs, repulsion, damping; the potential energy U whose local minimum damping finds) and a
+  subsection "Force-directed graph layout", citing Eades (1984) and Fruchterman & Reingold (1991).
+  Both references are new in `vignettes/references.bib`; they are not in the canonical .bib files.
+  It also has a snapshot figure (Fig 5) and the animated GIF. The code lives in
+  `vignettes/R/spring-network.R` (`.Rbuildignore`d) and is read into the article with
+  `read_chunk()`. NEWS bullet added.
+- **Skeet** drafted in `C:\Dropbox\Twitter\tweets.txt`, as a follow-up to the ggsprings 0.5.0
+  post. It links to the article section and attaches the GIF.
+- Committed `c5f3201` and pushed; GitHub Pages rebuilt.
+- **Article exercise:** "unequal masses", with masses drawn from U[1, 5], plus a link to the code on
+  GitHub.
+- **Package functions in `R/network.R`:** `spring_network()` (its help page is the overview of the
+  family: create, then simulate, then extract), `random_spring_network()`, `simulate_network()`,
+  `network_springs()`, `network_masses()` and `network_energy()`, with print methods. Spring
+  constants and rest lengths can differ per spring, and each mass can differ. Damping is a drag
+  force (−c v, divided by the mass), and the run stops early once the network is at rest.
+  `tests/testthat/test-network.R` includes the two-mass equilibrium k(d − d0) = q/d². `stats` was
+  added to Imports, with a pkgdown reference section and a NEWS entry. R CMD check: 0/0/0. Version
+  is 0.5.0.9100.
+- **Not yet:** the article's network section still uses its own `vignettes/R/spring-network.R`. It
+  could switch to the package functions and add an energy plot; if it does, the exercise needs
+  rewording, since `mass` is then just an argument.
+- **Prettier springs:** design notes in `issues/pretty-springs.md`, for a later session.
 
 **2026-11-29.** Moved the working copy from Dropbox to `C:\R\Projects\ggsprings` (fresh clone; the
 Dropbox copy had no unique work). Then:

@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9100</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,10 +48,15 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggsprings-development-version">ggsprings (development version)<a class="anchor" aria-label="anchor" href="#ggsprings-development-version"></a></h2>
 <div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>Spring networks: a small physics engine for masses joined by springs, which settle to equilibrium as in force-directed graph layout (Fruchterman &amp; Reingold). <code><a href="../reference/spring_network.html">spring_network()</a></code> and <code><a href="../reference/random_spring_network.html">random_spring_network()</a></code> create a network (any edges; a mass for each node); <code><a href="../reference/simulate_network.html">simulate_network()</a></code> follows its motion under Hooke’s law, pairwise repulsion and damping (spring constants and rest lengths per spring; stops when the network is at rest); <code><a href="../reference/network_springs.html">network_springs()</a></code> and <code><a href="../reference/network_springs.html">network_masses()</a></code> return data frames to draw it with <code><a href="../reference/geom_spring.html">geom_spring()</a></code>, or animate it; <code><a href="../reference/network_energy.html">network_energy()</a></code> gives its kinetic and potential energy.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
 <ul><li>Vignette “Least Squares By Springs”: new section on weighted least squares (spring constants as case weights); the data ellipse and the geometry of least squares, with Anscombe’s quartet; larger figures; corrected normal equations.</li>
 <li>The vignette is split in two: “Least Squares by Springs” (mean, centroid, regression, geometry) and a new “Beyond Simple Regression” (smoothers, weighted least squares, principal components).</li>
 <li>PCA animation (<code>examples/animate-pca.R</code>): less damping, so the rod swings longer before settling on the first principal component.</li>
+<li>Article “Animating Springs” (website only): new section “A network of springs”, a random network of masses and springs settling to equilibrium, related to force-directed graph layout (Fruchterman &amp; Reingold). Code in <code>vignettes/R/spring-network.R</code>; standalone version in <code>examples/spring-network.R</code>.</li>
 </ul></div>
 </div>
     <div class="section level2">

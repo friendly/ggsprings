@@ -1,5 +1,15 @@
 # ggsprings (development version)
 
+## New features
+
+* Spring networks: a small physics engine for masses joined by springs, which settle to
+  equilibrium as in force-directed graph layout (Fruchterman & Reingold).
+  `spring_network()` and `random_spring_network()` create a network (any edges; a mass for
+  each node); `simulate_network()` follows its motion under Hooke's law, pairwise repulsion
+  and damping (spring constants and rest lengths per spring; stops when the network is at
+  rest); `network_springs()` and `network_masses()` return data frames to draw it with
+  `geom_spring()`, or animate it; `network_energy()` gives its kinetic and potential energy.
+
 ## Documentation
 
 * Vignette "Least Squares By Springs": new section on weighted least squares (spring constants

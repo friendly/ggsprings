@@ -461,5 +461,19 @@ animate(p, nframes = length(keep) + 30, fps = 15, width = 600, height = 650,
 
 To explore further, try a different `seed` or more masses in `make_network()`, set `q = 0` to see
 the network collapse onto itself, or lower `damping` to watch it oscillate for longer.
+The complete code is in
+[`vignettes/R/spring-network.R`](https://github.com/friendly/ggsprings/blob/master/vignettes/R/spring-network.R).
+
+### Exercise: unequal masses
+
+So far every mass is the same, $m = 1$. **What happens if the masses differ?** Generalize the simulation so
+that each mass $m_i$ is drawn at random from a uniform distribution, $m_i \sim U[1, 5]$.
+
+* Where in the code does the mass enter? What needs to change so that each mass has its own $m_i$?
+* How do the forces on each mass change? How does its acceleration change?
+* Does the network take longer to settle? Do you need more `steps`?
+* Does it come to rest in the same configuration as with equal masses? Why, or why not?
+  (Hint: what determines the equilibrium, and what determines the path the network takes to get there?)
+* Show the masses in the plots, for example by mapping the size of each point to $m_i$.
 
 ## References

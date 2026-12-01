@@ -602,7 +602,23 @@ Figure 6: A network of springs, animated.
 </p>
 </div>
 <p>To explore further, try a different <code>seed</code> or more masses in <code>make_network()</code>, set <code>q = 0</code> to see
-the network collapse onto itself, or lower <code>damping</code> to watch it oscillate for longer.</p>
+the network collapse onto itself, or lower <code>damping</code> to watch it oscillate for longer.
+The complete code is in
+<a href="https://github.com/friendly/ggsprings/blob/master/vignettes/R/spring-network.R" class="external-link"><code>vignettes/R/spring-network.R</code></a>.</p>
+</div>
+<div class="section level3">
+<h3 id="exercise-unequal-masses">Exercise: unequal masses<a class="anchor" aria-label="anchor" href="#exercise-unequal-masses"></a>
+</h3>
+<p>So far every mass is the same, <span class="math inline">\(m = 1\)</span>. <strong>What happens if the masses differ?</strong> Generalize the simulation so
+that each mass <span class="math inline">\(m_i\)</span> is drawn at random from a uniform distribution, <span class="math inline">\(m_i \sim U[1, 5]\)</span>.</p>
+<ul>
+<li>Where in the code does the mass enter? What needs to change so that each mass has its own <span class="math inline">\(m_i\)</span>?</li>
+<li>How do the forces on each mass change? How does its acceleration change?</li>
+<li>Does the network take longer to settle? Do you need more <code>steps</code>?</li>
+<li>Does it come to rest in the same configuration as with equal masses? Why, or why not?
+(Hint: what determines the equilibrium, and what determines the path the network takes to get there?)</li>
+<li>Show the masses in the plots, for example by mapping the size of each point to <span class="math inline">\(m_i\)</span>.</li>
+</ul>
 </div>
 </div>
 <div class="section level2 unnumbered">

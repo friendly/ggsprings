@@ -25,6 +25,17 @@ reference:
   contents:
   - smooth_fit
 
+- title: Spring networks
+  desc: >
+    Simulate a network of masses joined by springs, settling to equilibrium as in
+    force-directed graph layout, and extract data frames to draw it with `geom_spring()`.
+  contents:
+  - spring_network
+  - random_spring_network
+  - simulate_network
+  - network_springs
+  - network_energy
+
 - title: ggproto objects
   desc: ggproto classes used for extending ggplot2; not intended to be used directly.
   contents:
