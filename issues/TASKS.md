@@ -93,7 +93,10 @@ Still to do before submitting:
   `weight` divide the number of coils (at least 1) as well as thicken the line (a real spring's
   stiffness is inversely proportional to its coils), plus a new README example (two heavy points
   off the trend; unweighted fit dashed for comparison; colour by weight).
-- [ ] Alt text for vignette images (pkgdown accessibility warnings, in `least-squares` and
+- [x] (2026-12-01) `least-squares`: `fig-alt` added to `mean-springs`, `centroid-springs`,
+  `anscombe1`, `anscombe2`, the opening spring image and the Levi figure. pkgdown now reports no
+  missing alt text for any article. Remaining: perhaps short `fig-alt`s for the long captions.
+- [ ] (older note) Alt text for vignette images (pkgdown accessibility warnings, in `least-squares` and
   `beyond-regression`); the README already has it. knitr uses `fig-cap` as the alt text when there is
   no `fig-alt`, so captioned figures are covered; pkgdown only flags the uncaptioned chunks
   (`mean-springs`, `centroid-springs`, `anscombe1`, `anscombe2`, `residual-springs`, `anscombe3`,

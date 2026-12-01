@@ -43,6 +43,7 @@ theme_set(theme_minimal(base_size = 16))
 #| echo: false
 #| out-width: "70%"
 #| fig-align: center
+#| fig-alt: "Drawing of a coiled spring lying horizontally, with straight ends."
 knitr::include_graphics("figures/horizontal-spring2.png")
 ```
 
@@ -287,6 +288,7 @@ from the value of `x` to `xend = xbar`, while setting `y` and `yend` to the valu
 to making this a pretty figure.
 
 ```{r mean-springs}
+#| fig-alt: "Eight red data points, one per row (observation number), each joined by a horizontal blue spring to a thick black vertical rod at the mean, about 5.1. Points far from the mean, such as observations 5 and 7, have long, stretched springs; points near it have short, compressed ones."
 ggplot(df, aes(x=x, y=y)) +
   geom_point(size = 5, color = "red") +
   geom_segment(x = xbar, xend = xbar,
@@ -334,6 +336,7 @@ xbar <- means[1]; ybar <- means[2]
 Visualize the springs:
 
 ```{r centroid-springs}
+#| fig-alt: "Scatterplot of ten red points, with x and y from 1 to 10, each joined by a blue spring to a black square at their centroid, about (5.4, 5.1). The springs radiate from the centroid like spokes; points farther away have more stretched springs."
 ggplot(df, aes(x=x, y=y)) +
   geom_point(size = 5, color = "red") +
   geom_spring(aes(x = x, xend = xbar,
@@ -375,6 +378,7 @@ channels that force the springs to work only up or down in the vertical directio
 #| out-width: "100%"
 #| fig-align: center
 #| fig-cap: " _Source_: [@Levi2009, p. 33]"
+#| fig-alt: "Diagram from Levi (2009): a straight rod, y = ax + b, crosses a coordinate plane. Each data point (x_i, y_i) is joined by a vertical spring to a collar that slides along the rod, held vertical by a guide. Each spring pulls on the rod with a force F_i proportional to the vertical residual."
 knitr::include_graphics("figures/levi-least-sq-springs.png")
 ```
 
@@ -496,6 +500,7 @@ For a simple example of `geom_springs()` for a regression problem, we plot the f
 `anscombe` data set, together with the linear regression line.
 
 ```{r anscombe1}
+#| fig-alt: "Scatterplot of y1 against x1 for the first Anscombe data set: eleven red points rising from lower left to upper right, with the blue least squares line."
 simple_plot <-
   ggplot(anscombe,
          aes(x = x1, y = y1)) + 
@@ -511,6 +516,7 @@ The current implementation of `geom_springs()` requires that we fit the linear m
 add the predicted value of `y1` to the dataset and use that value as `yend` in the call to `geom_spring()`
 
 ```{r anscombe2}
+#| fig-alt: "The same scatterplot of y1 against x1 with its least squares line, now with a vertical blue spring from each red point to the line. The spring lengths show the residuals: long springs for points far above or below the line, such as at x1 = 7, 12 and 13, and almost none for points on it."
 model <- lm(y1 ~ x1, data = anscombe)
 
 anscombe$fitted <- predict(model)
