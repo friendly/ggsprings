@@ -216,6 +216,27 @@ Still to do before submitting:
     (`diameter`, `coils`, `weight`), a shape gallery, `back.alpha`, outlines (white, grey30, red),
     the network with zigzag and helix styles, and `create_spring()` with the helix `front` column.
     Added to `_pkgdown.yml`. It renders in about 5 s.
+  - Full pkgdown site rebuilt; committed `7d186c4` and pushed. The build's "label(s) not found"
+    warnings come from pkgdown's extra knit pass from the package root; the figure references on
+    the pages still resolve.
+- **Alt text, `least-squares.Rmd`:** `fig-alt` for `mean-springs`, `centroid-springs`,
+  `anscombe1`, `anscombe2`, the opening spring image and the Levi figure (see section C). pkgdown
+  reports no more missing alt text. Committed `b633019` and pushed.
+- **Skeet on the "Drawing Springs" vignette:** in `tweets.txt`, with the Shapes and Outlines
+  figures and ALT text. Trimmed to 297 characters (the posting script counts the URL in full).
+  Posted to Bluesky:
+  https://bsky.app/profile/datavisfriendly.bsky.social/post/3n3nbtiszml2b
+- **Bluesky posting scripts (`C:\Dropbox\R\bluesky`, outside this repo), fixed for every
+  machine:**
+  - Paths are now `C:/Dropbox/...` (`dropbox_dir()`), not the laptop-only
+    `C:/Users/friendly/Dropbox`.
+  - `bsky_login()` finds `.Renviron` in any of the home folders (here it is in
+    `OneDrive - York University\Documents`). It tests the cached token, and if that has expired
+    it logs in again from `BSKY_APP_PASS` with `overwrite = TRUE`.
+  - `README-posting.md` updated.
+  - On this machine the first post attempt failed with `ExpiredToken`; nothing was posted twice.
+- **Next:** the remaining pretty-springs ideas (end leads and loops, perhaps `spring_style()`
+  presets); the network GIF and article could use the helix/outline styles.
 
 **2026-11-29.** Moved the working copy from Dropbox to `C:\R\Projects\ggsprings` (fresh clone; the
 Dropbox copy had no unique work). Then:
