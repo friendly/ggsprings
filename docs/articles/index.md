@@ -8,6 +8,8 @@
   Regression](https://friendly.github.io/ggsprings/articles/beyond-regression.md):
 - [Drawing
   Springs](https://friendly.github.io/ggsprings/articles/drawing-springs.md):
+- [Springs to Try: More Least Squares
+  Problems](https://friendly.github.io/ggsprings/articles/springs-to-try.md):
 
 ### How it works
 

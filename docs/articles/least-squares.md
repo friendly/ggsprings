@@ -75,6 +75,7 @@ For this problem, [`lm()`](https://rdrr.io/r/stats/lm.html) gives
 approximately from the device.
 
 ``` r
+
 x <- 0:6
 y <- c(9, 6, 8, 4, 4, 1, 3)
 lm(y~x) |> coef()
@@ -173,10 +174,10 @@ spring is at equilibrium when the potential energy is minimized, or the
 force exerted is zero. The general relations between mathematics and
 physics are shown in the table below (Levi 2009, 27).
 
-| Mathematics                              | Physics                                         |
-|:-----------------------------------------|:------------------------------------------------|
-| function, \\f (x)\\                      | potential energy, \\P(x)\\                      |
-| derivative, \\f\prime (x)\\              | force, \\F(x) = -P\prime(x)\\                   |
+| Mathematics | Physics |
+|:---|:---|
+| function, \\f (x)\\ | potential energy, \\P(x)\\ |
+| derivative, \\f\prime (x)\\ | force, \\F(x) = -P\prime(x)\\ |
 | \\\min_x f(x) \implies f\prime (x) = 0\\ | equilibrium, \\\min_x P(x) \implies F (x) = 0\\ |
 
 These relations are illustrated in the figure below, where positive
@@ -213,6 +214,7 @@ properties that
 Create a set of observations, sampled randomly on \[1, 10\]
 
 ``` r
+
 set.seed(1234)
 N <- 8
 df <- data.frame(
@@ -240,6 +242,7 @@ for this problem, the spring is specified to go from the value of `x` to
 of code is devoted to making this a pretty figure.
 
 ``` r
+
 ggplot(df, aes(x=x, y=y)) +
   geom_point(size = 5, color = "red") +
   geom_segment(x = xbar, xend = xbar,
@@ -278,6 +281,7 @@ to zero).
 Set this up for a sample of 10 points, uniformly distributed on (1, 10).
 
 ``` r
+
 set.seed(1234)
 N <- 10
 df <- data.frame(
@@ -290,6 +294,7 @@ The springs go from each point to the centroid, \\(\bar{x}, \bar{y})\\,
 so calculate these now as `xbar`, `ybar`.
 
 ``` r
+
 means <- colMeans(df)
 xbar <- means[1]; ybar <- means[2]
 ```
@@ -297,6 +302,7 @@ xbar <- means[1]; ybar <- means[2]
 Visualize the springs:
 
 ``` r
+
 ggplot(df, aes(x=x, y=y)) +
   geom_point(size = 5, color = "red") +
   geom_spring(aes(x = x, xend = xbar,
@@ -446,6 +452,7 @@ plot the first two variables, `x1, y1` in the `anscombe` data set,
 together with the linear regression line.
 
 ``` r
+
 simple_plot <-
   ggplot(anscombe,
          aes(x = x1, y = y1)) + 
@@ -466,6 +473,7 @@ that value as `yend` in the call to
 [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
 
 ``` r
+
 model <- lm(y1 ~ x1, data = anscombe)
 
 anscombe$fitted <- predict(model)
@@ -492,8 +500,8 @@ stretched in proportion to its residual.
 
 The least squares line depends on the data only through the means,
 variances and covariance of \\x\\ and \\y\\. These are summarized
-visually by the *data ellipse* (Friendly, Monette, and Fox 2013), the
-set of points \\\mathbf{z} = (x, y)\\ satisfying \\(\mathbf{z} -
+visually by the *data ellipse* (Friendly et al. 2013), the set of points
+\\\mathbf{z} = (x, y)\\ satisfying \\(\mathbf{z} -
 \bar{\mathbf{z}})^\top \mathbf{S}^{-1} (\mathbf{z} - \bar{\mathbf{z}})
 \le c^2\\, where \\\bar{\mathbf{z}}\\ is the centroid and \\\mathbf{S}\\
 is the sample covariance matrix. The *standard* data ellipse, with \\c =
@@ -514,6 +522,7 @@ A small function computes the points on the ellipse, as the image of a
 circle of radius \\c\\ under the Cholesky factor of \\\mathbf{S}\\:
 
 ``` r
+
 data_ellipse <- function(x, y, radius = 1, n = 100) {
   S <- cov(cbind(x, y))
   theta <- seq(0, 2 * pi, length.out = n)
@@ -528,6 +537,7 @@ Figure [7](#fig:anscombe-ellipse) shows the standard data ellipse for
 vertical tangents (dashed) at \\\bar{x} \pm s_x\\.
 
 ``` r
+
 ell <- data_ellipse(anscombe$x1, anscombe$y1)
 names(ell) <- c("x1", "y1")
 
@@ -570,6 +580,7 @@ tilts the line; in set IV a single observation at \\x = 19\\ determines
 the slope entirely, and its spring has length zero.
 
 ``` r
+
 quartet <- data.frame(
   set = rep(c("I", "II", "III", "IV"), each = nrow(anscombe)),
   x = unlist(anscombe[paste0("x", 1:4)]),
@@ -604,6 +615,10 @@ extends these ideas: springs to the fitted values from any smoother
 ([`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md)),
 springs of different stiffness for weighted least squares, and springs
 perpendicular to the rod, which find the first principal component.
+[Springs to
+Try](https://friendly.github.io/ggsprings/articles/springs-to-try.md)
+describes more least squares problems with a spring picture, for you to
+work out.
 
 ## References
 
@@ -616,8 +631,8 @@ Combinations of Observations.” *Transactions of the Ashmoleon Society* 2
 
 Farebrother, Richard William. 1999. “Mechanical Analogies for the Method
 of Least Squares.” In *Fitting Linear Relationships: A History of the
-Calculus of Observations 1750–1900*, 163–89. New York, NY: Springer New
-York. <https://doi.org/10.1007/978-1-4612-0545-6_12>.
+Calculus of Observations 1750–1900*. Springer New York.
+<https://doi.org/10.1007/978-1-4612-0545-6_12>.
 
 Friendly, Michael, Georges Monette, and John Fox. 2013. “Elliptical
 Insights: Understanding Statistical Methods Through Elliptical
@@ -629,9 +644,8 @@ Machine, Using Springs.” *Science* 76 (1977): 472–74.
 <http://www.jstor.org/stable/1658643>.
 
 Gauss, Carl Frederich. 1809. *Theoria Motus Corporum Coelestium in
-Cectionibus Conicis Solem Ambientium*. Carl Friedrich Gauss Werke.
-Hamburg: F. Perthes; I. H. Besser.
-<https://books.google.ca/books?id=ORUOAAAAQAAJ>.
+Cectionibus Conicis Solem Ambientium*. Carl Friedrich Gauss Werke. F.
+Perthes; I. H. Besser. <https://books.google.ca/books?id=ORUOAAAAQAAJ>.
 
 Levi, Mark. 2009. *The Mathematical Mechanic: Using Physical Reasoning
 to Solve Problems*. Princeton University Press.
@@ -640,9 +654,9 @@ to Solve Problems*. Princeton University Press.
 Newcomb, Simon. 1873a. “A Mechanical Representation of a Familair
 Problem.” *Monthly Notices of the Royal Astronomical Society* 33: 573.
 
-———. 1873b. “Note on a Mechanical Representation of Some Cases in the
-Method of Least Squares.” *Monthly Notices of the Royal Astronomical
-Society* 33: 574.
+Newcomb, Simon. 1873b. “Note on a Mechanical Representation of Some
+Cases in the Method of Least Squares.” *Monthly Notices of the Royal
+Astronomical Society* 33: 574.
 
 Stigler, Stephen M. 1981. “Gauss and the Invention of Least Squares.”
 *The Annals of Statistics* 9 (3).

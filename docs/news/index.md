@@ -36,6 +36,14 @@
   drawn one at a time, so an outline cuts a gap through the springs
   drawn before it, and you can follow each spring through a crossing.
 
+### Bug fixes
+
+- [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md):
+  the number of coils drawn for a weak spring, `coils / weight`, is now
+  capped at `5 * coils`. A tiny `weight` (such as a robust-regression
+  weight near 0) used to give a spring of thousands of coils, drawn as a
+  solid smudge.
+
 ### Documentation
 
 - Vignette “Least Squares By Springs”: new section on weighted least
@@ -55,6 +63,17 @@
   equilibrium, related to force-directed graph layout (Fruchterman &
   Reingold). Code in `vignettes/R/spring-network.R`; standalone version
   in `examples/spring-network.R`.
+
+- Article “Animating Springs”: new section “Multidimensional scaling: a
+  map from distances”. A complete network of springs, with the road
+  distances in `eurodist` as rest lengths, minimizes stress and draws a
+  map of Europe, animated; the most strained springs point to errors in
+  the data.
+
+- New vignette “Springs to Try: More Least Squares Problems”: smoothing
+  (a chain of springs), shrinkage (the prior as one more spring), robust
+  regression (non-linear springs), one-way ANOVA and survey adjustment,
+  described as problems for readers, with hints.
 
 ## ggsprings 0.5.0
 

@@ -1,6 +1,7 @@
 # Animating Springs
 
 ``` r
+
 library(ggplot2)
 library(ggsprings)
 library(gganimate)
@@ -27,8 +28,11 @@ are made. There are three steps:
     [`transition_manual()`](https://gganimate.com/reference/transition_manual.html).
 
 The code here is also in `examples/animate-regression.R` and
-`examples/animate-pca.R` in the package source. The last section applies
-the same recipe to a whole [network of springs](#a-network-of-springs).
+`examples/animate-pca.R` in the package source. The last sections apply
+the same recipe to a whole [network of springs](#a-network-of-springs),
+and then use such a network to draw a map from a table of distances, by
+[multidimensional
+scaling](#multidimensional-scaling-a-map-from-distances).
 
 ## Regression: the physics of the rod
 
@@ -67,6 +71,7 @@ is as simple as the ordinary Euler method, but does not gain energy over
 time, so the simulated rod doesn’t fly off.
 
 ``` r
+
 simulate_rod <- function(x, y, a0, b0, k = 1, mass = 1, inertia = NULL,
                          damping = 0.35, dt = 0.05, steps = 600) {
   xc <- x - mean(x)
@@ -93,6 +98,7 @@ Some data, and a starting position for the rod: too high, and sloping
 the wrong way.
 
 ``` r
+
 set.seed(42)
 n <- 10
 df <- data.frame(x = sort(runif(n, 1, 10)))
@@ -105,6 +111,7 @@ rod <- simulate_rod(df$x, df$y, a0 = mean(df$y) + 3, b0 = -0.4)
 The rod ends (very nearly) where least squares puts it:
 
 ``` r
+
 fit <- lm(y ~ I(x - xbar), data = df)
 rbind(rod = unlist(tail(rod[, c("a", "b")], 1)),
       lm  = coef(fit))
@@ -120,6 +127,7 @@ each oscillates about its least squares value (dashed), and the
 oscillations die out.
 
 ``` r
+
 trace <- rbind(data.frame(time = rod$time, param = "a (height)", value = rod$a),
                data.frame(time = rod$time, param = "b (slope)",  value = rod$b))
 ls_vals <- data.frame(param = c("a (height)", "b (slope)"), value = coef(fit))
@@ -154,6 +162,7 @@ as possible without overshooting; with \\c \> 2 \omega\\ (overdamped) it
 creeps there slowly (Figure [2](#fig:damping)).
 
 ``` r
+
 damp <- do.call(rbind, lapply(c(0.1, 0.35, 2, 6), function(c) {
   r <- simulate_rod(df$x, df$y, a0 = mean(df$y) + 3, b0 = -0.4, damping = c)
   data.frame(time = r$time, b = r$b, damping = factor(c))
@@ -186,6 +195,7 @@ rod. [`merge()`](https://rdrr.io/r/base/merge.html) with `by = NULL`
 forms all combinations of frames and data points.
 
 ``` r
+
 rod <- rod[rod$step %% 5 == 0, ]
 rod$frame <- seq_len(nrow(rod))
 
@@ -222,6 +232,7 @@ frame. The data points and the reference line have no `frame` column, so
 they appear in every frame.
 
 ``` r
+
 p <- ggplot() +
   geom_abline(intercept = coef(fit)[1] - coef(fit)[2] * xbar,
               slope = coef(fit)[2], colour = "grey70", linetype = "dashed") +
@@ -248,6 +259,7 @@ renders the frames; `end_pause` holds the last frame for a moment before
 the GIF loops.
 
 ``` r
+
 animate(p, nframes = nrow(rod) + 30, fps = 20, width = 600, height = 450,
         end_pause = 30, units = "px", renderer = gifski_renderer())
 ```
@@ -276,6 +288,7 @@ rod lies along either eigenvector of the covariance matrix; the rod is
 stable only along the first.
 
 ``` r
+
 simulate_pca_rod <- function(xc, yc, theta0, k = 1, inertia = NULL,
                              damping = 0.15, dt = 0.05, steps = 1100) {
   if (is.null(inertia)) inertia <- mean(xc^2 + yc^2)  # rod's moment of inertia
@@ -299,6 +312,7 @@ first principal component. It must not start exactly on the second,
 where it would balance, precariously, and never move.
 
 ``` r
+
 set.seed(1234)
 n <- 15
 z1 <- rnorm(n)
@@ -324,6 +338,7 @@ The frames are laid out as before. The foot of each spring is the
 projection of its point on the rod.
 
 ``` r
+
 rod <- rod[rod$step %% 5 == 0, ]
 rod$frame <- seq_len(nrow(rod))
 
@@ -343,6 +358,7 @@ matters here: perpendicular springs only look perpendicular when the two
 axes have the same scale.
 
 ``` r
+
 p <- ggplot() +
   geom_abline(intercept = ybar - tan(theta_pc1) * xbar, slope = tan(theta_pc1),
               colour = "grey70", linetype = "dashed") +
@@ -451,6 +467,7 @@ Fruchterman–Reingold algorithm to lay out graphs.
 a row \\(i, j)\\ of `edges`.
 
 ``` r
+
 # n masses at random positions in a `size` x `size` square, joined by random
 # springs until every mass has at least two. Each spring is one row of
 # `edges`, with i < j.
@@ -476,6 +493,7 @@ computes the acceleration of all masses at once: the spring forces from
 pairs.
 
 ``` r
+
 # Acceleration of every mass: spring forces (Hooke's law), repulsion between
 # all pairs of masses, and damping.
 network_accel <- function(xx, vv, edges,
@@ -508,6 +526,7 @@ turn those into data frames with one row per spring or mass, per step.
 Each spring gets its `stretch`, \\d\_{ij} - d_0\\, used to colour it.
 
 ``` r
+
 # Semi-implicit Euler: update the velocities, then the positions with the new
 # velocities. Keep the positions every `every` steps, and at the last step.
 simulate_network <- function(net, dt = 0.02, steps = 2500, every = 5, ...) {
@@ -524,6 +543,7 @@ simulate_network <- function(net, dt = 0.02, steps = 2500, every = 5, ...) {
 ```
 
 ``` r
+
 # Data frames for plotting: one row per spring, and one row per mass, for each
 # kept step. `stretch` is how far each spring is from its rest length.
 network_springs <- function(frames, edges, d0 = 1) {
@@ -555,6 +575,7 @@ stretch_colours <- list(
 ```
 
 ``` r
+
 net <- make_network(n = 20, seed = 42)
 frames <- simulate_network(net, steps = 2500)
 springs <- network_springs(frames, net$edges)
@@ -571,6 +592,7 @@ the network unfolds and relaxes. At rest most springs are a little
 stretched, holding the network together against the repulsion.
 
 ``` r
+
 show <- c(0, 50, 150, 400, 2500)
 snap <- function(d) transform(d[d$step %in% show, ],
                               step = factor(step, levels = show,
@@ -601,6 +623,7 @@ shows one frame per step; the scales are shared by all the frames, so
 the view stays fixed while the network moves.
 
 ``` r
+
 # every third kept step (every 15 time steps), and the last
 keep <- unique(c(seq(0, 2500, by = 15), 2500))
 p <- ggplot(springs[springs$step %in% keep, ], aes(x, y)) +
@@ -617,6 +640,7 @@ p <- ggplot(springs[springs$step %in% keep, ], aes(x, y)) +
 ```
 
 ``` r
+
 animate(p, nframes = length(keep) + 30, fps = 15, width = 600, height = 650,
         end_pause = 30, units = "px", renderer = gifski_renderer())
 ```
@@ -649,7 +673,19 @@ at random from a uniform distribution, \\m_i \sim U\[1, 5\]\\.
   Why, or why not? (Hint: what determines the equilibrium, and what
   determines the path the network takes to get there?)
 - Show the masses in the plots, for example by mapping the size of each
-  point to \\m_i\\.
+  point to \\m_i\\. (Hint:
+  [`scale_size_area()`](https://ggplot2.tidyverse.org/reference/scale_size.html)
+  makes the *area* of each point proportional to its mass.)
+
+If you get stuck, you can peek at
+[`examples/network-masses.R`](https://github.com/friendly/ggsprings/blob/master/examples/network-masses.R)
+in the package source. It uses the package’s own
+[`spring_network()`](https://friendly.github.io/ggsprings/reference/spring_network.md)
+and
+[`simulate_network()`](https://friendly.github.io/ggsprings/reference/simulate_network.md),
+which take a `mass` for each node, to run the same network with equal
+and with unequal masses, and compares how fast they settle and where
+they come to rest.
 
 ### Exercise: Spring aesthetics
 
@@ -687,7 +723,294 @@ see whether it is easier to follow.
   reduce `width` and `height` in
   [`animate()`](https://gganimate.com/reference/animate.html).
 
+## Multidimensional scaling: a map from distances
+
+Here is an old puzzle. You are given only the table of distances between
+some cities, and no map. Can you draw the map? This is the problem of
+*multidimensional scaling* (MDS): place \\n\\ points in the plane so
+that the distances \\d\_{ij}\\ between them match the given
+dissimilarities \\\delta\_{ij}\\ as closely as possible. The usual least
+squares criterion is the (raw) *stress* (Kruskal 1964), \\ \text{stress}
+= \sum\_{i \< j} (d\_{ij} - \delta\_{ij})^2 . \\
+
+Compare this with the potential energy of the spring network above. With
+no repulsion (\\q = 0\\), the energy is \\\sum \tfrac{k}{2} (d\_{ij} -
+d_0)^2\\ over the springs. So if we
+
+- join **every pair** of points with a spring (a complete graph),
+- make the **rest length** of each spring the given dissimilarity, \\d_0
+  = \delta\_{ij}\\, and
+- turn the **repulsion off**, \\q = 0\\,
+
+then the energy of the network is just \\\tfrac{k}{2} \times\\ stress.
+The network settles where the stress is (locally) smallest: the springs
+compute least squares MDS. Each spring pulls its two cities together
+when the map puts them too far apart, and pushes them apart when it puts
+them too close.
+
+The same idea is used to draw graphs. Kamada and Kawai (1989) joined
+every pair of nodes by a spring whose rest length is the number of edges
+on the shortest path between them, a close relative of the
+force-directed layouts above.
+
+### Simulation
+
+The data set `eurodist` gives the road distances (in km) between 21
+European cities. In thousands of km, these are the rest lengths of \\21
+\times 20 / 2 = 210\\ springs.
+[`combn()`](https://rdrr.io/r/utils/combn.html) lists every pair once.
+
+The network section above used functions written out for that example.
+The package has its own versions
+([`simulate_network()`](https://friendly.github.io/ggsprings/reference/simulate_network.md)
+and friends, which take one `d0` per spring), so remove the local ones
+first.
+
+``` r
+
+rm(simulate_network, network_springs, network_masses)
+
+D <- as.matrix(eurodist) / 1000         # 1000s of km
+city <- labels(eurodist)
+n <- nrow(D)
+edges <- t(combn(n, 2))                 # all 210 pairs
+delta <- D[edges]                       # their distances: the rest lengths
+
+set.seed(1)
+net <- spring_network(edges, x0 = matrix(runif(2 * n, 0, 3), n, 2))
+sim <- simulate_network(net, k = 1, d0 = delta, q = 0, damping = 1,
+                        steps = 20000, tol = 1e-5)
+sim
+```
+
+    ## Simulated spring network: 21 masses, 210 springs
+    ## Came to rest after 1409 steps (time 28.18); 283 steps recorded
+
+The cities start at random positions in a \\3 \times 3\\ square, and
+come to rest after about 1400 steps.
+
+### A map of Europe
+
+Only the distances enter the stress, so the map can come out rotated or
+reflected: nothing in the data says which way is north. To draw it the
+usual way up, rotate (and if need be reflect) the whole simulation,
+every step, by the one rigid motion that best lines the final map up
+with the classical MDS solution from
+[`cmdscale()`](https://rdrr.io/r/stats/cmdscale.html), itself turned so
+that Lisbon is west of Athens and Stockholm north of it. This is a
+Procrustes rotation; it moves the map but changes none of its distances.
+
+``` r
+
+target <- cmdscale(eurodist / 1000)
+if (target["Lisbon", 1] > target["Athens", 1])    target[, 1] <- -target[, 1]
+if (target["Stockholm", 2] < target["Athens", 2]) target[, 2] <- -target[, 2]
+
+last <- as.matrix(network_masses(sim, "last")[c("x", "y")])
+ctr <- colMeans(last)
+s <- svd(crossprod(sweep(last, 2, ctr), scale(target, scale = FALSE)))
+rot <- s$u %*% t(s$v)
+xy <- sweep(as.matrix(sim$positions[c("x", "y")]), 2, ctr) %*% rot
+sim$positions$x <- xy[, 1]
+sim$positions$y <- xy[, 2]
+```
+
+How good is the fit? Compare the stress of the spring solution with that
+of classical MDS (Torgerson 1952):
+
+``` r
+
+stress <- function(X) sum((dist(X) - eurodist / 1000)^2)
+c(springs   = stress(network_masses(sim, "last")[c("x", "y")]),
+  classical = stress(cmdscale(eurodist / 1000)))
+```
+
+    ##   springs classical 
+    ##     3.356     5.238
+
+The springs do much better, and this is not luck. Classical MDS fits a
+different criterion: it finds the points from the eigenvectors of a
+matrix of inner products computed from the distances, which is quick and
+has no local minima, but it is not a least squares fit *to the distances
+themselves*. The springs are. In fact, starting the springs from other
+random positions, or from the classical solution, gives the same stress,
+and so does a general-purpose minimizer,
+[`optim()`](https://rdrr.io/r/stats/optim.html). The **smacof** package
+(de Leeuw and Mair 2009) is the standard tool for least squares MDS in
+R; the springs are a physical way of seeing what it does.
+
+Figure [7](#fig:mds-map) shows the result. It is a recognizable map of
+Europe. The springs are drawn as faint lines, except for the most
+strained ones, which are drawn as springs coloured by their stretch,
+\\d\_{ij} - \delta\_{ij}\\.
+
+``` r
+
+fin <- network_springs(sim, "last")
+cities <- network_masses(sim, "last")
+cities$city <- city
+strained <- fin[abs(fin$stretch) > 0.25, ]
+
+ggplot(fin, aes(x, y)) +
+  geom_segment(aes(xend = xend, yend = yend), colour = "grey80", linewidth = 0.3) +
+  geom_spring(aes(xend = xend, yend = yend, colour = stretch), data = strained,
+              diameter = 2.5, coils = 8, linewidth = 0.8) +
+  geom_point(data = cities, size = 2.5) +
+  geom_text(aes(label = city), data = cities, vjust = -0.9, size = 3.5) +
+  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red",
+                         limits = c(-0.85, 0.85), name = "stretch\n(1000 km)") +
+  coord_equal(clip = "off") +
+  theme_void()
+```
+
+![A map of 21 European cities, from Lisbon and Gibraltar in the
+southwest to Stockholm in the north and Athens in the southeast, joined
+by 210 faint grey lines. Eight springs are highlighted: Athens-Rome,
+Lisbon-Lyons and Copenhagen-Hook of Holland are stretched (red);
+Cologne-Geneva is strongly compressed (blue); Rome-Vienna,
+Cherbourg-Stockholm, Cherbourg-Lisbon and Athens-Gibraltar are slightly
+compressed.](animating-springs_files/figure-html/mds-map-1.png)
+
+Figure 7: Least squares MDS of the road distances between European
+cities, by springs. Springs with stretch greater than 250 km are drawn
+as springs: red when the map puts the cities farther apart than the
+data, blue when closer.
+
+### What the springs show
+
+The strained springs are where no flat map can fit the data. Here are
+the six most strained, with the distances in km:
+
+``` r
+
+top <- head(fin[order(-abs(fin$stretch)), ], 6)
+data.frame(from = city[top$from], to = city[top$to],
+           data = 1000 * top$d0, map = round(1000 * top$length),
+           stretch = round(1000 * top$stretch))
+```
+
+    ##         from              to data  map stretch
+    ## 1    Cologne          Geneva 1662  853    -809
+    ## 2     Athens            Rome  817 1624     807
+    ## 3     Lisbon           Lyons 1178 1765     587
+    ## 4 Copenhagen Hook of Holland  269  696     427
+    ## 5       Rome          Vienna 1209  892    -317
+    ## 6  Cherbourg       Stockholm 2196 1885    -311
+
+Some of these point to errors in the data, not in the map. A road can
+never be shorter than the straight line between its ends, yet the
+distance given for Copenhagen–Hook of Holland, 269 km, is well under the
+great-circle distance of about 690 km; Athens–Rome (817 vs. about 1050
+km) and Lisbon–Lyons (1178 vs. about 1390 km) are too short as well.
+Cologne–Geneva, at 1662 km, is about three times the straight-line
+distance of about 530 km. The other distances pull these cities to where
+they belong, and the springs between them are left stretched or
+compressed. A spring that cannot relax is a residual you can see.
+
+### Animation
+
+The animation shows the map forming. All 210 springs are drawn, with
+their transparency mapped to the size of the stretch, so that the
+springs fade as they relax and only the strained ones remain.
+
+Most of the motion is in the first few hundred steps; after about step
+300 the map hardly changes. So rather than keep steps at equal
+intervals, space them equally on a log scale: take 50 values from 5 to
+the last step, round each to the nearest step that was recorded (every
+5th), and add step 0. Near the start several values round to the same
+step, which leaves 40 steps: close together while the map is forming,
+far apart as it settles.
+
+``` r
+
+recorded <- unique(sim$positions$step)
+want <- 10^seq(log10(5), log10(sim$steps), length.out = 50)
+keep <- unique(c(0, sapply(want, \(s) recorded[which.min(abs(recorded - s))])))
+keep
+```
+
+    ##  [1]    0    5   10   15   20   25   30   35   40   45   50   55   65   70   80
+    ## [16]   90  100  110  125  140  160  175  200  225  250  280  315  355  395  445
+    ## [31]  500  560  630  705  790  890 1000 1120 1255 1409
+
+``` r
+
+sp <- network_springs(sim, steps = keep)
+ms <- network_masses(sim, steps = keep)
+ms$city <- city[ms$node]
+
+p <- ggplot(sp, aes(x, y)) +
+  geom_spring(aes(xend = xend, yend = yend, colour = stretch, alpha = abs(stretch)),
+              diameter = 1.5, coils = 6, linewidth = 0.4) +
+  geom_point(data = ms, size = 2.5) +
+  geom_text(aes(label = city), data = ms, vjust = -0.9, size = 3.5) +
+  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red",
+                         limits = c(-1, 1), oob = scales::squish,
+                         name = "stretch (1000 km)") +
+  scale_alpha(range = c(0.1, 1), limits = c(0, 0.5), oob = scales::squish,
+              guide = "none") +
+  coord_equal(clip = "off") +
+  theme_void(base_size = 14) +
+  theme(legend.position = "bottom") +
+  labs(title = "step {current_frame}") +
+  transition_manual(step)
+```
+
+The animation runs slowly, at 5 frames per second, so that you can
+follow each change.
+
+``` r
+
+animate(p, nframes = length(keep) + 10, fps = 5, width = 600, height = 650,
+        end_pause = 10, units = "px", renderer = gifski_renderer())
+```
+
+![Animation. 21 cities start in a tangle of red and blue springs in a
+small square, fly apart, and settle into a map of Europe; the springs
+fade as they relax, leaving a few strained ones, such as Athens-Rome and
+Cologne-Geneva.](animating-springs_files/figure-html/mds-gif-1.gif)
+
+Figure 8: Multidimensional scaling by springs, animated: the cities of
+Europe find their places from random starting positions.
+
+### Exercise: Multidimensional scaling
+
+- **Sammon mapping.** Classical stress is dominated by the long
+  distances: a 10% error in Athens–Gibraltar costs far more than one in
+  Brussels–Cologne. Sammon (1969) weighted each squared error by
+  \\1/\delta\_{ij}\\; the related weights \\1/\delta\_{ij}^2\\ (used by
+  Kamada and Kawai (1989)) make the criterion depend only on *relative*
+  errors, \\\sum ((d\_{ij} - \delta\_{ij}) / \delta\_{ij})^2\\. In the
+  springs, a weight is just a stiffness: use `k = 1 / delta^2`. How does
+  the map change? Which springs are now the most strained?
+
+- **Fix the data.** Remove the four suspect springs (the rows of `edges`
+  for those pairs) and run the simulation again. How much does the
+  stress fall? Removing a spring is how the springs handle a *missing*
+  distance, something
+  [`cmdscale()`](https://rdrr.io/r/stats/cmdscale.html) cannot do.
+
+- **Starting positions.** Try other seeds, or start from
+  [`cmdscale()`](https://rdrr.io/r/stats/cmdscale.html). Do you always
+  reach the same map? Least squares MDS can have local minima. When
+  would you expect them?
+
+- **Other data.** `UScitiesD` gives the distances between 10 US cities.
+  Apply the same steps. Is the map better or worse than for Europe, and
+  why?
+
+- **Non-metric MDS** (Kruskal 1964) asks only that the map distances be
+  in the same *order* as the dissimilarities. In spring terms, the rest
+  lengths are no longer fixed: they too are fitted, as the monotone
+  (isotonic) regression of the \\d\_{ij}\\ on the \\\delta\_{ij}\\. How
+  would you alternate between moving the cities and resetting the rest
+  lengths?
+
 ## References
+
+de Leeuw, Jan, and Patrick Mair. 2009. “Multidimensional Scaling Using
+Majorization: SMACOF in R.” *Journal of Statistical Software* 31 (3):
+1–30. <https://doi.org/10.18637/jss.v031.i03>.
 
 Eades, Peter. 1984. “A Heuristic for Graph Drawing.” *Congressus
 Numerantium* 42: 149–60.
@@ -695,3 +1018,19 @@ Numerantium* 42: 149–60.
 Fruchterman, Thomas M. J., and Edward M. Reingold. 1991. “Graph Drawing
 by Force-Directed Placement.” *Software: Practice and Experience* 21
 (11): 1129–64. <https://doi.org/10.1002/spe.4380211102>.
+
+Kamada, Tomihisa, and Satoru Kawai. 1989. “An Algorithm for Drawing
+General Undirected Graphs.” *Information Processing Letters* 31 (1):
+7–15. <https://doi.org/10.1016/0020-0190(89)90102-6>.
+
+Kruskal, Joseph B. 1964. “Multidimensional Scaling by Optimizing
+Goodness of Fit to a Nonmetric Hypothesis.” *Psychometrika* 29 (1):
+1–27. <https://doi.org/10.1007/BF02289565>.
+
+Sammon, John W. 1969. “A Nonlinear Mapping for Data Structure Analysis.”
+*IEEE Transactions on Computers* C-18 (5): 401–9.
+<https://doi.org/10.1109/T-C.1969.222678>.
+
+Torgerson, Warren S. 1952. “Multidimensional Scaling: I. Theory and
+Method.” *Psychometrika* 17 (4): 401–19.
+<https://doi.org/10.1007/BF02288916>.

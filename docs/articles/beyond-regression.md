@@ -28,13 +28,18 @@ uses the same `method` and `formula` as
 and draws springs from each observation to its fitted value.
 
 ``` r
+
 ggplot(anscombe, aes(x = x1, y = y1)) +
   geom_point(size = 4, color = "red") +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
   geom_residual_springs(method = lm, formula = y ~ x, color = "blue")
 ```
 
-![](beyond-regression_files/figure-html/residual-springs-1.png)
+![Scatterplot of y1 against x1 for the first Anscombe data set, with the
+blue least squares line. Thin blue vertical springs, drawn by
+geom_residual_springs(), join each red point to the line; their lengths
+are the residuals, longest at x1 = 7, 12 and
+13.](beyond-regression_files/figure-html/residual-springs-1.png)
 
 Another way to simplify spring plots for models that you fit yourself is
 to use
@@ -43,6 +48,7 @@ for a fitted model to get the data.frame containing all necessary
 information.
 
 ``` r
+
 ans_mod <- lm(y1 ~ x1, data = anscombe)
 ans_aug <- broom::augment(ans_mod)
 ans_aug
@@ -66,6 +72,7 @@ ans_aug
 Then, the anscombe example can be re-created as follows:
 
 ``` r
+
 ggplot(ans_aug) +
   aes(x = x1, y = y1) +
   geom_point(size = 4, color = "red") +
@@ -78,7 +85,10 @@ ggplot(ans_aug) +
             linewidth = 1)
 ```
 
-![](beyond-regression_files/figure-html/anscombe3-1.png)
+![The same plot made from broom::augment(): the red points of y1 against
+x1, the least squares line, and a thicker blue vertical spring from each
+point to its fitted value. It looks the same as the plot from
+geom_residual_springs().](beyond-regression_files/figure-html/anscombe3-1.png)
 
 ### Smoothing methods & families
 
@@ -142,6 +152,7 @@ the line \\y = 1 + x\\, with a standard deviation that increases with
 x_i^2\\, scaled here to have a mean of 1.
 
 ``` r
+
 set.seed(8)
 wls <- data.frame(x = seq(1, 5, length.out = 20))
 wls$y <- 1 + 1 * wls$x + rnorm(20, sd = 0.4 * wls$x)
@@ -157,9 +168,11 @@ it is passed to the fitting function as case weights. In
 [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md),
 it is the stiffness of each spring. As with a real spring, a stiffer
 spring is drawn with fewer coils (`coils / weight`) and thicker
-(`linewidth * sqrt(weight)`).
+(`linewidth * sqrt(weight)`). The number of coils is capped at
+`5 * coils`, so all weights below 0.2 get the same number of coils.
 
 ``` r
+
 ggplot(wls, aes(x = x, y = y, weight = w)) +
   geom_smooth(aes(weight = NULL, linetype = "unweighted"),
               method = lm, formula = y ~ x, se = FALSE, colour = "grey50") +
@@ -189,6 +202,7 @@ much closer to the true line, \\y = 1 + x\\, because it discounts the
 noisy observations at large \\x\\:
 
 ``` r
+
 rbind(unweighted = coef(lm(y ~ x, data = wls)),
       weighted   = coef(lm(y ~ x, data = wls, weights = w)))
 ```
@@ -235,6 +249,16 @@ Figure 3: Principal components by springs, animated. The rod (black)
 pivots about the centroid (white circle), pulled by springs
 perpendicular to it, and settles on the first principal component
 (dashed).
+
+## What next?
+
+The article [Animating
+Springs](https://friendly.github.io/ggsprings/articles/animating-springs.html)
+shows how the animations are made, and uses a network of springs for
+multidimensional scaling. [Springs to
+Try](https://friendly.github.io/ggsprings/articles/springs-to-try.md)
+describes more least squares problems with a spring picture (smoothing,
+shrinkage, robust regression, ANOVA and surveying) for you to work out.
 
 ## References
 

@@ -19,9 +19,9 @@
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
-<link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
-<link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet">
+<link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Animating Springs">
@@ -34,7 +34,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9100</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9200</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,6 +50,7 @@
 <li><a class="dropdown-item" href="../articles/least-squares.html">Least Squares By Springs</a></li>
     <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
     <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/springs-to-try.html">Springs to Try: More Least Squares Problems</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
     <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
@@ -101,7 +102,9 @@ principal component. This article shows how they are made. There are three steps
 with <code><a href="https://gganimate.com/reference/transition_manual.html" class="external-link">transition_manual()</a></code>.</li>
 </ol>
 <p>The code here is also in <code>examples/animate-regression.R</code> and <code>examples/animate-pca.R</code> in the package source.
-The last section applies the same recipe to a whole <a href="#a-network-of-springs">network of springs</a>.</p>
+The last sections apply the same recipe to a whole <a href="#a-network-of-springs">network of springs</a>, and then use
+such a network to draw a map from a table of distances, by
+<a href="#multidimensional-scaling-a-map-from-distances">multidimensional scaling</a>.</p>
 <div class="section level2">
 <h2 id="regression-the-physics-of-the-rod">Regression: the physics of the rod<a class="anchor" aria-label="anchor" href="#regression-the-physics-of-the-rod"></a>
 </h2>
@@ -622,8 +625,14 @@ that each mass <span class="math inline">\(m_i\)</span> is drawn at random from 
 <li>Does the network take longer to settle? Do you need more <code>steps</code>?</li>
 <li>Does it come to rest in the same configuration as with equal masses? Why, or why not?
 (Hint: what determines the equilibrium, and what determines the path the network takes to get there?)</li>
-<li>Show the masses in the plots, for example by mapping the size of each point to <span class="math inline">\(m_i\)</span>.</li>
+<li>Show the masses in the plots, for example by mapping the size of each point to <span class="math inline">\(m_i\)</span>.
+(Hint: <code><a href="https://ggplot2.tidyverse.org/reference/scale_size.html" class="external-link">scale_size_area()</a></code> makes the <em>area</em> of each point proportional to its mass.)</li>
 </ul>
+<p>If you get stuck, you can peek at
+<a href="https://github.com/friendly/ggsprings/blob/master/examples/network-masses.R" class="external-link"><code>examples/network-masses.R</code></a>
+in the package source. It uses the package’s own <code><a href="../reference/spring_network.html">spring_network()</a></code> and <code><a href="../reference/simulate_network.html">simulate_network()</a></code>, which take a
+<code>mass</code> for each node, to run the same network with equal and with unequal masses, and compares how fast they
+settle and where they come to rest.</p>
 </div>
 <div class="section level3">
 <h3 id="exercise-spring-aesthetics">Exercise: Spring aesthetics<a class="anchor" aria-label="anchor" href="#exercise-spring-aesthetics"></a>
@@ -653,15 +662,230 @@ frames (e.g. <code>seq(0, 2500, by = 20)</code>) or reduce <code>width</code> a
 </ul>
 </div>
 </div>
+<div class="section level2">
+<h2 id="multidimensional-scaling-a-map-from-distances">Multidimensional scaling: a map from distances<a class="anchor" aria-label="anchor" href="#multidimensional-scaling-a-map-from-distances"></a>
+</h2>
+<p>Here is an old puzzle. You are given only the table of distances between some cities, and no map.
+Can you draw the map? This is the problem of <em>multidimensional scaling</em> (MDS): place <span class="math inline">\(n\)</span> points in the plane
+so that the distances <span class="math inline">\(d_{ij}\)</span> between them match the given dissimilarities <span class="math inline">\(\delta_{ij}\)</span> as closely as possible.
+The usual least squares criterion is the (raw) <em>stress</em> <span class="citation">(Kruskal 1964)</span>,
+<span class="math display">\[
+\text{stress} = \sum_{i &lt; j} (d_{ij} - \delta_{ij})^2 .
+\]</span></p>
+<p>Compare this with the potential energy of the spring network above. With no repulsion (<span class="math inline">\(q = 0\)</span>), the energy is
+<span class="math inline">\(\sum \tfrac{k}{2} (d_{ij} - d_0)^2\)</span> over the springs. So if we</p>
+<ul>
+<li>join <strong>every pair</strong> of points with a spring (a complete graph),</li>
+<li>make the <strong>rest length</strong> of each spring the given dissimilarity, <span class="math inline">\(d_0 = \delta_{ij}\)</span>, and</li>
+<li>turn the <strong>repulsion off</strong>, <span class="math inline">\(q = 0\)</span>,</li>
+</ul>
+<p>then the energy of the network is just <span class="math inline">\(\tfrac{k}{2} \times\)</span> stress. The network settles where the stress is
+(locally) smallest: the springs compute least squares MDS. Each spring pulls its two cities together when
+the map puts them too far apart, and pushes them apart when it puts them too close.</p>
+<p>The same idea is used to draw graphs. <span class="citation">Kamada and Kawai (1989)</span> joined every pair of nodes by a spring whose rest length
+is the number of edges on the shortest path between them, a close relative of the force-directed layouts above.</p>
+<div class="section level3">
+<h3 id="simulation-1">Simulation<a class="anchor" aria-label="anchor" href="#simulation-1"></a>
+</h3>
+<p>The data set <code>eurodist</code> gives the road distances (in km) between 21 European cities. In thousands of km,
+these are the rest lengths of <span class="math inline">\(21 \times 20 / 2 = 210\)</span> springs. <code><a href="https://rdrr.io/r/utils/combn.html" class="external-link">combn()</a></code> lists every pair once.</p>
+<p>The network section above used functions written out for that example. The package has its own versions
+(<code><a href="../reference/simulate_network.html">simulate_network()</a></code> and friends, which take one <code>d0</code> per spring), so remove the local ones first.</p>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/rm.html" class="external-link">rm</a></span><span class="op">(</span><span class="va">simulate_network</span>, <span class="va">network_springs</span>, <span class="va">network_masses</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">D</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">eurodist</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1000</span>         <span class="co"># 1000s of km</span></span>
+<span><span class="va">city</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/labels.html" class="external-link">labels</a></span><span class="op">(</span><span class="va">eurodist</span><span class="op">)</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">D</span><span class="op">)</span></span>
+<span><span class="va">edges</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/combn.html" class="external-link">combn</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span>                 <span class="co"># all 210 pairs</span></span>
+<span><span class="va">delta</span> <span class="op">&lt;-</span> <span class="va">D</span><span class="op">[</span><span class="va">edges</span><span class="op">]</span>                       <span class="co"># their distances: the rest lengths</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">net</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/spring_network.html">spring_network</a></span><span class="op">(</span><span class="va">edges</span>, x0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">n</span>, <span class="fl">0</span>, <span class="fl">3</span><span class="op">)</span>, <span class="va">n</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/simulate_network.html">simulate_network</a></span><span class="op">(</span><span class="va">net</span>, k <span class="op">=</span> <span class="fl">1</span>, d0 <span class="op">=</span> <span class="va">delta</span>, q <span class="op">=</span> <span class="fl">0</span>, damping <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>                        steps <span class="op">=</span> <span class="fl">20000</span>, tol <span class="op">=</span> <span class="fl">1e-5</span><span class="op">)</span></span>
+<span><span class="va">sim</span></span></code></pre></div>
+<pre><code><span><span class="co">## Simulated spring network: 21 masses, 210 springs</span></span>
+<span><span class="co">## Came to rest after 1409 steps (time 28.18); 283 steps recorded</span></span></code></pre>
+<p>The cities start at random positions in a <span class="math inline">\(3 \times 3\)</span> square, and come to rest after about 1400 steps.</p>
+</div>
+<div class="section level3">
+<h3 id="a-map-of-europe">A map of Europe<a class="anchor" aria-label="anchor" href="#a-map-of-europe"></a>
+</h3>
+<p>Only the distances enter the stress, so the map can come out rotated or reflected: nothing in the data says
+which way is north. To draw it the usual way up, rotate (and if need be reflect) the whole simulation, every
+step, by the one rigid motion that best lines the final map up with the classical MDS solution from <code><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">cmdscale()</a></code>,
+itself turned so that Lisbon is west of Athens and Stockholm north of it.
+This is a Procrustes rotation; it moves the map but changes none of its distances.</p>
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">target</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">cmdscale</a></span><span class="op">(</span><span class="va">eurodist</span> <span class="op">/</span> <span class="fl">1000</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">target</span><span class="op">[</span><span class="st">"Lisbon"</span>, <span class="fl">1</span><span class="op">]</span> <span class="op">&gt;</span> <span class="va">target</span><span class="op">[</span><span class="st">"Athens"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">)</span>    <span class="va">target</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="va">target</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">target</span><span class="op">[</span><span class="st">"Stockholm"</span>, <span class="fl">2</span><span class="op">]</span> <span class="op">&lt;</span> <span class="va">target</span><span class="op">[</span><span class="st">"Athens"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="va">target</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="va">target</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span></span>
+<span></span>
+<span><span class="va">last</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="fu"><a href="../reference/network_springs.html">network_masses</a></span><span class="op">(</span><span class="va">sim</span>, <span class="st">"last"</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">ctr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="va">last</span><span class="op">)</span></span>
+<span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/svd.html" class="external-link">svd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/crossprod.html" class="external-link">crossprod</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sweep.html" class="external-link">sweep</a></span><span class="op">(</span><span class="va">last</span>, <span class="fl">2</span>, <span class="va">ctr</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">target</span>, scale <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">rot</span> <span class="op">&lt;-</span> <span class="va">s</span><span class="op">$</span><span class="va">u</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">v</span><span class="op">)</span></span>
+<span><span class="va">xy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sweep.html" class="external-link">sweep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">positions</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span>, <span class="va">ctr</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="va">rot</span></span>
+<span><span class="va">sim</span><span class="op">$</span><span class="va">positions</span><span class="op">$</span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">xy</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
+<span><span class="va">sim</span><span class="op">$</span><span class="va">positions</span><span class="op">$</span><span class="va">y</span> <span class="op">&lt;-</span> <span class="va">xy</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span></span></code></pre></div>
+<p>How good is the fit? Compare the stress of the spring solution with that of classical MDS <span class="citation">(Torgerson 1952)</span>:</p>
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">stress</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">X</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span> <span class="op">-</span> <span class="va">eurodist</span> <span class="op">/</span> <span class="fl">1000</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>springs   <span class="op">=</span> <span class="fu">stress</span><span class="op">(</span><span class="fu"><a href="../reference/network_springs.html">network_masses</a></span><span class="op">(</span><span class="va">sim</span>, <span class="st">"last"</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>  classical <span class="op">=</span> <span class="fu">stress</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">cmdscale</a></span><span class="op">(</span><span class="va">eurodist</span> <span class="op">/</span> <span class="fl">1000</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##   springs classical </span></span>
+<span><span class="co">##     3.356     5.238</span></span></code></pre>
+<p>The springs do much better, and this is not luck. Classical MDS fits a different criterion: it finds the points
+from the eigenvectors of a matrix of inner products computed from the distances, which is quick and has no local
+minima, but it is not a least squares fit <em>to the distances themselves</em>. The springs are. In fact, starting the
+springs from other random positions, or from the classical solution, gives the same stress, and so does
+a general-purpose minimizer, <code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">optim()</a></code>. The <strong>smacof</strong> package <span class="citation">(<span class="nocase">de Leeuw and Mair</span> 2009)</span> is the standard tool for least
+squares MDS in R; the springs are a physical way of seeing what it does.</p>
+<p>Figure <a href="#fig:mds-map">7</a> shows the result. It is a recognizable map of Europe. The springs are drawn as faint
+lines, except for the most strained ones, which are drawn as springs coloured by their stretch, <span class="math inline">\(d_{ij} - \delta_{ij}\)</span>.</p>
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fin</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/network_springs.html">network_springs</a></span><span class="op">(</span><span class="va">sim</span>, <span class="st">"last"</span><span class="op">)</span></span>
+<span><span class="va">cities</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/network_springs.html">network_masses</a></span><span class="op">(</span><span class="va">sim</span>, <span class="st">"last"</span><span class="op">)</span></span>
+<span><span class="va">cities</span><span class="op">$</span><span class="va">city</span> <span class="op">&lt;-</span> <span class="va">city</span></span>
+<span><span class="va">strained</span> <span class="op">&lt;-</span> <span class="va">fin</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">fin</span><span class="op">$</span><span class="va">stretch</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0.25</span>, <span class="op">]</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">fin</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html" class="external-link">geom_segment</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">xend</span>, yend <span class="op">=</span> <span class="va">yend</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"grey80"</span>, linewidth <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">xend</span>, yend <span class="op">=</span> <span class="va">yend</span>, colour <span class="op">=</span> <span class="va">stretch</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">strained</span>,</span>
+<span>              diameter <span class="op">=</span> <span class="fl">2.5</span>, coils <span class="op">=</span> <span class="fl">8</span>, linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">cities</span>, size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">city</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">cities</span>, vjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.9</span>, size <span class="op">=</span> <span class="fl">3.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html" class="external-link">scale_colour_gradient2</a></span><span class="op">(</span>low <span class="op">=</span> <span class="st">"blue"</span>, mid <span class="op">=</span> <span class="st">"grey40"</span>, high <span class="op">=</span> <span class="st">"red"</span>,</span>
+<span>                         limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.85</span>, <span class="fl">0.85</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"stretch\n(1000 km)"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html" class="external-link">coord_equal</a></span><span class="op">(</span>clip <span class="op">=</span> <span class="st">"off"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_void</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:mds-map"></span>
+<img src="animating-springs_files/figure-html/mds-map-1.png" alt="A map of 21 European cities, from Lisbon and Gibraltar in the southwest to Stockholm in the north and Athens in the southeast, joined by 210 faint grey lines. Eight springs are highlighted: Athens-Rome, Lisbon-Lyons and Copenhagen-Hook of Holland are stretched (red); Cologne-Geneva is strongly compressed (blue); Rome-Vienna, Cherbourg-Stockholm, Cherbourg-Lisbon and Athens-Gibraltar are slightly compressed." width="85%"><p class="caption">
+Figure 7: Least squares MDS of the road distances between European cities, by springs. Springs with stretch greater than 250 km are drawn as springs: red when the map puts the cities farther apart than the data, blue when closer.
+</p>
+</div>
+</div>
+<div class="section level3">
+<h3 id="what-the-springs-show">What the springs show<a class="anchor" aria-label="anchor" href="#what-the-springs-show"></a>
+</h3>
+<p>The strained springs are where no flat map can fit the data. Here are the six most strained, with the distances
+in km:</p>
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">top</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">fin</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">fin</span><span class="op">$</span><span class="va">stretch</span><span class="op">)</span><span class="op">)</span>, <span class="op">]</span>, <span class="fl">6</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>from <span class="op">=</span> <span class="va">city</span><span class="op">[</span><span class="va">top</span><span class="op">$</span><span class="va">from</span><span class="op">]</span>, to <span class="op">=</span> <span class="va">city</span><span class="op">[</span><span class="va">top</span><span class="op">$</span><span class="va">to</span><span class="op">]</span>,</span>
+<span>           data <span class="op">=</span> <span class="fl">1000</span> <span class="op">*</span> <span class="va">top</span><span class="op">$</span><span class="va">d0</span>, map <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">1000</span> <span class="op">*</span> <span class="va">top</span><span class="op">$</span><span class="va">length</span><span class="op">)</span>,</span>
+<span>           stretch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">1000</span> <span class="op">*</span> <span class="va">top</span><span class="op">$</span><span class="va">stretch</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##         from              to data  map stretch</span></span>
+<span><span class="co">## 1    Cologne          Geneva 1662  853    -809</span></span>
+<span><span class="co">## 2     Athens            Rome  817 1624     807</span></span>
+<span><span class="co">## 3     Lisbon           Lyons 1178 1765     587</span></span>
+<span><span class="co">## 4 Copenhagen Hook of Holland  269  696     427</span></span>
+<span><span class="co">## 5       Rome          Vienna 1209  892    -317</span></span>
+<span><span class="co">## 6  Cherbourg       Stockholm 2196 1885    -311</span></span></code></pre>
+<p>Some of these point to errors in the data, not in the map. A road can never be shorter than the straight line
+between its ends, yet the distance given for Copenhagen–Hook of Holland, 269 km, is well under the great-circle
+distance of about 690 km; Athens–Rome (817 vs. about 1050 km) and Lisbon–Lyons (1178 vs. about 1390 km) are too
+short as well. Cologne–Geneva, at 1662 km, is about three times the straight-line distance of about 530 km. The
+other distances pull these cities to where they belong, and the springs between them are left stretched or
+compressed. A spring that cannot relax is a residual you can see.</p>
+</div>
+<div class="section level3">
+<h3 id="animation-1">Animation<a class="anchor" aria-label="anchor" href="#animation-1"></a>
+</h3>
+<p>The animation shows the map forming. All 210 springs are drawn, with their transparency mapped to the size of
+the stretch, so that the springs fade as they relax and only the strained ones remain.</p>
+<p>Most of the motion is in the first few hundred steps; after about step 300 the map hardly changes. So rather than
+keep steps at equal intervals, space them equally on a log scale: take 50 values from 5 to the last step, round
+each to the nearest step that was recorded (every 5th), and add step 0. Near the start several values round to
+the same step, which leaves 40 steps: close together while the map is forming, far apart as it settles.</p>
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">recorded</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">positions</span><span class="op">$</span><span class="va">step</span><span class="op">)</span></span>
+<span><span class="va">want</span> <span class="op">&lt;-</span> <span class="fl">10</span><span class="op">^</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">steps</span><span class="op">)</span>, length.out <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
+<span><span class="va">keep</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">want</span>, \<span class="op">(</span><span class="va">s</span><span class="op">)</span> <span class="va">recorded</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">recorded</span> <span class="op">-</span> <span class="va">s</span><span class="op">)</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">keep</span></span></code></pre></div>
+<pre><code><span><span class="co">##  [1]    0    5   10   15   20   25   30   35   40   45   50   55   65   70   80</span></span>
+<span><span class="co">## [16]   90  100  110  125  140  160  175  200  225  250  280  315  355  395  445</span></span>
+<span><span class="co">## [31]  500  560  630  705  790  890 1000 1120 1255 1409</span></span></code></pre>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/network_springs.html">network_springs</a></span><span class="op">(</span><span class="va">sim</span>, steps <span class="op">=</span> <span class="va">keep</span><span class="op">)</span></span>
+<span><span class="va">ms</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/network_springs.html">network_masses</a></span><span class="op">(</span><span class="va">sim</span>, steps <span class="op">=</span> <span class="va">keep</span><span class="op">)</span></span>
+<span><span class="va">ms</span><span class="op">$</span><span class="va">city</span> <span class="op">&lt;-</span> <span class="va">city</span><span class="op">[</span><span class="va">ms</span><span class="op">$</span><span class="va">node</span><span class="op">]</span></span>
+<span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">sp</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">xend</span>, yend <span class="op">=</span> <span class="va">yend</span>, colour <span class="op">=</span> <span class="va">stretch</span>, alpha <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">stretch</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>              diameter <span class="op">=</span> <span class="fl">1.5</span>, coils <span class="op">=</span> <span class="fl">6</span>, linewidth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">ms</span>, size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">city</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">ms</span>, vjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.9</span>, size <span class="op">=</span> <span class="fl">3.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html" class="external-link">scale_colour_gradient2</a></span><span class="op">(</span>low <span class="op">=</span> <span class="st">"blue"</span>, mid <span class="op">=</span> <span class="st">"grey40"</span>, high <span class="op">=</span> <span class="st">"red"</span>,</span>
+<span>                         limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>, oob <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="va"><a href="https://scales.r-lib.org/reference/oob.html" class="external-link">squish</a></span>,</span>
+<span>                         name <span class="op">=</span> <span class="st">"stretch (1000 km)"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_alpha.html" class="external-link">scale_alpha</a></span><span class="op">(</span>range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">1</span><span class="op">)</span>, limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.5</span><span class="op">)</span>, oob <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="va"><a href="https://scales.r-lib.org/reference/oob.html" class="external-link">squish</a></span>,</span>
+<span>              guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html" class="external-link">coord_equal</a></span><span class="op">(</span>clip <span class="op">=</span> <span class="st">"off"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_void</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">14</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"step {current_frame}"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://gganimate.com/reference/transition_manual.html" class="external-link">transition_manual</a></span><span class="op">(</span><span class="va">step</span><span class="op">)</span></span></code></pre></div>
+<p>The animation runs slowly, at 5 frames per second, so that you can follow each change.</p>
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://gganimate.com/reference/animate.html" class="external-link">animate</a></span><span class="op">(</span><span class="va">p</span>, nframes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">keep</span><span class="op">)</span> <span class="op">+</span> <span class="fl">10</span>, fps <span class="op">=</span> <span class="fl">5</span>, width <span class="op">=</span> <span class="fl">600</span>, height <span class="op">=</span> <span class="fl">650</span>,</span>
+<span>        end_pause <span class="op">=</span> <span class="fl">10</span>, units <span class="op">=</span> <span class="st">"px"</span>, renderer <span class="op">=</span> <span class="fu"><a href="https://gganimate.com/reference/renderers.html" class="external-link">gifski_renderer</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:mds-gif"></span>
+<img src="animating-springs_files/figure-html/mds-gif-1.gif" alt="Animation. 21 cities start in a tangle of red and blue springs in a small square, fly apart, and settle into a map of Europe; the springs fade as they relax, leaving a few strained ones, such as Athens-Rome and Cologne-Geneva." width="70%"><p class="caption">
+Figure 8: Multidimensional scaling by springs, animated: the cities of Europe find their places from random starting positions.
+</p>
+</div>
+</div>
+<div class="section level3">
+<h3 id="exercise-multidimensional-scaling">Exercise: Multidimensional scaling<a class="anchor" aria-label="anchor" href="#exercise-multidimensional-scaling"></a>
+</h3>
+<ul>
+<li><p><strong>Sammon mapping.</strong> Classical stress is dominated by the long distances: a 10% error in Athens–Gibraltar
+costs far more than one in Brussels–Cologne. <span class="citation">Sammon (1969)</span> weighted each squared error by <span class="math inline">\(1/\delta_{ij}\)</span>; the
+related weights <span class="math inline">\(1/\delta_{ij}^2\)</span> (used by <span class="citation">Kamada and Kawai (1989)</span>) make the criterion depend only on <em>relative</em> errors,
+<span class="math inline">\(\sum ((d_{ij} - \delta_{ij}) / \delta_{ij})^2\)</span>. In the springs, a weight is just a stiffness:
+use <code>k = 1 / delta^2</code>. How does the map change? Which springs are now the most strained?</p></li>
+<li><p><strong>Fix the data.</strong> Remove the four suspect springs (the rows of <code>edges</code> for those pairs) and run the simulation
+again. How much does the stress fall? Removing a spring is how the springs handle a <em>missing</em> distance, something
+<code><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">cmdscale()</a></code> cannot do.</p></li>
+<li><p><strong>Starting positions.</strong> Try other seeds, or start from <code><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">cmdscale()</a></code>. Do you always reach the same map?
+Least squares MDS can have local minima. When would you expect them?</p></li>
+<li><p><strong>Other data.</strong> <code>UScitiesD</code> gives the distances between 10 US cities. Apply the same steps. Is the map
+better or worse than for Europe, and why?</p></li>
+<li><p><strong>Non-metric MDS</strong> <span class="citation">(Kruskal 1964)</span> asks only that the map distances be in the same <em>order</em> as the
+dissimilarities. In spring terms, the rest lengths are no longer fixed: they too are fitted, as the
+monotone (isotonic) regression of the <span class="math inline">\(d_{ij}\)</span> on the <span class="math inline">\(\delta_{ij}\)</span>. How would you alternate between moving
+the cities and resetting the rest lengths?</p></li>
+</ul>
+</div>
+</div>
 <div class="section level2 unnumbered">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-deLeeuwMair:2009" class="csl-entry">
+<span class="nocase">de Leeuw, Jan, and Patrick Mair</span>. 2009. <span>“Multidimensional Scaling Using Majorization: <span>SMACOF</span> in <span>R</span>.”</span> <em>Journal of Statistical Software</em> 31 (3): 1–30. <a href="https://doi.org/10.18637/jss.v031.i03" class="external-link">https://doi.org/10.18637/jss.v031.i03</a>.
+</div>
 <div id="ref-Eades:1984" class="csl-entry">
 Eades, Peter. 1984. <span>“A Heuristic for Graph Drawing.”</span> <em>Congressus Numerantium</em> 42: 149–60.
 </div>
 <div id="ref-FruchtermanReingold:1991" class="csl-entry">
 Fruchterman, Thomas M. J., and Edward M. Reingold. 1991. <span>“Graph Drawing by Force-Directed Placement.”</span> <em>Software: Practice and Experience</em> 21 (11): 1129–64. <a href="https://doi.org/10.1002/spe.4380211102" class="external-link">https://doi.org/10.1002/spe.4380211102</a>.
+</div>
+<div id="ref-KamadaKawai:1989" class="csl-entry">
+Kamada, Tomihisa, and Satoru Kawai. 1989. <span>“An Algorithm for Drawing General Undirected Graphs.”</span> <em>Information Processing Letters</em> 31 (1): 7–15. <a href="https://doi.org/10.1016/0020-0190(89)90102-6" class="external-link">https://doi.org/10.1016/0020-0190(89)90102-6</a>.
+</div>
+<div id="ref-Kruskal:1964" class="csl-entry">
+Kruskal, Joseph B. 1964. <span>“Multidimensional Scaling by Optimizing Goodness of Fit to a Nonmetric Hypothesis.”</span> <em>Psychometrika</em> 29 (1): 1–27. <a href="https://doi.org/10.1007/BF02289565" class="external-link">https://doi.org/10.1007/BF02289565</a>.
+</div>
+<div id="ref-Sammon:1969" class="csl-entry">
+Sammon, John W. 1969. <span>“A Nonlinear Mapping for Data Structure Analysis.”</span> <em>IEEE Transactions on Computers</em> C-18 (5): 401–9. <a href="https://doi.org/10.1109/T-C.1969.222678" class="external-link">https://doi.org/10.1109/T-C.1969.222678</a>.
+</div>
+<div id="ref-Torgerson:1952" class="csl-entry">
+Torgerson, Warren S. 1952. <span>“Multidimensional Scaling: <span>I</span>. <span>T</span>heory and Method.”</span> <em>Psychometrika</em> 17 (4): 401–19. <a href="https://doi.org/10.1007/BF02288916" class="external-link">https://doi.org/10.1007/BF02288916</a>.
 </div>
 </div>
 </div>
