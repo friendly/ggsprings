@@ -17,10 +17,12 @@ coming to rest.
 swings and settles on the least squares regression
 line.](articles/figures/least-squares-springs.gif)
 
-The goal of the package is to make this idea into something concrete you
-can play with, use for your own examples and perhaps extend. The initial
-idea and code came from the springs case study in [ggplot2: Elegant
-Graphics for Data Analysis (3e), Ch.
+## Goals
+
+The initial goal of the package was to make this idea into something
+concrete you can play with, use for your own examples and perhaps
+extend. The initial idea and code came from the springs case study in
+[ggplot2: Elegant Graphics for Data Analysis (3e), Ch.
 21](https://ggplot2-book.org/ext-springs). But actually making that work
 took many iterations:
 
@@ -51,6 +53,15 @@ took many iterations:
   the two is the direction of the springs. The
   [Inspiration](#inspiration) section below describes the plots and
   animation that got this started.
+
+## Going further
+
+`ggsprings` v0.5.0 was recently submitted to CRAN. Since then, I’ve
+begun to explore other uses of physical springs to solve least squares
+problems. That gave rise to a new class of functions to simulate a
+network, represented by masses joined by springs, which could settle at
+equilibrium at a balanced state, and represent a force-directed graph
+layout. Several new vignettes flesh out these ideas.
 
 ## Installation
 
@@ -264,6 +275,31 @@ wave and coil.](reference/figures/README-shapes-1.png)
   describes the physics of springs, the history of mechanical least
   squares machines, and the relation to the geometry and algebra of
   least squares.
+- [Beyond Simple
+  Regression](https://friendly.github.io/ggsprings/articles/beyond-regression.html)
+  carries the idea further: residual springs from any smoother, springs
+  of different stiffness for weighted least squares, and perpendicular
+  springs for principal components.
+- [Drawing
+  Springs](https://friendly.github.io/ggsprings/articles/drawing-springs.html)
+  is about how springs look: their aesthetics (`diameter`, `coils`,
+  `weight`), shapes (including `"helix"`) and outlines, from a `ggplot2`
+  perspective.
+- [Multidimensional Scaling by
+  Springs](https://friendly.github.io/ggsprings/articles/mds-springs.html)
+  draws a map from a table of distances: a network with a spring between
+  every pair of cities comes to rest at the least squares MDS solution,
+  and the springs left stretched point to errors in the data.
+- [Springs to
+  Try](https://friendly.github.io/ggsprings/articles/springs-to-try.html)
+  describes more least squares problems as springs (smoothing,
+  shrinkage, robust regression, ANOVA, surveying), as problems for you
+  to work out, with hints.
+- The article [Animating
+  Springs](https://friendly.github.io/ggsprings/articles/animating-springs.html)
+  shows how the animations are made with `gganimate`: a rod settling on
+  the regression line or the first principal component, and a network of
+  springs coming to rest.
 - The [package website](https://friendly.github.io/ggsprings/) has the
   full documentation.
 

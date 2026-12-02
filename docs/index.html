@@ -37,7 +37,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9200</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9300</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -86,12 +86,21 @@
 <p>— Gina Reynolds</p>
 </blockquote>
 <p><img src="articles/figures/least-squares-springs.gif" alt="Animation of a rod pulled by springs attached to data points; it swings and settles on the least squares regression line." width="60%" style="display: block; margin: auto;"></p>
-<p>The goal of the package is to make this idea into something concrete you can play with, use for your own examples and perhaps extend. The initial idea and code came from the springs case study in <a href="https://ggplot2-book.org/ext-springs" class="external-link">ggplot2: Elegant Graphics for Data Analysis (3e), Ch. 21</a>. But actually making that work took many iterations:</p>
+<div class="section level2">
+<h2 id="goals">Goals<a class="anchor" aria-label="anchor" href="#goals"></a>
+</h2>
+<p>The initial goal of the package was to make this idea into something concrete you can play with, use for your own examples and perhaps extend. The initial idea and code came from the springs case study in <a href="https://ggplot2-book.org/ext-springs" class="external-link">ggplot2: Elegant Graphics for Data Analysis (3e), Ch. 21</a>. But actually making that work took many iterations:</p>
 <ul>
 <li><p><strong>the physics had to work</strong>: How to characterize a spring, with it’s properties of length, stiffness, and the forces it exerts, in a graphic analog of a physical system.</p></li>
 <li><p><strong>the ggplot implementation had to work</strong>: What appeared in the ggplot case study was just a basic sketch, suggesting <code>stat_spring()</code>, <code><a href="reference/geom_spring.html">geom_spring()</a></code> and some infrastructure to show how something like this could be done in <code>ggplot2</code>. But, the devil is always in the details, and the most work in this release was how to make that work with grouping and faceting by factors, and their legends.</p></li>
 <li><p><strong>Animate This!</strong>: A further challenge was how to use this to make animated graphics, which was the thought I had that motivated making this into a package. The vignette, <a href="https://friendly.github.io/ggsprings/articles/least-squares.html">Least squares by springs</a>, now has two animations. Both are small simulations of the physics, drawn with <code><a href="reference/geom_spring.html">geom_spring()</a></code> and animated with <code>gganimate</code>. In the first (shown at the top), a rod is released from the wrong position and settles where the forces and torques of the springs balance: the least squares regression line. In the second, the springs are perpendicular to the rod, which then settles on the first principal component. The only difference between the two is the direction of the springs. The <a href="#inspiration">Inspiration</a> section below describes the plots and animation that got this started.</p></li>
 </ul>
+</div>
+<div class="section level2">
+<h2 id="going-further">Going further<a class="anchor" aria-label="anchor" href="#going-further"></a>
+</h2>
+<p><code>ggsprings</code> v0.5.0 was recently submitted to CRAN. Since then, I’ve begun to explore other uses of physical springs to solve least squares problems. That gave rise to a new class of functions to simulate a network, represented by masses joined by springs, which could settle at equilibrium at a balanced state, and represent a force-directed graph layout. Several new vignettes flesh out these ideas.</p>
+</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -230,6 +239,15 @@
 </h2>
 <ul>
 <li>The vignette, <a href="https://friendly.github.io/ggsprings/articles/least-squares.html">Least squares by springs</a>, describes the physics of springs, the history of mechanical least squares machines, and the relation to the geometry and algebra of least squares.</li>
+<li>
+<a href="https://friendly.github.io/ggsprings/articles/beyond-regression.html">Beyond Simple Regression</a> carries the idea further: residual springs from any smoother, springs of different stiffness for weighted least squares, and perpendicular springs for principal components.</li>
+<li>
+<a href="https://friendly.github.io/ggsprings/articles/drawing-springs.html">Drawing Springs</a> is about how springs look: their aesthetics (<code>diameter</code>, <code>coils</code>, <code>weight</code>), shapes (including <code>"helix"</code>) and outlines, from a <code>ggplot2</code> perspective.</li>
+<li>
+<a href="https://friendly.github.io/ggsprings/articles/mds-springs.html">Multidimensional Scaling by Springs</a> draws a map from a table of distances: a network with a spring between every pair of cities comes to rest at the least squares MDS solution, and the springs left stretched point to errors in the data.</li>
+<li>
+<a href="https://friendly.github.io/ggsprings/articles/springs-to-try.html">Springs to Try</a> describes more least squares problems as springs (smoothing, shrinkage, robust regression, ANOVA, surveying), as problems for you to work out, with hints.</li>
+<li>The article <a href="https://friendly.github.io/ggsprings/articles/animating-springs.html">Animating Springs</a> shows how the animations are made with <code>gganimate</code>: a rod settling on the regression line or the first principal component, and a network of springs coming to rest.</li>
 <li>The <a href="https://friendly.github.io/ggsprings/">package website</a> has the full documentation.</li>
 </ul>
 </div>

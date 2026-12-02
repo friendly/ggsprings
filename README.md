@@ -27,10 +27,12 @@ coming to rest.
 
 <img src="vignettes/figures/least-squares-springs.gif" alt="Animation of a rod pulled by springs attached to data points; it swings and settles on the least squares regression line." width="60%" style="display: block; margin: auto;" />
 
-The goal of the package is to make this idea into something concrete you
-can play with, use for your own examples and perhaps extend. The initial
-idea and code came from the springs case study in [ggplot2: Elegant
-Graphics for Data Analysis (3e), Ch.
+## Goals
+
+The initial goal of the package was to make this idea into something
+concrete you can play with, use for your own examples and perhaps
+extend. The initial idea and code came from the springs case study in
+[ggplot2: Elegant Graphics for Data Analysis (3e), Ch.
 21](https://ggplot2-book.org/ext-springs). But actually making that work
 took many iterations:
 
@@ -58,6 +60,15 @@ took many iterations:
   only difference between the two is the direction of the springs. The
   [Inspiration](#inspiration) section below describes the plots and
   animation that got this started.
+
+## Going further
+
+`ggsprings` v0.5.0 was recently submitted to CRAN. Since then, I’ve
+begun to explore other uses of physical springs to solve least squares
+problems. That gave rise to a new class of functions to simulate a
+network, represented by masses joined by springs, which could settle at
+equilibrium at a balanced state, and represent a force-directed graph
+layout. Several new vignettes flesh out these ideas.
 
 ## Installation
 
