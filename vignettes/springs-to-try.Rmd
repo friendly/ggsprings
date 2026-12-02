@@ -97,7 +97,18 @@ Some questions to explore:
   spline, a thin flexible strip held in place by lead weights ("ducks") and used to draw smooth curves.
 * Animate the chain over a range of $\lambda$, from the data to the smoothest curve.
 
-A data set to try: `Nile`, the annual flow of the river Nile from 1871 to 1970, or `LakeHuron`.
+@Wood:2017 explains smoothing splines with just this picture: represent the function $f$ by "a flexible strip
+(e.g. of wood) attached to the data with vertical springs", and vary the stiffness of the strip. The strip settles
+where its bending energy plus the energy stored in the springs is smallest,
+$$
+\sum_i \{y_i - f(x_i)\}^2 + \lambda \int f''(x)^2 \, dx ,
+$$
+the continuous version of the second-difference penalty above. As he notes, the springs here are idealized ones,
+with zero energy at zero length. The penalty also links this problem to the next one: penalized regression on a
+spline basis has the same form as ridge regression, with a penalty matrix in place of the identity.
+
+Data sets to try: `engine` in the **gamair** package [@Wood:2017], the wear of 19 engines against their size, which
+Wood uses for his strip of wood; `Nile`, the annual flow of the river Nile from 1871 to 1970; or `LakeHuron`.
 
 <details>
 <summary>**Hints**</summary>
@@ -110,6 +121,9 @@ A data set to try: `Nile`, the annual flow of the river Nile from 1871 to 1970, 
 * Draw two layers of springs: the data springs, from $(x_i, y_i)$ to $(x_i, f_i)$, and the neighbour springs,
   from $(x_i, f_i)$ to $(x_{i+1}, f_{i+1})$, perhaps with `weight = lambda`. How do you show the stiffness of the
   neighbour springs when $\lambda$ is large?
+* In `engine`, several engines have the same `size`, so two data springs pull on the same bead. What does a bead
+  with two springs of stiffness 1 do? (Hint: the mean of a sample.) You can merge tied points into one, at their
+  mean, with a spring of stiffness equal to their number: the `weight` aesthetic again.
 * Challenge: can you do this with `simulate_network()`? The data points would have to stay put while the beads
   move. (Hint: what does a very large `mass` do?) What goes wrong when the beads are free to move sideways too?
 
