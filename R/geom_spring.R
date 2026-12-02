@@ -68,6 +68,9 @@
 #'   As with a real spring, whose stiffness is inversely proportional to its
 #'   number of coils, a stiffer spring is drawn with fewer coils
 #'   (`coils / weight`, but at least 1), and thicker (`linewidth * sqrt(weight)`).
+#'   The number of coils is capped at `5 * coils`, so that a very weak spring
+#'   is not drawn as a solid smudge: every weight below 0.2 gets the same coils
+#'   (a weight of 0 draws nothing, as its line width is 0).
 #'   Used with a weighted fit, this shows weighted least squares: the heavily
 #'   weighted observations have short residuals, drawn as short, stiff springs.
 #'

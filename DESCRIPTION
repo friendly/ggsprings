@@ -1,6 +1,6 @@
 Package: ggsprings
 Title: Draw Springs in 'ggplot2' to Illustrate Least Squares
-Version: 0.5.0.9100
+Version: 0.5.0.9200
 Authors@R: 
     person("Michael", "Friendly", , "friendly@yorku.ca", 
            role = c("aut", "cre"),

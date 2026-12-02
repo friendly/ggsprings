@@ -86,6 +86,8 @@ test_that("the legend key is a spring", {
 
 test_that("stiffer springs (larger weight) have fewer coils, at least one", {
   expect_equal(ggsprings:::spring_coils(10, c(1, 2, 5, 20)), c(10, 5, 2, 1))
+  # weak springs: capped at 5 * coils
+  expect_equal(ggsprings:::spring_coils(10, c(0.5, 0.2, 0.01, 0)), c(20, 50, 50, 50))
   d1 <- data.frame(x = 0, y = c(0, 1), xend = 10, yend = c(0, 1), w = c(1, 5))
   p <- ggplot(d1, aes(x, y, xend = xend, yend = yend)) +
     geom_spring(aes(weight = w), coils = 10, shape = "zigzag")

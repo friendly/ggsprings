@@ -49,6 +49,7 @@ articles:
   - least-squares
   - beyond-regression
   - drawing-springs
+  - springs-to-try
 - title: How it works
   navbar: How it works
   contents:
