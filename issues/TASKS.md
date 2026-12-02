@@ -185,7 +185,7 @@ Still to do before submitting:
 
 ## Done — log
 
-**2026-12-02.** Multidimensional scaling vignette; merge with the evening's work.
+**2026-12-02.** Multidimensional scaling vignette; merge with the evening's work; MDS skeet as a video; version 0.5.0.9300.
 
 - **Evening of 2026-12-01 (on another machine; merged today):** an MDS section in "Animating
   Springs"; the new vignette "Springs to Try: More Least Squares Problems"
@@ -234,6 +234,9 @@ Still to do before submitting:
   - The first attempt failed before posting anything (atrrr's request builder needs `do.call()`);
     no duplicate. `README-posting.md` updated.
 - **Next:** other ggsprings GIFs (regression, PCA, network) can now go out as videos the same way.
+- **README** (edited by MF): new sections "Goals" and "Going further" (the spring networks and
+  the new vignettes since the CRAN submission). Knitted with `devtools::build_readme()`.
+- **Version 0.5.0.9300.** Site rebuilt (shows 0.5.0.9300); committed `1c83472` and pushed.
 
 **2026-12-01.** A network of springs:
 
