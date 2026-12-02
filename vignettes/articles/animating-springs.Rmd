@@ -47,7 +47,9 @@ principal component. This article shows how they are made. There are three steps
    with `transition_manual()`.
 
 The code here is also in `examples/animate-regression.R` and `examples/animate-pca.R` in the package source.
-The last section applies the same recipe to a whole [network of springs](#a-network-of-springs).
+The last sections apply the same recipe to a whole [network of springs](#a-network-of-springs), and then use
+such a network to draw a map from a table of distances, by
+[multidimensional scaling](#multidimensional-scaling-a-map-from-distances).
 
 ## Regression: the physics of the rod
 
@@ -477,6 +479,13 @@ that each mass $m_i$ is drawn at random from a uniform distribution, $m_i \sim U
 * Does it come to rest in the same configuration as with equal masses? Why, or why not?
   (Hint: what determines the equilibrium, and what determines the path the network takes to get there?)
 * Show the masses in the plots, for example by mapping the size of each point to $m_i$.
+  (Hint: `scale_size_area()` makes the _area_ of each point proportional to its mass.)
+
+If you get stuck, you can peek at
+[`examples/network-masses.R`](https://github.com/friendly/ggsprings/blob/master/examples/network-masses.R)
+in the package source. It uses the package's own `spring_network()` and `simulate_network()`, which take a
+`mass` for each node, to run the same network with equal and with unequal masses, and compares how fast they
+settle and where they come to rest.
 
 ### Exercise: Spring aesthetics
 
@@ -502,5 +511,15 @@ white outline**, and see whether it is easier to follow.
   `abs(stretch)`. Which mapping shows the forces in the springs best?
 * The GIF gets larger with these styles (more detail in each frame). To keep it small, keep fewer
   frames (e.g. `seq(0, 2500, by = 20)`) or reduce `width` and `height` in `animate()`.
+
+## Multidimensional scaling: a map from distances
+
+A network of springs can also draw a map from a table of distances. Join **every pair** of points with a
+spring, make each spring's rest length the given distance, `d0 = delta`, and turn the repulsion off, `q = 0`.
+The energy of the network is then half the _stress_ of least squares multidimensional scaling (MDS), so the
+network comes to rest at the MDS solution. The vignette
+[Multidimensional Scaling by Springs](mds-springs.html) works this out for the road distances between
+European cities in `eurodist`, with an animation of the map forming, and the springs left stretched point to
+errors in the data.
 
 ## References

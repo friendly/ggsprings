@@ -61,7 +61,7 @@ MDS comes in two main flavours, which differ in how literally they take the numb
 * **Metric MDS** treats the dissimilarities as distances, measured on a ratio (or interval) scale. The fitted
   distances should match them: $d_{ij} \approx \delta_{ij}$ (or $d_{ij} \approx a + b\, \delta_{ij}$).
   There are two approaches.
-  - **Classical MDS** [@Torgerson1952], `cmdscale()` in R, works with inner products instead of distances.
+  - **Classical MDS** [@Torgerson:1952], `cmdscale()` in R, works with inner products instead of distances.
     It converts the squared dissimilarities into a matrix of inner products,
     $\mathbf{B} = -\tfrac12 \mathbf{J} \mathbf{\Delta}^{(2)} \mathbf{J}$, where
     $\mathbf{\Delta}^{(2)}$ holds the $\delta_{ij}^2$ and $\mathbf{J}$ centres the rows and columns,
@@ -74,14 +74,14 @@ MDS comes in two main flavours, which differ in how literally they take the numb
     \sigma = \sum_{i < j} w_{ij} \, (d_{ij} - \delta_{ij})^2 ,
     $$
     with optional weights $w_{ij}$. There is no closed-form solution, so it is found iteratively, for example
-    by the SMACOF algorithm in the **smacof** package [@deLeeuwMair2009].
-* **Non-metric MDS** [@Shepard1962a; @Kruskal1964; @Kruskal1964b] uses only the **rank order** of the
+    by the SMACOF algorithm in the **smacof** package [@deLeeuwMair:2009].
+* **Non-metric MDS** [@Shepard:1962a; @Kruskal:1964; @Kruskal:1964b] uses only the **rank order** of the
   dissimilarities. This suits judgments of similarity, where it may be clear that _a_ and _b_ are more alike
   than _a_ and _c_, but "twice as different" means little. The fitted distances need only be in the same order as
   the dissimilarities: $d_{ij} \approx f(\delta_{ij})$ for some unknown increasing function $f$, which is
   estimated along with the configuration. `MASS::isoMDS()` does this.
 
-@BorgGroenen2005 give a full account of these methods.
+@BorgGroenen:2005 give a full account of these methods.
 
 This vignette is about the second kind of metric MDS, least squares on the distances, because that is the
 one that springs solve. Non-metric MDS needs one more idea, which is sketched at the
@@ -123,7 +123,7 @@ In `ggsprings`, this is a job for the [spring network](https://friendly.github.i
   `q = 0`. The repulsion in a network layout keeps unrelated points apart; here every pair already has its own
   spring to do that.
 
-In graph drawing, this is the layout method of @KamadaKawai1989, which joins every pair of nodes by a spring whose
+In graph drawing, this is the layout method of @KamadaKawai:1989, which joins every pair of nodes by a spring whose
 rest length is their distance in the graph.
 
 ## Example: a map of Europe from road distances
@@ -414,9 +414,9 @@ The stress counts an error of 100 km the same for a pair of cities 200 km apart 
 In the stress formula, the weights $w_{ij}$ can change that, and for springs they are just the spring
 constants, `k`, one per spring. Two choices are well known:
 
-* $k_{ij} = 1 / \delta_{ij}$ gives **Sammon mapping** [@Sammon1969], `MASS::sammon()`, which pays more
+* $k_{ij} = 1 / \delta_{ij}$ gives **Sammon mapping** [@Sammon:1969], `MASS::sammon()`, which pays more
   attention to the small distances, so local structure is kept better.
-* $k_{ij} = 1 / \delta_{ij}^2$ is the choice of @KamadaKawai1989 for drawing graphs: it penalizes the
+* $k_{ij} = 1 / \delta_{ij}^2$ is the choice of @KamadaKawai:1989 for drawing graphs: it penalizes the
   _relative_ error of each distance, $(d_{ij} - \delta_{ij}) / \delta_{ij}$, equally.
 
 For example, Sammon mapping by springs is:
@@ -446,13 +446,17 @@ version of this vignette.
 
 ## Exercises
 
-* The dataset `UScitiesD` gives the straight-line distances between 10 US cities. Make a map of them with springs.
-  These are distances on the curved surface of the earth, so no flat map fits them exactly, but they come close.
-  How does the stress of the spring solution compare with that of `cmdscale()`? Which springs are left stretched?
-* Run the `eurodist` example from a few different random starts (`set.seed()`). Do they all reach the same stress?
-  Do they look the same after `align()`?
-* Correct the four doubtful distances, using the straight-line distances above times 1.2 as a rough guess at the road
-  distances, and run the springs again. How much does the stress go down? Which springs are now the most stretched?
-* Compare the map from Sammon mapping, `k = 1 / delta`, with the one above. Which cities move?
+* **Other data.** The dataset `UScitiesD` gives the straight-line distances between 10 US cities. Make a map of
+  them with springs. These are distances on the curved surface of the earth, so no flat map fits them exactly, but
+  they come close. How does the stress of the spring solution compare with that of `cmdscale()`? Which springs are
+  left stretched?
+* **Starting positions.** Run the `eurodist` example from a few different random starts (`set.seed()`). Do they all
+  reach the same stress? Do they look the same after `align()`? When would you expect local minima?
+* **Fix the data.** Remove the four doubtful springs (their rows of `edges`, and of `delta`) and run the springs
+  again. How much does the stress go down? Which springs are now the most stretched? Removing a spring is how
+  the springs handle a _missing_ distance, something `cmdscale()` cannot do.
+* **Weighted springs.** Compare the map from Sammon mapping, `k = 1 / delta`, with the one above. Then try
+  `k = 1 / delta^2`, which makes the stress depend only on the _relative_ errors,
+  $\sum ((d_{ij} - \delta_{ij}) / \delta_{ij})^2$. Which cities move? Which springs are now the most strained?
 
 ## References

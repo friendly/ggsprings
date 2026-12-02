@@ -34,7 +34,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9100</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9200</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,6 +51,7 @@
     <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
     <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
     <li><a class="dropdown-item" href="../articles/mds-springs.html">Multidimensional Scaling by Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/springs-to-try.html">Springs to Try: More Least Squares Problems</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
     <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
@@ -128,7 +129,7 @@ products, called <em>strain</em>, not on the distances themselves.</li>
 \sigma = \sum_{i &lt; j} w_{ij} \, (d_{ij} - \delta_{ij})^2 ,
 \]</span>
 with optional weights <span class="math inline">\(w_{ij}\)</span>. There is no closed-form solution, so it is found iteratively, for example
-by the SMACOF algorithm in the <strong>smacof</strong> package <span class="citation">(Leeuw and Mair 2009)</span>.</li>
+by the SMACOF algorithm in the <strong>smacof</strong> package <span class="citation">(de Leeuw and Mair 2009)</span>.</li>
 </ul>
 </li>
 <li>
@@ -495,43 +496,51 @@ version of this vignette.</p>
 <h2 id="exercises">Exercises<a class="anchor" aria-label="anchor" href="#exercises"></a>
 </h2>
 <ul>
-<li>The dataset <code>UScitiesD</code> gives the straight-line distances between 10 US cities. Make a map of them with springs.
-These are distances on the curved surface of the earth, so no flat map fits them exactly, but they come close.
-How does the stress of the spring solution compare with that of <code><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">cmdscale()</a></code>? Which springs are left stretched?</li>
-<li>Run the <code>eurodist</code> example from a few different random starts (<code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code>). Do they all reach the same stress?
-Do they look the same after <code>align()</code>?</li>
-<li>Correct the four doubtful distances, using the straight-line distances above times 1.2 as a rough guess at the road
-distances, and run the springs again. How much does the stress go down? Which springs are now the most stretched?</li>
-<li>Compare the map from Sammon mapping, <code>k = 1 / delta</code>, with the one above. Which cities move?</li>
+<li>
+<strong>Other data.</strong> The dataset <code>UScitiesD</code> gives the straight-line distances between 10 US cities. Make a map of
+them with springs. These are distances on the curved surface of the earth, so no flat map fits them exactly, but
+they come close. How does the stress of the spring solution compare with that of <code><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">cmdscale()</a></code>? Which springs are
+left stretched?</li>
+<li>
+<strong>Starting positions.</strong> Run the <code>eurodist</code> example from a few different random starts (<code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code>). Do they all
+reach the same stress? Do they look the same after <code>align()</code>? When would you expect local minima?</li>
+<li>
+<strong>Fix the data.</strong> Remove the four doubtful springs (their rows of <code>edges</code>, and of <code>delta</code>) and run the springs
+again. How much does the stress go down? Which springs are now the most stretched? Removing a spring is how
+the springs handle a <em>missing</em> distance, something <code><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">cmdscale()</a></code> cannot do.</li>
+<li>
+<strong>Weighted springs.</strong> Compare the map from Sammon mapping, <code>k = 1 / delta</code>, with the one above. Then try
+<code>k = 1 / delta^2</code>, which makes the stress depend only on the <em>relative</em> errors,
+<span class="math inline">\(\sum ((d_{ij} - \delta_{ij}) / \delta_{ij})^2\)</span>. Which cities move? Which springs are now the most strained?</li>
 </ul>
 </div>
 <div class="section level2 unnumbered">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent">
-<div id="ref-BorgGroenen2005" class="csl-entry">
+<div id="ref-BorgGroenen:2005" class="csl-entry">
 Borg, I., and P. J. F. Groenen. 2005. <em>Modern Multidimensional Scaling: Theory and Applications</em>. 2nd ed. New York: Springer.
 </div>
-<div id="ref-KamadaKawai1989" class="csl-entry">
+<div id="ref-deLeeuwMair:2009" class="csl-entry">
+de Leeuw, Jan, and Patrick Mair. 2009. <span>“Multidimensional Scaling Using Majorization: <span>SMACOF</span> in <span>R</span>.”</span> <em>Journal of Statistical Software</em> 31 (3): 1–30. <a href="https://doi.org/10.18637/jss.v031.i03" class="external-link">https://doi.org/10.18637/jss.v031.i03</a>.
+</div>
+<div id="ref-KamadaKawai:1989" class="csl-entry">
 Kamada, Tomihisa, and Satoru Kawai. 1989. <span>“An Algorithm for Drawing General Undirected Graphs.”</span> <em>Information Processing Letters</em> 31 (1): 7–15. <a href="https://doi.org/10.1016/0020-0190(89)90102-6" class="external-link">https://doi.org/10.1016/0020-0190(89)90102-6</a>.
 </div>
-<div id="ref-Kruskal1964" class="csl-entry">
-Kruskal, J. B. 1964a. <span>“Multidimensional Scaling by Optimizing Goodness of Fit to a Nonmetric Hypothesis.”</span> <em>Psychometrika</em> 29 (1): 1–27. <a href="https://doi.org/10.1007/bf02289565" class="external-link">https://doi.org/10.1007/bf02289565</a>.
+<div id="ref-Kruskal:1964" class="csl-entry">
+Kruskal, Joseph B. 1964a. <span>“Multidimensional Scaling by Optimizing Goodness of Fit to a Nonmetric Hypothesis.”</span> <em>Psychometrika</em> 29 (1): 1–27. <a href="https://doi.org/10.1007/BF02289565" class="external-link">https://doi.org/10.1007/BF02289565</a>.
 </div>
-<div id="ref-Kruskal1964b" class="csl-entry">
+<div id="ref-Kruskal:1964b" class="csl-entry">
 ———. 1964b. <span>“Nonmetric Multidimensional Scaling: A Numerical Method.”</span> <em>Psychometrika</em> 29 (2): 115–29. <a href="https://doi.org/10.1007/bf02289694" class="external-link">https://doi.org/10.1007/bf02289694</a>.
 </div>
-<div id="ref-deLeeuwMair2009" class="csl-entry">
-Leeuw, Jan de, and Patrick Mair. 2009. <span>“Multidimensional Scaling Using Majorization: <span>SMACOF</span> in <span>R</span>.”</span> <em>Journal of Statistical Software</em> 31 (3): 1–30. <a href="https://doi.org/10.18637/jss.v031.i03" class="external-link">https://doi.org/10.18637/jss.v031.i03</a>.
-</div>
-<div id="ref-Sammon1969" class="csl-entry">
+<div id="ref-Sammon:1969" class="csl-entry">
 Sammon, John W. 1969. <span>“A Nonlinear Mapping for Data Structure Analysis.”</span> <em>IEEE Transactions on Computers</em> C-18 (5): 401–9. <a href="https://doi.org/10.1109/T-C.1969.222678" class="external-link">https://doi.org/10.1109/T-C.1969.222678</a>.
 </div>
-<div id="ref-Shepard1962a" class="csl-entry">
+<div id="ref-Shepard:1962a" class="csl-entry">
 Shepard, Roger N. 1962. <span>“The Analysis of Proximities: Multidimensional Scaling with an Unknown Distance Function. <span>I</span>.”</span> <em>Psychometrika</em> 27 (2): 125–40. <a href="https://doi.org/10.1007/bf02289630" class="external-link">https://doi.org/10.1007/bf02289630</a>.
 </div>
-<div id="ref-Torgerson1952" class="csl-entry">
-Torgerson, Warren S. 1952. <span>“Multidimensional Scaling: <span>I</span>. <span>T</span>heory and Method.”</span> <em>Psychometrika</em> 17 (4): 401–19. <a href="https://doi.org/10.1007/bf02288916" class="external-link">https://doi.org/10.1007/bf02288916</a>.
+<div id="ref-Torgerson:1952" class="csl-entry">
+Torgerson, Warren S. 1952. <span>“Multidimensional Scaling: <span>I</span>. <span>T</span>heory and Method.”</span> <em>Psychometrika</em> 17 (4): 401–19. <a href="https://doi.org/10.1007/BF02288916" class="external-link">https://doi.org/10.1007/BF02288916</a>.
 </div>
 </div>
 </div>

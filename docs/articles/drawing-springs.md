@@ -31,7 +31,8 @@ Three aesthetics are special to springs:
 - `diameter`: the width of the coils, in mm (default 3);
 - `coils`: the number of turns (default 10);
 - `weight`: the stiffness. A stiffer spring is drawn with fewer coils
-  (`coils / weight`) and thicker (`linewidth * sqrt(weight)`).
+  (`coils / weight`, at most `5 * coils`) and thicker
+  (`linewidth * sqrt(weight)`).
 
 ``` r
 df <- data.frame(x = 0, xend = c(3, 6, 9), y = 3:1)

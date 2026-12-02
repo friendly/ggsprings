@@ -10,7 +10,8 @@
 #   visual analog of Hooke's law -- with no tuning needed.
 # * `weight` is the spring constant (stiffness). As in a real spring, whose
 #   stiffness is inversely proportional to its number of coils, a stiffer spring
-#   has fewer coils (coils / weight, at least 1), and it is drawn thicker
+#   has fewer coils (coils / weight, at least 1 and at most 5 * coils), and it
+#   is drawn thicker
 #   (linewidth * sqrt(weight)). So short, stiff springs stay readable.
 # * `shape` (a layer parameter) chooses how a spring is drawn: "zigzag" (default),
 #   "coil", "wave" or "helix". Zigzag and wave have the same form at every length, so
@@ -345,9 +346,12 @@ spring_path <- function(x0, y0, x1, y1, diameter = 1, coils = 10, n = 50,
 
 # Number of coils drawn for a spring of the given stiffness: a stiffer spring
 # has fewer coils (a spring's stiffness is inversely proportional to its number
-# of coils), but always at least one.
+# of coils), but always at least one. A very weak spring would have a huge
+# number of coils, drawn as a solid smudge (and a spring of weight 0, an
+# infinite number), so the number is capped at 5 times `coils`: every weight
+# below 0.2 gets the same coils.
 spring_coils <- function(coils, weight = 1) {
-  pmax(1, coils / weight)
+  pmin(pmax(1, coils / weight), 5 * coils)
 }
 
 # ---- legend key -----------------------------------------------------------

@@ -631,5 +631,7 @@ ggplot(quartet, aes(x = x, y = y)) +
 The vignette [Beyond Simple Regression](beyond-regression.html) extends these ideas: springs to the
 fitted values from any smoother (`geom_residual_springs()`), springs of different stiffness for
 weighted least squares, and springs perpendicular to the rod, which find the first principal component.
+[Springs to Try](springs-to-try.html) describes more least squares problems with a spring picture, for you
+to work out.
 
 ## References

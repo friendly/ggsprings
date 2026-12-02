@@ -34,7 +34,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9100</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9200</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,6 +51,7 @@
     <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
     <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
     <li><a class="dropdown-item" href="../articles/mds-springs.html">Multidimensional Scaling by Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/springs-to-try.html">Springs to Try: More Least Squares Problems</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
     <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
@@ -102,7 +103,9 @@ principal component. This article shows how they are made. There are three steps
 with <code><a href="https://gganimate.com/reference/transition_manual.html" class="external-link">transition_manual()</a></code>.</li>
 </ol>
 <p>The code here is also in <code>examples/animate-regression.R</code> and <code>examples/animate-pca.R</code> in the package source.
-The last section applies the same recipe to a whole <a href="#a-network-of-springs">network of springs</a>.</p>
+The last sections apply the same recipe to a whole <a href="#a-network-of-springs">network of springs</a>, and then use
+such a network to draw a map from a table of distances, by
+<a href="#multidimensional-scaling-a-map-from-distances">multidimensional scaling</a>.</p>
 <div class="section level2">
 <h2 id="regression-the-physics-of-the-rod">Regression: the physics of the rod<a class="anchor" aria-label="anchor" href="#regression-the-physics-of-the-rod"></a>
 </h2>
@@ -623,8 +626,14 @@ that each mass <span class="math inline">\(m_i\)</span> is drawn at random from 
 <li>Does the network take longer to settle? Do you need more <code>steps</code>?</li>
 <li>Does it come to rest in the same configuration as with equal masses? Why, or why not?
 (Hint: what determines the equilibrium, and what determines the path the network takes to get there?)</li>
-<li>Show the masses in the plots, for example by mapping the size of each point to <span class="math inline">\(m_i\)</span>.</li>
+<li>Show the masses in the plots, for example by mapping the size of each point to <span class="math inline">\(m_i\)</span>.
+(Hint: <code><a href="https://ggplot2.tidyverse.org/reference/scale_size.html" class="external-link">scale_size_area()</a></code> makes the <em>area</em> of each point proportional to its mass.)</li>
 </ul>
+<p>If you get stuck, you can peek at
+<a href="https://github.com/friendly/ggsprings/blob/master/examples/network-masses.R" class="external-link"><code>examples/network-masses.R</code></a>
+in the package source. It uses the package’s own <code><a href="../reference/spring_network.html">spring_network()</a></code> and <code><a href="../reference/simulate_network.html">simulate_network()</a></code>, which take a
+<code>mass</code> for each node, to run the same network with equal and with unequal masses, and compares how fast they
+settle and where they come to rest.</p>
 </div>
 <div class="section level3">
 <h3 id="exercise-spring-aesthetics">Exercise: Spring aesthetics<a class="anchor" aria-label="anchor" href="#exercise-spring-aesthetics"></a>
@@ -653,6 +662,17 @@ such as <code>"grey30"</code>. Why would a red outline be a poor choice here?</l
 frames (e.g. <code>seq(0, 2500, by = 20)</code>) or reduce <code>width</code> and <code>height</code> in <code><a href="https://gganimate.com/reference/animate.html" class="external-link">animate()</a></code>.</li>
 </ul>
 </div>
+</div>
+<div class="section level2">
+<h2 id="multidimensional-scaling-a-map-from-distances">Multidimensional scaling: a map from distances<a class="anchor" aria-label="anchor" href="#multidimensional-scaling-a-map-from-distances"></a>
+</h2>
+<p>A network of springs can also draw a map from a table of distances. Join <strong>every pair</strong> of points with a
+spring, make each spring’s rest length the given distance, <code>d0 = delta</code>, and turn the repulsion off, <code>q = 0</code>.
+The energy of the network is then half the <em>stress</em> of least squares multidimensional scaling (MDS), so the
+network comes to rest at the MDS solution. The vignette
+<a href="mds-springs.html">Multidimensional Scaling by Springs</a> works this out for the road distances between
+European cities in <code>eurodist</code>, with an animation of the map forming, and the springs left stretched point to
+errors in the data.</p>
 </div>
 <div class="section level2 unnumbered">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

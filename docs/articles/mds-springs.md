@@ -54,7 +54,7 @@ the numbers \\\delta\_{ij}\\.
     **stress** \\ \sigma = \sum\_{i \< j} w\_{ij} \\ (d\_{ij} -
     \delta\_{ij})^2 , \\ with optional weights \\w\_{ij}\\. There is no
     closed-form solution, so it is found iteratively, for example by the
-    SMACOF algorithm in the **smacof** package (Leeuw and Mair 2009).
+    SMACOF algorithm in the **smacof** package (de Leeuw and Mair 2009).
 - **Non-metric MDS** (Shepard 1962; Kruskal 1964a, 1964b) uses only the
   **rank order** of the dissimilarities. This suits judgments of
   similarity, where it may be clear that *a* and *b* are more alike than
@@ -537,41 +537,48 @@ This is a topic for a later version of this vignette.
 
 ## Exercises
 
-- The dataset `UScitiesD` gives the straight-line distances between 10
-  US cities. Make a map of them with springs. These are distances on the
-  curved surface of the earth, so no flat map fits them exactly, but
-  they come close. How does the stress of the spring solution compare
-  with that of [`cmdscale()`](https://rdrr.io/r/stats/cmdscale.html)?
-  Which springs are left stretched?
-- Run the `eurodist` example from a few different random starts
+- **Other data.** The dataset `UScitiesD` gives the straight-line
+  distances between 10 US cities. Make a map of them with springs. These
+  are distances on the curved surface of the earth, so no flat map fits
+  them exactly, but they come close. How does the stress of the spring
+  solution compare with that of
+  [`cmdscale()`](https://rdrr.io/r/stats/cmdscale.html)? Which springs
+  are left stretched?
+- **Starting positions.** Run the `eurodist` example from a few
+  different random starts
   ([`set.seed()`](https://rdrr.io/r/base/Random.html)). Do they all
-  reach the same stress? Do they look the same after `align()`?
-- Correct the four doubtful distances, using the straight-line distances
-  above times 1.2 as a rough guess at the road distances, and run the
-  springs again. How much does the stress go down? Which springs are now
-  the most stretched?
-- Compare the map from Sammon mapping, `k = 1 / delta`, with the one
-  above. Which cities move?
+  reach the same stress? Do they look the same after `align()`? When
+  would you expect local minima?
+- **Fix the data.** Remove the four doubtful springs (their rows of
+  `edges`, and of `delta`) and run the springs again. How much does the
+  stress go down? Which springs are now the most stretched? Removing a
+  spring is how the springs handle a *missing* distance, something
+  [`cmdscale()`](https://rdrr.io/r/stats/cmdscale.html) cannot do.
+- **Weighted springs.** Compare the map from Sammon mapping,
+  `k = 1 / delta`, with the one above. Then try `k = 1 / delta^2`, which
+  makes the stress depend only on the *relative* errors, \\\sum
+  ((d\_{ij} - \delta\_{ij}) / \delta\_{ij})^2\\. Which cities move?
+  Which springs are now the most strained?
 
 ## References
 
 Borg, I., and P. J. F. Groenen. 2005. *Modern Multidimensional Scaling:
 Theory and Applications*. 2nd ed. New York: Springer.
 
+de Leeuw, Jan, and Patrick Mair. 2009. “Multidimensional Scaling Using
+Majorization: SMACOF in R.” *Journal of Statistical Software* 31 (3):
+1–30. <https://doi.org/10.18637/jss.v031.i03>.
+
 Kamada, Tomihisa, and Satoru Kawai. 1989. “An Algorithm for Drawing
 General Undirected Graphs.” *Information Processing Letters* 31 (1):
 7–15. <https://doi.org/10.1016/0020-0190(89)90102-6>.
 
-Kruskal, J. B. 1964a. “Multidimensional Scaling by Optimizing Goodness
-of Fit to a Nonmetric Hypothesis.” *Psychometrika* 29 (1): 1–27.
-<https://doi.org/10.1007/bf02289565>.
+Kruskal, Joseph B. 1964a. “Multidimensional Scaling by Optimizing
+Goodness of Fit to a Nonmetric Hypothesis.” *Psychometrika* 29 (1):
+1–27. <https://doi.org/10.1007/BF02289565>.
 
 ———. 1964b. “Nonmetric Multidimensional Scaling: A Numerical Method.”
 *Psychometrika* 29 (2): 115–29. <https://doi.org/10.1007/bf02289694>.
-
-Leeuw, Jan de, and Patrick Mair. 2009. “Multidimensional Scaling Using
-Majorization: SMACOF in R.” *Journal of Statistical Software* 31 (3):
-1–30. <https://doi.org/10.18637/jss.v031.i03>.
 
 Sammon, John W. 1969. “A Nonlinear Mapping for Data Structure Analysis.”
 *IEEE Transactions on Computers* C-18 (5): 401–9.
@@ -583,4 +590,4 @@ Scaling with an Unknown Distance Function. I.” *Psychometrika* 27 (2):
 
 Torgerson, Warren S. 1952. “Multidimensional Scaling: I. Theory and
 Method.” *Psychometrika* 17 (4): 401–19.
-<https://doi.org/10.1007/bf02288916>.
+<https://doi.org/10.1007/BF02288916>.

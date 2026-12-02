@@ -164,7 +164,8 @@ it is passed to the fitting function as case weights. In
 [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md),
 it is the stiffness of each spring. As with a real spring, a stiffer
 spring is drawn with fewer coils (`coils / weight`) and thicker
-(`linewidth * sqrt(weight)`).
+(`linewidth * sqrt(weight)`). The number of coils is capped at
+`5 * coils`, so all weights below 0.2 get the same number of coils.
 
 ``` r
 ggplot(wls, aes(x = x, y = y, weight = w)) +
@@ -242,6 +243,16 @@ Figure 3: Principal components by springs, animated. The rod (black)
 pivots about the centroid (white circle), pulled by springs
 perpendicular to it, and settles on the first principal component
 (dashed).
+
+## What next?
+
+The article [Animating
+Springs](https://friendly.github.io/ggsprings/articles/animating-springs.html)
+shows how the animations are made, and uses a network of springs for
+multidimensional scaling. [Springs to
+Try](https://friendly.github.io/ggsprings/articles/springs-to-try.md)
+describes more least squares problems with a spring picture (smoothing,
+shrinkage, robust regression, ANOVA and surveying) for you to work out.
 
 ## References
 

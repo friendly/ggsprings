@@ -604,6 +604,10 @@ extends these ideas: springs to the fitted values from any smoother
 ([`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md)),
 springs of different stiffness for weighted least squares, and springs
 perpendicular to the rod, which find the first principal component.
+[Springs to
+Try](https://friendly.github.io/ggsprings/articles/springs-to-try.md)
+describes more least squares problems with a spring picture, for you to
+work out.
 
 ## References
 

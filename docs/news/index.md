@@ -36,16 +36,13 @@
   drawn one at a time, so an outline cuts a gap through the springs
   drawn before it, and you can follow each spring through a crossing.
 
-- New vignette, “Multidimensional Scaling by Springs”: the stress of
-  least squares (metric) MDS is the energy of a network with a spring
-  between every pair of points, with the dissimilarities as rest
-  lengths, so `simulate_network(d0 = delta, q = 0)` finds the MDS
-  solution. The example rebuilds a map of Europe from `eurodist`,
-  compares it with classical MDS
-  ([`cmdscale()`](https://rdrr.io/r/stats/cmdscale.html)), and the
-  springs left stretched point to four errors in the road distances.
-  Background on metric versus non-metric MDS; non-metric MDS is sketched
-  for later.
+### Bug fixes
+
+- [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md):
+  the number of coils drawn for a weak spring, `coils / weight`, is now
+  capped at `5 * coils`. A tiny `weight` (such as a robust-regression
+  weight near 0) used to give a spring of thousands of coils, drawn as a
+  solid smudge.
 
 ### Documentation
 
@@ -66,6 +63,22 @@
   equilibrium, related to force-directed graph layout (Fruchterman &
   Reingold). Code in `vignettes/R/spring-network.R`; standalone version
   in `examples/spring-network.R`.
+
+- New vignette “Multidimensional Scaling by Springs”: the stress of
+  least squares (metric) MDS is the energy of a network with a spring
+  between every pair of points, with the dissimilarities as rest
+  lengths, so `simulate_network(d0 = delta, q = 0)` finds the MDS
+  solution. The example rebuilds a map of Europe from `eurodist`,
+  compares it with classical MDS
+  ([`cmdscale()`](https://rdrr.io/r/stats/cmdscale.html)), and the
+  springs left stretched point to four errors in the road distances.
+  Background on metric versus non-metric MDS; non-metric MDS is sketched
+  for later.
+
+- New vignette “Springs to Try: More Least Squares Problems”: smoothing
+  (a chain of springs), shrinkage (the prior as one more spring), robust
+  regression (non-linear springs), one-way ANOVA and survey adjustment,
+  described as problems for readers, with hints.
 
 ## ggsprings 0.5.0
 
