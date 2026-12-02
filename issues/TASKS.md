@@ -220,6 +220,20 @@ Still to do before submitting:
 - Site rebuilt; commits `3e7583f`, `380eb2b` (merge), `bf8098a`, all pushed.
 - **R CMD check** (0.5.0.9200): 0 errors, 0 warnings, 0 notes; five vignettes rebuild in 28 s;
   tarball 4.0 MB.
+- **Skeet on the MDS vignette** (`tweets.txt` lines 5375-5378), with the animation as a video.
+  Posted: https://bsky.app/profile/datavisfriendly.bsky.social/post/3n3p4utr7bg2b
+- **Video posting in the Bluesky scripts (`C:\Dropbox\R\bluesky`, outside this repo):**
+  - GIFs posted as images don't animate on Bluesky, and one over 950 KB was shrunk to a still of
+    its first frame. So GIFs are now converted to MP4 and posted as videos.
+  - `gif_to_mp4()` (ffmpeg, from PATH or the ImageMagick folder; keeps the GIF's timing). The MDS
+    video is `C:\Dropbox\Twitter\BlueSky\video\mds-springs.mp4` (745 KB, 600x560, 10.7 s).
+  - atrrr 0.2.0's `post(video =)` fails for local files and has no alt text, so
+    `post_video_skeet()` uploads the MP4 as a blob and builds the video embed (alt text, aspect
+    ratio) itself. A line ending in `.mp4`/`.mov`/`.webm` in a skeet block is a video, with an
+    `ALT:` line; checks: one video, no images with it, under 50 MB, has ALT.
+  - The first attempt failed before posting anything (atrrr's request builder needs `do.call()`);
+    no duplicate. `README-posting.md` updated.
+- **Next:** other ggsprings GIFs (regression, PCA, network) can now go out as videos the same way.
 
 **2026-12-01.** A network of springs:
 
