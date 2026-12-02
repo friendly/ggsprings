@@ -47,7 +47,9 @@ principal component. This article shows how they are made. There are three steps
    with `transition_manual()`.
 
 The code here is also in `examples/animate-regression.R` and `examples/animate-pca.R` in the package source.
-The last section applies the same recipe to a whole [network of springs](#a-network-of-springs).
+The last sections apply the same recipe to a whole [network of springs](#a-network-of-springs), and then use
+such a network to draw a map from a table of distances, by
+[multidimensional scaling](#multidimensional-scaling-a-map-from-distances).
 
 ## Regression: the physics of the rod
 
@@ -502,5 +504,210 @@ white outline**, and see whether it is easier to follow.
   `abs(stretch)`. Which mapping shows the forces in the springs best?
 * The GIF gets larger with these styles (more detail in each frame). To keep it small, keep fewer
   frames (e.g. `seq(0, 2500, by = 20)`) or reduce `width` and `height` in `animate()`.
+
+## Multidimensional scaling: a map from distances
+
+Here is an old puzzle. You are given only the table of distances between some cities, and no map.
+Can you draw the map? This is the problem of _multidimensional scaling_ (MDS): place $n$ points in the plane
+so that the distances $d_{ij}$ between them match the given dissimilarities $\delta_{ij}$ as closely as possible.
+The usual least squares criterion is the (raw) _stress_ [@Kruskal:1964],
+$$
+\text{stress} = \sum_{i < j} (d_{ij} - \delta_{ij})^2 .
+$$
+
+Compare this with the potential energy of the spring network above. With no repulsion ($q = 0$), the energy is
+$\sum \tfrac{k}{2} (d_{ij} - d_0)^2$ over the springs. So if we
+
+* join **every pair** of points with a spring (a complete graph),
+* make the **rest length** of each spring the given dissimilarity, $d_0 = \delta_{ij}$, and
+* turn the **repulsion off**, $q = 0$,
+
+then the energy of the network is just $\tfrac{k}{2} \times$ stress. The network settles where the stress is
+(locally) smallest: the springs compute least squares MDS. Each spring pulls its two cities together when
+the map puts them too far apart, and pushes them apart when it puts them too close.
+
+The same idea is used to draw graphs. @KamadaKawai:1989 joined every pair of nodes by a spring whose rest length
+is the number of edges on the shortest path between them, a close relative of the force-directed layouts above.
+
+### Simulation
+
+The data set `eurodist` gives the road distances (in km) between 21 European cities. In thousands of km,
+these are the rest lengths of $21 \times 20 / 2 = 210$ springs. `combn()` lists every pair once.
+
+The network section above used functions written out for that example. The package has its own versions
+(`simulate_network()` and friends, which take one `d0` per spring), so remove the local ones first.
+
+```{r mds-sim}
+rm(simulate_network, network_springs, network_masses)
+
+D <- as.matrix(eurodist) / 1000         # 1000s of km
+city <- labels(eurodist)
+n <- nrow(D)
+edges <- t(combn(n, 2))                 # all 210 pairs
+delta <- D[edges]                       # their distances: the rest lengths
+
+set.seed(1)
+net <- spring_network(edges, x0 = matrix(runif(2 * n, 0, 3), n, 2))
+sim <- simulate_network(net, k = 1, d0 = delta, q = 0, damping = 1,
+                        steps = 20000, tol = 1e-5)
+sim
+```
+
+The cities start at random positions in a $3 \times 3$ square, and come to rest after about 1400 steps.
+
+### A map of Europe
+
+Only the distances enter the stress, so the map can come out rotated or reflected: nothing in the data says
+which way is north. To draw it the usual way up, rotate (and if need be reflect) the whole simulation, every
+step, by the one rigid motion that best lines the final map up with the classical MDS solution from `cmdscale()`,
+itself turned so that Lisbon is west of Athens and Stockholm north of it.
+This is a Procrustes rotation; it moves the map but changes none of its distances.
+
+```{r mds-orient}
+target <- cmdscale(eurodist / 1000)
+if (target["Lisbon", 1] > target["Athens", 1])    target[, 1] <- -target[, 1]
+if (target["Stockholm", 2] < target["Athens", 2]) target[, 2] <- -target[, 2]
+
+last <- as.matrix(network_masses(sim, "last")[c("x", "y")])
+ctr <- colMeans(last)
+s <- svd(crossprod(sweep(last, 2, ctr), scale(target, scale = FALSE)))
+rot <- s$u %*% t(s$v)
+xy <- sweep(as.matrix(sim$positions[c("x", "y")]), 2, ctr) %*% rot
+sim$positions$x <- xy[, 1]
+sim$positions$y <- xy[, 2]
+```
+
+How good is the fit? Compare the stress of the spring solution with that of classical MDS [@Torgerson:1952]:
+
+```{r mds-stress}
+stress <- function(X) sum((dist(X) - eurodist / 1000)^2)
+c(springs   = stress(network_masses(sim, "last")[c("x", "y")]),
+  classical = stress(cmdscale(eurodist / 1000)))
+```
+
+The springs do much better, and this is not luck. Classical MDS fits a different criterion: it finds the points
+from the eigenvectors of a matrix of inner products computed from the distances, which is quick and has no local
+minima, but it is not a least squares fit _to the distances themselves_. The springs are. In fact, starting the
+springs from other random positions, or from the classical solution, gives the same stress, and so does
+a general-purpose minimizer, `optim()`. The **smacof** package [@deLeeuwMair:2009] is the standard tool for least
+squares MDS in R; the springs are a physical way of seeing what it does.
+
+Figure \@ref(fig:mds-map) shows the result. It is a recognizable map of Europe. The springs are drawn as faint
+lines, except for the most strained ones, which are drawn as springs coloured by their stretch, $d_{ij} - \delta_{ij}$.
+
+```{r}
+#| label: mds-map
+#| fig-width: 8
+#| fig-height: 7
+#| out-width: "85%"
+#| fig-align: center
+#| fig-cap: "Least squares MDS of the road distances between European cities, by springs. Springs with stretch greater than 250 km are drawn as springs: red when the map puts the cities farther apart than the data, blue when closer."
+#| fig-alt: "A map of 21 European cities, from Lisbon and Gibraltar in the southwest to Stockholm in the north and Athens in the southeast, joined by 210 faint grey lines. Eight springs are highlighted: Athens-Rome, Lisbon-Lyons and Copenhagen-Hook of Holland are stretched (red); Cologne-Geneva is strongly compressed (blue); Rome-Vienna, Cherbourg-Stockholm, Cherbourg-Lisbon and Athens-Gibraltar are slightly compressed."
+fin <- network_springs(sim, "last")
+cities <- network_masses(sim, "last")
+cities$city <- city
+strained <- fin[abs(fin$stretch) > 0.25, ]
+
+ggplot(fin, aes(x, y)) +
+  geom_segment(aes(xend = xend, yend = yend), colour = "grey80", linewidth = 0.3) +
+  geom_spring(aes(xend = xend, yend = yend, colour = stretch), data = strained,
+              diameter = 2.5, coils = 8, linewidth = 0.8) +
+  geom_point(data = cities, size = 2.5) +
+  geom_text(aes(label = city), data = cities, vjust = -0.9, size = 3.5) +
+  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red",
+                         limits = c(-0.85, 0.85), name = "stretch\n(1000 km)") +
+  coord_equal(clip = "off") +
+  theme_void()
+```
+
+### What the springs show
+
+The strained springs are where no flat map can fit the data. Here are the six most strained, with the distances
+in km:
+
+```{r mds-strained}
+top <- head(fin[order(-abs(fin$stretch)), ], 6)
+data.frame(from = city[top$from], to = city[top$to],
+           data = 1000 * top$d0, map = round(1000 * top$length),
+           stretch = round(1000 * top$stretch))
+```
+
+Some of these point to errors in the data, not in the map. A road can never be shorter than the straight line
+between its ends, yet the distance given for Copenhagen--Hook of Holland, 269 km, is well under the great-circle
+distance of about 690 km; Athens--Rome (817 vs. about 1050 km) and Lisbon--Lyons (1178 vs. about 1390 km) are too
+short as well. Cologne--Geneva, at 1662 km, is about three times the straight-line distance of about 530 km. The
+other distances pull these cities to where they belong, and the springs between them are left stretched or
+compressed. A spring that cannot relax is a residual you can see.
+
+### Animation
+
+The animation shows the map forming. All 210 springs are drawn, with their transparency mapped to the size of
+the stretch, so that the springs fade as they relax and only the strained ones remain.
+
+Most of the motion is in the first few hundred steps; after about step 300 the map hardly changes. So rather than
+keep steps at equal intervals, space them equally on a log scale: take 50 values from 5 to the last step, round
+each to the nearest step that was recorded (every 5th), and add step 0. Near the start several values round to
+the same step, which leaves 40 steps: close together while the map is forming, far apart as it settles.
+
+```{r mds-anim}
+recorded <- unique(sim$positions$step)
+want <- 10^seq(log10(5), log10(sim$steps), length.out = 50)
+keep <- unique(c(0, sapply(want, \(s) recorded[which.min(abs(recorded - s))])))
+keep
+sp <- network_springs(sim, steps = keep)
+ms <- network_masses(sim, steps = keep)
+ms$city <- city[ms$node]
+
+p <- ggplot(sp, aes(x, y)) +
+  geom_spring(aes(xend = xend, yend = yend, colour = stretch, alpha = abs(stretch)),
+              diameter = 1.5, coils = 6, linewidth = 0.4) +
+  geom_point(data = ms, size = 2.5) +
+  geom_text(aes(label = city), data = ms, vjust = -0.9, size = 3.5) +
+  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red",
+                         limits = c(-1, 1), oob = scales::squish,
+                         name = "stretch (1000 km)") +
+  scale_alpha(range = c(0.1, 1), limits = c(0, 0.5), oob = scales::squish,
+              guide = "none") +
+  coord_equal(clip = "off") +
+  theme_void(base_size = 14) +
+  theme(legend.position = "bottom") +
+  labs(title = "step {current_frame}") +
+  transition_manual(step)
+```
+
+The animation runs slowly, at 5 frames per second, so that you can follow each change.
+
+```{r}
+#| label: mds-gif
+#| out-width: "70%"
+#| fig-align: center
+#| fig-cap: "Multidimensional scaling by springs, animated: the cities of Europe find their places from random starting positions."
+#| fig-alt: "Animation. 21 cities start in a tangle of red and blue springs in a small square, fly apart, and settle into a map of Europe; the springs fade as they relax, leaving a few strained ones, such as Athens-Rome and Cologne-Geneva."
+animate(p, nframes = length(keep) + 10, fps = 5, width = 600, height = 650,
+        end_pause = 10, units = "px", renderer = gifski_renderer())
+```
+
+### Exercise: Multidimensional scaling
+
+* **Sammon mapping.** Classical stress is dominated by the long distances: a 10% error in Athens--Gibraltar
+  costs far more than one in Brussels--Cologne. @Sammon:1969 weighted each squared error by $1/\delta_{ij}$; the
+  related weights $1/\delta_{ij}^2$ (used by @KamadaKawai:1989) make the criterion depend only on _relative_ errors,
+  $\sum ((d_{ij} - \delta_{ij}) / \delta_{ij})^2$. In the springs, a weight is just a stiffness:
+  use `k = 1 / delta^2`. How does the map change? Which springs are now the most strained?
+
+* **Fix the data.** Remove the four suspect springs (the rows of `edges` for those pairs) and run the simulation
+  again. How much does the stress fall? Removing a spring is how the springs handle a _missing_ distance, something
+  `cmdscale()` cannot do.
+
+* **Starting positions.** Try other seeds, or start from `cmdscale()`. Do you always reach the same map?
+  Least squares MDS can have local minima. When would you expect them?
+
+* **Other data.** `UScitiesD` gives the distances between 10 US cities. Apply the same steps. Is the map
+  better or worse than for Europe, and why?
+
+* **Non-metric MDS** [@Kruskal:1964] asks only that the map distances be in the same _order_ as the
+  dissimilarities. In spring terms, the rest lengths are no longer fixed: they too are fitted, as the
+  monotone (isotonic) regression of the $d_{ij}$ on the $\delta_{ij}$. How would you alternate between moving
+  the cities and resetting the rest lengths?
 
 ## References

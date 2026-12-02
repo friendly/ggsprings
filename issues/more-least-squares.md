@@ -14,6 +14,20 @@ implemented except the MDS prototype below.
 
 ## 1. Multidimensional scaling (recommended first; almost free)
 
+**Done (2026-12-01):** a section "Multidimensional scaling: a map from distances" in
+"Animating Springs", with a static map (strained springs highlighted), a table of the most strained
+springs, an animation, and exercises (Sammon, missing distances, starting positions, `UScitiesD`,
+non-metric). Findings beyond the notes below:
+
+- The minimum (stress 3.3565) is the same from seeds 1–6, from the `cmdscale()` start, and from
+  `optim(method = "BFGS")`.
+- The strained springs flag **errors in `eurodist`**, not just the flat-map misfit. Copenhagen–Hook
+  of Holland (269 km), Athens–Rome (817) and Lisbon–Lyons (1178) are all shorter than the
+  great-circle distances (about 690, 1050, 1390 km), which no road can be. Cologne–Geneva (1662) is
+  about three times the straight line (about 530). So the note below that Rome–Athens "goes around
+  the Adriatic" is wrong: the given distance is too *short*.
+- The map is turned north-up by a Procrustes rotation of every step onto sign-fixed `cmdscale()`.
+
 Metric MDS places n points in the plane so that their distances d_ij match given dissimilarities
 δ_ij, by minimizing the **stress** Σ (d_ij − δ_ij)². That is exactly the potential energy of a
 network with a spring between every pair of points, with rest length δ_ij. So the network in
