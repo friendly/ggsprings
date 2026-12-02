@@ -12,6 +12,11 @@ The article "Animating Springs" adds a network of springs (force-directed layout
 least squares problems with a natural spring analogue, in suggested order. Nothing here is
 implemented except the MDS prototype below.
 
+**DONE (2026-12-01):** the MF note below became the vignette "Springs to Try: More Least Squares
+Problems" (`vignettes/springs-to-try.Rmd`): smoothing (#2) with Wood's flexible strip (#5),
+shrinkage (#3), robust regression (#4), ANOVA and surveying, as problems with hints. Still open: a
+fully worked smoothing example with figures (or an animation over λ), if wanted.
+
 MF: This would make a good vignette as a sketch of other problems that could be solved by springs.
 Title: "Other Springy Thingies"
 - Ignore MDS, as now done

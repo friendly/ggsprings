@@ -253,6 +253,31 @@ p
   describes the physics of springs, the history of mechanical least
   squares machines, and the relation to the geometry and algebra of
   least squares.
+- [Beyond Simple
+  Regression](https://friendly.github.io/ggsprings/articles/beyond-regression.html)
+  carries the idea further: residual springs from any smoother, springs
+  of different stiffness for weighted least squares, and perpendicular
+  springs for principal components.
+- [Drawing
+  Springs](https://friendly.github.io/ggsprings/articles/drawing-springs.html)
+  is about how springs look: their aesthetics (`diameter`, `coils`,
+  `weight`), shapes (including `"helix"`) and outlines, from a `ggplot2`
+  perspective.
+- [Multidimensional Scaling by
+  Springs](https://friendly.github.io/ggsprings/articles/mds-springs.html)
+  draws a map from a table of distances: a network with a spring between
+  every pair of cities comes to rest at the least squares MDS solution,
+  and the springs left stretched point to errors in the data.
+- [Springs to
+  Try](https://friendly.github.io/ggsprings/articles/springs-to-try.html)
+  describes more least squares problems as springs (smoothing,
+  shrinkage, robust regression, ANOVA, surveying), as problems for you
+  to work out, with hints.
+- The article [Animating
+  Springs](https://friendly.github.io/ggsprings/articles/animating-springs.html)
+  shows how the animations are made with `gganimate`: a rod settling on
+  the regression line or the first principal component, and a network of
+  springs coming to rest.
 - The [package website](https://friendly.github.io/ggsprings/) has the
   full documentation.
 
