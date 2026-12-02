@@ -479,6 +479,13 @@ that each mass $m_i$ is drawn at random from a uniform distribution, $m_i \sim U
 * Does it come to rest in the same configuration as with equal masses? Why, or why not?
   (Hint: what determines the equilibrium, and what determines the path the network takes to get there?)
 * Show the masses in the plots, for example by mapping the size of each point to $m_i$.
+  (Hint: `scale_size_area()` makes the _area_ of each point proportional to its mass.)
+
+If you get stuck, you can peek at
+[`examples/network-masses.R`](https://github.com/friendly/ggsprings/blob/master/examples/network-masses.R)
+in the package source. It uses the package's own `spring_network()` and `simulate_network()`, which take a
+`mass` for each node, to run the same network with equal and with unequal masses, and compares how fast they
+settle and where they come to rest.
 
 ### Exercise: Spring aesthetics
 
