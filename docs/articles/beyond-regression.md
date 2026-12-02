@@ -34,7 +34,11 @@ ggplot(anscombe, aes(x = x1, y = y1)) +
   geom_residual_springs(method = lm, formula = y ~ x, color = "blue")
 ```
 
-![](beyond-regression_files/figure-html/residual-springs-1.png)
+![Scatterplot of y1 against x1 for the first Anscombe data set, with the
+blue least squares line. Thin blue vertical springs, drawn by
+geom_residual_springs(), join each red point to the line; their lengths
+are the residuals, longest at x1 = 7, 12 and
+13.](beyond-regression_files/figure-html/residual-springs-1.png)
 
 Another way to simplify spring plots for models that you fit yourself is
 to use
@@ -78,7 +82,10 @@ ggplot(ans_aug) +
             linewidth = 1)
 ```
 
-![](beyond-regression_files/figure-html/anscombe3-1.png)
+![The same plot made from broom::augment(): the red points of y1 against
+x1, the least squares line, and a thicker blue vertical spring from each
+point to its fitted value. It looks the same as the plot from
+geom_residual_springs().](beyond-regression_files/figure-html/anscombe3-1.png)
 
 ### Smoothing methods & families
 

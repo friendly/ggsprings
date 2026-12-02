@@ -50,6 +50,7 @@
 <li><a class="dropdown-item" href="../articles/least-squares.html">Least Squares By Springs</a></li>
     <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
     <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/mds-springs.html">Multidimensional Scaling by Springs</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
     <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
@@ -75,7 +76,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Least Squares By Springs</h1>
                         <h4 data-toc-skip class="author">Michael Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-02</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/ggsprings/blob/HEAD/vignettes/least-squares.Rmd" class="external-link"><code>vignettes/least-squares.Rmd</code></a></small>
       <div class="d-none name"><code>least-squares.Rmd</code></div>
@@ -419,7 +420,7 @@ b \\
 </h3>
 <p>It is of interest to see how the solution using springs is equivalent to a geometric argument.
 Figure <a href="#fig:least-squares-geometry">6</a> shows the vector space representation of a vector <span class="math inline">\(\mathbf{y}\)</span> of three observations.
-Any possible regression line corresponds to a vector <span class="math inline">\(\boldsymbol{\beta} = (a, b)\)</span> in the dashed plane
+Any possible regression line corresponds to a vector <span class="math inline">\(\mathbf{b} = (a, b)\)</span> in the dashed plane
 that represents linear combinations of <span class="math inline">\(\mathbf{X} = [\mathbf{1}, \mathbf{x}]\)</span>.
 The least squares solution is that which minimizes the length of the residual vector
 <span class="math inline">\(\mathbf{y} - \widehat{\mathbf{y}} = \mathbf{e}\)</span>.</p>

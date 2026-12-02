@@ -16,3 +16,4 @@
 ^CRAN-SUBMISSION$
 ^vignettes/articles$
 ^vignettes/R$
+^vignettes/figures/mds-springs\.gif$

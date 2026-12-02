@@ -407,10 +407,10 @@ It is of interest to see how the solution using springs is equivalent to
 a geometric argument. Figure [6](#fig:least-squares-geometry) shows the
 vector space representation of a vector \\\mathbf{y}\\ of three
 observations. Any possible regression line corresponds to a vector
-\\\boldsymbol{\beta} = (a, b)\\ in the dashed plane that represents
-linear combinations of \\\mathbf{X} = \[\mathbf{1}, \mathbf{x}\]\\. The
-least squares solution is that which minimizes the length of the
-residual vector \\\mathbf{y} - \widehat{\mathbf{y}} = \mathbf{e}\\.
+\\\mathbf{b} = (a, b)\\ in the dashed plane that represents linear
+combinations of \\\mathbf{X} = \[\mathbf{1}, \mathbf{x}\]\\. The least
+squares solution is that which minimizes the length of the residual
+vector \\\mathbf{y} - \widehat{\mathbf{y}} = \mathbf{e}\\.
 
 ![Geometrical interpretation of least squares regression. The vector
 \$\mathbf{y}\$ to point A represents the data for three

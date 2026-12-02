@@ -12,7 +12,14 @@ The article "Animating Springs" adds a network of springs (force-directed layout
 least squares problems with a natural spring analogue, in suggested order. Nothing here is
 implemented except the MDS prototype below.
 
-## 1. Multidimensional scaling (recommended first; almost free)
+MF: This would make a good vignette as a sketch of other problems that could be solved by springs.
+Title: "Other Springy Thingies"
+- Ignore MDS, as now done
+- Do #2 (also related: #5)
+- No need to completely solve a problem, just enough to get the idea across and how to think of these
+  as spring problems.
+
+## 1. Multidimensional scaling (recommended first; almost free) [**DONE**]
 
 Metric MDS places n points in the plane so that their distances d_ij match given dissimilarities
 δ_ij, by minimizing the **stress** Σ (d_ij − δ_ij)². That is exactly the potential energy of a
@@ -45,10 +52,14 @@ sim <- simulate_network(net, k = 1, d0 = delta, q = 0, damping = 1, steps = 2000
 - Stress was **3.36**, against **5.24** for classical MDS, `cmdscale()`. Classical MDS minimizes
   a different criterion (strain, on the inner products), so this is a nice point: the springs
   are "least squares on the distances".
-- Colouring the springs by stretch shows where the flat map can't fit the data. The Rome–Athens
-  spring is very stretched: the road distance goes around the Adriatic.
+- Colouring the springs by stretch shows where the flat map can't fit the data. (Corrected
+  2026-12-02.) The four worst springs point to errors in `eurodist`: Athens–Rome 817 km,
+  Copenhagen–Hook of Holland 269 km and Lisbon–Lyons 1178 km are all shorter than the straight-line
+  distances (about 1050, 690 and 1390 km), and Cologne–Geneva 1662 km is three times the
+  straight-line 530 km.
+- **Now prototyped** as the article `vignettes/articles/mds-springs.Rmd`.
 - Extensions:
-  - Weighting springs by 1/δ² (Sammon mapping) is just `k = 1 / delta^2`.
+  - Sammon mapping weights the springs by 1/δ, `k = 1 / delta`; Kamada–Kawai uses 1/δ².
   - Non-metric MDS doesn't fit as directly; it would need rest lengths fitted by isotonic
     regression.
   - Other data sets: the distances between US cities (`UScitiesD`), or a dissimilarity matrix from
@@ -101,9 +112,21 @@ it is more work: `geom_spring()` draws only linear springs, so the spring types 
 shown through how they are drawn (e.g. `weight` from the IRLS weights). `MASS::rlm()` gives the
 fits; `geom_residual_springs(method = MASS::rlm)` already draws the residuals.
 
+## 5. Spline bases for smoothing
+
+Simon Wood, in C:\Dropbox\Documents\papers\Wood-smoothing.pdf, slide 20, uses springs in an animation
+to justify penalized basis expansions, B-splines, representing f() by a flexible
+strip (e.g. of wood) attached to the data with vertical springs.
+
+Maybe this fits in with 2. Smoothing: a chain of springs
+
+
 ## Other possibilities (lower priority)
 
 - **Least squares adjustment of a survey network** (geodesy): trilateration, where measured
   distances between survey stations are springs. This is MDS again, with some points fixed.
+  
 - **One-way ANOVA:** springs to the group means, then to the grand mean. The sums of squares
   between and within groups are the energies of the two sets of springs.
+  
+- **Maximum likelihood:** Is there any physical analog of this?

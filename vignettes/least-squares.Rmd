@@ -460,7 +460,7 @@ as long as $(\mathbf{X}^\top \mathbf{X})^{-1}$ exists, i.e., $\text{det}(\mathbf
 
 It is of interest to see how the solution using springs is equivalent to a geometric argument.
 Figure \@ref(fig:least-squares-geometry) shows the vector space representation of a vector $\mathbf{y}$ of three observations.
-Any possible regression line corresponds to a vector $\boldsymbol{\beta} = (a, b)$ in the dashed plane
+Any possible regression line corresponds to a vector $\mathbf{b} = (a, b)$ in the dashed plane
 that represents linear combinations of $\mathbf{X} = [\mathbf{1}, \mathbf{x}]$.
 The least squares solution is that which minimizes the length of the residual vector
 $\mathbf{y} - \widehat{\mathbf{y}} = \mathbf{e}$.

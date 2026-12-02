@@ -8,6 +8,8 @@
   Regression](https://friendly.github.io/ggsprings/articles/beyond-regression.md):
 - [Drawing
   Springs](https://friendly.github.io/ggsprings/articles/drawing-springs.md):
+- [Multidimensional Scaling by
+  Springs](https://friendly.github.io/ggsprings/articles/mds-springs.md):
 
 ### How it works
 

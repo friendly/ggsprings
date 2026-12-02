@@ -36,6 +36,17 @@
   drawn one at a time, so an outline cuts a gap through the springs
   drawn before it, and you can follow each spring through a crossing.
 
+- New vignette, “Multidimensional Scaling by Springs”: the stress of
+  least squares (metric) MDS is the energy of a network with a spring
+  between every pair of points, with the dissimilarities as rest
+  lengths, so `simulate_network(d0 = delta, q = 0)` finds the MDS
+  solution. The example rebuilds a map of Europe from `eurodist`,
+  compares it with classical MDS
+  ([`cmdscale()`](https://rdrr.io/r/stats/cmdscale.html)), and the
+  springs left stretched point to four errors in the road distances.
+  Background on metric versus non-metric MDS; non-metric MDS is sketched
+  for later.
+
 ### Documentation
 
 - Vignette “Least Squares By Springs”: new section on weighted least
