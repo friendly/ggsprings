@@ -136,15 +136,25 @@ Still to do before submitting:
   (`(\#eq:...)` become `\tag{}` only under MathJax). After changing math or the template, check
   the built pages in headless Chrome (`chrome --headless=new --dump-dom`): every `.math` span should
   contain an `mjx-container`.
+- [ ] **Package size:** the source tarball is 4.0 MB (2026-12-02), close to CRAN's 5 MB limit.
+  The installed vignettes `least-squares` (1.05 MB) and `beyond-regression` (0.80 MB) are large
+  because they embed their GIFs. If needed, do what `mds-springs` does: show the GIF only on the
+  website (`eval: !expr identical(Sys.getenv("IN_PKGDOWN"), "true")`) and `.Rbuildignore` the GIF
+  file.
+- [ ] `\boldsymbol` is not defined in the site's MathJax (it shows as red text); use `\mathbf`.
+  (Fixed 2026-12-02 in `least-squares` and `mds-springs`; check new math for it.)
 - [ ] Optionally put one of the animations in the README (it currently shows the Matlab PCA GIF
   under "Inspiration"); the recreated gapminder plot could replace the static Loftus image.
 
 ### D. Code (can wait until after a first release)
 
-- [ ] More least squares problems as springs: notes in `issues/more-least-squares.md`
-  (2026-12-01). They cover MDS (a prototype works with `simulate_network(d0 = δ, q = 0)` on
-  `eurodist`), smoothing as a chain of springs (Whittaker, smoothing splines), ridge (one more
-  spring) and robust regression (springs that give way).
+- [x] More least squares problems as springs (notes in `issues/more-least-squares.md`): MDS is now
+  its own vignette, "Multidimensional Scaling by Springs" (2026-12-02); the others are problems
+  with hints in the vignette "Springs to Try" (2026-12-01). Still open:
+  - non-metric MDS (only sketched in the MDS vignette: rest lengths reset by isotonic regression,
+    and the map's size fixed);
+  - perhaps an `mds_springs(d)` helper that builds the complete network from a `dist` object;
+  - perhaps a fully worked smoothing example (chain of springs at a few λ, or animated over λ).
 
 - [ ] Prettier springs (design notes in `issues/pretty-springs.md`). Outline and `"helix"` are
   done (2026-12-01); still open:
@@ -174,6 +184,42 @@ Still to do before submitting:
 ---
 
 ## Done — log
+
+**2026-12-02.** Multidimensional scaling vignette; merge with the evening's work.
+
+- **Evening of 2026-12-01 (on another machine; merged today):** an MDS section in "Animating
+  Springs"; the new vignette "Springs to Try: More Least Squares Problems"
+  (`springs-to-try.Rmd`: smoothing with Wood's flexible strip, shrinkage, robust regression,
+  ANOVA, surveying, as problems with hints); `geom_spring()` caps the coils of weak springs at
+  `5 * coils`; `examples/network-masses.R` (unequal masses); version 0.5.0.9200.
+- **New vignette "Multidimensional Scaling by Springs"** (`vignettes/mds-springs.Rmd`):
+  - Background: metric MDS (classical/Torgerson, which fits strain on inner products; least squares,
+    which fits stress on the distances) versus non-metric MDS (Shepard, Kruskal; rank order only).
+  - Stress is the energy of a complete spring network with rest lengths δ and `q = 0`; the force
+    balance is the MDS counterpart of the normal equations; local minima; Kamada & Kawai.
+  - `eurodist` example: snapshots, stress over time, the map rotated north up (Procrustes onto
+    `cmdscale()`), the eight worst springs, a Shepard diagram, stress 3.36 vs 5.24 for `cmdscale()`,
+    and the same minimum from the `cmdscale()` start (arrows show the moves).
+  - The stretched springs point to **errors in `eurodist`**: Athens–Rome 817 km,
+    Copenhagen–Hook of Holland 269 km and Lisbon–Lyons 1178 km are shorter than the straight lines
+    (about 1050, 690, 1390 km); Cologne–Geneva 1662 km is three times the straight line (530 km).
+  - Weighted springs (Sammon `k = 1/delta`; Kamada–Kawai `k = 1/delta^2`), a sketch of non-metric
+    MDS, and exercises (taking in the article's missing-distances and relative-error ones).
+  - Animation: frames spaced evenly on a log scale of the step, 8 fps. Pre-rendered by
+    `examples/animate-mds.R` to `vignettes/figures/mds-springs.gif` (1 MB). It is shown only on the
+    website and `.Rbuildignore`d, so the installed vignette is 366 KB.
+  - References added to `vignettes/references.bib` (keys like `Kruskal:1964`; `Shepard:1962a`,
+    `Kruskal:1964b`, `BorgGroenen:2005` are new). Kruskal 1964b, Sammon, Kamada & Kawai and de Leeuw
+    & Mair are not in the canonical `statistics.bib`.
+- **"Animating Springs":** its MDS section is now a short pointer to the vignette.
+- **Math:** `\boldsymbol` (undefined in the site's MathJax) replaced by `\mathbf`, also in
+  `least-squares` (`\mathbf{b} = (a, b)`). Checked in headless Chrome: no math errors.
+- **README:** "Learn more" lists all the vignettes and the article, with links to the site.
+- **`issues/more-least-squares.md`:** corrected (the Rome–Athens explanation was wrong; Sammon
+  weights are 1/δ); MDS and the MF note marked done.
+- Site rebuilt; commits `3e7583f`, `380eb2b` (merge), `bf8098a`, all pushed.
+- **R CMD check** (0.5.0.9200): 0 errors, 0 warnings, 0 notes; five vignettes rebuild in 28 s;
+  tarball 4.0 MB.
 
 **2026-12-01.** A network of springs:
 
