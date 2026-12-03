@@ -46,6 +46,14 @@
 
 ### Documentation
 
+- New vignette “Least Absolute Deviations by Weights and Strings”: a
+  string that runs through a ring at the observation to a hanging weight
+  pulls with a constant force, so a rod finds the median, or the LAD
+  line. With Boscovich’s history, a mechanism figure, energy and force
+  compared with springs and Huber’s connector, LAD as springs of
+  stiffness 1/\|e\| (IRLS), and exercises on quantile regression and
+  Varignon’s frame (the spatial median).
+
 - Vignette “Least Squares By Springs”: new section on weighted least
   squares (spring constants as case weights); the data ellipse and the
   geometry of least squares, with Anscombe’s quartet; larger figures;

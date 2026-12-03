@@ -28,6 +28,7 @@ uses the same `method` and `formula` as
 and draws springs from each observation to its fitted value.
 
 ``` r
+
 ggplot(anscombe, aes(x = x1, y = y1)) +
   geom_point(size = 4, color = "red") +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
@@ -47,6 +48,7 @@ for a fitted model to get the data.frame containing all necessary
 information.
 
 ``` r
+
 ans_mod <- lm(y1 ~ x1, data = anscombe)
 ans_aug <- broom::augment(ans_mod)
 ans_aug
@@ -70,6 +72,7 @@ ans_aug
 Then, the anscombe example can be re-created as follows:
 
 ``` r
+
 ggplot(ans_aug) +
   aes(x = x1, y = y1) +
   geom_point(size = 4, color = "red") +
@@ -149,6 +152,7 @@ the line \\y = 1 + x\\, with a standard deviation that increases with
 x_i^2\\, scaled here to have a mean of 1.
 
 ``` r
+
 set.seed(8)
 wls <- data.frame(x = seq(1, 5, length.out = 20))
 wls$y <- 1 + 1 * wls$x + rnorm(20, sd = 0.4 * wls$x)
@@ -168,6 +172,7 @@ spring is drawn with fewer coils (`coils / weight`) and thicker
 `5 * coils`, so all weights below 0.2 get the same number of coils.
 
 ``` r
+
 ggplot(wls, aes(x = x, y = y, weight = w)) +
   geom_smooth(aes(weight = NULL, linetype = "unweighted"),
               method = lm, formula = y ~ x, se = FALSE, colour = "grey50") +
@@ -197,6 +202,7 @@ much closer to the true line, \\y = 1 + x\\, because it discounts the
 noisy observations at large \\x\\:
 
 ``` r
+
 rbind(unweighted = coef(lm(y ~ x, data = wls)),
       weighted   = coef(lm(y ~ x, data = wls, weights = w)))
 ```

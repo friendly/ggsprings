@@ -1,0 +1,440 @@
+# Least Absolute Deviations by Weights and Strings
+
+In [Least Squares by
+Springs](https://friendly.github.io/ggsprings/articles/least-squares.md),
+a rod is pulled towards each observation by a spring, and it comes to
+rest on the least squares line. A spring pulls harder the more it is
+stretched, so the rod minimizes the sum of *squared* residuals. What if
+every observation pulled with the *same* force, however far away it is?
+Then the rod minimizes the sum of *absolute* residuals, \\ \sum_i
+\|y_i - a - b x_i\| , \\ and comes to rest on the **least absolute
+deviations** (LAD) line. This vignette shows how to build such a pull
+from a weight, a string and a ring, and what follows from it: the
+median, the LAD line, its resistance to outliers, and its relation to
+springs.
+
+## Some history
+
+Least absolute deviations is *older* than least squares. In 1757, Roger
+Boscovich wanted the line that best fitted five measurements of the
+length of a degree of latitude, to find the shape of the earth. He asked
+that the residuals sum to zero and that the sum of their absolute values
+be as small as possible, and he found the solution by a geometric
+argument. Laplace took up the method, and later Edgeworth, who called it
+the “plural median” for its link with the median. But it had no formula.
+Least squares, published by Legendre in 1805 and by Gauss in 1809, led
+to linear equations that anyone could solve, and it took over (Stigler
+1986). Least absolute deviations came back in the 20th century, when
+linear programming made it easy to compute and robust statistics gave a
+reason to prefer it.
+
+## From springs to strings
+
+A spring of stiffness \\k\\, stretched by the residual \\e_i = y_i -
+(a + b x_i)\\, pulls the fitted point towards the observation with a
+force \\k e_i\\, and stores the energy \\\tfrac{k}{2} e_i^2\\. We want a
+connector that pulls with a constant force \\T\\ instead, whatever the
+size of \\e_i\\, but always *towards* the observation.
+
+Here is one that you could build. Tie a string to the fitted point, and
+run it straight to a small **ring fixed at the observation**, \\(x_i,
+y_i)\\. Pass the string through the ring, across to a pulley, and hang a
+mass \\m\\ from its end (Figure [1](#fig:mechanism)).
+
+- The tension in the string is the weight of the mass, \\T = m g\\,
+  wherever the fitted point is.
+- The string leaves the fitted point heading for the ring, so it always
+  pulls the fitted point *towards the observation*: up when the fitted
+  point is below it, down when it is above.
+- The piece of string between the fitted point and the ring is
+  \\\|e_i\|\\ long. As the fitted point moves away from the observation,
+  it draws \\\|e_i\|\\ of string through the ring, and the mass rises by
+  \\\|e_i\|\\ above its lowest position.
+
+![Three panels, each with a vertical guide on which the fitted point, a
+blue square, slides; the observation is an open circle on the guide.
+Panel a: a blue spring joins the fitted point, below, to the
+observation, with an upward arrow labelled force k e. Panel b: the
+fitted point is below the observation; a string runs up from it to a
+ring at the observation, then horizontally to a pulley and down to a
+hanging mass m; an upward arrow is labelled force T = mg, and a double
+arrow shows that the mass has risen by \|e\| above a dashed line marking
+its lowest position. Panel c: the same, with the fitted point above the
+observation and a downward arrow labelled force T = mg; the mass has
+risen by the same
+amount.](least-absolute-deviations_files/figure-html/mechanism-1.png)
+
+Figure 1: A spring and a string. (a) A spring pulls the fitted point
+(blue square) towards the observation (open circle) with a force
+proportional to the residual. (b, c) A string runs from the fitted point
+through a ring at the observation, over a pulley, to a hanging mass. It
+pulls towards the observation with the constant force \\T = mg\\, from
+below (b) or from above (c), and the mass rises by \\\|e\|\\ above its
+lowest position (dashed line).
+
+Taking the lowest position of the mass as the zero of energy, the
+potential energy of connector \\i\\, and the force it exerts on the
+fitted point, are \\ U_i = T \\ \|e_i\| , \qquad F_i = T \\
+\operatorname{sgn}(e_i) \quad (e_i \ne 0) . \\ Doubling the distance
+doubles the energy, but the pull stays the same. At \\e_i = 0\\ the
+fitted point sits at the ring, and the energy has a corner. There the
+ring itself can push or pull, so the force can take any value in \\\[-T,
+T\]\\: whatever is needed to balance the other forces.
+
+Figure [2](#fig:energy-force) compares the energy and force of a spring
+and a string. It also shows a third kind of connector, which behaves
+like a spring for small residuals and like a string for large ones. This
+is Huber’s \\\psi\\ function, used in robust regression; see [Springs to
+Try](https://friendly.github.io/ggsprings/articles/springs-to-try.html#robust-regression-springs-that-give-way).
+A string is the limit of Huber’s spring as its range of springiness
+shrinks to zero.
+
+![Two panels against the residual e from -2.5 to 2.5. Left, energy: the
+spring's is a parabola, the string's a V shape, and Huber's a parabola
+near zero that becomes straight beyond plus and minus 1. Right, force:
+the spring's is a straight line through the origin; the string's is a
+step from -1 to +1 at zero, with a dotted vertical segment at zero;
+Huber's follows the spring's line between -1 and 1 and is flat
+beyond.](least-absolute-deviations_files/figure-html/energy-force-1.png)
+
+Figure 2: Energy (left) and force (right) of a spring (least squares), a
+string (least absolute deviations), and Huber’s connector, which is a
+spring for \\\|e\| \le 1\\ and a string beyond. At \\e = 0\\ the force
+of a string can take any value between \\-T\\ and \\T\\ (dotted).
+
+## A horizontal rod finds the median
+
+First let the rod move up and down while staying horizontal, at height
+\\a\\, with a string to each observation. Every string pulls with the
+same force \\T\\, up if its observation is above the rod and down if it
+is below. So the net force on the rod is \\T\\ times (the number of
+observations above \\-\\ the number below). The rod moves until these
+balance: until as many observations are above it as below. That is the
+**median**.
+
+- With an odd number of observations, the rod comes to rest *at* the
+  middle one. For the sample \\1, 3, 9\\, at height 3 the pulls from 1
+  and 9 cancel, and the ring at 3 holds the rod in place. Moving 9 out
+  to 900 changes nothing: its string pulls no harder. Compare springs,
+  whose rod would move from the mean, 4.33, to 301.3.
+- With an even number, the rod can rest anywhere between the two middle
+  observations, where the pulls up and down cancel exactly. The minimum
+  is not unique, just as the median of an even sample is any value
+  between the two middle ones.
+
+The mean balances the *sizes* of the residuals, \\\sum e_i = 0\\; the
+median balances only their *signs*.
+
+## A tilting rod finds the LAD line
+
+Now let the rod both move and tilt, so that its height at \\x_i\\ is
+\\\hat{y}\_i = a + b x_i\\, with a string from each observation to the
+rod. As in [Least Squares by
+Springs](https://friendly.github.io/ggsprings/articles/least-squares.html#least-squares-regression),
+think of the fitted points as collars that slide along the rod, held
+vertical by guides, so that each string pulls straight up or down. With
+the same mass on every string, the rod comes to rest at the minimum of
+the total energy, \\ U(a, b) = T \sum_i \|y_i - a - b x_i\| , \\ which
+is the least absolute deviations line.
+
+At rest, both the forces and their torques must balance. Raising the rod
+moves every fitted point by the same amount; tilting it moves the point
+at \\x_i\\ in proportion to \\x_i\\. So \\ \sum_i F_i = 0 , \qquad
+\sum_i x_i F_i = 0 , \\ the same two conditions as for springs (the
+normal equations), with \\F_i = T \operatorname{sgn}(e_i)\\ in place of
+\\F_i = k e_i\\. For an observation exactly on the line, \\F_i\\ is
+whatever its ring supplies, between \\-T\\ and \\T\\. If the rings can
+be given forces in that range that satisfy both equations, the line is
+at the minimum of \\U\\, because \\U\\ is convex. (In the language of
+optimization, these are the subgradient conditions.)
+
+### An example
+
+Take five points, four on the line \\y = 1 + 2x\\ and one far above it,
+at \\x = 1\\:
+
+``` r
+
+x <- -2:2
+y <- 1 + 2 * x + 6 * (x == 1)
+```
+
+Is \\y = 1 + 2x\\ the LAD line? Measure forces in units of \\T\\. The
+point above pulls up with force 1. Let the rings at \\x = -2\\ and \\x =
+2\\ pull down with forces \\1/4\\ and \\3/4\\, and the other two rings
+do nothing. Then the forces sum to zero, \\1 - 1/4 - 3/4 = 0\\, and so
+do their torques about \\x = 0\\, \\1 \times 1 + (-2)(-1/4) + 2 \\
+(-3/4) = 0\\. Both conditions hold, with every ring force within \\\[-1,
+1\]\\, so this is the LAD line. The outlier at \\x = 1\\ does not move
+it at all.
+
+### Finding the LAD line
+
+There is no formula for the LAD line, but there is a simple fact that
+makes it easy to find for small data sets. Some LAD line always passes
+through (at least) **two of the data points**: at least two of the rings
+hold the rod. (The minimum of \\U\\ is at a corner of a convex
+polygon-shaped surface, and the corners are where two residuals are
+zero.) So one way to find it is to try the line through every pair of
+points and keep the best:
+
+``` r
+
+lad_line <- function(x, y) {
+  pairs <- t(combn(length(x), 2))
+  pairs <- pairs[x[pairs[, 1]] != x[pairs[, 2]], , drop = FALSE]
+  b <- (y[pairs[, 2]] - y[pairs[, 1]]) / (x[pairs[, 2]] - x[pairs[, 1]])
+  a <- y[pairs[, 1]] - b * x[pairs[, 1]]
+  sad <- vapply(seq_along(a), function(k) sum(abs(y - a[k] - b[k] * x)), 0)
+  c(intercept = a[which.min(sad)], slope = b[which.min(sad)])
+}
+
+lad <- lad_line(x, y)
+ols <- coef(lm(y ~ x))
+sad <- function(ab) sum(abs(y - ab[1] - ab[2] * x))
+rbind(LAD = c(lad, sum_abs_resid = sad(lad)),
+      OLS = c(ols, sum_abs_resid = sad(ols)))
+```
+
+    ##     intercept slope sum_abs_resid
+    ## LAD       1.0   2.0           6.0
+    ## OLS       2.2   2.6           8.4
+
+With \\n\\ points there are \\n(n-1)/2\\ lines to try, which is fine for
+a few hundred points. For larger problems, LAD is solved by linear
+programming, as in the **quantreg** package, `quantreg::rq(y ~ x)`.
+
+## Strings resist outliers
+
+A spring pulls harder the farther away its observation is, so one wild
+point can drag a least squares line a long way. A string pulls no harder
+from far away than from nearby. Figure [3](#fig:ls-lad) shows this for
+some made-up data: twelve points scattered about a line, with one
+outlier.
+
+``` r
+
+set.seed(1757)
+dat <- data.frame(x = 1:12)
+dat$y <- 2 + 0.5 * dat$x + rnorm(12, sd = 0.4)
+dat$y[11] <- dat$y[11] + 6                     # an outlier
+
+ls_fit  <- coef(lm(y ~ x, data = dat))
+lad_fit <- lad_line(dat$x, dat$y)
+fits <- data.frame(method = c("Least squares, springs", "Least absolute deviations, strings"),
+                   a = c(ls_fit[[1]], lad_fit[[1]]),
+                   b = c(ls_fit[[2]], lad_fit[[2]]))
+fits
+```
+
+    ##                               method     a      b
+    ## 1             Least squares, springs 1.500 0.6627
+    ## 2 Least absolute deviations, strings 2.018 0.4977
+
+``` r
+
+resid_df <- do.call(rbind, lapply(seq_len(nrow(fits)), function(k) {
+  data.frame(method = fits$method[k], x = dat$x, y = dat$y,
+             yend = fits$a[k] + fits$b[k] * dat$x)
+}))
+resid_df$method <- factor(resid_df$method, levels = fits$method)
+fits$method <- factor(fits$method, levels = fits$method)
+lad_ref <- data.frame(method = factor(fits$method[1], levels = levels(fits$method)),
+                      a = fits$a[2], b = fits$b[2])
+
+ggplot(resid_df, aes(x, y)) +
+  geom_abline(aes(intercept = a, slope = b), data = lad_ref, colour = red, linetype = "dotted") +
+  geom_abline(aes(intercept = a, slope = b, colour = method), data = fits, linewidth = 1) +
+  geom_spring(aes(xend = x, yend = yend), data = subset(resid_df, method == levels(method)[1]),
+              colour = blue, diameter = 2.5, coils = 8) +
+  geom_segment(aes(xend = x, yend = yend), data = subset(resid_df, method == levels(method)[2]),
+               colour = red, linewidth = 0.7) +
+  geom_point(size = 2.5) +
+  facet_wrap(~ method) +
+  scale_colour_manual(values = c(blue, red), guide = "none") +
+  theme_minimal(base_size = 13)
+```
+
+![Two panels of the same twelve points rising from left to right, with
+one point, at x = 11, far above the rest. Left: the least squares line,
+tilted up towards the outlier, with blue springs from each point to the
+line; the outlier's spring is the longest. Right: the least absolute
+deviations line, which passes through two of the points and follows the
+bulk of the data, with red straight strings from each point to the line;
+the outlier's string is long but drawn the same as the
+others.](least-absolute-deviations_files/figure-html/ls-lad-1.png)
+
+Figure 3: Least squares (left) and least absolute deviations (right) for
+twelve points with one outlier. The outlier’s spring pulls the least
+squares line up towards it; its string pulls with no more force than any
+other, and the LAD line stays with the bulk of the data. The dotted line
+on the left is the LAD line, for comparison.
+
+There is a limit to this resistance. A string resists an outlier in
+\\y\\, but an observation far out in \\x\\ still has a long lever arm:
+its pull of \\T\\ has a large torque, and it can tilt the line. Like
+least squares, LAD can be dragged by a single point of high leverage.
+
+## Strings are springs that weaken as they stretch
+
+A string’s pull, \\T \operatorname{sgn}(e_i)\\, is the same as the pull
+of a spring with stiffness \\k_i = T / \|e_i\|\\: \\ k_i \\ e_i =
+\frac{T}{\|e_i\|} \\ e_i = T \operatorname{sgn}(e_i) . \\ So a LAD fit
+is a *weighted* least squares fit, with each spring’s stiffness
+inversely proportional to its stretch. Distant points get weak springs
+and nearby points stiff ones. Of course, the stretches depend on the
+fit, so this suggests an iteration, *iteratively reweighted least
+squares* (IRLS): fit by least squares, set the weights to \\w_i = 1 /
+\|e_i\|\\, refit, and repeat. (A small floor on \\\|e_i\|\\ avoids
+dividing by zero for points on the line.)
+
+``` r
+
+irls_lad <- function(x, y, iter = 30, floor = 1e-4) {
+  fit <- lm(y ~ x)
+  path <- data.frame(iter = 0, t(coef(fit)), sum_abs = sum(abs(resid(fit))))
+  for (i in seq_len(iter)) {
+    w <- 1 / pmax(abs(resid(fit)), floor)
+    fit <- lm(y ~ x, weights = w)
+    path <- rbind(path, data.frame(iter = i, t(coef(fit)), sum_abs = sum(abs(resid(fit)))))
+  }
+  names(path)[2:3] <- c("a", "b")
+  list(fit = fit, weights = w, path = path)
+}
+res <- irls_lad(dat$x, dat$y)
+res$path[c(1:4, 11, 31), ]
+```
+
+    ##    iter     a      b sum_abs
+    ## 1     0 1.500 0.6627  13.309
+    ## 2     1 1.859 0.5405   9.586
+    ## 3     2 1.930 0.5209   9.269
+    ## 4     3 1.948 0.5167   9.237
+    ## 11   10 2.012 0.5040   9.186
+    ## 31   30 2.018 0.4977   9.161
+
+The sum of absolute residuals falls at each step, and the line converges
+to the LAD line found above. Figure [4](#fig:irls-springs) draws the
+result with
+[`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md),
+using the IRLS weights as the stiffness of each spring (the `weight`
+aesthetic, relative to a spring of median stretch, and at most 3). The
+springs to the two points on the line have zero length. The springs to
+points near the line are stiff, drawn thick with few coils; the
+outlier’s spring is weak, drawn thin with many coils, and pulls on the
+line no harder than the others.
+
+``` r
+
+dat$fit <- fitted(res$fit)
+e <- abs(dat$y - dat$fit)
+dat$w <- median(e[e > 1e-3]) / pmax(e, 1e-3)    # stiffness relative to a spring of median stretch
+
+ggplot(dat, aes(x, y)) +
+  geom_abline(intercept = coef(res$fit)[1], slope = coef(res$fit)[2], colour = red, linewidth = 1) +
+  geom_spring(aes(xend = x, yend = fit, weight = pmin(w, 3)), colour = blue,
+              diameter = 2, coils = 4, linewidth = 0.6) +
+  geom_point(size = 2.5) +
+  theme_minimal(base_size = 13)
+```
+
+![Twelve points with the least absolute deviations line. Each point is
+joined to the line by a spring: springs to points near the line are
+short and thick with few coils, and the spring to the outlier at x = 11,
+far above the line, is long, thin and finely
+coiled.](least-absolute-deviations_files/figure-html/irls-springs-1.png)
+
+Figure 4: The LAD line as springs of stiffness proportional to
+\\1/\|e_i\|\\, after IRLS. Stiffer springs are drawn thicker and with
+fewer coils; the spring to the outlier is long but weak, thin and finely
+coiled.
+
+## Things to try
+
+- **More data.** Try `lad_line()` on the third data set of Anscombe’s
+  quartet (`anscombe$x3`, `anscombe$y3`), which lies on a line except
+  for one outlier, and compare it with the least squares line and with
+  the robust fits of [Springs to
+  Try](https://friendly.github.io/ggsprings/articles/springs-to-try.html#robust-regression-springs-that-give-way).
+  Or try `cars`, or `stackloss`.
+
+- **Non-uniqueness.** Find a small data set whose LAD line is not
+  unique. (Hint: what happens with the median of an even number of
+  observations? Try four points.) What does the rod do then?
+
+- **Quantile regression.** The median is the 50% point; other quantiles
+  come from unequal pulls. If points above the line pull with force
+  \\\tau\\ and points below with force \\1 - \tau\\, the line comes to
+  rest at the \\\tau\\-th *regression quantile* (Koenker and Bassett
+  1978): about a fraction \\\tau\\ of the points lie below it. How could
+  you build this with weights and strings?
+
+  **Hint**
+
+  The energy to be minimized is \\\sum \rho\_\tau(e_i)\\, with
+  \\\rho\_\tau(e) = \tau e\\ for \\e \ge 0\\ and \\(\tau - 1) e\\ for
+  \\e \< 0\\. Check that \\\rho\_\tau(e) = \tfrac12 \|e\| + (\tau -
+  \tfrac12) \\ e\\. The first term is a string with mass \\\tfrac12\\.
+  The second is linear in \\e\\: a force that does not depend on where
+  the observation is. What hangs from each fitted point to give a
+  constant pull up (for \\\tau \> \tfrac12\\)? Modify `lad_line()` to
+  minimize \\\sum \rho\_\tau(e_i)\\; the best line still passes through
+  two of the points.
+
+### The bivariate median: Varignon’s frame
+
+In [Least Squares by
+Springs](https://friendly.github.io/ggsprings/articles/least-squares.html#bivariate-centroid),
+springs from points in the plane to a single ring come to rest at the
+centroid. Replace the springs with strings. Drill a hole in a table at
+each data point \\\mathbf{x}\_i\\, pass a string through each hole, tie
+all the strings together on top of the table, and hang a weight \\m_i\\
+from each string below (Figure [5](#fig:varignon)). Each string pulls
+the knot towards its hole with force \\m_i g\\, whatever its length, and
+the knot comes to rest at the point \\\mathbf{v}\\ that minimizes \\
+\sum_i m_i \\ \\ \mathbf{v} - \mathbf{x}\_i \\ , \\ the weighted sum of
+the *Euclidean* distances to the data points. With equal weights, this
+is the **spatial median**, or Fermat–Weber point, a bivariate version of
+the median. The device is known as **Varignon’s frame**. In location
+theory it has been used to find the best place for a factory, given the
+places it buys from and sells to, weighted by the amounts.
+
+![Drawing of a green rectangular table seen in perspective, with five
+small holes in it. A brown string runs from each hole across the table
+top to a common knot, a red point labelled v. Below the table, a string
+hangs from each hole with a blue ball on its end, labelled m1 to m5; the
+balls are of different sizes.](figures/varignon-frame.png)
+
+Figure 5: Varignon’s frame. Strings through holes at the points
+\\\mathbf{x}\_i\\ in a table are tied together at \\\mathbf{v}\\, and
+pulled by weights \\m_i\\ hanging below. *Image*: Ag2gaeh,
+[Varignon-app.svg](https://commons.wikimedia.org/wiki/File:Varignon-app.svg),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via
+Wikimedia Commons.
+
+Find the spatial median of the points in the bivariate centroid example,
+and compare it with the centroid and with the coordinate-wise medians.
+Then give the points unequal weights.
+
+**Hint**
+
+As for the LAD line, each string acts like a spring of stiffness \\m_i /
+d_i\\, where \\d_i\\ is its length. So iterate: start at the centroid,
+and move to the weighted mean of the points, with weights \\m_i / d_i\\.
+This is Weiszfeld’s algorithm (Weiszfeld 1937). Draw the strings with
+[`geom_segment()`](https://ggplot2.tidyverse.org/reference/geom_segment.html),
+or as springs with `weight = m / d`. What happens if the knot lands
+exactly on a data point? (What would happen to the knot on the real
+table, if one weight were heavier than all the others together?)
+
+## References
+
+Koenker, Roger, and Gilbert Bassett. 1978. “Regression Quantiles.”
+*Econometrica* 46 (1): 33–50. <https://doi.org/10.2307/1913643>.
+
+Stigler, Stephen M. 1986. *The History of Statistics: The Measurement of
+Uncertainty Before 1900*. Belknap Press of Harvard University Press.
+
+Weiszfeld, Endre. 1937. “Sur Le Point Pour Lequel La Somme Des Distances
+de \\n\\ Points Donnés Est Minimum.” *Tôhoku Mathematical Journal* 43:
+355–86.

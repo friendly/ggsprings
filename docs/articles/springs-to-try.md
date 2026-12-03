@@ -203,6 +203,7 @@ derivative, \\\psi(e) = \rho'(e)\\, is the force it exerts at stretch
   stops pulling altogether.
 
 ``` r
+
 e <- seq(-6, 6, length.out = 401)
 huber_c <- 1.345
 bisq_c  <- 4.685
@@ -412,5 +413,4 @@ the Edinburgh Mathematical Society* 41: 63–75.
 <https://doi.org/10.1017/S0013091500077853>.
 
 Wood, Simon N. 2017. *Generalized Additive Models: An Introduction with
-R*. 2nd ed. Boca Raton, FL: Chapman; Hall/CRC.
-<https://doi.org/10.1201/9781315370279>.
+R*. 2nd ed. Chapman; Hall/CRC. <https://doi.org/10.1201/9781315370279>.

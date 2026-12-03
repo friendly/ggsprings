@@ -1,6 +1,7 @@
 # Multidimensional Scaling by Springs
 
 ``` r
+
 library(ggplot2)
 library(ggsprings)
 ```
@@ -132,6 +133,7 @@ distances are in thousands of km, and make one spring for each of the
 length of each spring.
 
 ``` r
+
 D <- as.matrix(eurodist) / 1000
 city <- rownames(D)
 n <- nrow(D)
@@ -153,6 +155,7 @@ them. With 210 springs pulling on each point, a damping constant
 `damping = 1` brings the network to rest smoothly.
 
 ``` r
+
 set.seed(1)
 net <- spring_network(edges, x0 = matrix(runif(2 * n, 0, 3), n, 2))
 sim <- simulate_network(net, k = 1, d0 = delta, q = 0,
@@ -179,6 +182,7 @@ singular value decomposition \\\mathbf{X}^\top \mathbf{Y} = \mathbf{U}
 to both ends of the springs.
 
 ``` r
+
 cmd <- cmdscale(eurodist / 1000)
 cmd[, 2] <- -cmd[, 2]                       # north up
 
@@ -213,6 +217,7 @@ steps the map of Europe appears: the Iberian peninsula at the left,
 Stockholm at the top, Athens far off at the lower right.
 
 ``` r
+
 show <- c(0, 50, 150, 400, sim$steps)
 stretch_colours <- scale_colour_gradient2(low = "blue", mid = "grey70", high = "red",
                                           limits = c(-3.5, 3.5))
@@ -246,6 +251,7 @@ adjust (Figure [2](#fig:eurodist-energy)).
 gives the energy stored in the springs, which is half the stress.
 
 ``` r
+
 energy <- network_energy(sim)
 ggplot(energy, aes(step, 2 * spring)) +
   geom_line(linewidth = 1) +
@@ -279,6 +285,7 @@ It takes a while to render, so it is not run here; the code below (also
 in `examples/animate-mds.R` in the package source) made the GIF.
 
 ``` r
+
 library(gganimate)
 # recorded steps (every 5), spaced evenly on a log scale
 keep <- 5 * round(expm1(seq(0, log1p(sim$steps), length.out = 120)) / 5)
@@ -317,6 +324,7 @@ These are the residuals of MDS. The springs that are left the most
 stretched or compressed are:
 
 ``` r
+
 final <- springs[springs$step == sim$steps, ]
 worst <- final[order(-abs(final$stretch)), ]
 print(head(worst[c("pair", "d0", "length", "stretch")], 8), row.names = FALSE)
@@ -337,6 +345,7 @@ as faint lines and the eight with the largest residuals drawn as
 springs.
 
 ``` r
+
 top <- head(worst, 8)
 ggplot(final, aes(x, y)) +
   geom_segment(aes(xend = xend, yend = yend), colour = "grey85", linewidth = 0.3) +
@@ -388,6 +397,7 @@ the points should lie along the line \\d = \delta\\; a point’s vertical
 distance from the line is the stretch of its spring.
 
 ``` r
+
 ggplot(final, aes(d0, length)) +
   geom_abline(linetype = "dashed") +
   geom_point(aes(colour = stretch), size = 2) +
@@ -420,6 +430,7 @@ each, and Kruskal’s *stress-1*, \\\sqrt{\sum (d\_{ij} - \delta\_{ij})^2
 / \sum d\_{ij}^2}\\, a standardized version:
 
 ``` r
+
 stress <- function(X) {
   d <- as.matrix(dist(X))[edges]
   c(stress = sum((d - delta)^2), stress1 = sqrt(sum((d - delta)^2) / sum(d^2)))
@@ -443,6 +454,7 @@ itself. Starting the springs there, they move the cities to the
 positions in Figure [6](#fig:classical-to-springs).
 
 ``` r
+
 net_cmd <- spring_network(edges, x0 = cmd)
 sim_cmd <- simulate_network(net_cmd, k = 1, d0 = delta, q = 0,
                             damping = 1, steps = 20000, tol = 1e-5)
@@ -453,6 +465,7 @@ sim_cmd
     ## Came to rest after 1157 steps (time 23.14); 233 steps recorded
 
 ``` r
+
 X_cmd <- as.matrix(network_masses(sim_cmd, steps = "last")[c("x", "y")])
 stress(X_cmd)
 ```
@@ -465,6 +478,7 @@ so both probably found the same, global, minimum. The cities move by at
 most about 220 km (Cherbourg).
 
 ``` r
+
 moves <- data.frame(city = city, x = cmd[, 1], y = cmd[, 2],
                     xend = X_cmd[, 1], yend = X_cmd[, 2])
 ggplot(moves, aes(x, y)) +
@@ -505,6 +519,7 @@ constants, `k`, one per spring. Two choices are well known:
 For example, Sammon mapping by springs is:
 
 ``` r
+
 sim_sammon <- simulate_network(net_cmd, k = 1 / delta, d0 = delta, q = 0,
                                damping = 1, steps = 20000, tol = 1e-5)
 ```
@@ -563,7 +578,7 @@ This is a topic for a later version of this vignette.
 ## References
 
 Borg, I., and P. J. F. Groenen. 2005. *Modern Multidimensional Scaling:
-Theory and Applications*. 2nd ed. New York: Springer.
+Theory and Applications*. 2nd ed. Springer.
 
 de Leeuw, Jan, and Patrick Mair. 2009. “Multidimensional Scaling Using
 Majorization: SMACOF in R.” *Journal of Statistical Software* 31 (3):
@@ -577,8 +592,9 @@ Kruskal, Joseph B. 1964a. “Multidimensional Scaling by Optimizing
 Goodness of Fit to a Nonmetric Hypothesis.” *Psychometrika* 29 (1):
 1–27. <https://doi.org/10.1007/BF02289565>.
 
-———. 1964b. “Nonmetric Multidimensional Scaling: A Numerical Method.”
-*Psychometrika* 29 (2): 115–29. <https://doi.org/10.1007/bf02289694>.
+Kruskal, Joseph B. 1964b. “Nonmetric Multidimensional Scaling: A
+Numerical Method.” *Psychometrika* 29 (2): 115–29.
+<https://doi.org/10.1007/bf02289694>.
 
 Sammon, John W. 1969. “A Nonlinear Mapping for Data Structure Analysis.”
 *IEEE Transactions on Computers* C-18 (5): 401–9.

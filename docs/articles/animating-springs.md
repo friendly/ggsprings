@@ -1,6 +1,7 @@
 # Animating Springs
 
 ``` r
+
 library(ggplot2)
 library(ggsprings)
 library(gganimate)
@@ -70,6 +71,7 @@ is as simple as the ordinary Euler method, but does not gain energy over
 time, so the simulated rod doesn’t fly off.
 
 ``` r
+
 simulate_rod <- function(x, y, a0, b0, k = 1, mass = 1, inertia = NULL,
                          damping = 0.35, dt = 0.05, steps = 600) {
   xc <- x - mean(x)
@@ -96,6 +98,7 @@ Some data, and a starting position for the rod: too high, and sloping
 the wrong way.
 
 ``` r
+
 set.seed(42)
 n <- 10
 df <- data.frame(x = sort(runif(n, 1, 10)))
@@ -108,6 +111,7 @@ rod <- simulate_rod(df$x, df$y, a0 = mean(df$y) + 3, b0 = -0.4)
 The rod ends (very nearly) where least squares puts it:
 
 ``` r
+
 fit <- lm(y ~ I(x - xbar), data = df)
 rbind(rod = unlist(tail(rod[, c("a", "b")], 1)),
       lm  = coef(fit))
@@ -123,6 +127,7 @@ each oscillates about its least squares value (dashed), and the
 oscillations die out.
 
 ``` r
+
 trace <- rbind(data.frame(time = rod$time, param = "a (height)", value = rod$a),
                data.frame(time = rod$time, param = "b (slope)",  value = rod$b))
 ls_vals <- data.frame(param = c("a (height)", "b (slope)"), value = coef(fit))
@@ -157,6 +162,7 @@ as possible without overshooting; with \\c \> 2 \omega\\ (overdamped) it
 creeps there slowly (Figure [2](#fig:damping)).
 
 ``` r
+
 damp <- do.call(rbind, lapply(c(0.1, 0.35, 2, 6), function(c) {
   r <- simulate_rod(df$x, df$y, a0 = mean(df$y) + 3, b0 = -0.4, damping = c)
   data.frame(time = r$time, b = r$b, damping = factor(c))
@@ -189,6 +195,7 @@ rod. [`merge()`](https://rdrr.io/r/base/merge.html) with `by = NULL`
 forms all combinations of frames and data points.
 
 ``` r
+
 rod <- rod[rod$step %% 5 == 0, ]
 rod$frame <- seq_len(nrow(rod))
 
@@ -225,6 +232,7 @@ frame. The data points and the reference line have no `frame` column, so
 they appear in every frame.
 
 ``` r
+
 p <- ggplot() +
   geom_abline(intercept = coef(fit)[1] - coef(fit)[2] * xbar,
               slope = coef(fit)[2], colour = "grey70", linetype = "dashed") +
@@ -251,6 +259,7 @@ renders the frames; `end_pause` holds the last frame for a moment before
 the GIF loops.
 
 ``` r
+
 animate(p, nframes = nrow(rod) + 30, fps = 20, width = 600, height = 450,
         end_pause = 30, units = "px", renderer = gifski_renderer())
 ```
@@ -279,6 +288,7 @@ rod lies along either eigenvector of the covariance matrix; the rod is
 stable only along the first.
 
 ``` r
+
 simulate_pca_rod <- function(xc, yc, theta0, k = 1, inertia = NULL,
                              damping = 0.15, dt = 0.05, steps = 1100) {
   if (is.null(inertia)) inertia <- mean(xc^2 + yc^2)  # rod's moment of inertia
@@ -302,6 +312,7 @@ first principal component. It must not start exactly on the second,
 where it would balance, precariously, and never move.
 
 ``` r
+
 set.seed(1234)
 n <- 15
 z1 <- rnorm(n)
@@ -327,6 +338,7 @@ The frames are laid out as before. The foot of each spring is the
 projection of its point on the rod.
 
 ``` r
+
 rod <- rod[rod$step %% 5 == 0, ]
 rod$frame <- seq_len(nrow(rod))
 
@@ -346,6 +358,7 @@ matters here: perpendicular springs only look perpendicular when the two
 axes have the same scale.
 
 ``` r
+
 p <- ggplot() +
   geom_abline(intercept = ybar - tan(theta_pc1) * xbar, slope = tan(theta_pc1),
               colour = "grey70", linetype = "dashed") +
@@ -454,6 +467,7 @@ Fruchterman–Reingold algorithm to lay out graphs.
 a row \\(i, j)\\ of `edges`.
 
 ``` r
+
 # n masses at random positions in a `size` x `size` square, joined by random
 # springs until every mass has at least two. Each spring is one row of
 # `edges`, with i < j.
@@ -479,6 +493,7 @@ computes the acceleration of all masses at once: the spring forces from
 pairs.
 
 ``` r
+
 # Acceleration of every mass: spring forces (Hooke's law), repulsion between
 # all pairs of masses, and damping.
 network_accel <- function(xx, vv, edges,
@@ -511,6 +526,7 @@ turn those into data frames with one row per spring or mass, per step.
 Each spring gets its `stretch`, \\d\_{ij} - d_0\\, used to colour it.
 
 ``` r
+
 # Semi-implicit Euler: update the velocities, then the positions with the new
 # velocities. Keep the positions every `every` steps, and at the last step.
 simulate_network <- function(net, dt = 0.02, steps = 2500, every = 5, ...) {
@@ -527,6 +543,7 @@ simulate_network <- function(net, dt = 0.02, steps = 2500, every = 5, ...) {
 ```
 
 ``` r
+
 # Data frames for plotting: one row per spring, and one row per mass, for each
 # kept step. `stretch` is how far each spring is from its rest length.
 network_springs <- function(frames, edges, d0 = 1) {
@@ -558,6 +575,7 @@ stretch_colours <- list(
 ```
 
 ``` r
+
 net <- make_network(n = 20, seed = 42)
 frames <- simulate_network(net, steps = 2500)
 springs <- network_springs(frames, net$edges)
@@ -574,6 +592,7 @@ the network unfolds and relaxes. At rest most springs are a little
 stretched, holding the network together against the repulsion.
 
 ``` r
+
 show <- c(0, 50, 150, 400, 2500)
 snap <- function(d) transform(d[d$step %in% show, ],
                               step = factor(step, levels = show,
@@ -604,6 +623,7 @@ shows one frame per step; the scales are shared by all the frames, so
 the view stays fixed while the network moves.
 
 ``` r
+
 # every third kept step (every 15 time steps), and the last
 keep <- unique(c(seq(0, 2500, by = 15), 2500))
 p <- ggplot(springs[springs$step %in% keep, ], aes(x, y)) +
@@ -620,6 +640,7 @@ p <- ggplot(springs[springs$step %in% keep, ], aes(x, y)) +
 ```
 
 ``` r
+
 animate(p, nframes = length(keep) + 30, fps = 15, width = 600, height = 650,
         end_pause = 30, units = "px", renderer = gifski_renderer())
 ```

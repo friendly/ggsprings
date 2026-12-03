@@ -19,9 +19,9 @@
   };
 </script><script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Roboto-0.5.0/font.css" rel="stylesheet">
-<link href="deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
-<link href="deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Roboto-0.4.10/font.css" rel="stylesheet">
+<link href="deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<link href="deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Draw Springs in ggplot2 to Illustrate Least Squares">
@@ -54,6 +54,7 @@
     <li><a class="dropdown-item" href="articles/beyond-regression.html">Beyond Simple Regression</a></li>
     <li><a class="dropdown-item" href="articles/drawing-springs.html">Drawing Springs</a></li>
     <li><a class="dropdown-item" href="articles/mds-springs.html">Multidimensional Scaling by Springs</a></li>
+    <li><a class="dropdown-item" href="articles/least-absolute-deviations.html">Least Absolute Deviations by Weights and Strings</a></li>
     <li><a class="dropdown-item" href="articles/springs-to-try.html">Springs to Try: More Least Squares Problems</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
@@ -245,6 +246,8 @@
 <a href="https://friendly.github.io/ggsprings/articles/drawing-springs.html">Drawing Springs</a> is about how springs look: their aesthetics (<code>diameter</code>, <code>coils</code>, <code>weight</code>), shapes (including <code>"helix"</code>) and outlines, from a <code>ggplot2</code> perspective.</li>
 <li>
 <a href="https://friendly.github.io/ggsprings/articles/mds-springs.html">Multidimensional Scaling by Springs</a> draws a map from a table of distances: a network with a spring between every pair of cities comes to rest at the least squares MDS solution, and the springs left stretched point to errors in the data.</li>
+<li>
+<a href="https://friendly.github.io/ggsprings/articles/least-absolute-deviations.html">Least Absolute Deviations by Weights and Strings</a> replaces each spring by a string that pulls with a constant force, through a ring at the observation, to a hanging weight: the rod then finds the median, or the least absolute deviations line, which resists outliers.</li>
 <li>
 <a href="https://friendly.github.io/ggsprings/articles/springs-to-try.html">Springs to Try</a> describes more least squares problems as springs (smoothing, shrinkage, robust regression, ANOVA, surveying), as problems for you to work out, with hints.</li>
 <li>The article <a href="https://friendly.github.io/ggsprings/articles/animating-springs.html">Animating Springs</a> shows how the animations are made with <code>gganimate</code>: a rod settling on the regression line or the first principal component, and a network of springs coming to rest.</li>
