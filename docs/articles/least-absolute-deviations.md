@@ -114,13 +114,34 @@ balance: until as many observations are above it as below. That is the
 
 - With an odd number of observations, the rod comes to rest *at* the
   middle one. For the sample \\1, 3, 9\\, at height 3 the pulls from 1
-  and 9 cancel, and the ring at 3 holds the rod in place. Moving 9 out
-  to 900 changes nothing: its string pulls no harder. Compare springs,
-  whose rod would move from the mean, 4.33, to 301.3.
+  and 9 cancel, and the ring at 3 holds the rod in place (Figure
+  [3](#fig:median-rod)). Moving 9 out to 13, or to 900, changes nothing:
+  its string pulls no harder. Compare springs, whose rod would move from
+  the mean, 4.33, to 5.67, or to 301.3.
 - With an even number, the rod can rest anywhere between the two middle
   observations, where the pulls up and down cancel exactly. The minimum
   is not unique, just as the median of an even sample is any value
   between the two middle ones.
+
+![Three panels. In each, a thick black horizontal rod slides between two
+vertical guides. Strings run vertically from the rod to rings at heights
+1, 3 and 9, then sideways over pulleys to small hanging weights. Panel
+a: the rod is at 6.5; red arrows show two strings pulling down, to 1 and
+3, and one pulling up, to 9. Panel b: the rod is at 3, on the ring at 3,
+with one arrow down to 1 and one up to 9; a dashed blue line marks the
+mean, 4.33. Panel c: the top ring is moved up to 13; the rod is still at
+3 with the same two arrows, and the dashed mean line has moved up to
+5.67.](least-absolute-deviations_files/figure-html/median-rod-1.png)
+
+Figure 3: A horizontal rod, free to slide up and down between two
+guides, is joined by strings to rings at the observations 1, 3 and 9.
+Each string runs through its ring and over a pulley to a weight, so it
+pulls the rod towards its ring with the same force \\T\\ (red arrows).
+(a) Above the median, two strings pull down and one pulls up: the rod
+moves down. (b) At the median, 3, the pulls from 1 and 9 cancel, and the
+ring at 3 holds the rod. (c) Moving 9 out to 13 does not change its
+pull, so the rod stays at 3. A rod on springs would rest at the mean
+(dashed), which moves from 4.33 to 5.67.
 
 The mean balances the *sizes* of the residuals, \\\sum e_i = 0\\; the
 median balances only their *signs*.
@@ -208,7 +229,7 @@ programming, as in the **quantreg** package, `quantreg::rq(y ~ x)`.
 
 A spring pulls harder the farther away its observation is, so one wild
 point can drag a least squares line a long way. A string pulls no harder
-from far away than from nearby. Figure [3](#fig:ls-lad) shows this for
+from far away than from nearby. Figure [4](#fig:ls-lad) shows this for
 some made-up data: twelve points scattered about a line, with one
 outlier.
 
@@ -264,7 +285,7 @@ bulk of the data, with red straight strings from each point to the line;
 the outlier's string is long but drawn the same as the
 others.](least-absolute-deviations_files/figure-html/ls-lad-1.png)
 
-Figure 3: Least squares (left) and least absolute deviations (right) for
+Figure 4: Least squares (left) and least absolute deviations (right) for
 twelve points with one outlier. The outlier’s spring pulls the least
 squares line up towards it; its string pulls with no more force than any
 other, and the LAD line stays with the bulk of the data. The dotted line
@@ -314,7 +335,7 @@ res$path[c(1:4, 11, 31), ]
     ## 31   30 2.018 0.4977   9.161
 
 The sum of absolute residuals falls at each step, and the line converges
-to the LAD line found above. Figure [4](#fig:irls-springs) draws the
+to the LAD line found above. Figure [5](#fig:irls-springs) draws the
 result with
 [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md),
 using the IRLS weights as the stiffness of each spring (the `weight`
@@ -344,7 +365,7 @@ short and thick with few coils, and the spring to the outlier at x = 11,
 far above the line, is long, thin and finely
 coiled.](least-absolute-deviations_files/figure-html/irls-springs-1.png)
 
-Figure 4: The LAD line as springs of stiffness proportional to
+Figure 5: The LAD line as springs of stiffness proportional to
 \\1/\|e_i\|\\, after IRLS. Stiffer springs are drawn thicker and with
 fewer coils; the spring to the outlier is long but weak, thin and finely
 coiled.
@@ -389,7 +410,7 @@ springs from points in the plane to a single ring come to rest at the
 centroid. Replace the springs with strings. Drill a hole in a table at
 each data point \\\mathbf{x}\_i\\, pass a string through each hole, tie
 all the strings together on top of the table, and hang a weight \\m_i\\
-from each string below (Figure [5](#fig:varignon)). Each string pulls
+from each string below (Figure [6](#fig:varignon)). Each string pulls
 the knot towards its hole with force \\m_i g\\, whatever its length, and
 the knot comes to rest at the point \\\mathbf{v}\\ that minimizes \\
 \sum_i m_i \\ \\ \mathbf{v} - \mathbf{x}\_i \\ , \\ the weighted sum of
@@ -405,7 +426,7 @@ top to a common knot, a red point labelled v. Below the table, a string
 hangs from each hole with a blue ball on its end, labelled m1 to m5; the
 balls are of different sizes.](figures/varignon-frame.png)
 
-Figure 5: Varignon’s frame. Strings through holes at the points
+Figure 6: Varignon’s frame. Strings through holes at the points
 \\\mathbf{x}\_i\\ in a table are tied together at \\\mathbf{v}\\, and
 pulled by weights \\m_i\\ hanging below. *Image*: Ag2gaeh,
 [Varignon-app.svg](https://commons.wikimedia.org/wiki/File:Varignon-app.svg),
@@ -422,10 +443,10 @@ As for the LAD line, each string acts like a spring of stiffness \\m_i /
 d_i\\, where \\d_i\\ is its length. So iterate: start at the centroid,
 and move to the weighted mean of the points, with weights \\m_i / d_i\\.
 This is Weiszfeld’s algorithm (Weiszfeld 1937). Draw the strings with
-[`geom_segment()`](https://ggplot2.tidyverse.org/reference/geom_segment.html),
-or as springs with `weight = m / d`. What happens if the knot lands
-exactly on a data point? (What would happen to the knot on the real
-table, if one weight were heavier than all the others together?)
+`geom_segment()`, or as springs with `weight = m / d`. What happens if
+the knot lands exactly on a data point? (What would happen to the knot
+on the real table, if one weight were heavier than all the others
+together?)
 
 ## References
 

@@ -217,11 +217,75 @@ net force on the rod is $T$ times (the number of observations above $-$ the numb
 balance: until as many observations are above it as below. That is the **median**.
 
 * With an odd number of observations, the rod comes to rest _at_ the middle one. For the sample $1, 3, 9$, at height
-  3 the pulls from 1 and 9 cancel, and the ring at 3 holds the rod in place. Moving 9 out to 900 changes nothing:
-  its string pulls no harder. Compare springs, whose rod would move from the mean, 4.33, to 301.3.
+  3 the pulls from 1 and 9 cancel, and the ring at 3 holds the rod in place (Figure \@ref(fig:median-rod)). Moving 9
+  out to 13, or to 900, changes nothing: its string pulls no harder. Compare springs, whose rod would move from the
+  mean, 4.33, to 5.67, or to 301.3.
 * With an even number, the rod can rest anywhere between the two middle observations, where the pulls up and down
   cancel exactly. The minimum is not unique, just as the median of an even sample is any value between the two
   middle ones.
+
+```{r}
+#| label: median-rod
+#| echo: false
+#| fig-width: 10
+#| fig-height: 6.4
+#| out-width: "100%"
+#| fig-cap: "A horizontal rod, free to slide up and down between two guides, is joined by strings to rings at the observations 1, 3 and 9. Each string runs through its ring and over a pulley to a weight, so it pulls the rod towards its ring with the same force $T$ (red arrows). (a) Above the median, two strings pull down and one pulls up: the rod moves down. (b) At the median, 3, the pulls from 1 and 9 cancel, and the ring at 3 holds the rod. (c) Moving 9 out to 13 does not change its pull, so the rod stays at 3. A rod on springs would rest at the mean (dashed), which moves from 4.33 to 5.67."
+#| fig-alt: "Three panels. In each, a thick black horizontal rod slides between two vertical guides. Strings run vertically from the rod to rings at heights 1, 3 and 9, then sideways over pulleys to small hanging weights. Panel a: the rod is at 6.5; red arrows show two strings pulling down, to 1 and 3, and one pulling up, to 9. Panel b: the rod is at 3, on the ring at 3, with one arrow down to 1 and one up to 9; a dashed blue line marks the mean, 4.33. Panel c: the top ring is moved up to 13; the rod is still at 3 with the same two arrows, and the dashed mean line has moved up to 5.67."
+# One panel: a horizontal rod at height `a`, observations `y` at x = 1, 2, 3.
+# Each string runs from the rod to a ring at its observation, then across to
+# a pulley and down to a weight. Pulleys are ordered left to right by height,
+# so the strings do not cross the weights.
+panel <- function(y, a, label) {
+  n <- length(y); xs <- seq_len(n); r <- 0.22
+  px <- 4.4 + 0.75 * (rank(y, ties.method = "first") - 1)
+  e <- y - a
+  list(
+    rails  = data.frame(panel = label, x = c(0.25, 3.75), xend = c(0.25, 3.75), y = -0.5, yend = 14.5),
+    rod    = data.frame(panel = label, x = 0.25, xend = 3.75, y = a, yend = a),
+    up     = data.frame(panel = label, x = xs, xend = xs, y = a, yend = y),
+    across = data.frame(panel = label, x = xs, xend = px, y = y, yend = y),
+    down   = data.frame(panel = label, x = px + r, xend = px + r, y = y - r, yend = y - r - 1),
+    pulley = do.call(rbind, lapply(seq_len(n), function(i) cbind(panel = label, id = i, circle(px[i], y[i] - r, r)))),
+    mass   = data.frame(panel = label, xmin = px + r - 0.22, xmax = px + r + 0.22,
+                        ymin = y - r - 1.6, ymax = y - r - 1),
+    ring   = data.frame(panel = label, x = xs, y = y, lab = format(y)),
+    force  = subset(data.frame(panel = label, x = xs + 0.18, xend = xs + 0.18, y = a,
+                               yend = a + sign(e) * 1.3, e = e), e != 0),
+    mean   = data.frame(panel = label, y = mean(y))
+  )
+}
+ps <- list(panel(c(1, 3, 9), 6.5, "a. Rod above the median: net pull down"),
+           panel(c(1, 3, 9), 3,   "b. Rod at the median, 3: balanced"),
+           panel(c(1, 3, 13), 3,  "c. Move 9 to 13: the rod stays at 3"))
+lev <- vapply(ps, function(p) p$rod$panel, "")
+get <- function(nm) { d <- do.call(rbind, lapply(ps, `[[`, nm)); d$panel <- factor(d$panel, levels = lev); d }
+means <- get("mean")[-1, ]
+holds <- data.frame(panel = factor(lev[2:3], levels = lev), x = 2.7, y = 3, lab = "ring at 3
+holds the rod")
+
+ggplot() +
+  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("rails"), colour = "grey85", linewidth = 1.2) +
+  geom_hline(aes(yintercept = y), data = means, colour = blue, linetype = "dashed") +
+  geom_text(aes(0.3, y, label = sprintf("mean %.2f", y)), data = means, colour = blue,
+            hjust = 0, vjust = -0.5, size = 3.3) +
+  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("up"), linewidth = 0.6) +
+  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("across"), linewidth = 0.6) +
+  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("down"), linewidth = 0.6) +
+  geom_polygon(aes(x, y, group = id), data = get("pulley"), fill = "grey92", colour = "grey20") +
+  geom_rect(aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), data = get("mass"),
+            fill = "#F4D9CF", colour = red) +
+  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("rod"), linewidth = 3, lineend = "round") +
+  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("force"), colour = red,
+               linewidth = 1, arrow = arrow(length = unit(2, "mm"))) +
+  geom_point(aes(x, y), data = get("ring"), shape = 21, size = 3.5, stroke = 1.2, fill = "white") +
+  geom_text(aes(x - 0.12, y + 0.5, label = lab), data = get("ring"), hjust = 1, size = 3.8) +
+  geom_text(aes(x, y, label = lab), data = holds, hjust = 0.5, vjust = 1.4, size = 3.1, colour = "grey30", lineheight = 0.9) +
+  facet_wrap(~ panel) +
+  coord_equal(xlim = c(-0.4, 6.6), ylim = c(-1.5, 14.5)) +
+  theme_void(base_size = 12) +
+  theme(strip.text = element_text(face = "bold", margin = margin(b = 6)))
+```
 
 The mean balances the _sizes_ of the residuals, $\sum e_i = 0$; the median balances only their _signs_.
 
