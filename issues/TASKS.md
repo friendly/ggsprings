@@ -143,6 +143,8 @@ Still to do before submitting:
   file.
 - [ ] `\boldsymbol` is not defined in the site's MathJax (it shows as red text); use `\mathbf`.
   (Fixed 2026-12-02 in `least-squares` and `mds-springs`; check new math for it.)
+- [ ] LAD vignette: the Varignon, Weber (1909) and Fermat statements have no citations yet
+  (check `timeref.bib`).
 - [ ] Optionally put one of the animations in the README (it currently shows the Matlab PCA GIF
   under "Inspiration"); the recreated gapminder plot could replace the static Loftus image.
 
@@ -184,6 +186,30 @@ Still to do before submitting:
 ---
 
 ## Done — log
+
+**2026-12-03.** Least absolute deviations vignette revised; email notice drafted.
+
+- **Evening of 2026-12-02 (on another machine; pulled today):** new vignette "Least Absolute
+  Deviations by Weights and Strings" (`least-absolute-deviations.Rmd`, rewritten from a ChatGPT
+  draft): a string through a ring at the observation to a hanging weight pulls with constant force,
+  so a rod finds the median or the LAD line. Boscovich's history; mechanism figure drawn in R;
+  energy and force vs springs and Huber; `lad_line()` by trying every pair of points; springs vs
+  strings with an outlier; LAD as IRLS springs of stiffness 1/|e|; Figure 3, a horizontal rod
+  finding the median; exercises (quantile regression, Varignon's frame). Listed in `_pkgdown.yml`,
+  README and NEWS. Version 0.5.0.9400 (`67301e4` ... `b22e123`).
+- **LAD vignette revised today** (commit `44a969e`, pushed):
+  - Introduction: least squares and LAD as $L_2$ and $L_1$ estimation (norms of the residual
+    vector); the mean and median as the $L_2$ and $L_1$ estimates of location (MF edited further).
+  - Figures 1 and 3: larger strip titles (`rel(1.35)`, `rel(1.3)`) and in-figure text; Figure 3's
+    titles shortened and put on two lines; labels moved to clear arrows and guides.
+  - "The bivariate median: Varignon's frame" is now a section before "Things to try", with context:
+    Varignon, the location (Weber) problem, Fermat; Wikipedia links for spatial (geometric) median,
+    Varignon frame and Weber problem. The spatial-median exercise stays in "Things to try".
+  - Site rebuilt. Knitting warns "label(s) fig:mechanism / median-rod / irls-springs not found",
+    but all six figure references resolve; harmless.
+- **`issues/ggsprings-notice.md`:** draft email to the SCS-seminar group (the idea and its history,
+  uses in teaching and research, the vignettes with section links to the site, installing).
+  It lists five vignettes; it predates the LAD vignette, which should be added before sending.
 
 **2026-12-02.** Multidimensional scaling vignette; merge with the evening's work; MDS skeet as a video; version 0.5.0.9300.
 
