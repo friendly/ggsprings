@@ -8,10 +8,24 @@ stretched, so the rod minimizes the sum of *squared* residuals. What if
 every observation pulled with the *same* force, however far away it is?
 Then the rod minimizes the sum of *absolute* residuals, \\ \sum_i
 \|y_i - a - b x_i\| , \\ and comes to rest on the **least absolute
-deviations** (LAD) line. This vignette shows how to build such a pull
-from a weight, a string and a ring, and what follows from it: the
-median, the LAD line, its resistance to outliers, and its relation to
-springs.
+deviations** (LAD) line.
+
+The two criteria are two ways of measuring the size of the vector of
+residuals, \\\mathbf{e} = (e_1, \dots, e_n)\\. Least squares makes its
+length, the \\L_2\\ norm \\\\ \mathbf{e} \\\_2 = \left( \sum_i e_i^2
+\right)^{1/2}\\, as small as possible; LAD makes the \\L_1\\ norm \\\\
+\mathbf{e} \\\_1 = \sum_i \|e_i\|\\ as small as possible. So least
+squares is also called \\L_2\\ estimation (or \\L_2\\ regression), and
+LAD is called \\L_1\\ estimation (or \\L_1\\ regression). Springs give
+\\L_2\\; strings give \\L_1\\.
+
+This vignette shows how to build such a pull from a weight, a string and
+a ring, and what follows from it: the median, the LAD line, its
+resistance to outliers, and its relation to springs. So, in the \\L_1\\
+case,
+
+> *Just connect your observations to what you want to estimate with
+> **strings**, and bingo!, let the strings give the answer.*
 
 ## Some history
 
@@ -20,8 +34,10 @@ Boscovich wanted the line that best fitted five measurements of the
 length of a degree of latitude, to find the shape of the earth. He asked
 that the residuals sum to zero and that the sum of their absolute values
 be as small as possible, and he found the solution by a geometric
-argument. Laplace took up the method, and later Edgeworth, who called it
-the “plural median” for its link with the median. But it had no formula.
+argument.
+
+Laplace took up the method, and later Edgeworth, who called it the
+“plural median” for its link with the median. But it had no formula.
 Least squares, published by Legendre in 1805 and by Gauss in 1809, led
 to linear equations that anyone could solve, and it took over (Stigler
 1986). Least absolute deviations came back in the 20th century, when
@@ -144,7 +160,8 @@ pull, so the rod stays at 3. A rod on springs would rest at the mean
 (dashed), which moves from 4.33 to 5.67.
 
 The mean balances the *sizes* of the residuals, \\\sum e_i = 0\\; the
-median balances only their *signs*.
+median balances only their *signs*. They are the \\L_2\\ and \\L_1\\
+estimates of location.
 
 ## A tilting rod finds the LAD line
 
@@ -175,7 +192,6 @@ Take five points, four on the line \\y = 1 + 2x\\ and one far above it,
 at \\x = 1\\:
 
 ``` r
-
 x <- -2:2
 y <- 1 + 2 * x + 6 * (x == 1)
 ```
@@ -200,7 +216,6 @@ zero.) So one way to find it is to try the line through every pair of
 points and keep the best:
 
 ``` r
-
 lad_line <- function(x, y) {
   pairs <- t(combn(length(x), 2))
   pairs <- pairs[x[pairs[, 1]] != x[pairs[, 2]], , drop = FALSE]
@@ -234,7 +249,6 @@ some made-up data: twelve points scattered about a line, with one
 outlier.
 
 ``` r
-
 set.seed(1757)
 dat <- data.frame(x = 1:12)
 dat$y <- 2 + 0.5 * dat$x + rnorm(12, sd = 0.4)
@@ -253,7 +267,6 @@ fits
     ## 2 Least absolute deviations, strings 2.018 0.4977
 
 ``` r
-
 resid_df <- do.call(rbind, lapply(seq_len(nrow(fits)), function(k) {
   data.frame(method = fits$method[k], x = dat$x, y = dat$y,
              yend = fits$a[k] + fits$b[k] * dat$x)
@@ -310,7 +323,6 @@ squares* (IRLS): fit by least squares, set the weights to \\w_i = 1 /
 dividing by zero for points on the line.)
 
 ``` r
-
 irls_lad <- function(x, y, iter = 30, floor = 1e-4) {
   fit <- lm(y ~ x)
   path <- data.frame(iter = 0, t(coef(fit)), sum_abs = sum(abs(resid(fit))))
@@ -346,7 +358,6 @@ outlier’s spring is weak, drawn thin with many coils, and pulls on the
 line no harder than the others.
 
 ``` r
-
 dat$fit <- fitted(res$fit)
 e <- abs(dat$y - dat$fit)
 dat$w <- median(e[e > 1e-3]) / pmax(e, 1e-3)    # stiffness relative to a spring of median stretch
@@ -369,6 +380,51 @@ Figure 5: The LAD line as springs of stiffness proportional to
 \\1/\|e_i\|\\, after IRLS. Stiffer springs are drawn thicker and with
 fewer coils; the spring to the outlier is long but weak, thin and finely
 coiled.
+
+## The bivariate median: Varignon’s frame
+
+In [Least Squares by
+Springs](https://friendly.github.io/ggsprings/articles/least-squares.html#bivariate-centroid),
+springs from points in the plane to a single ring come to rest at the
+centroid. Replace the springs with strings. Drill a hole in a table at
+each data point \\\mathbf{x}\_i\\, pass a string through each hole, tie
+all the strings together on top of the table, and hang a weight \\m_i\\
+from each string below (Figure [6](#fig:varignon)). Each string pulls
+the knot towards its hole with force \\m_i g\\, whatever its length, and
+the knot comes to rest at the point \\\mathbf{v}\\ that minimizes \\
+\sum_i m_i \\ \\ \mathbf{v} - \mathbf{x}\_i \\ , \\ the weighted sum of
+the *Euclidean* distances to the data points. With equal weights, this
+is the **[spatial
+median](https://en.wikipedia.org/wiki/Geometric_median)**, or
+Fermat–Weber point, a bivariate version of the median.
+
+The device is known as **[Varignon’s
+frame](https://en.wikipedia.org/wiki/Varignon_frame)**, after the
+mathematician Pierre Varignon (1654–1722), who worked out how forces in
+different directions combine. It is a mechanical computer for a problem
+of location: where to put a warehouse or a factory so that the total
+travel to a set of places it supplies or buys from, weighted by the
+amount carried to or from each, is as small as possible. The holes are
+the places, and the weights are the amounts. In operations research and
+geography this is called the **[Weber
+problem](https://en.wikipedia.org/wiki/Weber_problem)**, after the
+economist Alfred Weber, who posed it in 1909 for the location of
+industry. With three points and equal weights it goes back to Fermat,
+who asked for the point whose distances to the corners of a triangle
+have the smallest sum.
+
+![Drawing of a green rectangular table seen in perspective, with five
+small holes in it. A brown string runs from each hole across the table
+top to a common knot, a red point labelled v. Below the table, a string
+hangs from each hole with a blue ball on its end, labelled m1 to m5; the
+balls are of different sizes.](figures/varignon-frame.png)
+
+Figure 6: Varignon’s frame. Strings through holes at the points
+\\\mathbf{x}\_i\\ in a table are tied together at \\\mathbf{v}\\, and
+pulled by weights \\m_i\\ hanging below. *Image*: Ag2gaeh,
+[Varignon-app.svg](https://commons.wikimedia.org/wiki/File:Varignon-app.svg),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via
+Wikimedia Commons.
 
 ## Things to try
 
@@ -402,51 +458,21 @@ coiled.
   minimize \\\sum \rho\_\tau(e_i)\\; the best line still passes through
   two of the points.
 
-### The bivariate median: Varignon’s frame
+- **The spatial median.** Find the spatial median of the points in the
+  bivariate centroid example, and compare it with the centroid and with
+  the coordinate-wise medians. Then give the points unequal weights.
 
-In [Least Squares by
-Springs](https://friendly.github.io/ggsprings/articles/least-squares.html#bivariate-centroid),
-springs from points in the plane to a single ring come to rest at the
-centroid. Replace the springs with strings. Drill a hole in a table at
-each data point \\\mathbf{x}\_i\\, pass a string through each hole, tie
-all the strings together on top of the table, and hang a weight \\m_i\\
-from each string below (Figure [6](#fig:varignon)). Each string pulls
-the knot towards its hole with force \\m_i g\\, whatever its length, and
-the knot comes to rest at the point \\\mathbf{v}\\ that minimizes \\
-\sum_i m_i \\ \\ \mathbf{v} - \mathbf{x}\_i \\ , \\ the weighted sum of
-the *Euclidean* distances to the data points. With equal weights, this
-is the **spatial median**, or Fermat–Weber point, a bivariate version of
-the median. The device is known as **Varignon’s frame**. In location
-theory it has been used to find the best place for a factory, given the
-places it buys from and sells to, weighted by the amounts.
+  **Hint**
 
-![Drawing of a green rectangular table seen in perspective, with five
-small holes in it. A brown string runs from each hole across the table
-top to a common knot, a red point labelled v. Below the table, a string
-hangs from each hole with a blue ball on its end, labelled m1 to m5; the
-balls are of different sizes.](figures/varignon-frame.png)
-
-Figure 6: Varignon’s frame. Strings through holes at the points
-\\\mathbf{x}\_i\\ in a table are tied together at \\\mathbf{v}\\, and
-pulled by weights \\m_i\\ hanging below. *Image*: Ag2gaeh,
-[Varignon-app.svg](https://commons.wikimedia.org/wiki/File:Varignon-app.svg),
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via
-Wikimedia Commons.
-
-Find the spatial median of the points in the bivariate centroid example,
-and compare it with the centroid and with the coordinate-wise medians.
-Then give the points unequal weights.
-
-**Hint**
-
-As for the LAD line, each string acts like a spring of stiffness \\m_i /
-d_i\\, where \\d_i\\ is its length. So iterate: start at the centroid,
-and move to the weighted mean of the points, with weights \\m_i / d_i\\.
-This is Weiszfeld’s algorithm (Weiszfeld 1937). Draw the strings with
-`geom_segment()`, or as springs with `weight = m / d`. What happens if
-the knot lands exactly on a data point? (What would happen to the knot
-on the real table, if one weight were heavier than all the others
-together?)
+  As for the LAD line, each string acts like a spring of stiffness \\m_i
+  / d_i\\, where \\d_i\\ is its length. So iterate: start at the
+  centroid, and move to the weighted mean of the points, with weights
+  \\m_i / d_i\\. This is Weiszfeld’s algorithm (Weiszfeld 1937). Draw
+  the strings with
+  [`geom_segment()`](https://ggplot2.tidyverse.org/reference/geom_segment.html),
+  or as springs with `weight = m / d`. What happens if the knot lands
+  exactly on a data point? (What would happen to the knot on the real
+  table, if one weight were heavier than all the others together?)
 
 ## References
 
@@ -454,7 +480,8 @@ Koenker, Roger, and Gilbert Bassett. 1978. “Regression Quantiles.”
 *Econometrica* 46 (1): 33–50. <https://doi.org/10.2307/1913643>.
 
 Stigler, Stephen M. 1986. *The History of Statistics: The Measurement of
-Uncertainty Before 1900*. Belknap Press of Harvard University Press.
+Uncertainty Before 1900*. Cambridge, MA: Belknap Press of Harvard
+University Press.
 
 Weiszfeld, Endre. 1937. “Sur Le Point Pour Lequel La Somme Des Distances
 de \\n\\ Points Donnés Est Minimum.” *Tôhoku Mathematical Journal* 43:

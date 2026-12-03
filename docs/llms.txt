@@ -69,7 +69,6 @@ layout. Several new vignettes flesh out these ideas.
 [R-universe](https://friendly.r-universe.dev/ggsprings) with:
 
 ``` r
-
 install.packages("ggsprings",
                  repos = c("https://friendly.r-universe.dev", "https://cloud.r-project.org"))
 ```
@@ -77,7 +76,6 @@ install.packages("ggsprings",
 or from GitHub with:
 
 ``` r
-
 remotes::install_github("friendly/ggsprings")
 ```
 
@@ -107,7 +105,6 @@ physical solution is the major axis of a principal components analysis.
 ## Examples
 
 ``` r
-
 library(ggplot2)
 library(ggsprings)
 theme_set(theme_bw(base_size = 14))
@@ -121,7 +118,6 @@ drawn more stretched the further its observation is from the mean: the
 picture shows the tension in each spring directly.
 
 ``` r
-
 set.seed(1234)
 N <- 10
 df <- data.frame(x = runif(N, 1, 10), y = 1:N)
@@ -145,7 +141,6 @@ where a free point attached by springs to all the observations comes to
 rest.
 
 ``` r
-
 set.seed(1234)
 df <- data.frame(x = runif(N, 1, 10), y = runif(N, 1, 10))
 xbar <- mean(df$x)
@@ -172,7 +167,6 @@ and draws a spring from each observation to its fitted value. Any
 accepts can be used.
 
 ``` r
-
 ggplot(mtcars, aes(wt, mpg)) +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
   geom_residual_springs(method = lm, formula = y ~ x) +
@@ -188,7 +182,6 @@ Fits are computed separately for each group (or facet panel), as with
 and the springs look the same whatever the scales of `x` and `y`:
 
 ``` r
-
 ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
   geom_residual_springs(method = lm, formula = y ~ x) +
@@ -207,7 +200,6 @@ weighted fit (solid) toward them, away from the unweighted fit (dashed),
 so their residuals are small: short, stiff springs.
 
 ``` r
-
 set.seed(3)
 d <- data.frame(x = 1:10, w = c(1, 1, 1, 5, 1, 1, 5, 1, 1, 1))
 d$y <- 2 + 0.8 * d$x + rnorm(10, sd = 1.2) + ifelse(d$w == 5, 2.2, 0)
@@ -242,7 +234,6 @@ Every spring has the same number of coils, so a short spring is drawn
 with its coils close together and a long one is stretched out:
 
 ``` r
-
 df <- data.frame(x = 0, y = 1:5, xend = c(1, 2.5, 4, 6.5, 10))
 
 ggplot(df, aes(x, y, xend = xend, yend = y)) +
@@ -260,7 +251,6 @@ as the spring is stretched. Here are a short and a long spring in each
 shape:
 
 ``` r
-
 shapes <- c("zigzag", "wave", "coil")
 df <- data.frame(shape = rep(shapes, each = 2),
                  y = rep(3:1, each = 2) + c(0.15, -0.15),

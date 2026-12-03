@@ -19,9 +19,9 @@
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Least Absolute Deviations by Weights and Strings">
@@ -34,7 +34,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9300</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9400</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -78,7 +78,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Least Absolute Deviations by Weights and Strings</h1>
                         <h4 data-toc-skip class="author">Michael Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-03</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/ggsprings/blob/HEAD/vignettes/least-absolute-deviations.Rmd" class="external-link"><code>vignettes/least-absolute-deviations.Rmd</code></a></small>
       <div class="d-none name"><code>least-absolute-deviations.Rmd</code></div>
@@ -93,16 +93,26 @@ the rod minimizes the sum of <em>absolute</em> residuals,
 <span class="math display">\[
 \sum_i |y_i - a - b x_i| ,
 \]</span>
-and comes to rest on the <strong>least absolute deviations</strong> (LAD) line. This vignette shows how to build such a pull
+and comes to rest on the <strong>least absolute deviations</strong> (LAD) line.</p>
+<p>The two criteria are two ways of measuring the size of the vector of residuals, <span class="math inline">\(\mathbf{e} = (e_1, \dots, e_n)\)</span>.
+Least squares makes its length, the <span class="math inline">\(L_2\)</span> norm <span class="math inline">\(\| \mathbf{e} \|_2 = \left( \sum_i e_i^2 \right)^{1/2}\)</span>, as small as
+possible; LAD makes the <span class="math inline">\(L_1\)</span> norm <span class="math inline">\(\| \mathbf{e} \|_1 = \sum_i |e_i|\)</span> as small as possible. So least squares is
+also called <span class="math inline">\(L_2\)</span> estimation (or <span class="math inline">\(L_2\)</span> regression), and LAD is called <span class="math inline">\(L_1\)</span> estimation (or <span class="math inline">\(L_1\)</span> regression). Springs give
+<span class="math inline">\(L_2\)</span>; strings give <span class="math inline">\(L_1\)</span>.</p>
+<p>This vignette shows how to build such a pull
 from a weight, a string and a ring, and what follows from it: the median, the LAD line, its resistance to
-outliers, and its relation to springs.</p>
+outliers, and its relation to springs. So, in the <span class="math inline">\(L_1\)</span> case,</p>
+<blockquote>
+<p><em>Just connect your observations to what you want to estimate with <strong>strings</strong>, and bingo!, let the strings give the answer.</em></p>
+</blockquote>
 <div class="section level2">
 <h2 id="some-history">Some history<a class="anchor" aria-label="anchor" href="#some-history"></a>
 </h2>
 <p>Least absolute deviations is <em>older</em> than least squares. In 1757, Roger Boscovich wanted the line that best fitted
 five measurements of the length of a degree of latitude, to find the shape of the earth. He asked that the
 residuals sum to zero and that the sum of their absolute values be as small as possible, and he found the solution
-by a geometric argument. Laplace took up the method, and later Edgeworth, who called it the “plural median” for its
+by a geometric argument.</p>
+<p>Laplace took up the method, and later Edgeworth, who called it the “plural median” for its
 link with the median. But it had no formula. Least squares, published by Legendre in 1805 and by Gauss in 1809, led to
 linear equations that anyone could solve, and it took over <span class="citation">(Stigler 1986)</span>. Least absolute deviations came back in
 the 20th century, when linear programming made it easy to compute and robust statistics gave a reason to prefer it.</p>
@@ -171,7 +181,8 @@ middle ones.</li>
 Figure 3: A horizontal rod, free to slide up and down between two guides, is joined by strings to rings at the observations 1, 3 and 9. Each string runs through its ring and over a pulley to a weight, so it pulls the rod towards its ring with the same force <span class="math inline">\(T\)</span> (red arrows). (a) Above the median, two strings pull down and one pulls up: the rod moves down. (b) At the median, 3, the pulls from 1 and 9 cancel, and the ring at 3 holds the rod. (c) Moving 9 out to 13 does not change its pull, so the rod stays at 3. A rod on springs would rest at the mean (dashed), which moves from 4.33 to 5.67.
 </p>
 </div>
-<p>The mean balances the <em>sizes</em> of the residuals, <span class="math inline">\(\sum e_i = 0\)</span>; the median balances only their <em>signs</em>.</p>
+<p>The mean balances the <em>sizes</em> of the residuals, <span class="math inline">\(\sum e_i = 0\)</span>; the median balances only their <em>signs</em>. They are
+the <span class="math inline">\(L_2\)</span> and <span class="math inline">\(L_1\)</span> estimates of location.</p>
 </div>
 <div class="section level2">
 <h2 id="a-tilting-rod-finds-the-lad-line">A tilting rod finds the LAD line<a class="anchor" aria-label="anchor" href="#a-tilting-rod-finds-the-lad-line"></a>
@@ -266,17 +277,17 @@ twelve points scattered about a line, with one outlier.</p>
 <span><span class="va">lad_ref</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">fits</span><span class="op">$</span><span class="va">method</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">fits</span><span class="op">$</span><span class="va">method</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>                      a <span class="op">=</span> <span class="va">fits</span><span class="op">$</span><span class="va">a</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, b <span class="op">=</span> <span class="va">fits</span><span class="op">$</span><span class="va">b</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">resid_df</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_abline</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>intercept <span class="op">=</span> <span class="va">a</span>, slope <span class="op">=</span> <span class="va">b</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">lad_ref</span>, colour <span class="op">=</span> <span class="va">red</span>, linetype <span class="op">=</span> <span class="st">"dotted"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_abline</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>intercept <span class="op">=</span> <span class="va">a</span>, slope <span class="op">=</span> <span class="va">b</span>, colour <span class="op">=</span> <span class="va">method</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">fits</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x</span>, yend <span class="op">=</span> <span class="va">yend</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">resid_df</span>, <span class="va">method</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">method</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span>,</span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">resid_df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_abline</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="va">a</span>, slope <span class="op">=</span> <span class="va">b</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">lad_ref</span>, colour <span class="op">=</span> <span class="va">red</span>, linetype <span class="op">=</span> <span class="st">"dotted"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_abline</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="va">a</span>, slope <span class="op">=</span> <span class="va">b</span>, colour <span class="op">=</span> <span class="va">method</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">fits</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x</span>, yend <span class="op">=</span> <span class="va">yend</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">resid_df</span>, <span class="va">method</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">method</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>              colour <span class="op">=</span> <span class="va">blue</span>, diameter <span class="op">=</span> <span class="fl">2.5</span>, coils <span class="op">=</span> <span class="fl">8</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_segment</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x</span>, yend <span class="op">=</span> <span class="va">yend</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">resid_df</span>, <span class="va">method</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">method</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html" class="external-link">geom_segment</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x</span>, yend <span class="op">=</span> <span class="va">yend</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">resid_df</span>, <span class="va">method</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">method</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>               colour <span class="op">=</span> <span class="va">red</span>, linewidth <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">facet_wrap</span><span class="op">(</span><span class="op">~</span> <span class="va">method</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">scale_colour_manual</span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">blue</span>, <span class="va">red</span><span class="op">)</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">theme_minimal</span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="va">method</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">blue</span>, <span class="va">red</span><span class="op">)</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
 <span style="display:block;" id="fig:ls-lad"></span>
 <img src="least-absolute-deviations_files/figure-html/ls-lad-1.png" alt="Two panels of the same twelve points rising from left to right, with one point, at x = 11, far above the rest. Left: the least squares line, tilted up towards the outlier, with blue springs from each point to the line; the outlier's spring is the longest. Right: the least absolute deviations line, which passes through two of the points and follows the bulk of the data, with red straight strings from each point to the line; the outlier's string is long but drawn the same as the others." width="100%"><p class="caption">
@@ -329,16 +340,43 @@ spring is weak, drawn thin with many coils, and pulls on the line no harder than
 <span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">dat</span><span class="op">$</span><span class="va">y</span> <span class="op">-</span> <span class="va">dat</span><span class="op">$</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="va">dat</span><span class="op">$</span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">e</span><span class="op">[</span><span class="va">e</span> <span class="op">&gt;</span> <span class="fl">1e-3</span><span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="va">e</span>, <span class="fl">1e-3</span><span class="op">)</span>    <span class="co"># stiffness relative to a spring of median stretch</span></span>
 <span></span>
-<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">dat</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_abline</span><span class="op">(</span>intercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, slope <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, colour <span class="op">=</span> <span class="va">red</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x</span>, yend <span class="op">=</span> <span class="va">fit</span>, weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin</a></span><span class="op">(</span><span class="va">w</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>, colour <span class="op">=</span> <span class="va">blue</span>,</span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">dat</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_abline</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, slope <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, colour <span class="op">=</span> <span class="va">red</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/geom_spring.html">geom_spring</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x</span>, yend <span class="op">=</span> <span class="va">fit</span>, weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin</a></span><span class="op">(</span><span class="va">w</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>, colour <span class="op">=</span> <span class="va">blue</span>,</span>
 <span>              diameter <span class="op">=</span> <span class="fl">2</span>, coils <span class="op">=</span> <span class="fl">4</span>, linewidth <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">theme_minimal</span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">13</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:irls-springs"></span>
 <img src="least-absolute-deviations_files/figure-html/irls-springs-1.png" alt="Twelve points with the least absolute deviations line. Each point is joined to the line by a spring: springs to points near the line are short and thick with few coils, and the spring to the outlier at x = 11, far above the line, is long, thin and finely coiled." width="70%"><p class="caption">
 Figure 5: The LAD line as springs of stiffness proportional to <span class="math inline">\(1/|e_i|\)</span>, after IRLS. Stiffer springs are drawn thicker and with fewer coils; the spring to the outlier is long but weak, thin and finely coiled.
+</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="the-bivariate-median-varignons-frame">The bivariate median: Varignon’s frame<a class="anchor" aria-label="anchor" href="#the-bivariate-median-varignons-frame"></a>
+</h2>
+<p>In <a href="least-squares.html#bivariate-centroid">Least Squares by Springs</a>, springs from points in the plane to a single
+ring come to rest at the centroid. Replace the springs with strings. Drill a hole in a table at each data point
+<span class="math inline">\(\mathbf{x}_i\)</span>, pass a string through each hole, tie all the strings together on top of the table, and hang a weight
+<span class="math inline">\(m_i\)</span> from each string below (Figure <a href="#fig:varignon">6</a>). Each string pulls the knot towards its hole with force
+<span class="math inline">\(m_i g\)</span>, whatever its length, and the knot comes to rest at the point <span class="math inline">\(\mathbf{v}\)</span> that minimizes
+<span class="math display">\[
+\sum_i m_i \, \| \mathbf{v} - \mathbf{x}_i \| ,
+\]</span>
+the weighted sum of the <em>Euclidean</em> distances to the data points. With equal weights, this is the <strong><a href="https://en.wikipedia.org/wiki/Geometric_median" class="external-link">spatial median</a></strong>,
+or Fermat–Weber point, a bivariate version of the median.</p>
+<p>The device is known as <strong><a href="https://en.wikipedia.org/wiki/Varignon_frame" class="external-link">Varignon’s frame</a></strong>, after the mathematician Pierre Varignon (1654–1722), who worked out how
+forces in different directions combine. It is a mechanical computer for a problem of location: where to put a
+warehouse or a factory so that the total travel to a set of places it supplies or buys from, weighted by the amount
+carried to or from each, is as small as possible. The holes are the places, and the weights are the amounts. In
+operations research and geography this is called the <strong><a href="https://en.wikipedia.org/wiki/Weber_problem" class="external-link">Weber problem</a></strong>, after the economist Alfred Weber, who posed it
+in 1909 for the location of industry. With three points and equal weights it goes back to Fermat, who asked for the
+point whose distances to the corners of a triangle have the smallest sum.</p>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:varignon"></span>
+<img src="figures/varignon-frame.png" alt="Drawing of a green rectangular table seen in perspective, with five small holes in it. A brown string runs from each hole across the table top to a common knot, a red point labelled v. Below the table, a string hangs from each hole with a blue ball on its end, labelled m1 to m5; the balls are of different sizes." width="65%"><p class="caption">
+Figure 6: Varignon’s frame. Strings through holes at the points <span class="math inline">\(\mathbf{x}_i\)</span> in a table are tied together at <span class="math inline">\(\mathbf{v}\)</span>, and pulled by weights <span class="math inline">\(m_i\)</span> hanging below. <em>Image</em>: Ag2gaeh, <a href="https://commons.wikimedia.org/wiki/File:Varignon-app.svg" class="external-link">Varignon-app.svg</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC BY-SA 4.0</a>, via Wikimedia Commons.
 </p>
 </div>
 </div>
@@ -364,37 +402,18 @@ What hangs from each fitted point to give a constant pull up (for <span class="m
 minimize <span class="math inline">\(\sum \rho_\tau(e_i)\)</span>; the best line still passes through two of the points.</p>
 </details>
 </li>
-</ul>
-<div class="section level3">
-<h3 id="the-bivariate-median-varignons-frame">The bivariate median: Varignon’s frame<a class="anchor" aria-label="anchor" href="#the-bivariate-median-varignons-frame"></a>
-</h3>
-<p>In <a href="least-squares.html#bivariate-centroid">Least Squares by Springs</a>, springs from points in the plane to a single
-ring come to rest at the centroid. Replace the springs with strings. Drill a hole in a table at each data point
-<span class="math inline">\(\mathbf{x}_i\)</span>, pass a string through each hole, tie all the strings together on top of the table, and hang a weight
-<span class="math inline">\(m_i\)</span> from each string below (Figure <a href="#fig:varignon">6</a>). Each string pulls the knot towards its hole with force
-<span class="math inline">\(m_i g\)</span>, whatever its length, and the knot comes to rest at the point <span class="math inline">\(\mathbf{v}\)</span> that minimizes
-<span class="math display">\[
-\sum_i m_i \, \| \mathbf{v} - \mathbf{x}_i \| ,
-\]</span>
-the weighted sum of the <em>Euclidean</em> distances to the data points. With equal weights, this is the <strong>spatial median</strong>,
-or Fermat–Weber point, a bivariate version of the median. The device is known as <strong>Varignon’s frame</strong>. In location theory it has
-been used to find the best place for a factory, given the places it buys from and sells to, weighted by the amounts.</p>
-<div class="figure" style="text-align: center">
-<span style="display:block;" id="fig:varignon"></span>
-<img src="figures/varignon-frame.png" alt="Drawing of a green rectangular table seen in perspective, with five small holes in it. A brown string runs from each hole across the table top to a common knot, a red point labelled v. Below the table, a string hangs from each hole with a blue ball on its end, labelled m1 to m5; the balls are of different sizes." width="65%"><p class="caption">
-Figure 6: Varignon’s frame. Strings through holes at the points <span class="math inline">\(\mathbf{x}_i\)</span> in a table are tied together at <span class="math inline">\(\mathbf{v}\)</span>, and pulled by weights <span class="math inline">\(m_i\)</span> hanging below. <em>Image</em>: Ag2gaeh, <a href="https://commons.wikimedia.org/wiki/File:Varignon-app.svg" class="external-link">Varignon-app.svg</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC BY-SA 4.0</a>, via Wikimedia Commons.
-</p>
-</div>
-<p>Find the spatial median of the points in the bivariate centroid example, and compare it with the centroid and with
+<li>
+<p><strong>The spatial median.</strong> Find the spatial median of the points in the bivariate centroid example, and compare it with the centroid and with
 the coordinate-wise medians. Then give the points unequal weights.</p>
-<details><summary><strong>Hint</strong>
+<details><summary><p><strong>Hint</strong></p>
 </summary><p>As for the LAD line, each string acts like a spring of stiffness <span class="math inline">\(m_i / d_i\)</span>, where <span class="math inline">\(d_i\)</span> is its length. So iterate:
 start at the centroid, and move to the weighted mean of the points, with weights <span class="math inline">\(m_i / d_i\)</span>. This is
-Weiszfeld’s algorithm <span class="citation">(Weiszfeld 1937)</span>. Draw the strings with <code>geom_segment()</code>, or as springs with
+Weiszfeld’s algorithm <span class="citation">(Weiszfeld 1937)</span>. Draw the strings with <code><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html" class="external-link">geom_segment()</a></code>, or as springs with
 <code>weight = m / d</code>. What happens if the knot lands exactly on a data point? (What would happen to the knot on the
 real table, if one weight were heavier than all the others together?)</p>
 </details>
-</div>
+</li>
+</ul>
 </div>
 <div class="section level2 unnumbered">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
@@ -404,7 +423,7 @@ real table, if one weight were heavier than all the others together?)</p>
 Koenker, Roger, and Gilbert Bassett. 1978. <span>“Regression Quantiles.”</span> <em>Econometrica</em> 46 (1): 33–50. <a href="https://doi.org/10.2307/1913643" class="external-link">https://doi.org/10.2307/1913643</a>.
 </div>
 <div id="ref-Stigler:1986" class="csl-entry">
-Stigler, Stephen M. 1986. <em>The History of Statistics: The Measurement of Uncertainty Before 1900</em>. Belknap Press of Harvard University Press.
+Stigler, Stephen M. 1986. <em>The History of Statistics: The Measurement of Uncertainty Before 1900</em>. Cambridge, MA: Belknap Press of Harvard University Press.
 </div>
 <div id="ref-Weiszfeld:1937" class="csl-entry">
 Weiszfeld, Endre. 1937. <span>“Sur Le Point Pour Lequel La Somme Des Distances de <span class="math inline">\(n\)</span> Points Donn<span>é</span>s Est Minimum.”</span> <em>T<span>ô</span>hoku Mathematical Journal</em> 43: 355–86.

@@ -19,9 +19,9 @@
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Multidimensional Scaling by Springs">
@@ -34,7 +34,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9300</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9400</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -78,7 +78,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Multidimensional Scaling by Springs</h1>
                         <h4 data-toc-skip class="author">Michael Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-03</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/ggsprings/blob/HEAD/vignettes/mds-springs.Rmd" class="external-link"><code>vignettes/mds-springs.Rmd</code></a></small>
       <div class="d-none name"><code>mds-springs.Rmd</code></div>
@@ -130,7 +130,7 @@ products, called <em>strain</em>, not on the distances themselves.</li>
 \sigma = \sum_{i &lt; j} w_{ij} \, (d_{ij} - \delta_{ij})^2 ,
 \]</span>
 with optional weights <span class="math inline">\(w_{ij}\)</span>. There is no closed-form solution, so it is found iteratively, for example
-by the SMACOF algorithm in the <strong>smacof</strong> package <span class="citation">(<span class="nocase">de Leeuw and Mair</span> 2009)</span>.</li>
+by the SMACOF algorithm in the <strong>smacof</strong> package <span class="citation">(de Leeuw and Mair 2009)</span>.</li>
 </ul>
 </li>
 <li>
@@ -520,10 +520,10 @@ the springs handle a <em>missing</em> distance, something <code><a href="https:/
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-BorgGroenen:2005" class="csl-entry">
-Borg, I., and P. J. F. Groenen. 2005. <em>Modern Multidimensional Scaling: Theory and Applications</em>. 2nd ed. Springer.
+Borg, I., and P. J. F. Groenen. 2005. <em>Modern Multidimensional Scaling: Theory and Applications</em>. 2nd ed. New York: Springer.
 </div>
 <div id="ref-deLeeuwMair:2009" class="csl-entry">
-<span class="nocase">de Leeuw, Jan, and Patrick Mair</span>. 2009. <span>“Multidimensional Scaling Using Majorization: <span>SMACOF</span> in <span>R</span>.”</span> <em>Journal of Statistical Software</em> 31 (3): 1–30. <a href="https://doi.org/10.18637/jss.v031.i03" class="external-link">https://doi.org/10.18637/jss.v031.i03</a>.
+de Leeuw, Jan, and Patrick Mair. 2009. <span>“Multidimensional Scaling Using Majorization: <span>SMACOF</span> in <span>R</span>.”</span> <em>Journal of Statistical Software</em> 31 (3): 1–30. <a href="https://doi.org/10.18637/jss.v031.i03" class="external-link">https://doi.org/10.18637/jss.v031.i03</a>.
 </div>
 <div id="ref-KamadaKawai:1989" class="csl-entry">
 Kamada, Tomihisa, and Satoru Kawai. 1989. <span>“An Algorithm for Drawing General Undirected Graphs.”</span> <em>Information Processing Letters</em> 31 (1): 7–15. <a href="https://doi.org/10.1016/0020-0190(89)90102-6" class="external-link">https://doi.org/10.1016/0020-0190(89)90102-6</a>.
@@ -532,7 +532,7 @@ Kamada, Tomihisa, and Satoru Kawai. 1989. <span>“An Algorithm for Drawing Gene
 Kruskal, Joseph B. 1964a. <span>“Multidimensional Scaling by Optimizing Goodness of Fit to a Nonmetric Hypothesis.”</span> <em>Psychometrika</em> 29 (1): 1–27. <a href="https://doi.org/10.1007/BF02289565" class="external-link">https://doi.org/10.1007/BF02289565</a>.
 </div>
 <div id="ref-Kruskal:1964b" class="csl-entry">
-Kruskal, Joseph B. 1964b. <span>“Nonmetric Multidimensional Scaling: A Numerical Method.”</span> <em>Psychometrika</em> 29 (2): 115–29. <a href="https://doi.org/10.1007/bf02289694" class="external-link">https://doi.org/10.1007/bf02289694</a>.
+———. 1964b. <span>“Nonmetric Multidimensional Scaling: A Numerical Method.”</span> <em>Psychometrika</em> 29 (2): 115–29. <a href="https://doi.org/10.1007/bf02289694" class="external-link">https://doi.org/10.1007/bf02289694</a>.
 </div>
 <div id="ref-Sammon:1969" class="csl-entry">
 Sammon, John W. 1969. <span>“A Nonlinear Mapping for Data Structure Analysis.”</span> <em>IEEE Transactions on Computers</em> C-18 (5): 401–9. <a href="https://doi.org/10.1109/T-C.1969.222678" class="external-link">https://doi.org/10.1109/T-C.1969.222678</a>.

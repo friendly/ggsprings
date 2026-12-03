@@ -1,7 +1,6 @@
 # Drawing Springs
 
 ``` r
-
 library(ggsprings)
 library(ggplot2)
 ```
@@ -36,7 +35,6 @@ Three aesthetics are special to springs:
   (`linewidth * sqrt(weight)`).
 
 ``` r
-
 df <- data.frame(x = 0, xend = c(3, 6, 9), y = 3:1)
 ggplot(df, aes(x, y, xend = xend, yend = y)) +
   geom_spring(linewidth = 1) +
@@ -51,7 +49,6 @@ ggplot(df, aes(x, y, xend = xend, yend = y)) +
 Mapping `weight` gives stiffer springs fewer, thicker coils:
 
 ``` r
-
 df$weight <- c(1, 2, 4)
 ggplot(df, aes(x, y, xend = 9, yend = y)) +
   geom_spring(aes(weight = weight), linewidth = 1) +
@@ -80,7 +77,6 @@ Here is each shape, compressed and stretched. Thick lines
 (`linewidth = 1.4`) make the differences easy to see.
 
 ``` r
-
 shapes <- c("zigzag", "wave", "coil", "helix")
 gallery <- expand.grid(len = c(4, 8), shape = shapes, stringsAsFactors = FALSE)
 gallery$y <- seq_len(nrow(gallery))
@@ -112,7 +108,6 @@ For a helix, `back.alpha` sets how faint the back of each turn is
 (default `0.5`):
 
 ``` r
-
 df <- data.frame(x = 0, xend = 8, y = 1:3, a = c(0.2, 0.5, 0.8))
 ggplot(df, aes(x, y, xend = xend, yend = y)) +
   lapply(1:3, function(i)
@@ -147,7 +142,6 @@ follow each spring through a crossing, like roads on a map.
 The panel here is grey, so that a white outline shows:
 
 ``` r
-
 outlines <- c(NA, "white", "grey30", "red")
 ggplot() +
   lapply(seq_along(outlines), function(j)
@@ -179,7 +173,6 @@ and
 return the springs and masses at rest as data frames.
 
 ``` r
-
 set.seed(42)
 net <- random_spring_network(20)
 sim <- simulate_network(net)
@@ -193,7 +186,6 @@ visibly attach to them. Springs are coloured by how far they are
 stretched (red) or compressed (blue) at rest.
 
 ``` r
-
 draw_network <- function(...) {
   ggplot(springs, aes(x, y, xend = xend, yend = yend)) +
     geom_spring(diameter = 3, coils = 8, linewidth = 1.3, ...) +
@@ -207,7 +199,6 @@ stretch_colours <- scale_colour_gradient2(low = "blue", mid = "grey40", high = "
 ```
 
 ``` r
-
 draw_network(aes(colour = stretch)) + stretch_colours
 draw_network(aes(colour = stretch), outline.colour = "white") + stretch_colours
 ```
@@ -225,7 +216,6 @@ The plain springs merge where they cross; with a white outline, each
 crossing shows which spring is on top.
 
 ``` r
-
 draw_network(aes(colour = stretch), shape = "helix", outline.colour = "white") + stretch_colours
 draw_network(shape = "helix", colour = "grey15", outline.colour = "red")
 ```
@@ -257,7 +247,6 @@ For a helix the path has a column `front`, so you can style the front
 and back of the wire yourself:
 
 ``` r
-
 h <- create_spring(0, 0, 10, 0, diameter = 1.5, coils = 6, shape = "helix")
 front <- h; front$y[!front$front] <- NA   # NA breaks the path between front runs
 ggplot(h, aes(x, y)) +

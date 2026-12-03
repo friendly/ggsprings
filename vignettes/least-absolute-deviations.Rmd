@@ -43,16 +43,28 @@ the rod minimizes the sum of _absolute_ residuals,
 $$
 \sum_i |y_i - a - b x_i| ,
 $$
-and comes to rest on the **least absolute deviations** (LAD) line. This vignette shows how to build such a pull
+and comes to rest on the **least absolute deviations** (LAD) line.
+
+The two criteria are two ways of measuring the size of the vector of residuals, $\mathbf{e} = (e_1, \dots, e_n)$.
+Least squares makes its length, the $L_2$ norm $\| \mathbf{e} \|_2 = \left( \sum_i e_i^2 \right)^{1/2}$, as small as
+possible; LAD makes the $L_1$ norm $\| \mathbf{e} \|_1 = \sum_i |e_i|$ as small as possible. So least squares is
+also called $L_2$ estimation (or $L_2$ regression), and LAD is called $L_1$ estimation (or $L_1$ regression). Springs give
+$L_2$; strings give $L_1$.
+
+This vignette shows how to build such a pull
 from a weight, a string and a ring, and what follows from it: the median, the LAD line, its resistance to
-outliers, and its relation to springs.
+outliers, and its relation to springs. So, in the $L_1$ case,
+
+> _Just connect your observations to what you want to estimate with **strings**, and bingo!, let the strings give the answer._
 
 ## Some history
 
 Least absolute deviations is _older_ than least squares. In 1757, Roger Boscovich wanted the line that best fitted
 five measurements of the length of a degree of latitude, to find the shape of the earth. He asked that the
 residuals sum to zero and that the sum of their absolute values be as small as possible, and he found the solution
-by a geometric argument. Laplace took up the method, and later Edgeworth, who called it the "plural median" for its
+by a geometric argument. 
+
+Laplace took up the method, and later Edgeworth, who called it the "plural median" for its
 link with the median. But it had no formula. Least squares, published by Legendre in 1805 and by Gauss in 1809, led to
 linear equations that anyone could solve, and it took over [@Stigler:1986]. Least absolute deviations came back in
 the 20th century, when linear programming made it easy to compute and robust statistics gave a reason to prefer it.
@@ -127,7 +139,7 @@ get <- function(nm) {
   d
 }
 labels <- data.frame(panel = factor(lev[c(1, 1, 2, 2)], levels = lev),
-                     x = c(0.25, 0.25, 0.15, 1.95), y = c(0, -1.2, 0.5, 0.45),
+                     x = c(0.25, 0.25, 0.22, 1.95), y = c(0, -1.2, 0.5, 0.45),
                      lab = c("observation", "fitted point", "ring at the\nobservation", "pulley"))
 
 ggplot() +
@@ -147,18 +159,18 @@ ggplot() +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("rise"), colour = red,
                arrow = arrow(length = unit(2, "mm"), ends = "both")) +
   geom_text(aes(x + 0.12, (y + yend) / 2), label = "|e|", data = get("rise"),
-            colour = red, hjust = 0, size = 4.5) +
+            colour = red, hjust = 0, size = 5.2) +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("force"), colour = blue,
                linewidth = 1, arrow = arrow(length = unit(2.5, "mm"))) +
   geom_text(aes(x - 0.12, (y + yend) / 2, label = lab), data = get("force"),
-            colour = blue, hjust = 1, size = 3.6, lineheight = 0.9) +
-  geom_text(aes(x, y, label = lab), data = labels, hjust = 0, size = 3.6, colour = "grey25") +
+            colour = blue, hjust = 1, size = 4.3, lineheight = 0.9) +
+  geom_text(aes(x, y, label = lab), data = labels, hjust = 0, size = 4.3, colour = "grey25") +
   geom_point(aes(x, y), data = get("obs"), shape = 21, size = 4, stroke = 1.2, fill = "white") +
   geom_point(aes(x, y), data = get("fitted"), shape = 22, size = 4, fill = blue, colour = blue) +
   facet_wrap(~ panel) +
   coord_equal(xlim = c(-1.5, 3.5), ylim = c(-3.1, 2), clip = "off") +
   theme_void(base_size = 13) +
-  theme(strip.text = element_text(face = "bold", margin = margin(b = 6)))
+  theme(strip.text = element_text(face = "bold", size = rel(1.35), margin = margin(b = 6)))
 ```
 
 Taking the lowest position of the mass as the zero of energy, the potential energy of connector $i$, and the force
@@ -206,7 +218,8 @@ ggplot(curves, aes(e, value, colour = kind, linetype = kind)) +
   scale_linetype_manual(values = c("solid", "solid", "dashed")) +
   labs(x = "residual, e", y = NULL, colour = NULL, linetype = NULL) +
   theme_minimal(base_size = 14) +
-  theme(legend.position = "bottom")
+  theme(legend.position = "bottom",
+        strip.text = element_text(face = "bold", size = rel(1.25)))
 ```
 
 ## A horizontal rod finds the median
@@ -255,20 +268,23 @@ panel <- function(y, a, label) {
     mean   = data.frame(panel = label, y = mean(y))
   )
 }
-ps <- list(panel(c(1, 3, 9), 6.5, "a. Rod above the median: net pull down"),
-           panel(c(1, 3, 9), 3,   "b. Rod at the median, 3: balanced"),
-           panel(c(1, 3, 13), 3,  "c. Move 9 to 13: the rod stays at 3"))
+ps <- list(panel(c(1, 3, 9), 6.5, "a. Above the median:
+net pull down"),
+           panel(c(1, 3, 9), 3,   "b. At the median, 3:
+balanced"),
+           panel(c(1, 3, 13), 3,  "c. Move 9 to 13:
+the rod stays at 3"))
 lev <- vapply(ps, function(p) p$rod$panel, "")
 get <- function(nm) { d <- do.call(rbind, lapply(ps, `[[`, nm)); d$panel <- factor(d$panel, levels = lev); d }
 means <- get("mean")[-1, ]
-holds <- data.frame(panel = factor(lev[2:3], levels = lev), x = 2.7, y = 3, lab = "ring at 3
+holds <- data.frame(panel = factor(lev[2:3], levels = lev), x = 1.45, y = 3, lab = "ring at 3
 holds the rod")
 
 ggplot() +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("rails"), colour = "grey85", linewidth = 1.2) +
   geom_hline(aes(yintercept = y), data = means, colour = blue, linetype = "dashed") +
   geom_text(aes(0.3, y, label = sprintf("mean %.2f", y)), data = means, colour = blue,
-            hjust = 0, vjust = -0.5, size = 3.3) +
+            hjust = 0, vjust = -0.5, size = 4.2) +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("up"), linewidth = 0.6) +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("across"), linewidth = 0.6) +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("down"), linewidth = 0.6) +
@@ -279,15 +295,16 @@ ggplot() +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("force"), colour = red,
                linewidth = 1, arrow = arrow(length = unit(2, "mm"))) +
   geom_point(aes(x, y), data = get("ring"), shape = 21, size = 3.5, stroke = 1.2, fill = "white") +
-  geom_text(aes(x - 0.12, y + 0.5, label = lab), data = get("ring"), hjust = 1, size = 3.8) +
-  geom_text(aes(x, y, label = lab), data = holds, hjust = 0.5, vjust = 1.4, size = 3.1, colour = "grey30", lineheight = 0.9) +
+  geom_text(aes(x - 0.12, y + 0.5, label = lab), data = get("ring"), hjust = 1, size = 4.6) +
+  geom_text(aes(x, y, label = lab), data = holds, hjust = 0, vjust = 1.4, size = 3.9, colour = "grey30", lineheight = 0.9) +
   facet_wrap(~ panel) +
   coord_equal(xlim = c(-0.4, 6.6), ylim = c(-1.5, 14.5)) +
   theme_void(base_size = 12) +
-  theme(strip.text = element_text(face = "bold", margin = margin(b = 6)))
+  theme(strip.text = element_text(face = "bold", size = rel(1.3), lineheight = 1.1, margin = margin(b = 6)))
 ```
 
-The mean balances the _sizes_ of the residuals, $\sum e_i = 0$; the median balances only their _signs_.
+The mean balances the _sizes_ of the residuals, $\sum e_i = 0$; the median balances only their _signs_. They are
+the $L_2$ and $L_1$ estimates of location.
 
 ## A tilting rod finds the LAD line
 
@@ -458,6 +475,37 @@ ggplot(dat, aes(x, y)) +
   theme_minimal(base_size = 13)
 ```
 
+## The bivariate median: Varignon's frame
+
+In [Least Squares by Springs](least-squares.html#bivariate-centroid), springs from points in the plane to a single
+ring come to rest at the centroid. Replace the springs with strings. Drill a hole in a table at each data point
+$\mathbf{x}_i$, pass a string through each hole, tie all the strings together on top of the table, and hang a weight
+$m_i$ from each string below (Figure \@ref(fig:varignon)). Each string pulls the knot towards its hole with force
+$m_i g$, whatever its length, and the knot comes to rest at the point $\mathbf{v}$ that minimizes
+$$
+\sum_i m_i \, \| \mathbf{v} - \mathbf{x}_i \| ,
+$$
+the weighted sum of the _Euclidean_ distances to the data points. With equal weights, this is the **[spatial median](https://en.wikipedia.org/wiki/Geometric_median)**,
+or Fermat--Weber point, a bivariate version of the median.
+
+The device is known as **[Varignon's frame](https://en.wikipedia.org/wiki/Varignon_frame)**, after the mathematician Pierre Varignon (1654--1722), who worked out how
+forces in different directions combine. It is a mechanical computer for a problem of location: where to put a
+warehouse or a factory so that the total travel to a set of places it supplies or buys from, weighted by the amount
+carried to or from each, is as small as possible. The holes are the places, and the weights are the amounts. In
+operations research and geography this is called the **[Weber problem](https://en.wikipedia.org/wiki/Weber_problem)**, after the economist Alfred Weber, who posed it
+in 1909 for the location of industry. With three points and equal weights it goes back to Fermat, who asked for the
+point whose distances to the corners of a triangle have the smallest sum.
+
+```{r}
+#| label: varignon
+#| echo: false
+#| out-width: "65%"
+#| fig-align: center
+#| fig-cap: "Varignon's frame. Strings through holes at the points $\\mathbf{x}_i$ in a table are tied together at $\\mathbf{v}$, and pulled by weights $m_i$ hanging below. _Image_: Ag2gaeh, [Varignon-app.svg](https://commons.wikimedia.org/wiki/File:Varignon-app.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons."
+#| fig-alt: "Drawing of a green rectangular table seen in perspective, with five small holes in it. A brown string runs from each hole across the table top to a common knot, a red point labelled v. Below the table, a string hangs from each hole with a blue ball on its end, labelled m1 to m5; the balls are of different sizes."
+knitr::include_graphics("figures/varignon-frame.png")
+```
+
 ## Things to try
 
 * **More data.** Try `lad_line()` on the third data set of Anscombe's quartet (`anscombe$x3`, `anscombe$y3`), which
@@ -483,42 +531,18 @@ ggplot(dat, aes(x, y)) +
 
   </details>
 
-### The bivariate median: Varignon's frame
+* **The spatial median.** Find the spatial median of the points in the bivariate centroid example, and compare it with the centroid and with
+  the coordinate-wise medians. Then give the points unequal weights.
 
-In [Least Squares by Springs](least-squares.html#bivariate-centroid), springs from points in the plane to a single
-ring come to rest at the centroid. Replace the springs with strings. Drill a hole in a table at each data point
-$\mathbf{x}_i$, pass a string through each hole, tie all the strings together on top of the table, and hang a weight
-$m_i$ from each string below (Figure \@ref(fig:varignon)). Each string pulls the knot towards its hole with force
-$m_i g$, whatever its length, and the knot comes to rest at the point $\mathbf{v}$ that minimizes
-$$
-\sum_i m_i \, \| \mathbf{v} - \mathbf{x}_i \| ,
-$$
-the weighted sum of the _Euclidean_ distances to the data points. With equal weights, this is the **spatial median**,
-or Fermat--Weber point, a bivariate version of the median. The device is known as **Varignon's frame**. In location theory it has
-been used to find the best place for a factory, given the places it buys from and sells to, weighted by the amounts.
+  <details>
+  <summary>**Hint**</summary>
 
-```{r}
-#| label: varignon
-#| echo: false
-#| out-width: "65%"
-#| fig-align: center
-#| fig-cap: "Varignon's frame. Strings through holes at the points $\\mathbf{x}_i$ in a table are tied together at $\\mathbf{v}$, and pulled by weights $m_i$ hanging below. _Image_: Ag2gaeh, [Varignon-app.svg](https://commons.wikimedia.org/wiki/File:Varignon-app.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons."
-#| fig-alt: "Drawing of a green rectangular table seen in perspective, with five small holes in it. A brown string runs from each hole across the table top to a common knot, a red point labelled v. Below the table, a string hangs from each hole with a blue ball on its end, labelled m1 to m5; the balls are of different sizes."
-knitr::include_graphics("figures/varignon-frame.png")
-```
+  As for the LAD line, each string acts like a spring of stiffness $m_i / d_i$, where $d_i$ is its length. So iterate:
+  start at the centroid, and move to the weighted mean of the points, with weights $m_i / d_i$. This is
+  Weiszfeld's algorithm [@Weiszfeld:1937]. Draw the strings with `geom_segment()`, or as springs with
+  `weight = m / d`. What happens if the knot lands exactly on a data point? (What would happen to the knot on the
+  real table, if one weight were heavier than all the others together?)
 
-Find the spatial median of the points in the bivariate centroid example, and compare it with the centroid and with
-the coordinate-wise medians. Then give the points unequal weights.
-
-<details>
-<summary>**Hint**</summary>
-
-As for the LAD line, each string acts like a spring of stiffness $m_i / d_i$, where $d_i$ is its length. So iterate:
-start at the centroid, and move to the weighted mean of the points, with weights $m_i / d_i$. This is
-Weiszfeld's algorithm [@Weiszfeld:1937]. Draw the strings with `geom_segment()`, or as springs with
-`weight = m / d`. What happens if the knot lands exactly on a data point? (What would happen to the knot on the
-real table, if one weight were heavier than all the others together?)
-
-</details>
+  </details>
 
 ## References
