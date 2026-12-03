@@ -279,6 +279,12 @@ p
   draws a map from a table of distances: a network with a spring between
   every pair of cities comes to rest at the least squares MDS solution,
   and the springs left stretched point to errors in the data.
+- [Least Absolute Deviations by Weights and
+  Strings](https://friendly.github.io/ggsprings/articles/least-absolute-deviations.html)
+  replaces each spring by a string that pulls with a constant force,
+  through a ring at the observation, to a hanging weight: the rod then
+  finds the median, or the least absolute deviations line, which resists
+  outliers.
 - [Springs to
   Try](https://friendly.github.io/ggsprings/articles/springs-to-try.html)
   describes more least squares problems as springs (smoothing,

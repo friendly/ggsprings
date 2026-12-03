@@ -50,6 +50,7 @@ articles:
   - beyond-regression
   - drawing-springs
   - mds-springs
+  - least-absolute-deviations
   - springs-to-try
 - title: How it works
   navbar: How it works
