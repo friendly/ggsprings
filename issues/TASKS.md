@@ -143,8 +143,6 @@ Still to do before submitting:
   file.
 - [ ] `\boldsymbol` is not defined in the site's MathJax (it shows as red text); use `\mathbf`.
   (Fixed 2026-12-02 in `least-squares` and `mds-springs`; check new math for it.)
-- [ ] LAD vignette: the Varignon, Weber (1909) and Fermat statements have no citations yet
-  (check `timeref.bib`).
 - [ ] Optionally put one of the animations in the README (it currently shows the Matlab PCA GIF
   under "Inspiration"); the recreated gapminder plot could replace the static Loftus image.
 
@@ -209,7 +207,9 @@ Still to do before submitting:
     but all six figure references resolve; harmless.
 - **`issues/ggsprings-notice.md`:** draft email to the SCS-seminar group (the idea and its history,
   uses in teaching and research, the vignettes with section links to the site, installing).
-  It lists five vignettes; it predates the LAD vignette, which should be added before sending.
+  Sent as is (five vignettes, before the LAD one); kept as a record.
+- Varignon, Weber and Fermat in the LAD vignette: no published references found; the Wikipedia
+  links serve as the references.
 
 **2026-12-02.** Multidimensional scaling vignette; merge with the evening's work; MDS skeet as a video; version 0.5.0.9300.
 
