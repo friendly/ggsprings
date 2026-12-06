@@ -169,8 +169,12 @@ Still to do before submitting:
   `formula = y ~ poly(x, 2)` / `splines::ns()` (discussion #83 goal); add tests.
 - [ ] PCA springs as a function (e.g. `geom_pca_springs()`, a stat projecting points onto the
   first PC). Only the animation exists (`examples/animate-pca.R`).
-- [ ] Later ideas (corybrunson): `autoplot`-style helpers for `lm`/`prcomp`; `geom_gas()` for the
-  log-linear "gas pressure" analog (`examples/mosaics.R`, discussion #134).
+- [ ] Later ideas (corybrunson): `autoplot`-style helpers for `lm`/`prcomp`.
+- [x] ~~`geom_gas()` for the log-linear "gas pressure" analog (`examples/mosaics.R`, discussion
+  #134).~~ Done in **ggmosaic2** instead (0.6.0, 2026-12-06), not here: vignette "Visualizing
+  loglinear models: the pressure model", `geom_mosaic(area = "expected", jitter = TRUE)`, and IPF
+  animated with `ipf_steps()` / `ipf_gif()`.
+  <https://friendly.github.io/ggmosaic2/articles/pressure-model.html>
 
 ### E. `examples/` clean-up
 
