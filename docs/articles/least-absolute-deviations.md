@@ -42,7 +42,8 @@ Least squares, published by Legendre in 1805 and by Gauss in 1809, led
 to linear equations that anyone could solve, and it took over (Stigler
 1986). Least absolute deviations came back in the 20th century, when
 linear programming made it easy to compute and robust statistics gave a
-reason to prefer it.
+reason to prefer it. Farebrother (1987) describes mechanical
+representations of both the \\L_1\\ and the \\L_2\\ estimation problems.
 
 ## From springs to strings
 
@@ -475,6 +476,12 @@ Wikimedia Commons.
   table, if one weight were heavier than all the others together?)
 
 ## References
+
+Farebrother, Richard William. 1987. “Mechanical Representations of the
+\\L_1\\ and \\L_2\\ Estimation Problems.” In *Statistical Data Analysis
+Based on the L1-Norm and Related Methods*, edited by Y. Dodge, 455–64.
+Amsterdam: North-Holland.
+<https://doi.org/10.1007/978-3-0348-8201-9_21>.
 
 Koenker, Roger, and Gilbert Bassett. 1978. “Regression Quantiles.”
 *Econometrica* 46 (1): 33–50. <https://doi.org/10.2307/1913643>.
