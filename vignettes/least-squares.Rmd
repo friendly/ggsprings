@@ -71,7 +71,7 @@ or solve a system of equations. Just
 connect your observations to what you want to estimate with springs, and _bingo!_, let the springs give the answer.
 
 ### A mechanical solution
-Among the earliest physical realizations of solving least squares problems by springs, @GainesPalphrey:1932
+Among the earliest physical realizations of solving least squares problems by springs, @GainesPalfrey:1932
 included the following figures to illustrate a remarkable physical device for
 fitting a linear relation $y = a + b x$ to observations. In the left figure, seven uniform springs placed at $x = 0 : 6$
 are suspended
