@@ -173,7 +173,22 @@ Still to do before submitting:
 - [ ] `geom_strings()` (and `geom_residual_strings()`) for LAD and quantile regression: plan in
   `issues/geom-strings.md` (2026-12-12). Prototype in `dev/geom-strings.R` (2026-12-13), with
   examples; open decisions listed at the end of the plan (clipping heuristic, colour, quantile
-  tension scale, ring as point marker). Then: move into `R/`, docs, tests, NEWS.
+  tension scale, ring as point marker). Then, to move into `R/`:
+  - `R/GeomStrings.R`, `R/geom_strings.R`; `StatStringsFit` and `geom_residual_strings()` in
+    `R/layer_smooth_fit.R`; `@exportS3Method grid::makeContent` for `stringsGrob`;
+  - `quantreg` in Suggests; `geom_residual_strings()` defaults to `method = NULL` and finds
+    `quantreg::rq` at build time (clear error if not installed);
+  - roxygen docs and examples (LAD, quantile, Varignon); a "Strings" section in the
+    `_pkgdown.yml` reference;
+  - `tests/testthat/test-geom_strings.R` (builds and renders; zero-length strings become filled
+    rings; tension `2 * tau` / `2 * (1 - tau)`; `room.mm` widens the limits; legend key);
+  - check horizontal residuals (`orientation = "y"`), or document as not supported; NEWS; R CMD check;
+    perhaps use it in the LAD vignette's outlier figure.
+- [ ] Later: a `direction` argument (`"vertical"`, `"horizontal"`, `"perpendicular"`) for residual
+  strings **and** springs: y ~ x, x ~ y, and the perpendicular fit (PCA for springs; the L1
+  orthogonal "median line" for strings, which may pass through two data points, so a search over
+  pairs finds it). One shared stat; this also covers "PCA springs as a function" below. Notes at
+  the end of `issues/geom-strings.md`.
 - [x] ~~`geom_gas()` for the log-linear "gas pressure" analog (`examples/mosaics.R`, discussion
   #134).~~ Done in **ggmosaic2** instead (0.6.0, 2026-12-06), not here: vignette "Visualizing
   loglinear models: the pressure model", `geom_mosaic(area = "expected", jitter = TRUE)`, and IPF
@@ -215,9 +230,20 @@ Still to do before submitting:
     `2 * (1 - tau)` below;
   - examples: LAD vs least squares, quantile regression (tau = 0.1, 0.5, 0.9), Varignon's frame
     with `aes(weight = m)`, groups/facets with the legend key, size parameters.
-- **Version 0.5.0.9500.**
+- **Version 0.5.0.9500.** Site rebuilt (`de4db7d`). `build_site(install = TRUE)` segfaulted at
+  startup (nothing in the log); it worked with `R CMD INSTALL` first, then
+  `build_site(install = FALSE, new_process = FALSE)`. The installed ggsprings had been stale
+  (0.5.0.9100).
+- **GitHub Actions:** the ubuntu-latest (release) job failed while installing R (Microsoft's
+  apt repository for Ubuntu 26.04 returned 403 Forbidden): a runner problem, not ours. Re-running
+  the failed job passed; all five jobs green.
 - **CRAN queue** (`newbies`): ggsprings 0.5.0 at 221 of 634 (387 on 12-06), milestoneR 0.4.2 at
   274; the oldest waiting was submitted 2026-11-20.
+- **`geom_strings()` status reviewed:** what's left before moving to `R/` is now listed under
+  section D, with recommendations on the open decisions in the conversation (keep `room.mm`;
+  keep `2 * tau`; ring as the point marker; colour still to explore). New idea added to the plan:
+  a `direction` argument (vertical, horizontal, perpendicular), shared with residual springs
+  (`abdd2d5`).
 
 **2026-12-03.** Least absolute deviations vignette revised; email notice drafted.
 
