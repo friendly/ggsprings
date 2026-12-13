@@ -170,6 +170,8 @@ Still to do before submitting:
 - [ ] PCA springs as a function (e.g. `geom_pca_springs()`, a stat projecting points onto the
   first PC). Only the animation exists (`examples/animate-pca.R`).
 - [ ] Later ideas (corybrunson): `autoplot`-style helpers for `lm`/`prcomp`.
+- [ ] `geom_string()` (and `geom_residual_strings()`) for LAD and quantile regression: plan in
+  `issues/geom-string.md` (2026-12-12).
 - [x] ~~`geom_gas()` for the log-linear "gas pressure" analog (`examples/mosaics.R`, discussion
   #134).~~ Done in **ggmosaic2** instead (0.6.0, 2026-12-06), not here: vignette "Visualizing
   loglinear models: the pressure model", `geom_mosaic(area = "expected", jitter = TRUE)`, and IPF
