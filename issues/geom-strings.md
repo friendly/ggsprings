@@ -124,3 +124,38 @@ Still to decide:
   the vignette uses red), and the weight fill. To be explored.
 - Quantile tension scale: `2 * tau` (tau = 0.5 gives 1) or plain `tau`?
 - Ring as the point marker (no `geom_point()` under it)?
+
+## Idea: the direction of the residuals (2026-12-13)
+
+Can the strings from the points to the fit be constrained to be vertical (y ~ x), horizontal
+(x ~ y), or perpendicular to the line? `geom_strings()` already draws a string in any direction
+(from `x, y` to `xend, yend`), so this is a question for the **stat**: which fit, and where the
+foot of each string is on the line. A `direction` argument, for example
+`geom_residual_strings(direction = c("vertical", "horizontal", "perpendicular"))`:
+
+- **vertical:** what the prototype does: `rq(y ~ x)`, strings parallel to the y axis.
+- **horizontal:** `rq(x ~ y)`, the LAD regression of x on y, with horizontal strings. `StatSmooth`
+  can already fit with x and y swapped (`orientation = "y"`, `flipped_aes`), so this may come
+  nearly free; it is untested here (and for `geom_residual_springs()` too).
+- **perpendicular:** minimize the sum of *perpendicular* distances, sum |y - a - b x| / sqrt(1 + b^2).
+  Physically, the collars slide freely along the rod, so each string pulls at right angles to it.
+  This is the L1 analog of PCA (perpendicular springs give the first principal axis), often called
+  the **L1 orthogonal regression line** or **median line**. A known result (Martini & Schöbel on
+  median hyperplanes): some optimal line passes through at least two of the data points, so the
+  same search over pairs of points as `lad_line()` in the LAD vignette finds it, with
+  perpendicular instead of vertical distances. Not available from `quantreg`; it would be a small
+  `method` of our own (`lad_orthogonal()`, say) that returns an object with a `predict()`, or a
+  separate stat that computes the feet of the perpendiculars directly. (Check the reference before
+  citing it.)
+
+Notes:
+- Perpendicular distances depend on the scales of x and y, so this only makes sense with x and y
+  in the same units, drawn with `coord_equal()`. Otherwise the strings won't look perpendicular.
+- The same option would suit **residual springs**: vertical (`lm(y ~ x)`), horizontal
+  (`lm(x ~ y)`), perpendicular (the first principal component). That is the "PCA springs as a
+  function" item in TASKS.md (section D), so one shared stat with a `direction` argument could
+  serve both geoms, and connect with the "Regression vs PCA" animations.
+- Worthwhile? For teaching, yes: y on x, x on y, and the orthogonal line, side by side, for
+  springs and for strings, is the classic picture of "which residuals do you minimize". It is
+  separate from the first release of `geom_strings()`, though: do vertical first, then add
+  `direction` for both geoms together.
