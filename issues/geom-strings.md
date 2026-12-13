@@ -1,4 +1,4 @@
-# `geom_string()`: strings for least absolute deviations
+# `geom_strings()`: strings for least absolute deviations
 
 Plan started 2026-12-12, to flesh out. Context: the LAD vignette ("Least Absolute Deviations by
 Weights and Strings") and the strings section of the JDSSV article (Physical Models) draw strings
@@ -34,11 +34,22 @@ Open:
   `geom_residual_springs()` (`x`, `y` = fitted; `xend`, `yend` = observed), so the ring is at
   the `end`.
 
+Suggestions on these (Claude, 2026-12-13):
+- **Tail:** straight on past the ring, as the default. For vertical residuals it then hangs down
+  below points under the line, which is physically right; above the line it points up, which is
+  acceptable for a glyph. A `hang = "down"` option could come later if needed.
+- **Weight glyph:** a filled rectangle, like the mass in the LAD vignette's Figure 1, so the
+  figures match. Make its *area* proportional to tension (side ∝ √tension), in mm, so it is the
+  same size in every facet, like the springs' `diameter`.
+- **Parameters:** `ring.size`, `tail.length`, `mass.size` in mm. To turn a piece off, use an `NA`
+  size instead of separate `ring =` / `mass =` switches: two fewer arguments.
+- **Direction:** fitted point to observation, as above.
+
 ## Pieces
 
 | Piece | Effort |
 |---|---|
-| `GeomString`, `stringGrob` + `makeContent.stringGrob()`, `draw_key_string()` | half a day |
+| `GeomStrings`, `stringsGrob` + `makeContent.stringsGrob()`, `draw_key_strings()` | half a day |
 | `geom_residual_strings()` (fit with `quantreg::rq`) | an hour; `quantreg` in Suggests |
 | Tests, docs, NEWS, pkgdown reference | a couple of hours |
 | LAD vignette: use it where strings are plain (outlier figure, IRLS?) | optional |
@@ -55,12 +66,30 @@ Open:
 ## `geom_residual_strings()` (`R/layer_smooth_fit.R`)
 
 - `layer_smooth_fit()` uses `StatSmooth`'s machinery, which takes any `method` with a
-  `predict()` method. So `method = quantreg::rq, formula = y ~ x` should give the LAD line, and
-  `method.args = list(tau = 0.9)` a quantile line. **Untested**: check that `StatSmooth` passes
-  `rq` fits through (`se = FALSE` is already set).
-- One more accent geom: `GeomStringAccent <- accent("GeomStringAccent", GeomString)`.
-- Tension for quantile regression could be computed in the stat from the sign of the residual and
-  `tau`, so the user doesn't have to map it.
+  `predict()` method. So `method = quantreg::rq, formula = y ~ x` gives the LAD line, and
+  `method.args = list(tau = 0.9)` a quantile line. **Tested 2026-12-13:**
+  `geom_residuals(method = quantreg::rq, formula = y ~ x, method.args = list(tau = tau))` gives
+  exactly `rq()`'s fitted values at tau = 0.5 and 0.9 (the LAD vignette's outlier data), and a
+  mapped `weight` is passed through to `rq()`. In this stat `x`, `y` are the fitted values and
+  `xend`, `yend` the observations, so the ring goes at the `end`. No new stat is needed for the
+  fit itself.
+- One more accent geom: `GeomStringsAccent <- accent("GeomStringsAccent", GeomStrings)`.
+- **`weight` means the same thing in fit and drawing.** In `layer_smooth_fit()`, a `weight`
+  aesthetic is the case weight passed to the fit. For `lm()` it multiplies a squared residual, so it
+  is the spring's stiffness; for `rq()` it multiplies an absolute residual, so it is the string's
+  tension. Weighted LAD is strings with different hanging masses. Say this in the docs.
+- **Tension for quantile regression, computed in the stat (by default, not optional).** The pull is
+  τ above the line and 1 − τ below, so it depends on the sign of the residual and is not a case
+  weight. Have the stat add a computed variable,
+  `tension = weight * ifelse(e > 0, tau, 1 - tau)`, with τ from `method.args$tau` (default 0.5),
+  and have the geom size its weights by `after_stat(tension)` by default.
+- **Points on the line.** An LAD fit passes through at least two of the points (p, in general).
+  Their strings have zero length, and their tension is undetermined: the ring supplies whatever
+  force in [−T, T] balances the rest. Draw only the ring there, or a hollow weight, with no tail.
+  This shows "the ring holds the rod" (the LAD vignette's point) and avoids drawing a pull in a
+  direction that means nothing. Needs a tolerance for "on the line".
+- Several τ values: one layer per τ (`method.args` is fixed within a layer), e.g. τ = 0.1, 0.5,
+  0.9 as three layers in three colours.
 
 ## Uses
 
