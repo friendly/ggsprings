@@ -98,3 +98,29 @@ Suggestions on these (Claude, 2026-12-13):
 - JDSSV article: redraw Figures 11 and 12 (now PNGs from the vignette) in `R/`; a quantile
   regression figure (tau = 0.1, 0.5, 0.9); Varignon's frame (strings to a knot, weights below).
 - "Springs to Try" could get a strings exercise.
+
+## Prototype (2026-12-13)
+
+`dev/geom-strings.R` (`GeomStrings`, `stringsGrob`, `draw_key_strings()`, `geom_strings()`,
+`StatStringsFit`, `geom_residual_strings()`); examples in `dev/geom-strings-examples.R`, figures
+in `dev/strings-figs/`. Run with `pkgload::load_all()` (uses `subset_gp()`, `fade_colour()`,
+`accent()`, `compute_group_smooth_fit()`).
+
+- Drawn: string through a ring at (`xend`, `yend`), tail straight on, square weight of area
+  proportional to `weight`; a string under `zero.tol` (0.05 mm) is a filled ring only (holds the
+  line). Defaults: `ring.size = 2.5`, `tail.length = 2`, `mass.size = 2.5` mm; the weight is filled
+  with `colour` faded to `mass.alpha = 0.35` unless `fill` is set.
+- `geom_residual_strings()`: `method = quantreg::rq`, `formula = y ~ x`; tension
+  `weight * 2 * tau` above the line and `weight * 2 * (1 - tau)` below (tau = 0.5 gives 1).
+- Room for tails and weights: `setup_data()` adds `xmin/xmax/ymin/ymax` at each string's far end,
+  pushed out by (ring/2 + tail + weight) mm, converted to data units by assuming a panel about
+  `room.mm = 100` mm across. The scales train on these, so weights aren't clipped at usual plot
+  sizes. It is a heuristic: in small panels or with large weights, use a larger `room.mm`; with
+  `room.mm = NA` it is off.
+
+Still to decide:
+- Clipping: is the `room.mm` heuristic good enough?
+- Colour: the default for strings (now the `geom_smooth()` accent blue, as for residual springs;
+  the vignette uses red), and the weight fill. To be explored.
+- Quantile tension scale: `2 * tau` (tau = 0.5 gives 1) or plain `tau`?
+- Ring as the point marker (no `geom_point()` under it)?
