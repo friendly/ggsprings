@@ -171,7 +171,9 @@ Still to do before submitting:
   first PC). Only the animation exists (`examples/animate-pca.R`).
 - [ ] Later ideas (corybrunson): `autoplot`-style helpers for `lm`/`prcomp`.
 - [ ] `geom_strings()` (and `geom_residual_strings()`) for LAD and quantile regression: plan in
-  `issues/geom-strings.md` (2026-12-12).
+  `issues/geom-strings.md` (2026-12-12). Prototype in `dev/geom-strings.R` (2026-12-13), with
+  examples; open decisions listed at the end of the plan (clipping heuristic, colour, quantile
+  tension scale, ring as point marker). Then: move into `R/`, docs, tests, NEWS.
 - [x] ~~`geom_gas()` for the log-linear "gas pressure" analog (`examples/mosaics.R`, discussion
   #134).~~ Done in **ggmosaic2** instead (0.6.0, 2026-12-06), not here: vignette "Visualizing
   loglinear models: the pressure model", `geom_mosaic(area = "expected", jitter = TRUE)`, and IPF
@@ -190,6 +192,32 @@ Still to do before submitting:
 ---
 
 ## Done — log
+
+**2026-12-13.** `geom_strings()` prototype; version 0.5.0.9500.
+
+- **Earlier, not logged:** 2026-12-06, LAD vignette cites Farebrother (1987), its publisher fixed
+  in `references.bib`, site rebuilt (`43e5a30`, `48fbbd6`). 2026-12-09, `geom_spring()` example
+  "spring shapes" uses five lengths, `xend = c(1, 2, 4, 7, 10)`, to show each shape from
+  compressed to stretched (`db86346`).
+- **Plan** (written on the laptop 2026-12-12 as `geom-string.md`): renamed to plural,
+  `issues/geom-strings.md`, `geom_strings()` / `geom_residual_strings()`. Added: fitting with
+  `quantreg::rq` through `layer_smooth_fit()` tested (exactly `rq()`'s fitted values at tau = 0.5,
+  0.9; `weight` reaches `rq()`); `weight` is stiffness for `lm()` and tension for `rq()`; quantile
+  tension computed in the stat; points on the line; suggestions on the open questions.
+- **Prototype** `dev/geom-strings.R`, examples `dev/geom-strings-examples.R`, figures
+  `dev/strings-figs/` (`79807b2`):
+  - a string through a ring at (`xend`, `yend`), straight on to a square weight whose area is
+    proportional to the tension; sizes in mm at draw time; a zero-length string (a point on the
+    line) is a filled ring; rings 2.5 mm so filled and open differ clearly;
+  - `setup_data()` makes room for tails and weights (`room.mm = 100` heuristic), so they are
+    not clipped;
+  - `geom_residual_strings()`: `quantreg::rq` by default; tension `2 * tau` above the line,
+    `2 * (1 - tau)` below;
+  - examples: LAD vs least squares, quantile regression (tau = 0.1, 0.5, 0.9), Varignon's frame
+    with `aes(weight = m)`, groups/facets with the legend key, size parameters.
+- **Version 0.5.0.9500.**
+- **CRAN queue** (`newbies`): ggsprings 0.5.0 at 221 of 634 (387 on 12-06), milestoneR 0.4.2 at
+  274; the oldest waiting was submitted 2026-11-20.
 
 **2026-12-03.** Least absolute deviations vignette revised; email notice drafted.
 
