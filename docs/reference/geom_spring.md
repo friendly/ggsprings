@@ -315,7 +315,7 @@ ggplot(df, aes(x, y, xend = xend, yend = yend, colour = class)) +
 
 
 # spring shapes
-df <- data.frame(x = 0, xend = c(2, 5, 10), y = 1:3)
+df <- data.frame(x = 0, xend = c(1, 2, 4, 7, 10), y = 1:5)
 p <- ggplot(df, aes(x, y, xend = xend, yend = y))
 p + geom_spring(diameter = 5)
 
