@@ -430,6 +430,43 @@ There is a limit to this resistance. A string resists an outlier in $y$, but an 
 has a long lever arm: its pull of $T$ has a large torque, and it can tilt the line. Like least squares, LAD can be
 dragged by a single point of high leverage.
 
+## Watching the rod settle
+
+Figure \@ref(fig:lad-strings-anim) puts the tilting rod in motion, for the data of Figure \@ref(fig:ls-lad). As in
+the animation in [Least Squares by Springs](least-squares.html#least-squares-regression), the rod is released from
+a wrong position, too high and tilted the wrong way, and a little friction lets it come to rest. Here it is pulled
+by strings instead of springs. The weights on the strings are filled orange for points above the rod and blue for
+points below, and the label in the corner keeps count.
+
+Watch what moves the rod. At the start, 10 points are below it and 2 above, so it is pulled down with a net force of
+$8T$, whatever the distances. That force stays the same as the rod comes down. So the rod does not slow as it
+nears the points, as it would with springs, which pull less as they shorten; it moves at a steady speed, set by the
+friction. The net force changes only when the rod passes a point and that string changes sides. The torque works
+the same way: it depends on which side of the rod each point is on, and on its $x$, but not on how far away it is.
+
+The rod comes to rest with 5 points above, 5 below, and 2 on the rod (the green rings). The ten other strings pull
+5 up and 5 down, and here their torques happen to balance as well. The two rings hold the rod there: move or tip it, and at
+least one of their points leaves the rod, and its string pulls the rod back. In general the ring forces, each
+between $-T$ and $T$, take up whatever the other strings leave unbalanced, as in the conditions above. The sum of the absolute residuals falls from 52.4 to 9.16, the minimum. The
+outlier's string is the longest, but its weight is no heavier than the others, and the rod ends on the LAD line
+(dashed), far from the least squares line (dotted).
+
+A string's pull, $\pm T$, jumps when its point crosses the rod, so a rod pulled by perfect strings would chatter
+back and forth across the points and never quite stop. In the simulation, each string's pull is smoothed to
+$T \tanh(e_i / \epsilon)$, with $\epsilon = 0.003$: Huber's connector, a string that is a very stiff spring within
+$\epsilon$ of the rod. This lets the two points on the rod hold it, with forces anywhere between $-T$ and $T$.
+The code for this is in `examples/animate-lad.R` in the package source, using `geom_strings()` and **gganimate**.
+
+```{r}
+#| label: lad-strings-anim
+#| echo: false
+#| out-width: "75%"
+#| fig-align: center
+#| fig-cap: "Least absolute deviations by strings, animated. The rod (black) is pulled by strings with equal weights, and settles on the LAD line (dashed), with two points on the rod (green rings). The label counts the points above and below the rod, which alone set the net pull."
+#| fig-alt: "Animation of a thick black rod above twelve data points, each shown as a ring with a string to the rod and a square weight beyond it, orange for points above the rod and blue for points below. The rod starts high and tilted down to the right, moves down at a steady speed while turning, overshoots a little and settles on the dashed least absolute deviations line, passing through two points shown as green filled rings. A label in the corner counts the points above, below and on the rod, gives the net pull and direction of turning, and the sum of absolute residuals, which falls from 52.38 to 9.16. A dotted red least squares line, pulled up by an outlier at x = 11, is shown for comparison."
+knitr::include_graphics("figures/lad-strings.gif")
+```
+
 ## Strings are springs that weaken as they stretch
 
 A string's pull, $T \operatorname{sgn}(e_i)$, is the same as the pull of a spring with stiffness $k_i = T / |e_i|$:
