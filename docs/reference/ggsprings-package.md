@@ -7,7 +7,8 @@ by their physical analog: each observation is attached by a spring to a
 fitted point or line, and the stretch of each spring shows the size of
 its residual. Examples include the sample mean, the multivariate
 centroid, linear and non-linear regression, and principal components
-analysis.
+analysis. Strings with hanging weights show the least absolute
+deviations and quantile regression analogs.
 
 ## See also
 

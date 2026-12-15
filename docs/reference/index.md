@@ -23,6 +23,17 @@ method.
   [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md)
   : Fitted values, residuals and residual springs from a smoother
 
+## Strings
+
+Strings with hanging weights, the analog of least absolute deviations
+and quantile regression: every string pulls the same at any length.
+
+- [`geom_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md)
+  [`geom_residual_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md)
+  : Strings with hanging weights, for least absolute deviations
+- [`draw_key_strings()`](https://friendly.github.io/ggsprings/reference/draw_key_strings.md)
+  : Legend key for strings
+
 ## Spring networks
 
 Simulate a network of masses joined by springs, settling to equilibrium
@@ -49,7 +60,9 @@ directly.
 
 - [`ggSpring`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)
   [`GeomSpring`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)
+  [`GeomStrings`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)
   [`StatSmoothFit`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)
+  [`StatStringsFit`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)
   : ggSprings extensions to ggplot2
 - [`ggsprings`](https://friendly.github.io/ggsprings/reference/ggsprings-package.md)
   [`ggsprings-package`](https://friendly.github.io/ggsprings/reference/ggsprings-package.md)

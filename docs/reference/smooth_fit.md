@@ -62,6 +62,10 @@ A ggplot2 layer
 
 - `geom_residual_springs()` draws the residuals as springs.
 
+- [`geom_residual_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md)
+  draws the residuals as strings with hanging weights, for least
+  absolute deviations and quantile regression.
+
 - `stat_smooth_fit()` and `layer_smooth_fit()` are the general
   constructors.
 
