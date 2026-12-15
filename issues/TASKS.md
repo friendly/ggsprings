@@ -175,8 +175,10 @@ Still to do before submitting:
   accent blue). Still to do:
   - horizontal residuals (`orientation = "y"`) are not supported (documented); see the
     `direction` idea below;
-  - rebuild the pkgdown site (new "Strings" reference section);
-  - perhaps a strings exercise in "Springs to Try".
+  - an animation of LAD fits with strings, like `animate-regression.R` for least squares (in
+    progress in `dev/`, 2026-12-15);
+  - perhaps a strings exercise in "Springs to Try";
+  - perhaps `outline.color` as an alias of `geom_spring(outline.colour =)`.
 - [ ] Later: a `direction` argument (`"vertical"`, `"horizontal"`, `"perpendicular"`) for residual
   strings **and** springs: y ~ x, x ~ y, and the perpendicular fit (PCA for springs; the L1
   orthogonal "median line" for strings, which may pass through two data points, so a search over
@@ -234,8 +236,10 @@ Still to do before submitting:
   (`GeomSmoothSpring`), `means-by-springs.R` (needs dplyr), `mosaics.R` (needs ggmosaic).
 - **"color", not "colour"** in all text, roxygen, vignettes, README, NEWS, `examples/`, `dev/`
   (code there too); `outline.colour`, internal code, tests and `issues/` unchanged.
-- **README:** new section "Strings: least absolute deviations" after "Spring aesthetics".
-  R CMD check 0/0/0.
+- **README:** new section "Strings: least absolute deviations" after "Spring aesthetics"; "Going
+  further" mentions strings and gives the current development version, read from DESCRIPTION when
+  the README is knitted. R CMD check 0/0/0. Commits `2929fe5`; site rebuilt at 0.5.0.9600 with
+  the README (`7f1eb5f`).
 
 **2026-12-13.** `geom_strings()` prototype; version 0.5.0.9500.
 
