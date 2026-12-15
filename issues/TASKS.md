@@ -183,10 +183,18 @@ Still to do before submitting:
   (2026-12-15). Decided: `side = "inward"` default, largest drawn first, quite transparent fill
   (0.12), case weights as rectangles |e| by w|e|. **In `R/` (2026-12-15, 0.5.0.9700):** free-y
   caveat documented, computed `rss` (all residual layers), `draw_key_squares()`, PCA example.
-  **Animation done** (`examples/animate-gd-squares.R`, 3 panels). Still to do: try its other
-  settings (`path = "descent"` with momentum 0 or 0.9; a shorter first stage), perhaps a GIF for
-  a vignette; side by side with springs; a vignette section (energy = half the area); perhaps a
-  `direction`-based stat for perpendicular squares.
+  **Animation done** (`examples/animate-gd-squares.R`, 3 panels). `fill.alpha` fades any fill;
+  color by side with `aes(color = after_stat(side))`. **New vignette drafted:** "Least Squares by
+  Squares", `dev/least-squares-squares.Rmd` (render it there; the HTML is not committed), with
+  notes on how it fits with the other vignettes. Still to do:
+  - review the draft; then move it to `vignettes/` (GIF to `vignettes/figures/`, `_pkgdown.yml`
+    articles after least-squares), and add links to it from least-squares, beyond-regression
+    (WLS, PCA), the LAD vignette (outlier) and animating-springs (rod = heavy-ball descent);
+  - the draft's to-dos: a less busy springs-plus-squares figure; GIF in the vignette or only in
+    the article;
+  - try the animation's other settings (`path = "descent"` with momentum 0 or 0.9; a shorter
+    first stage); side by side with springs;
+  - perhaps a `direction`-based stat for perpendicular squares.
 - [ ] Later: a `direction` argument (`"vertical"`, `"horizontal"`, `"perpendicular"`) for residual
   strings **and** springs: y ~ x, x ~ y, and the perpendicular fit (PCA for springs; the L1
   orthogonal "median line" for strings, which may pass through two data points, so a search over
@@ -273,13 +281,26 @@ Still to do before submitting:
   `R/geom_squares.R`, `geom_residual_squares()` in `R/layer_smooth_fit.R`; computed variable `rss`
   (weighted RSS per group) in `StatSmoothFit`; "inward" now faces the panel centre in mm (works for
   tilted segments); docs on comparing areas across facets (free y scales) and on clipping; pkgdown
-  section "Squares"; tests; `R CMD check` clean.
+  section "Squares"; tests; `R CMD check` clean (`cf8ccce`).
 - **Gradient descent animation** `examples/animate-gd-squares.R`, GIF
   `dev/squares-figs/gd-squares-staged.gif`: residual squares, the path on the RSS contours (height
   at mean x by slope), and the total area by step. `path = "descent"` (both together) or
   `"staged"` (intercept, then slope: coordinate descent, exact as the RSS separates); `momentum`
   (heavy ball) gives the X post's swings. Default staged, momentum c(0.7, 0.9): 149 steps to
-  RSS 17.758 (`lm()` 17.757). Same data as `animate-regression.R`.
+  RSS 17.758 (`lm()` 17.757). Same data as `animate-regression.R` (`e3c3027`).
+- **`geom_squares()` fill** (`c40a58c`): `fill.alpha` (0.12) now fades a set or mapped `fill`
+  too, unless the `alpha` aesthetic is set, so `aes(fill = after_stat(side))` no longer draws
+  opaque squares; legend key the same. Help example now `aes(color = after_stat(side))`.
+- **Draft vignette "Least Squares by Squares"** (`dev/least-squares-squares.Rmd`, `c40a58c`):
+  squares as the criterion; any other line has more area (LS, too flat, LAD); squares colored by
+  side (areas above and below need not balance: 166.1 vs 112.2 for mtcars, only sum(e) = 0);
+  energy = k/2 x area; the RSS surface, aligned ellipses in (height at mean x, slope) vs tilted
+  in (intercept, slope); gradient descent, momentum and staged walks, the GIF; the damped rod in
+  "Animating Springs" is the heavy-ball update (momentum = 1 - c dt); WLS rectangles; PCA
+  squares; the free-y-scales caution (simulated groups, areas 143 vs 11).
+- **References** (`ab282da`): Legendre (1805) and Cauchy (1847) added to `timeref.bib`, Polyak
+  (1964) to `statistics.bib` (canonical files, verified online; `langid = {french}` keeps the
+  French titles' case), and copied to `vignettes/references.bib`; cited in the draft.
 - **CI failure** in run 49588829834 (ubuntu-latest, release): `setup-r` could not install R, a 403
   from packages.microsoft.com on the runner; transient, later runs pass. Nothing to fix.
 
