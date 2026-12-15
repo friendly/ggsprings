@@ -306,6 +306,37 @@ has a long lever arm: its pull of <span class="math inline">\(T\)</span> has a l
 dragged by a single point of high leverage.</p>
 </div>
 <div class="section level2">
+<h2 id="watching-the-rod-settle">Watching the rod settle<a class="anchor" aria-label="anchor" href="#watching-the-rod-settle"></a>
+</h2>
+<p>Figure <a href="#fig:lad-strings-anim">5</a> puts the tilting rod in motion, for the data of Figure <a href="#fig:ls-lad">4</a>. As in
+the animation in <a href="least-squares.html#least-squares-regression">Least Squares by Springs</a>, the rod is released from
+a wrong position, too high and tilted the wrong way, and a little friction lets it come to rest. Here it is pulled
+by strings instead of springs. The weights on the strings are filled orange for points above the rod and blue for
+points below, and the label in the corner keeps count.</p>
+<p>Watch what moves the rod. At the start, 10 points are below it and 2 above, so it is pulled down with a net force of
+<span class="math inline">\(8T\)</span>, whatever the distances. That force stays the same as the rod comes down. So the rod does not slow as it
+nears the points, as it would with springs, which pull less as they shorten; it moves at a steady speed, set by the
+friction. The net force changes only when the rod passes a point and that string changes sides. The torque works
+the same way: it depends on which side of the rod each point is on, and on its <span class="math inline">\(x\)</span>, but not on how far away it is.</p>
+<p>The rod comes to rest with 5 points above, 5 below, and 2 on the rod (the green rings). The ten other strings pull
+5 up and 5 down, and here their torques happen to balance as well. The two rings hold the rod there: move or tip it, and at
+least one of their points leaves the rod, and its string pulls the rod back. In general the ring forces, each
+between <span class="math inline">\(-T\)</span> and <span class="math inline">\(T\)</span>, take up whatever the other strings leave unbalanced, as in the conditions above. The sum of the absolute residuals falls from 52.4 to 9.16, the minimum. The
+outlier’s string is the longest, but its weight is no heavier than the others, and the rod ends on the LAD line
+(dashed), far from the least squares line (dotted).</p>
+<p>A string’s pull, <span class="math inline">\(\pm T\)</span>, jumps when its point crosses the rod, so a rod pulled by perfect strings would chatter
+back and forth across the points and never quite stop. In the simulation, each string’s pull is smoothed to
+<span class="math inline">\(T \tanh(e_i / \epsilon)\)</span>, with <span class="math inline">\(\epsilon = 0.003\)</span>: Huber’s connector, a string that is a very stiff spring within
+<span class="math inline">\(\epsilon\)</span> of the rod. This lets the two points on the rod hold it, with forces anywhere between <span class="math inline">\(-T\)</span> and <span class="math inline">\(T\)</span>.
+The code for this is in <code>examples/animate-lad.R</code> in the package source, using <code><a href="../reference/geom_strings.html">geom_strings()</a></code> and <strong>gganimate</strong>.</p>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:lad-strings-anim"></span>
+<img src="figures/lad-strings.gif" alt="Animation of a thick black rod above twelve data points, each shown as a ring with a string to the rod and a square weight beyond it, orange for points above the rod and blue for points below. The rod starts high and tilted down to the right, moves down at a steady speed while turning, overshoots a little and settles on the dashed least absolute deviations line, passing through two points shown as green filled rings. A label in the corner counts the points above, below and on the rod, gives the net pull and direction of turning, and the sum of absolute residuals, which falls from 52.38 to 9.16. A dotted red least squares line, pulled up by an outlier at x = 11, is shown for comparison." width="75%"><p class="caption">
+Figure 5: Least absolute deviations by strings, animated. The rod (black) is pulled by strings with equal weights, and settles on the LAD line (dashed), with two points on the rod (green rings). The label counts the points above and below the rod, which alone set the net pull.
+</p>
+</div>
+</div>
+<div class="section level2">
 <h2 id="strings-are-springs-that-weaken-as-they-stretch">Strings are springs that weaken as they stretch<a class="anchor" aria-label="anchor" href="#strings-are-springs-that-weaken-as-they-stretch"></a>
 </h2>
 <p>A string’s pull, <span class="math inline">\(T \operatorname{sgn}(e_i)\)</span>, is the same as the pull of a spring with stiffness <span class="math inline">\(k_i = T / |e_i|\)</span>:
@@ -338,7 +369,7 @@ suggests an iteration, <em>iteratively reweighted least squares</em> (IRLS): fit
 <span><span class="co">## 11   10 2.012 0.5040   9.186</span></span>
 <span><span class="co">## 31   30 2.018 0.4977   9.161</span></span></code></pre>
 <p>The sum of absolute residuals falls at each step, and the line converges to the LAD line found above.
-Figure <a href="#fig:irls-springs">5</a> draws the result with <code><a href="../reference/geom_spring.html">geom_spring()</a></code>, using the IRLS weights as the stiffness of each
+Figure <a href="#fig:irls-springs">6</a> draws the result with <code><a href="../reference/geom_spring.html">geom_spring()</a></code>, using the IRLS weights as the stiffness of each
 spring (the <code>weight</code> aesthetic, relative to a spring of median stretch, and at most 3). The springs to the two points on the
 line have zero length. The springs to points near the line are stiff, drawn thick with few coils; the outlier’s
 spring is weak, drawn thin with many coils, and pulls on the line no harder than the others.</p>
@@ -356,7 +387,7 @@ spring is weak, drawn thin with many coils, and pulls on the line no harder than
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:irls-springs"></span>
 <img src="least-absolute-deviations_files/figure-html/irls-springs-1.png" alt="Twelve points with the least absolute deviations line. Each point is joined to the line by a spring: springs to points near the line are short and thick with few coils, and the spring to the outlier at x = 11, far above the line, is long, thin and finely coiled." width="70%"><p class="caption">
-Figure 5: The LAD line as springs of stiffness proportional to <span class="math inline">\(1/|e_i|\)</span>, after IRLS. Stiffer springs are drawn thicker and with fewer coils; the spring to the outlier is long but weak, thin and finely coiled.
+Figure 6: The LAD line as springs of stiffness proportional to <span class="math inline">\(1/|e_i|\)</span>, after IRLS. Stiffer springs are drawn thicker and with fewer coils; the spring to the outlier is long but weak, thin and finely coiled.
 </p>
 </div>
 </div>
@@ -366,7 +397,7 @@ Figure 5: The LAD line as springs of stiffness proportional to <span class="math
 <p>In <a href="least-squares.html#bivariate-centroid">Least Squares by Springs</a>, springs from points in the plane to a single
 ring come to rest at the centroid. Replace the springs with strings. Drill a hole in a table at each data point
 <span class="math inline">\(\mathbf{x}_i\)</span>, pass a string through each hole, tie all the strings together on top of the table, and hang a weight
-<span class="math inline">\(m_i\)</span> from each string below (Figure <a href="#fig:varignon">6</a>). Each string pulls the knot towards its hole with force
+<span class="math inline">\(m_i\)</span> from each string below (Figure <a href="#fig:varignon">7</a>). Each string pulls the knot towards its hole with force
 <span class="math inline">\(m_i g\)</span>, whatever its length, and the knot comes to rest at the point <span class="math inline">\(\mathbf{v}\)</span> that minimizes
 <span class="math display">\[
 \sum_i m_i \, \| \mathbf{v} - \mathbf{x}_i \| ,
@@ -383,7 +414,7 @@ point whose distances to the corners of a triangle have the smallest sum.</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:varignon"></span>
 <img src="figures/varignon-frame.png" alt="Drawing of a green rectangular table seen in perspective, with five small holes in it. A brown string runs from each hole across the table top to a common knot, a red point labelled v. Below the table, a string hangs from each hole with a blue ball on its end, labelled m1 to m5; the balls are of different sizes." width="65%"><p class="caption">
-Figure 6: Varignon’s frame. Strings through holes at the points <span class="math inline">\(\mathbf{x}_i\)</span> in a table are tied together at <span class="math inline">\(\mathbf{v}\)</span>, and pulled by weights <span class="math inline">\(m_i\)</span> hanging below. <em>Image</em>: Ag2gaeh, <a href="https://commons.wikimedia.org/wiki/File:Varignon-app.svg" class="external-link">Varignon-app.svg</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC BY-SA 4.0</a>, via Wikimedia Commons.
+Figure 7: Varignon’s frame. Strings through holes at the points <span class="math inline">\(\mathbf{x}_i\)</span> in a table are tied together at <span class="math inline">\(\mathbf{v}\)</span>, and pulled by weights <span class="math inline">\(m_i\)</span> hanging below. <em>Image</em>: Ag2gaeh, <a href="https://commons.wikimedia.org/wiki/File:Varignon-app.svg" class="external-link">Varignon-app.svg</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC BY-SA 4.0</a>, via Wikimedia Commons.
 </p>
 </div>
 </div>
