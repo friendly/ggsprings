@@ -18,10 +18,10 @@ ybar <- mean(gm2007$lifeExp)
 
 ggplot(gm2007, aes(x = gdpPercap, y = lifeExp)) +
   geom_residual_springs(method = lm, formula = y ~ x,
-                        colour = "darkgray", diameter = 2) +
+                        color = "darkgray", diameter = 2) +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
   geom_point(size = 2) +
-  annotate("point", x = xbar, y = ybar, colour = "blue", size = 3) +
+  annotate("point", x = xbar, y = ybar, color = "blue", size = 3) +
   scale_x_log10() +
   ylim(40, 85) +
   theme_minimal(base_size = 14)

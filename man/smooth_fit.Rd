@@ -62,6 +62,18 @@ A \code{weight} aesthetic is used as case weights in the fit (as in
 stiffness of each spring (fewer, thicker coils; see \code{\link[=geom_spring]{geom_spring()}}), so
 that a weighted least squares fit can be shown.
 }
+\section{Computed variables}{
+
+Besides \code{x} and the fitted \code{y}, the stat returns, when the fit is at the
+observed \code{x} values:
+\itemize{
+\item \code{xend}, \code{yend}: the observation.
+\item \code{side}: a factor, \code{"above"} or \code{"below"}, saying which side of the fit the
+observation is on. Map it with \code{\link[ggplot2:after_stat]{ggplot2::after_stat()}}, e.g.
+\code{aes(color = after_stat(side))}, to show the sign of the residuals.
+}
+}
+
 \examples{
 library(ggplot2)
 p <- ggplot(mtcars, aes(wt, mpg)) +
@@ -71,8 +83,11 @@ p <- ggplot(mtcars, aes(wt, mpg)) +
 p + geom_residual_springs(method = lm, formula = y ~ x)
 p + geom_residuals(method = lm, formula = y ~ x)
 
+# color the springs by the sign of the residual
+p + geom_residual_springs(aes(color = after_stat(side)), method = lm, formula = y ~ x)
+
 # by group
-ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+ggplot(mtcars, aes(wt, mpg, color = factor(cyl))) +
   geom_point() +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
   geom_residual_springs(method = lm, formula = y ~ x)

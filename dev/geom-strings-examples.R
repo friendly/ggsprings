@@ -17,16 +17,16 @@ dat$y[11] <- dat$y[11] + 6
 
 # 1. Residual strings for the LAD line, next to residual springs for least squares
 p1 <- ggplot(dat, aes(x, y)) +
-  geom_smooth(method = quantreg::rq, formula = y ~ x, se = FALSE, colour = red) +
-  geom_residual_strings(colour = red) +
+  geom_smooth(method = quantreg::rq, formula = y ~ x, se = FALSE) +
+  geom_residual_strings() +
   labs(title = "1. geom_residual_strings(): LAD line, strings",
        subtitle = "Every weight the same size; the two points on the line hold it (filled rings)") +
   theme_minimal(base_size = 12)
 save(p1, "1-lad-strings.png")
 
 p1b <- ggplot(dat, aes(x, y)) +
-  geom_smooth(method = lm, formula = y ~ x, se = FALSE, colour = blue) +
-  geom_residual_springs(method = lm, formula = y ~ x, colour = blue, diameter = 2.5, coils = 8) +
+  geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
+  geom_residual_springs(method = lm, formula = y ~ x, diameter = 2.5, coils = 8) +
   geom_point() +
   labs(title = "1b. For comparison: geom_residual_springs(), least squares") +
   theme_minimal(base_size = 12)
@@ -40,8 +40,8 @@ qd$y <- 1 + 0.6 * qd$x + rnorm(30, sd = 0.3 + 0.25 * qd$x)
 quant <- function(tau) {
   ggplot(qd, aes(x, y)) +
     geom_smooth(method = quantreg::rq, formula = y ~ x, method.args = list(tau = tau),
-                se = FALSE, colour = red) +
-    geom_residual_strings(method.args = list(tau = tau), colour = red) +
+                se = FALSE) +
+    geom_residual_strings(method.args = list(tau = tau)) +
     labs(title = sprintf("tau = %.1f", tau)) +
     theme_minimal(base_size = 11)
 }
@@ -61,10 +61,9 @@ for (it in 1:200) {
   v <- c(sum(w * pts$x), sum(w * pts$y)) / sum(w)
 }
 p3 <- ggplot(pts, aes(x = v[1], y = v[2], xend = x, yend = y)) +
-  geom_strings(aes(weight = m), colour = "grey20", fill = "#6A8EC7",
-               mass.size = 3, tail.length = 3) +
-  annotate("point", v[1], v[2], colour = red, size = 3) +
-  annotate("text", v[1], v[2], label = "knot", colour = red, vjust = -1) +
+  geom_strings(aes(weight = m), mass.size = 3, tail.length = 3) +
+  annotate("point", v[1], v[2], color = red, size = 3) +
+  annotate("text", v[1], v[2], label = "knot", color = red, vjust = -1) +
   coord_equal() +
   labs(x = "x", y = "y", title = "3. geom_strings(aes(weight = m)): Varignon's frame",
        subtitle = "Weight area proportional to m; the knot rests at the weighted spatial median") +
@@ -72,19 +71,19 @@ p3 <- ggplot(pts, aes(x = v[1], y = v[2], xend = x, yend = y)) +
 save(p3, "3-varignon.png", w = 6.5, h = 5.5)
 
 # 4. Groups and facets, with a legend key: LAD lines by number of cylinders
-p4 <- ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+p4 <- ggplot(mtcars, aes(wt, mpg, color = factor(cyl))) +
   geom_smooth(method = quantreg::rq, formula = y ~ x, se = FALSE) +
   geom_residual_strings() +
   facet_wrap(~ am, labeller = label_both) +
-  labs(colour = "cyl", title = "4. Groups and facets; legend key") +
+  labs(color = "cyl", title = "4. Groups and facets; legend key") +
   theme_minimal(base_size = 12)
 save(p4, "4-groups-facets.png", w = 9, h = 4.5)
 
 # 5. Size parameters: defaults, then larger rings and weights, then no tail
 p5 <- function(...) {
   ggplot(dat, aes(x, y)) +
-    geom_smooth(method = quantreg::rq, formula = y ~ x, se = FALSE, colour = "grey50") +
-    geom_residual_strings(colour = red, ...) +
+    geom_smooth(method = quantreg::rq, formula = y ~ x, se = FALSE) +
+    geom_residual_strings(...) +
     theme_minimal(base_size = 10)
 }
 p5 <- gridExtra::arrangeGrob(
@@ -94,3 +93,43 @@ p5 <- gridExtra::arrangeGrob(
   ncol = 3, top = "5. Size parameters")
 ggsave("dev/strings-figs/5-sizes.png", p5, width = 11, height = 3.8, dpi = 110, bg = "white")
 cat("done\n")
+
+# 6. Color: what the current parameters allow for the parts
+p6 <- function(title, ...) {
+  ggplot(dat, aes(x, y)) +
+    geom_smooth(method = quantreg::rq, formula = y ~ x, se = FALSE, color = "grey40") +
+    geom_residual_strings(...) +
+    labs(title = title) +
+    theme_minimal(base_size = 10)
+}
+p6 <- gridExtra::arrangeGrob(
+  p6("a. default: accent blue, weights faded (mass.alpha = 0.35)"),
+  p6("b. solid weights: mass.alpha = 1", mass.alpha = 1),
+  p6("c. fill = \"grey60\"", fill = "grey60"),
+  p6("d. fill = \"#E69F00\" (contrasting)", fill = "#E69F00"),
+  p6("e. color = \"grey30\", fill = \"#3366FF\"", color = "grey30", fill = "#3366FF"),
+  p6("f. ring.fill = \"white\", held.fill = \"red\"", ring.fill = "white", held.fill = "red"),
+  ncol = 3, top = "6. Colors of the parts: string/ring/outline = color; weight = fill")
+ggsave("dev/strings-figs/6-colors.png", p6, width = 12, height = 7, dpi = 100, bg = "white")
+
+# 7. Fill by side: after_stat(side) is "above" or "below" the line
+p7 <- function(tau, title) {
+  ggplot(qd, aes(x, y)) +
+    geom_smooth(method = quantreg::rq, formula = y ~ x, method.args = list(tau = tau),
+                se = FALSE, color = "grey40") +
+    geom_residual_strings(aes(fill = after_stat(side)), method.args = list(tau = tau),
+                          color = "grey30") +
+    scale_fill_manual(values = c(above = "#E69F00", below = "#56B4E9")) +
+    labs(title = title, fill = NULL) +
+    theme_minimal(base_size = 10) + theme(legend.position = "bottom")
+}
+p7 <- gridExtra::arrangeGrob(
+  p7(0.5, "tau = 0.5 (LAD): equal pulls"),
+  p7(0.8, "tau = 0.8: above pulls 1.6, below 0.4"),
+  ggplot(dat, aes(x, y)) +
+    geom_smooth(method = quantreg::rq, formula = y ~ x, se = FALSE) +
+    geom_residual_strings(aes(fill = after_stat(side))) +
+    labs(title = "default color, default fill scale", fill = NULL) +
+    theme_minimal(base_size = 10) + theme(legend.position = "bottom"),
+  ncol = 3, top = "7. aes(fill = after_stat(side)): weights filled by side of the line")
+ggsave("dev/strings-figs/7-fill-by-side.png", p7, width = 12, height = 4.5, dpi = 100, bg = "white")

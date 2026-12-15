@@ -21,6 +21,9 @@ compute_group_smooth_fit <- function(data, scales, method = NULL, formula = NULL
     fit$xend <- data$x
     fit$yend <- data$y
     if (!is.null(data$weight)) fit$weight <- data$weight
+    # which side of the fit each observation is on, for after_stat(side)
+    fit$side <- factor(ifelse(fit$yend > fit$y, "above", "below"),
+                       levels = c("above", "below"))
   }
   fit
 }
@@ -34,7 +37,7 @@ StatSmoothFit <- ggplot2::ggproto("StatSmoothFit", ggplot2::StatSmooth,
   required_aes = c("x", "y")
 )
 
-# Geoms whose default colour is the same accent colour used by geom_smooth()
+# Geoms whose default color is the same accent color used by geom_smooth()
 aes_color_accent <- ggplot2::GeomSmooth$default_aes["colour"]
 
 accent <- function(class, parent) {
@@ -95,6 +98,14 @@ StatStringsFit <- ggplot2::ggproto("StatStringsFit", StatSmoothFit,
 #' stiffness of each spring (fewer, thicker coils; see [geom_spring()]), so
 #' that a weighted least squares fit can be shown.
 #'
+#' @section Computed variables:
+#' Besides `x` and the fitted `y`, the stat returns, when the fit is at the
+#' observed `x` values:
+#' - `xend`, `yend`: the observation.
+#' - `side`: a factor, `"above"` or `"below"`, saying which side of the fit the
+#'   observation is on. Map it with [ggplot2::after_stat()], e.g.
+#'   `aes(color = after_stat(side))`, to show the sign of the residuals.
+#'
 #' @param mapping,data,position,show.legend,inherit.aes See [ggplot2::layer()].
 #' @param stat The stat; defaults to `StatSmoothFit`.
 #' @param geom The geom used to draw the result.
@@ -112,8 +123,11 @@ StatStringsFit <- ggplot2::ggproto("StatStringsFit", StatSmoothFit,
 #' p + geom_residual_springs(method = lm, formula = y ~ x)
 #' p + geom_residuals(method = lm, formula = y ~ x)
 #'
+#' # color the springs by the sign of the residual
+#' p + geom_residual_springs(aes(color = after_stat(side)), method = lm, formula = y ~ x)
+#'
 #' # by group
-#' ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+#' ggplot(mtcars, aes(wt, mpg, color = factor(cyl))) +
 #'   geom_point() +
 #'   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
 #'   geom_residual_springs(method = lm, formula = y ~ x)

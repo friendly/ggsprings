@@ -15,8 +15,8 @@
 #   fit always has -- has no direction and an undetermined tension: the ring
 #   itself holds the line. It is drawn as a ring only, filled (`held.fill`).
 #   The ring is the point marker; no geom_point() is needed under it.
-# * The string, ring and weight outline use `colour`; the weight is filled with
-#   `fill`, or, if `fill` is NA, with `colour` faded to `mass.alpha`.
+# * The string, ring and weight outline use `color`; the weight is filled with
+#   `fill`, or, if `fill` is NA, with `color` faded to `mass.alpha`.
 # * setup_data() makes room for the tails and weights, which the scales can't
 #   see (the `room.mm` heuristic).
 
@@ -118,7 +118,7 @@ GeomStrings <- ggplot2::ggproto("GeomStrings", ggplot2::Geom,
 #' @param x0,y0,x1,y1 Start (fitted point) and end (observation) coordinates.
 #' @param weight Tension of each string: the weight's area is proportional to it.
 #' @param ring.size,tail.length,mass.size,ring.fill,held.fill,zero.tol See [geom_strings()].
-#' @param mass.fill Fill colour of each weight.
+#' @param mass.fill Fill color of each weight.
 #' @param default.units Units for `x0`, `y0`, `x1`, `y1` when they are numeric.
 #' @param gp A [grid::gpar()] object; vectors of length > 1 apply per string.
 #' @param name,vp Passed to [grid::gTree()].
@@ -206,7 +206,7 @@ makeContent.stringsGrob <- function(x) {
 #' @examples
 #' library(ggplot2)
 #' df <- data.frame(x = 0, y = 1:3, xend = c(2, 3, 4), yend = 1:3, g = c("a", "b", "c"))
-#' ggplot(df, aes(x, y, xend = xend, yend = yend, colour = g)) +
+#' ggplot(df, aes(x, y, xend = xend, yend = yend, color = g)) +
 #'   geom_strings(key_glyph = draw_key_strings)
 draw_key_strings <- function(data, params, size) {
   colour <- data$colour %||% "black"

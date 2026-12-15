@@ -37,8 +37,30 @@
 #' `method` other than [quantreg::rq()] and no `tau`, every string pulls with its
 #' case weight.
 #'
+#' To show which strings pull up and which pull down, fill the weights by the
+#' computed variable `side` (`"above"` or `"below"` the line):
+#' `geom_residual_strings(aes(fill = after_stat(side)))`. A point on the line
+#' has no weight drawn, so its `side` does not show.
+#'
 #' Only vertical residuals (`y` on `x`) are supported in
 #' `geom_residual_strings()`.
+#'
+#' @section Colors:
+#' The string, its ring and the outline of its weight are drawn in `color`
+#' (in `geom_residual_strings()`, the accent color of [ggplot2::geom_smooth()]
+#' by default). The weight is filled with `fill`, or, if `fill` is `NA` (the
+#' default), with `color` faded to `mass.alpha`. Rings are open (`ring.fill =
+#' NA`), except those of the points on the line, filled with `held.fill`. Some
+#' useful choices:
+#' - `mass.alpha = 1`: solid weights in the string color.
+#' - A contrasting `fill`, such as `fill = "#E69F00"`: the weights, which show
+#'   the tensions, stand out from the strings.
+#' - A quiet `color` with a strong `fill`, such as `color = "grey30", fill =
+#'   "#3366FF"`: the eye goes to the weights.
+#' - `aes(fill = after_stat(side))`: weights filled by the side of the line.
+#'
+#' See `examples/strings-colors.R` in the package's GitHub repository for a
+#' comparison of these.
 #'
 #' @section Room for the weights:
 #' The tails and weights are drawn in mm, outside the range of the data, which
@@ -58,10 +80,10 @@
 #'   weight's side is `mass.size * sqrt(weight)`, so its area is proportional to
 #'   the tension.
 #' @param mass.alpha When `fill` is `NA` (the default), the weights are filled
-#'   with `colour`, faded to this opacity.
-#' @param ring.fill Fill colour of the rings (default `NA`, open rings).
-#' @param held.fill Fill colour of the rings of zero-length strings, the
-#'   observations that hold the line. `"auto"` (the default) uses `colour`.
+#'   with `color`, faded to this opacity.
+#' @param ring.fill Fill color of the rings (default `NA`, open rings).
+#' @param held.fill Fill color of the rings of zero-length strings, the
+#'   observations that hold the line. `"auto"` (the default) uses `color`.
 #' @param zero.tol Strings shorter than this, in mm, are treated as having zero
 #'   length.
 #'
@@ -72,7 +94,7 @@
 #' - **`y`**
 #' - **`xend`**
 #' - **`yend`**
-#' - `colour`
+#' - `color`
 #' - `fill`
 #' - `linewidth`
 #' - `linetype`
@@ -82,7 +104,7 @@
 #' `weight` is the tension of each string (default `1`), shown by the area of
 #' the weight hanging from it. `fill` is the fill of the weights. In
 #' `geom_residual_strings()`, `weight` is also used as the case weights in the
-#' fit, and the default `colour` is the accent colour of
+#' fit, and the default `color` is the accent color of
 #' [ggplot2::geom_smooth()].
 #'
 #' @return A ggplot2 layer
@@ -100,7 +122,7 @@
 #' knot <- optim(colMeans(pts[, 1:2]), dist)$par
 #' ggplot(pts, aes(x = knot[1], y = knot[2], xend = x, yend = y)) +
 #'   geom_strings(aes(weight = m), fill = "steelblue") +
-#'   annotate("point", knot[1], knot[2], colour = "red", size = 3) +
+#'   annotate("point", knot[1], knot[2], color = "red", size = 3) +
 #'   coord_equal() +
 #'   labs(x = "x", y = "y")
 #'
@@ -111,18 +133,23 @@
 #'     geom_smooth(method = quantreg::rq, formula = y ~ x, se = FALSE)
 #'   print(p + geom_residual_strings())
 #'
+#'   # Colors: quiet strings, strong weights; or a contrasting fill
+#'   print(p + geom_residual_strings(color = "grey30", fill = "#3366FF"))
+#'   print(p + geom_residual_strings(fill = "#E69F00", ring.fill = "white"))
+#'
 #'   # Quantile regression, tau = 0.8: points above the line pull with
-#'   # tension 1.6, points below with 0.4
+#'   # tension 1.6, points below with 0.4; the weights filled by side
 #'   q8 <- list(tau = 0.8)
 #'   print(ggplot(mtcars, aes(wt, mpg)) +
 #'     geom_smooth(method = quantreg::rq, formula = y ~ x, method.args = q8, se = FALSE) +
-#'     geom_residual_strings(method.args = q8))
+#'     geom_residual_strings(aes(fill = after_stat(side)), method.args = q8) +
+#'     scale_fill_manual(values = c(above = "#E69F00", below = "#56B4E9")))
 #'
 #'   # By group, with a legend
-#'   print(ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+#'   print(ggplot(mtcars, aes(wt, mpg, color = factor(cyl))) +
 #'     geom_smooth(method = quantreg::rq, formula = y ~ x, se = FALSE) +
 #'     geom_residual_strings() +
-#'     labs(colour = "cyl"))
+#'     labs(color = "cyl"))
 #' }
 geom_strings <- function(mapping = NULL, data = NULL, stat = "identity",
                          position = "identity", ...,

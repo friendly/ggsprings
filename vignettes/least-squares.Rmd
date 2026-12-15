@@ -584,11 +584,11 @@ tangents <- data.frame(x1 = xbar + c(-1, 1) * sx,
                        y1 = ybar + c(-1, 1) * b * sx)
 
 ggplot(anscombe, aes(x = x1, y = y1)) +
-  geom_polygon(data = ell, fill = "skyblue", alpha = 0.3, colour = "blue") +
-  geom_vline(xintercept = tangents$x1, linetype = "dashed", colour = "grey40") +
+  geom_polygon(data = ell, fill = "skyblue", alpha = 0.3, color = "blue") +
+  geom_vline(xintercept = tangents$x1, linetype = "dashed", color = "grey40") +
   geom_abline(intercept = coef(model)[1], slope = b, linewidth = 1.2) +
-  geom_spring(aes(xend = x1, yend = fitted), colour = "blue", linewidth = 0.8) +
-  geom_point(size = 3, colour = "red") +
+  geom_spring(aes(xend = x1, yend = fitted), color = "blue", linewidth = 0.8) +
+  geom_point(size = 3, color = "red") +
   geom_point(data = tangents, shape = 21, size = 4, fill = "white", stroke = 1.5) +
   annotate("point", x = xbar, y = ybar, shape = 23, size = 5, fill = "white", stroke = 1.5)
 ```
@@ -617,11 +617,11 @@ ells <- do.call(rbind, lapply(split(quartet, quartet$set), function(d)
   data.frame(set = d$set[1], data_ellipse(d$x, d$y))))
 
 ggplot(quartet, aes(x = x, y = y)) +
-  geom_polygon(data = ells, fill = "skyblue", alpha = 0.3, colour = "blue") +
+  geom_polygon(data = ells, fill = "skyblue", alpha = 0.3, color = "blue") +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE, fullrange = TRUE,
-              colour = "black", linewidth = 1) +
-  geom_residual_springs(method = lm, formula = y ~ x, colour = "blue") +
-  geom_point(size = 2.5, colour = "red") +
+              color = "black", linewidth = 1) +
+  geom_residual_springs(method = lm, formula = y ~ x, color = "blue") +
+  geom_point(size = 2.5, color = "red") +
   facet_wrap(~ set, labeller = label_both) +
   theme_minimal(base_size = 14)
 ```

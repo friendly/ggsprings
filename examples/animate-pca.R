@@ -82,12 +82,12 @@ rods <- data.frame(frame = rod$frame,
 # ---- animate ----------------------------------------------------------------
 p <- ggplot() +
   geom_abline(intercept = ybar - tan(theta_pc1) * xbar, slope = tan(theta_pc1),
-              colour = "grey70", linetype = "dashed") +
+              color = "grey70", linetype = "dashed") +
   geom_spring(data = springs, aes(x = x, y = y, xend = xend, yend = yend),
-              colour = "blue", diameter = 3, shape = "coil") +
+              color = "blue", diameter = 3, shape = "coil") +
   geom_segment(data = rods, aes(x = x, y = y, xend = xend, yend = yend),
                linewidth = 2, lineend = "round") +
-  geom_point(data = df, aes(x, y), size = 3, colour = "red") +
+  geom_point(data = df, aes(x, y), size = 3, color = "red") +
   annotate("point", x = xbar, y = ybar, size = 4, shape = 21, fill = "white", stroke = 1.5) +
   coord_equal(xlim = xbar + c(-1, 1) * half, ylim = ybar + c(-1, 1) * half * 0.75) +
   labs(title = "Principal components by springs",

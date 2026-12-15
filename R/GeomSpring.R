@@ -166,7 +166,7 @@ makeContent.springGrob <- function(x) {
   helix <- x$shape == "helix"
 
   # The springs are drawn one after another, each as a sequence of pieces:
-  #   outline: a wider line in the outline colour under the whole spring, so a
+  #   outline: a wider line in the outline color under the whole spring, so a
   #            spring cuts through the springs drawn before it;
   #   back:    (helix) the runs of wire behind the axis, faded;
   #   halo:    (helix, with an outline) a thin outline under each front run,
@@ -251,7 +251,7 @@ has_outline <- function(colour) {
   !is.null(colour) && length(colour) > 0 && !all(is.na(colour))
 }
 
-# Multiply the alpha channel of colours by `f`.
+# Multiply the alpha channel of colors by `f`.
 fade_colour <- function(col, f) {
   rgba <- grDevices::col2rgb(col, alpha = TRUE)
   grDevices::rgb(rgba[1, ], rgba[2, ], rgba[3, ], rgba[4, ] * f,
@@ -366,7 +366,7 @@ spring_coils <- function(coils, weight = 1) {
 #' @examples
 #' library(ggplot2)
 #' df <- data.frame(x = 1:3, y = 1, xend = 1:3, yend = 2:4, g = c("a", "b", "c"))
-#' ggplot(df, aes(x, y, xend = xend, yend = yend, colour = g)) +
+#' ggplot(df, aes(x, y, xend = xend, yend = yend, color = g)) +
 #'   geom_spring(key_glyph = draw_key_spring)
 draw_key_spring <- function(data, params, size) {
   springGrob(

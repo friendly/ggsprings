@@ -115,13 +115,13 @@ different lengths easy to compare.}
 \item{n}{Number of points used to draw each coil of a spring (ignored for
 \code{"zigzag"}, which needs only its turning points).}
 
-\item{outline.colour}{Colour of an outline drawn under each spring, or \code{NA}
+\item{outline.colour}{Color of an outline drawn under each spring, or \code{NA}
 (the default) for none. The springs are drawn one at a time, each on top
 of its own outline, so an outline cuts a gap through the springs drawn
 before it. Where springs cross, you can then follow each one through the
-crossing. An outline in the background colour (e.g. \code{"white"}) gives just
-the gaps; a contrasting colour (e.g. \code{"red"}, \code{"grey30"}) gives each spring
-a coloured edge. With \code{shape = "helix"}, the front of the wire also gets a
+crossing. An outline in the background color (e.g. \code{"white"}) gives just
+the gaps; a contrasting color (e.g. \code{"red"}, \code{"grey30"}) gives each spring
+a colored edge. With \code{shape = "helix"}, the front of the wire also gets a
 thin outline, so it visibly crosses over the back.}
 
 \item{outline.linewidth}{Width of the outline on each side of the wire, in
@@ -182,7 +182,7 @@ screen.
 \item \strong{\code{y}}
 \item \strong{\code{xend}}
 \item \strong{\code{yend}}
-\item \code{colour}
+\item \code{color}
 \item \code{linewidth}
 \item \code{linetype}
 \item \code{alpha}
@@ -218,8 +218,8 @@ xbar <- mean(df$x)
 ybar <- mean(df$y)
 
 ggplot(df, aes(x, y)) +
-  geom_spring(aes(xend = xbar, yend = ybar), colour = "blue") +
-  geom_point(size = 3, colour = "red") +
+  geom_spring(aes(xend = xbar, yend = ybar), color = "blue") +
+  geom_point(size = 3, color = "red") +
   annotate("point", x = xbar, y = ybar, size = 5, shape = 15)
 
 # spring aesthetics, with groups and facets
@@ -230,7 +230,7 @@ df <- data.frame(
   coils = c(5, 10, 15, 5, 10, 15)
 )
 
-ggplot(df, aes(x, y, xend = xend, yend = yend, colour = class)) +
+ggplot(df, aes(x, y, xend = xend, yend = yend, color = class)) +
   geom_spring(aes(coils = coils), diameter = 4) +
   facet_wrap(~class)
 
@@ -246,10 +246,10 @@ p + geom_spring(diameter = 5, shape = "helix", linewidth = 1)
 set.seed(2)
 df <- data.frame(x = runif(12), y = runif(12), xend = runif(12), yend = runif(12))
 p <- ggplot(df, aes(x, y, xend = xend, yend = yend)) + coord_equal()
-p + geom_spring(linewidth = 1, colour = "steelblue4")
-p + geom_spring(linewidth = 1, colour = "steelblue4", outline.colour = "white")
-p + geom_spring(linewidth = 1, colour = "steelblue4", outline.colour = "red")
-p + geom_spring(linewidth = 1, colour = "steelblue4", shape = "helix",
+p + geom_spring(linewidth = 1, color = "steelblue4")
+p + geom_spring(linewidth = 1, color = "steelblue4", outline.colour = "white")
+p + geom_spring(linewidth = 1, color = "steelblue4", outline.colour = "red")
+p + geom_spring(linewidth = 1, color = "steelblue4", shape = "helix",
                 outline.colour = "white")
 }
 \seealso{

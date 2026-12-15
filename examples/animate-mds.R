@@ -48,7 +48,7 @@ springs <- align(align(network_springs(sim)), "xend", "yend")
 masses  <- align(network_masses(sim))
 masses$city <- city[masses$node]
 
-stretch_colours <- scale_colour_gradient2(low = "blue", mid = "grey70", high = "red",
+stretch_colors <- scale_color_gradient2(low = "blue", mid = "grey70", high = "red",
                                           limits = c(-3.5, 3.5))
 
 # ---- animate ------------------------------------------------------------------
@@ -58,12 +58,12 @@ keep <- unique(c(keep, sim$steps))
 length(keep)
 
 p <- ggplot(springs[springs$step %in% keep, ], aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+  geom_spring(aes(xend = xend, yend = yend, color = stretch),
               diameter = 1.2, coils = 4, linewidth = 0.3) +
   geom_point(data = masses[masses$step %in% keep, ], size = 3) +
   geom_text(aes(label = city), data = masses[masses$step %in% keep, ],
             size = 3.5, vjust = -0.9) +
-  stretch_colours +
+  stretch_colors +
   coord_equal() +
   theme_void(base_size = 14) +
   theme(legend.position = "bottom",

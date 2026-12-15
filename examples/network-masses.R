@@ -24,7 +24,7 @@ nets <- list(
 sims <- lapply(nets, simulate_network, steps = 10000)
 sims
 
-# ---- snapshots: springs coloured by stretch, points sized by mass -----------
+# ---- snapshots: springs colored by stretch, points sized by mass -----------
 
 show <- c(0, 50, 150, 400)
 get <- function(f, steps) {
@@ -42,11 +42,11 @@ springs$when <- factor(springs$when, levels = lev)
 masses$when  <- factor(masses$when, levels = lev)
 
 ggplot(springs, aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+  geom_spring(aes(xend = xend, yend = yend, color = stretch),
               diameter = 2, coils = 5, linewidth = 0.5) +
   geom_point(aes(size = mass), data = masses,
-             shape = 21, fill = "grey30", colour = "white") +
-  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red",
+             shape = 21, fill = "grey30", color = "white") +
+  scale_color_gradient2(low = "blue", mid = "grey40", high = "red",
                          limits = c(-1, 1), oob = scales::squish) +
   scale_size_area(max_size = 5, limits = c(0, 5), breaks = c(1, 3, 5)) +
   facet_grid(network ~ when) +
@@ -61,10 +61,10 @@ energy <- do.call(rbind, Map(function(sim, label) {
   transform(network_energy(sim), network = label)
 }, sims, names(sims)))
 
-ggplot(energy, aes(time, total, colour = network)) +
+ggplot(energy, aes(time, total, color = network)) +
   geom_line(linewidth = 1) +
   scale_y_log10() +
-  labs(y = "total energy (log scale)", colour = NULL) +
+  labs(y = "total energy (log scale)", color = NULL) +
   theme_minimal(base_size = 14) +
   theme(legend.position = "bottom")
 
@@ -87,9 +87,9 @@ moved <- data.frame(x = eq[, 1], y = eq[, 2], xend = uneq[, 1], yend = uneq[, 2]
                     mass = mass)
 
 ggplot(moved, aes(x, y)) +
-  geom_segment(aes(xend = xend, yend = yend), colour = "grey60",
+  geom_segment(aes(xend = xend, yend = yend), color = "grey60",
                arrow = arrow(length = unit(2, "mm"))) +
-  geom_point(colour = "grey60", size = 2) +
+  geom_point(color = "grey60", size = 2) +
   geom_point(aes(xend, yend, size = mass)) +
   scale_size_area(max_size = 5, limits = c(0, 5), breaks = c(1, 3, 5)) +
   coord_equal() +
@@ -106,11 +106,11 @@ if (requireNamespace("gganimate", quietly = TRUE)) {
   sp <- network_springs(sim, steps = keep)
   ms <- network_masses(sim, steps = keep)
   p <- ggplot(sp, aes(x, y)) +
-    geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+    geom_spring(aes(xend = xend, yend = yend, color = stretch),
                 diameter = 2.5, coils = 6, linewidth = 0.7) +
     geom_point(aes(size = mass), data = ms,
-               shape = 21, fill = "grey30", colour = "white") +
-    scale_colour_gradient2(low = "blue", mid = "grey40", high = "red",
+               shape = 21, fill = "grey30", color = "white") +
+    scale_color_gradient2(low = "blue", mid = "grey40", high = "red",
                            limits = c(-1, 1), oob = scales::squish) +
     scale_size_area(max_size = 7, limits = c(0, 5), breaks = c(1, 3, 5)) +
     coord_equal() +

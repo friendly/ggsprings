@@ -130,8 +130,8 @@ xbar <- mean(df$x)
 
 ggplot(df, aes(x, y)) +
   geom_vline(xintercept = xbar, linewidth = 2) +
-  geom_spring(aes(xend = xbar, yend = y), colour = "blue", diameter = 4, linewidth = 0.6) +
-  geom_point(size = 4, colour = "red") +
+  geom_spring(aes(xend = xbar, yend = y), color = "blue", diameter = 4, linewidth = 0.6) +
+  geom_point(size = 4, color = "red") +
   scale_y_continuous(breaks = 1:N) +
   labs(x = "Value (x)", y = "Observation")
 ```
@@ -150,8 +150,8 @@ xbar <- mean(df$x)
 ybar <- mean(df$y)
 
 ggplot(df, aes(x, y)) +
-  geom_spring(aes(xend = xbar, yend = ybar), colour = "blue", linewidth = 0.6) +
-  geom_point(size = 4, colour = "red") +
+  geom_spring(aes(xend = xbar, yend = ybar), color = "blue", linewidth = 0.6) +
+  geom_point(size = 4, color = "red") +
   annotate("point", x = xbar, y = ybar, size = 6, shape = 15) +
   coord_equal()
 ```
@@ -178,11 +178,11 @@ Fits are computed separately for each group (or facet panel), as with
 `x` and `y`:
 
 ``` r
-ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+ggplot(mtcars, aes(wt, mpg, color = factor(cyl))) +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
   geom_residual_springs(method = lm, formula = y ~ x) +
   geom_point(size = 2) +
-  labs(colour = "Cylinders")
+  labs(color = "Cylinders")
 ```
 
 <img src="man/figures/README-groups-1.png" alt="Separate regression lines and residual springs for cars with 4, 6 and 8 cylinders."  />
@@ -201,12 +201,12 @@ d$y <- 2 + 0.8 * d$x + rnorm(10, sd = 1.2) + ifelse(d$w == 5, 2.2, 0)
 
 ggplot(d, aes(x, y, weight = w)) +
   geom_smooth(aes(weight = NULL, linetype = "unweighted"),
-              method = lm, formula = y ~ x, se = FALSE, colour = "grey50") +
+              method = lm, formula = y ~ x, se = FALSE, color = "grey50") +
   geom_smooth(aes(linetype = "weighted"), method = lm, formula = y ~ x, se = FALSE) +
-  geom_residual_springs(aes(colour = after_stat(factor(weight))),
+  geom_residual_springs(aes(color = after_stat(factor(weight))),
                         method = lm, formula = y ~ x, coils = 6, diameter = 3.5) +
-  geom_point(aes(colour = factor(w)), size = 3) +
-  scale_colour_manual(values = c("1" = "#4A90D9", "5" = "#D9534F"), name = "weight") +
+  geom_point(aes(color = factor(w)), size = 3) +
+  scale_color_manual(values = c("1" = "#4A90D9", "5" = "#D9534F"), name = "weight") +
   scale_linetype_manual(values = c(unweighted = "dashed", weighted = "solid"), name = "fit")
 ```
 
@@ -214,7 +214,7 @@ ggplot(d, aes(x, y, weight = w)) +
 
 ## Spring aesthetics
 
-Besides the usual `colour`, `linewidth`, `linetype` and `alpha`,
+Besides the usual `color`, `linewidth`, `linetype` and `alpha`,
 `geom_spring()` understands:
 
 - `diameter`: the diameter of the coils, in mm (default 3);
@@ -256,6 +256,34 @@ p
 ```
 
 <img src="man/figures/README-shapes-1.png" alt="A short and a long spring drawn in each of the three shapes: zigzag, wave and coil."  />
+
+## Strings: least absolute deviations
+
+A spring pulls harder the more it is stretched, which gives least
+squares. A string pulled by a hanging weight pulls with the same force
+at any length, which gives **least absolute deviations** (LAD): the line
+that minimizes the sum of the absolute residuals.
+`geom_residual_strings()` fits the median regression line with
+`quantreg::rq()` and draws each residual as a string, running through a
+ring at the observation to a weight. All the weights are the same size,
+whatever the length of the string. The filled rings are the points on
+the line, which hold it in place. Compare the springs for the same data,
+[above](#regression-residual-springs):
+
+``` r
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_smooth(method = quantreg::rq, formula = y ~ x, se = FALSE) +
+  geom_residual_strings()
+```
+
+<img src="man/figures/README-strings-1.png" alt="Scatterplot of mpg against weight with the median regression line; each point is shown as a ring, connected to the line by a vertical string that ends in a small square weight. Two points on the line are filled rings."  />
+
+`geom_strings()` draws strings between any pairs of points, as
+`geom_spring()` does for springs, with a `weight` aesthetic for the
+tension. With `method.args = list(tau = )`, `geom_residual_strings()`
+shows quantile regression. See the vignette [Least Absolute Deviations
+by Weights and
+Strings](https://friendly.github.io/ggsprings/articles/least-absolute-deviations.html).
 
 ## Learn more
 

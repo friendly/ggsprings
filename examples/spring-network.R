@@ -103,7 +103,7 @@ for (step in seq_len(steps)) {
 max(abs(calc_accel(xx, 0 * vv)))
 
 # ---- Draw the network with ggsprings --------------------------------------
-# Each spring is coloured by its stretch, d - d0: red when stretched, blue
+# Each spring is colored by its stretch, d - d0: red when stretched, blue
 # when compressed. At equilibrium the forces at every mass balance; with the
 # repulsion pushing the masses apart, the springs end up somewhat stretched.
 
@@ -116,13 +116,13 @@ spring_df <- function(xx, step) {
 }
 mass_df <- function(xx, step) data.frame(step = step, x = xx[, 1], y = xx[, 2])
 
-# colours saturate beyond |stretch| = 1, so the small stretches at
+# colors saturate beyond |stretch| = 1, so the small stretches at
 # equilibrium are still visible
 stretch_scale <- function(lim)
-  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red",
+  scale_color_gradient2(low = "blue", mid = "grey40", high = "red",
                          limits = c(-lim, lim), oob = scales::squish,
                          name = "stretch (d - d0)")
-stretch_guide <- guides(colour = guide_colourbar(
+stretch_guide <- guides(color = guide_colorbar(
   direction = "horizontal",
   theme = theme(legend.title.position = "top", legend.key.width = unit(4, "cm"))))
 
@@ -134,7 +134,7 @@ springs$step <- lab(springs$step)
 masses$step  <- lab(masses$step)
 
 ggplot(springs, aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+  geom_spring(aes(xend = xend, yend = yend, color = stretch),
               diameter = 2, coils = 5, linewidth = 0.6) +
   geom_point(data = masses, size = 3) +
   stretch_scale(1) +
@@ -153,7 +153,7 @@ aspring <- do.call(rbind, Map(spring_df, frames, as.integer(names(frames))))
 amass   <- do.call(rbind, Map(mass_df,   frames, as.integer(names(frames))))
 
 p <- ggplot(aspring, aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+  geom_spring(aes(xend = xend, yend = yend, color = stretch),
               diameter = 2.5, coils = 6, linewidth = 0.7) +
   geom_point(data = amass, size = 4) +
   stretch_scale(1) +

@@ -173,8 +173,6 @@ Still to do before submitting:
 - [ ] `geom_strings()` and `geom_residual_strings()`: **moved into `R/` 2026-12-15** (plan in
   `issues/geom-strings.md`; decisions: `room.mm` heuristic, `2 * tau`, ring as the point marker,
   accent blue). Still to do:
-  - use it in the LAD vignette (the outlier figure, or a quantile-regression figure), in place of
-    the hand-drawn strings where that is simpler;
   - horizontal residuals (`orientation = "y"`) are not supported (documented); see the
     `direction` idea below;
   - rebuild the pkgdown site (new "Strings" reference section);
@@ -220,7 +218,24 @@ Still to do before submitting:
   strings are filled rings only; `room.mm` widens the limits and `NA` turns it off; fit equals
   `quantreg::rq()` and tensions are `2 * tau` / `2 * (1 - tau)` for tau = 0.5, 0.2, 0.8; case
   weights in the fit and the tensions; any `method`. 139 tests pass; R CMD check 0 errors,
-  0 warnings, 0 notes.
+  0 warnings, 0 notes. Site rebuilt (`fd29196`).
+- **LAD vignette** uses it: the right panel of the outlier figure (`ls-lad`) is now
+  `geom_residual_strings()` (`quantreg::rq()` gives the same, unique, line as `lad_line()`), with a
+  paragraph introducing it and `geom_strings()`; the quantile-regression hint shows
+  `method.args = list(tau = 0.8)`; the spatial-median hint suggests `geom_strings(aes(weight = m))`.
+  `dev/geom-strings-examples.R` now uses the default colours (accent blue).
+- **Version 0.5.0.9600.** Computed variable `side` ("above"/"below" the fit) in the smooth-fit
+  stat, for `aes(fill = after_stat(side))` on residual strings or `aes(color = after_stat(side))` on
+  springs; docs, examples, test (146 tests pass). "Colors" section and color examples in
+  `?geom_strings`; `dev/strings-figs/6-colours.png`, `7-fill-by-side.png`.
+- **`examples/`:** `strings-regression.R` (Anscombe 3, Engel quantiles filled by side, groups,
+  case weights), `strings-weber.R` (population-weighted spatial median of the 48 states, Weiszfeld),
+  `strings-colors.R` (color options). Old scripts that fail, unrelated: `anscombe.R`
+  (`GeomSmoothSpring`), `means-by-springs.R` (needs dplyr), `mosaics.R` (needs ggmosaic).
+- **"color", not "colour"** in all text, roxygen, vignettes, README, NEWS, `examples/`, `dev/`
+  (code there too); `outline.colour`, internal code, tests and `issues/` unchanged.
+- **README:** new section "Strings: least absolute deviations" after "Spring aesthetics".
+  R CMD check 0/0/0.
 
 **2026-12-13.** `geom_strings()` prototype; version 0.5.0.9500.
 

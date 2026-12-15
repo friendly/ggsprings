@@ -80,13 +80,13 @@ network_masses <- function(frames) {
     frames, names(frames)))
 }
 
-# Springs coloured by stretch: red stretched, blue compressed. The colours
+# Springs colored by stretch: red stretched, blue compressed. The colors
 # saturate beyond |stretch| = 1, so the small stretches at the end still show.
-stretch_colours <- list(
-  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red",
+stretch_colors <- list(
+  scale_color_gradient2(low = "blue", mid = "grey40", high = "red",
                          limits = c(-1, 1), oob = scales::squish,
                          name = "stretch (d - d0)"),
-  guides(colour = guide_colourbar(
+  guides(color = guide_colorbar(
     direction = "horizontal",
     theme = theme(legend.title.position = "top",
                   legend.key.width = unit(4, "cm"))))
@@ -104,10 +104,10 @@ snap <- function(d) transform(d[d$step %in% show, ],
                               step = factor(step, levels = show,
                                             labels = paste("step", show)))
 ggplot(snap(springs), aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+  geom_spring(aes(xend = xend, yend = yend, color = stretch),
               diameter = 2, coils = 5, linewidth = 0.6) +
   geom_point(data = snap(masses), size = 2.5) +
-  stretch_colours +
+  stretch_colors +
   facet_wrap(~ step, nrow = 1) +
   coord_equal() +
   theme_void() +
@@ -118,10 +118,10 @@ ggplot(snap(springs), aes(x, y)) +
 # every third kept step (every 15 time steps), and the last
 keep <- unique(c(seq(0, 2500, by = 15), 2500))
 p <- ggplot(springs[springs$step %in% keep, ], aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+  geom_spring(aes(xend = xend, yend = yend, color = stretch),
               diameter = 2.5, coils = 6, linewidth = 0.7) +
   geom_point(data = masses[masses$step %in% keep, ], size = 4) +
-  stretch_colours +
+  stretch_colors +
   coord_equal() +
   theme_void(base_size = 14) +
   theme(legend.position = "bottom",

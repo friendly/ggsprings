@@ -73,9 +73,9 @@
 #' sim
 #' library(ggplot2)
 #' ggplot(network_springs(sim, steps = c(0, sim$steps)), aes(x, y)) +
-#'   geom_spring(aes(xend = xend, yend = yend, colour = stretch)) +
+#'   geom_spring(aes(xend = xend, yend = yend, color = stretch)) +
 #'   geom_point(data = network_masses(sim, steps = c(0, sim$steps)), size = 3) +
-#'   scale_colour_gradient2(low = "blue", mid = "grey40", high = "red") +
+#'   scale_color_gradient2(low = "blue", mid = "grey40", high = "red") +
 #'   facet_wrap(~ step, labeller = label_both) +
 #'   coord_equal()
 spring_network <- function(edges, n = NULL, x0 = NULL, mass = 1, size = 3) {
@@ -258,14 +258,14 @@ print.spring_network <- function(x, ...) {
 #' sim <- simulate_network(net)
 #' sim
 #'
-#' # the network at a few steps, springs coloured by stretch
+#' # the network at a few steps, springs colored by stretch
 #' library(ggplot2)
 #' show <- c(0, 50, 150, 400, sim$steps)
 #' ggplot(network_springs(sim, steps = show), aes(x, y)) +
-#'   geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+#'   geom_spring(aes(xend = xend, yend = yend, color = stretch),
 #'               diameter = 2, coils = 5) +
 #'   geom_point(data = network_masses(sim, steps = show), size = 2) +
-#'   scale_colour_gradient2(low = "blue", mid = "grey40", high = "red") +
+#'   scale_color_gradient2(low = "blue", mid = "grey40", high = "red") +
 #'   facet_wrap(~ step, nrow = 1) +
 #'   coord_equal() +
 #'   theme_void() +
@@ -467,9 +467,9 @@ network_masses <- function(sim, steps = NULL) {
 #' library(ggplot2)
 #' en_long <- stack(en[c("kinetic", "spring", "repulsion", "total")])
 #' en_long$time <- en$time
-#' ggplot(en_long, aes(time, values, colour = ind)) +
+#' ggplot(en_long, aes(time, values, color = ind)) +
 #'   geom_line() +
-#'   labs(y = "energy", colour = NULL)
+#'   labs(y = "energy", color = NULL)
 network_energy <- function(sim, steps = NULL) {
   pos <- select_steps(sim, steps)
   sp <- network_springs(sim, steps)

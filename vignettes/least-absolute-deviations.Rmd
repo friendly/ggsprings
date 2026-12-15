@@ -145,29 +145,29 @@ labels <- data.frame(panel = factor(lev[c(1, 1, 2, 2)], levels = lev),
 
 ggplot() +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("guide"),
-               colour = "grey85", linewidth = 1.2, lineend = "round",
+               color = "grey85", linewidth = 1.2, lineend = "round",
                position = position_nudge(x = 0.07)) +
   geom_spring(aes(x, y, xend = xend, yend = yend), data = get("spring"),
-              colour = blue, diameter = 4, coils = 8, linewidth = 0.8) +
+              color = blue, diameter = 4, coils = 8, linewidth = 0.8) +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("link"), linewidth = 0.8) +
-  geom_polygon(aes(x, y, group = panel), data = get("pulley"), fill = "grey92", colour = "grey20") +
+  geom_polygon(aes(x, y, group = panel), data = get("pulley"), fill = "grey92", color = "grey20") +
   geom_rect(aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), data = get("mass"),
-            fill = "#F4D9CF", colour = red) +
+            fill = "#F4D9CF", color = red) +
   geom_text(aes((xmin + xmax) / 2, (ymin + ymax) / 2), label = "m", data = get("mass"),
-            colour = red, size = 5, fontface = "italic") +
+            color = red, size = 5, fontface = "italic") +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("rest"),
-               linetype = "dashed", colour = "grey50") +
-  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("rise"), colour = red,
+               linetype = "dashed", color = "grey50") +
+  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("rise"), color = red,
                arrow = arrow(length = unit(2, "mm"), ends = "both")) +
   geom_text(aes(x + 0.12, (y + yend) / 2), label = "|e|", data = get("rise"),
-            colour = red, hjust = 0, size = 5.2) +
-  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("force"), colour = blue,
+            color = red, hjust = 0, size = 5.2) +
+  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("force"), color = blue,
                linewidth = 1, arrow = arrow(length = unit(2.5, "mm"))) +
   geom_text(aes(x - 0.12, (y + yend) / 2, label = lab), data = get("force"),
-            colour = blue, hjust = 1, size = 4.3, lineheight = 0.9) +
-  geom_text(aes(x, y, label = lab), data = labels, hjust = 0, size = 4.3, colour = "grey25") +
+            color = blue, hjust = 1, size = 4.3, lineheight = 0.9) +
+  geom_text(aes(x, y, label = lab), data = labels, hjust = 0, size = 4.3, color = "grey25") +
   geom_point(aes(x, y), data = get("obs"), shape = 21, size = 4, stroke = 1.2, fill = "white") +
-  geom_point(aes(x, y), data = get("fitted"), shape = 22, size = 4, fill = blue, colour = blue) +
+  geom_point(aes(x, y), data = get("fitted"), shape = 22, size = 4, fill = blue, color = blue) +
   facet_wrap(~ panel) +
   coord_equal(xlim = c(-1.5, 3.5), ylim = c(-3.1, 2), clip = "off") +
   theme_void(base_size = 13) +
@@ -209,15 +209,15 @@ curves <- rbind(transform(curves, what = "energy, U(e)", value = energy),
 curves$kind <- factor(curves$kind, levels = kinds)
 corner <- data.frame(what = "force, F(e)", x = 0, y = -1, yend = 1)
 
-ggplot(curves, aes(e, value, colour = kind, linetype = kind)) +
-  geom_hline(yintercept = 0, colour = "grey80") +
+ggplot(curves, aes(e, value, color = kind, linetype = kind)) +
+  geom_hline(yintercept = 0, color = "grey80") +
   geom_segment(aes(x = x, y = y, xend = x, yend = yend), data = corner, inherit.aes = FALSE,
-               colour = red, linetype = "dotted", linewidth = 1) +
+               color = red, linetype = "dotted", linewidth = 1) +
   geom_line(linewidth = 1, na.rm = TRUE) +
   facet_wrap(~ what, scales = "free_y") +
-  scale_colour_manual(values = c(blue, red, "grey45")) +
+  scale_color_manual(values = c(blue, red, "grey45")) +
   scale_linetype_manual(values = c("solid", "solid", "dashed")) +
-  labs(x = "residual, e", y = NULL, colour = NULL, linetype = NULL) +
+  labs(x = "residual, e", y = NULL, color = NULL, linetype = NULL) +
   theme_minimal(base_size = 14) +
   theme(legend.position = "bottom",
         strip.text = element_text(face = "bold", size = rel(1.25)))
@@ -282,22 +282,22 @@ holds <- data.frame(panel = factor(lev[2:3], levels = lev), x = 1.45, y = 3, lab
 holds the rod")
 
 ggplot() +
-  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("rails"), colour = "grey85", linewidth = 1.2) +
-  geom_hline(aes(yintercept = y), data = means, colour = blue, linetype = "dashed") +
-  geom_text(aes(0.3, y, label = sprintf("mean %.2f", y)), data = means, colour = blue,
+  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("rails"), color = "grey85", linewidth = 1.2) +
+  geom_hline(aes(yintercept = y), data = means, color = blue, linetype = "dashed") +
+  geom_text(aes(0.3, y, label = sprintf("mean %.2f", y)), data = means, color = blue,
             hjust = 0, vjust = -0.5, size = 4.2) +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("up"), linewidth = 0.6) +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("across"), linewidth = 0.6) +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("down"), linewidth = 0.6) +
-  geom_polygon(aes(x, y, group = id), data = get("pulley"), fill = "grey92", colour = "grey20") +
+  geom_polygon(aes(x, y, group = id), data = get("pulley"), fill = "grey92", color = "grey20") +
   geom_rect(aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), data = get("mass"),
-            fill = "#F4D9CF", colour = red) +
+            fill = "#F4D9CF", color = red) +
   geom_segment(aes(x, y, xend = xend, yend = yend), data = get("rod"), linewidth = 3, lineend = "round") +
-  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("force"), colour = red,
+  geom_segment(aes(x, y, xend = xend, yend = yend), data = get("force"), color = red,
                linewidth = 1, arrow = arrow(length = unit(2, "mm"))) +
   geom_point(aes(x, y), data = get("ring"), shape = 21, size = 3.5, stroke = 1.2, fill = "white") +
   geom_text(aes(x - 0.12, y + 0.5, label = lab), data = get("ring"), hjust = 1, size = 4.6) +
-  geom_text(aes(x, y, label = lab), data = holds, hjust = 0, vjust = 1.4, size = 3.9, colour = "grey30", lineheight = 0.9) +
+  geom_text(aes(x, y, label = lab), data = holds, hjust = 0, vjust = 1.4, size = 3.9, color = "grey30", lineheight = 0.9) +
   facet_wrap(~ panel) +
   coord_equal(xlim = c(-0.4, 6.6), ylim = c(-1.5, 14.5)) +
   theme_void(base_size = 12) +
@@ -395,8 +395,8 @@ fits
 #| fig-width: 9
 #| fig-height: 4.2
 #| out-width: "100%"
-#| fig-cap: "Least squares (left) and least absolute deviations (right) for twelve points with one outlier. The outlier's spring pulls the least squares line up towards it; its string pulls with no more force than any other, and the LAD line stays with the bulk of the data. The dotted line on the left is the LAD line, for comparison."
-#| fig-alt: "Two panels of the same twelve points rising from left to right, with one point, at x = 11, far above the rest. Left: the least squares line, tilted up towards the outlier, with blue springs from each point to the line; the outlier's spring is the longest. Right: the least absolute deviations line, which passes through two of the points and follows the bulk of the data, with red straight strings from each point to the line; the outlier's string is long but drawn the same as the others."
+#| fig-cap: "Least squares (left) and least absolute deviations (right) for twelve points with one outlier. The outlier's spring pulls the least squares line up towards it; its string pulls with no more force than any other, and the LAD line stays with the bulk of the data. On the right, each string runs through a ring at its observation to a weight; the filled rings are the two points on the line, which hold it. The dotted line on the left is the LAD line, for comparison."
+#| fig-alt: "Two panels of the same twelve points rising from left to right, with one point, at x = 11, far above the rest. Left: the least squares line, tilted up towards the outlier, with blue springs from each point to the line; the outlier's spring is the longest. Right: the least absolute deviations line, which passes through two of the points and follows the bulk of the data. Red straight strings run from the line through an open ring at each point to a small square weight, all the same size; the outlier's string is long but drawn the same as the others. The rings at the two points on the line are filled."
 resid_df <- do.call(rbind, lapply(seq_len(nrow(fits)), function(k) {
   data.frame(method = fits$method[k], x = dat$x, y = dat$y,
              yend = fits$a[k] + fits$b[k] * dat$x)
@@ -407,17 +407,24 @@ lad_ref <- data.frame(method = factor(fits$method[1], levels = levels(fits$metho
                       a = fits$a[2], b = fits$b[2])
 
 ggplot(resid_df, aes(x, y)) +
-  geom_abline(aes(intercept = a, slope = b), data = lad_ref, colour = red, linetype = "dotted") +
-  geom_abline(aes(intercept = a, slope = b, colour = method), data = fits, linewidth = 1) +
+  geom_abline(aes(intercept = a, slope = b), data = lad_ref, color = red, linetype = "dotted") +
+  geom_abline(aes(intercept = a, slope = b, color = method), data = fits, linewidth = 1) +
   geom_spring(aes(xend = x, yend = yend), data = subset(resid_df, method == levels(method)[1]),
-              colour = blue, diameter = 2.5, coils = 8) +
-  geom_segment(aes(xend = x, yend = yend), data = subset(resid_df, method == levels(method)[2]),
-               colour = red, linewidth = 0.7) +
-  geom_point(size = 2.5) +
+              color = blue, diameter = 2.5, coils = 8) +
+  geom_point(data = subset(resid_df, method == levels(method)[1]), size = 2.5) +
+  geom_residual_strings(data = subset(resid_df, method == levels(method)[2]),
+                        color = red, linewidth = 0.7) +
   facet_wrap(~ method) +
-  scale_colour_manual(values = c(blue, red), guide = "none") +
+  scale_color_manual(values = c(blue, red), guide = "none") +
   theme_minimal(base_size = 13)
 ```
+
+The strings on the right are drawn by `geom_residual_strings()`. Like `geom_residual_springs()`, it fits a line to
+the data of its layer, here by `quantreg::rq()`, which gives the same LAD line as `lad_line()`, and draws each
+residual from the line. Each string runs on through a ring at its observation to a weight, whose area shows the
+string's tension. All the weights here are the same size, since every string pulls with the same force. A string
+of zero length is drawn as a filled ring: that observation holds the line. With `geom_strings()` you can draw
+strings between any pairs of points, as `geom_spring()` does for springs.
 
 There is a limit to this resistance. A string resists an outlier in $y$, but an observation far out in $x$ still
 has a long lever arm: its pull of $T$ has a large torque, and it can tilt the line. Like least squares, LAD can be
@@ -469,8 +476,8 @@ e <- abs(dat$y - dat$fit)
 dat$w <- median(e[e > 1e-3]) / pmax(e, 1e-3)    # stiffness relative to a spring of median stretch
 
 ggplot(dat, aes(x, y)) +
-  geom_abline(intercept = coef(res$fit)[1], slope = coef(res$fit)[2], colour = red, linewidth = 1) +
-  geom_spring(aes(xend = x, yend = fit, weight = pmin(w, 3)), colour = blue,
+  geom_abline(intercept = coef(res$fit)[1], slope = coef(res$fit)[2], color = red, linewidth = 1) +
+  geom_spring(aes(xend = x, yend = fit, weight = pmin(w, 3)), color = blue,
               diameter = 2, coils = 4, linewidth = 0.6) +
   geom_point(size = 2.5) +
   theme_minimal(base_size = 13)
@@ -530,6 +537,10 @@ knitr::include_graphics("figures/varignon-frame.png")
   What hangs from each fitted point to give a constant pull up (for $\tau > \tfrac12$)? Modify `lad_line()` to
   minimize $\sum \rho_\tau(e_i)$; the best line still passes through two of the points.
 
+  To draw it, `geom_residual_strings(method.args = list(tau = 0.8))` fits the regression quantile with
+  `quantreg::rq()`, and hangs weights of tension $2\tau$ on the strings from points above the line and
+  $2(1 - \tau)$ on those below (doubled, so that $\tau = \tfrac12$ gives the LAD weights).
+
   </details>
 
 * **The spatial median.** Find the spatial median of the points in the bivariate centroid example, and compare it with the centroid and with
@@ -540,8 +551,9 @@ knitr::include_graphics("figures/varignon-frame.png")
 
   As for the LAD line, each string acts like a spring of stiffness $m_i / d_i$, where $d_i$ is its length. So iterate:
   start at the centroid, and move to the weighted mean of the points, with weights $m_i / d_i$. This is
-  Weiszfeld's algorithm [@Weiszfeld:1937]. Draw the strings with `geom_segment()`, or as springs with
-  `weight = m / d`. What happens if the knot lands exactly on a data point? (What would happen to the knot on the
+  Weiszfeld's algorithm [@Weiszfeld:1937]. Draw the strings from the knot to the points with
+  `geom_strings(aes(weight = m))`, which hangs a weight of area proportional to $m_i$ on each, or as springs
+  with `weight = m / d`. What happens if the knot lands exactly on a data point? (What would happen to the knot on the
   real table, if one weight were heavier than all the others together?)
 
   </details>

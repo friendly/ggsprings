@@ -94,3 +94,22 @@ test_that("geom_residual_strings() works by group and in facets, with any method
   expect_equal(ld$weight, rep(1, nrow(mtcars)))
   expect_no_error(ggplotGrob(ggplot(mtcars, aes(wt, mpg)) + geom_residual_strings(method = lm)))
 })
+
+test_that("the computed variable side gives the sign of the residual, for strings and springs", {
+  skip_if_not_installed("quantreg")
+  p <- ggplot(d, aes(x, y)) +
+    geom_residual_strings(aes(fill = after_stat(side)), method.args = list(tau = 0.8))
+  ld <- layer_data(p)
+  side <- layer_data(ggplot(d, aes(x, y)) + stat_smooth_fit(method = lm, formula = y ~ x))$side
+  expect_s3_class(side, "factor")
+  expect_equal(levels(side), c("above", "below"))
+  ld2 <- layer_data(ggplot(d, aes(x, y)) + stat_smooth_fit(method = lm, formula = y ~ x))
+  expect_equal(as.character(side), ifelse(ld2$yend > ld2$y, "above", "below"))
+  # fill by side: two colours, matching the tensions (tau = 0.8: 1.6 above, 0.4 below)
+  expect_equal(length(unique(ld$fill)), 2)
+  expect_equal(tapply(ld$weight, ld$fill, unique) |> sort() |> unname() |> as.vector(),
+               c(0.4, 1.6))
+  expect_no_error(ggplotGrob(p))
+  expect_no_error(ggplotGrob(ggplot(d, aes(x, y)) +
+    geom_residual_springs(aes(colour = after_stat(side)), method = lm, formula = y ~ x)))
+})

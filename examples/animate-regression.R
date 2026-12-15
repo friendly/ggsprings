@@ -76,12 +76,12 @@ rods <- data.frame(frame = rod$frame,
 # ---- animate ----------------------------------------------------------------
 p <- ggplot() +
   geom_abline(intercept = coef(fit)[1] - coef(fit)[2] * xbar,
-              slope = coef(fit)[2], colour = "grey70", linetype = "dashed") +
+              slope = coef(fit)[2], color = "grey70", linetype = "dashed") +
   geom_spring(data = springs, aes(x = x, y = y, xend = x, yend = yend),
-              colour = "blue", diameter = 3, shape = "coil") +
+              color = "blue", diameter = 3, shape = "coil") +
   geom_segment(data = rods, aes(x = x, y = y, xend = xend, yend = yend),
                linewidth = 2, lineend = "round") +
-  geom_point(data = df, aes(x, y), size = 3, colour = "red") +
+  geom_point(data = df, aes(x, y), size = 3, color = "red") +
   labs(title = "Least squares by springs",
        subtitle = "The rod settles where the forces and torques of the springs balance",
        x = "x", y = "y") +
