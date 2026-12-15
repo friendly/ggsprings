@@ -89,10 +89,10 @@ The decisions above settle questions 2, 4 and 5 below, and mostly question 3 (cl
    they don't, so areas can't be compared between panels. Document this. Perhaps warn when the y
    scale is free.
 
-2. **Which side.** Options: `"right"` (the prototype's default), `"left"`, `"alternate"`, and a
-   proposed **`"inward"`**, towards the middle of the x range. With `"inward"`, squares for points on
-   the right open to the left, and the reverse, so they rarely leave the panel. I suggest making it
-   the default.
+2. **Which side.** Options: `"right"`, `"left"`, `"alternate"`, and **`"inward"`**, towards the
+   middle of the panel. With `"inward"`, squares for points on the right open to the left, and the
+   reverse, so they rarely leave the panel. Decided: `"inward"` is the default (it was `"right"` in
+   the first prototype).
 
 3. **Clipping.** A square's horizontal size (in x units) depends on the panel's aspect ratio, which
    the scales can't know when they're set up. In the prototype, the squares at the right edge are cut
@@ -104,8 +104,8 @@ The decisions above settle questions 2, 4 and 5 below, and mostly question 3 (cl
    - document `expand` / `coord_cartesian(clip = "off")`.
 
 4. **Overlap.** Big squares cover small ones and other points (mtcars, figure 1). Options:
-   - semi-transparent fill (done: `fill.alpha = 0.25`);
-   - draw the largest squares first, so the small ones stay visible on top;
+   - semi-transparent fill (decided: `fill.alpha = 0.12`; the first prototype used 0.25);
+   - draw the largest squares first, so the small ones stay visible on top (decided, done);
    - outline only (`fill = NA` together with `fill.alpha = 0`).
 
 5. **Case weights.** For weighted least squares, the contribution is \(w_i e_i^2\). Options:

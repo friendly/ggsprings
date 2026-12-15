@@ -177,6 +177,14 @@ Still to do before submitting:
     `direction` idea below;
   - perhaps a strings exercise in "Springs to Try";
   - perhaps `outline.color` as an alias of `geom_spring(outline.colour =)`.
+- [ ] `geom_squares()` and `geom_residual_squares()`: a square on each residual, area = e^2, the
+  total area = RSS (after an X post by @matheorems, gradient descent shown by shrinking squares).
+  Plan `dev/geom-squares.md`, prototype `dev/geom-squares.R`, figures `dev/squares-figs/`
+  (2026-12-15). Decided: `side = "inward"` default, largest drawn first, quite transparent fill
+  (0.12), case weights as rectangles |e| by w|e|. Still open: areas across facets with free y
+  scales; a computed `rss`; perpendicular (PCA) squares (with the `direction` idea); legend key.
+  Then: into `R/` (steps listed in the plan), and `examples/animate-gd-squares.R` (gradient
+  descent, slope-only "rocking" version with an RSS parabola inset; side by side with springs).
 - [ ] Later: a `direction` argument (`"vertical"`, `"horizontal"`, `"perpendicular"`) for residual
   strings **and** springs: y ~ x, x ~ y, and the perpendicular fit (PCA for springs; the L1
   orthogonal "median line" for strings, which may pass through two data points, so a search over
@@ -253,6 +261,12 @@ Still to do before submitting:
 - **CRAN queue** (`newbies`): ggsprings 0.5.0 at 180 of 647 (221 on 12-13), milestoneR 0.4.2 at
   233; the oldest waiting was submitted 2026-11-22. About 20 places a day: the front around
   Dec 24-26 at that pace, more likely early January over the holidays.
+- **`geom_squares()` plan and prototype** (`dev/geom-squares.{md,R}`, `92a0cab`, `b71a5b8`):
+  squares on residuals drawn in mm at draw time (always square), `geom_residual_squares()` via
+  `layer_smooth_fit()`; figures: OLS on mtcars (area = RSS 278.3), alternate side with fill by side,
+  least squares vs LAD on the outlier data (RSS 36.0 vs 43.6), gradient descent snapshots (319.8
+  to 36.0; one step size for intercept and slope diverges, so each is scaled by its curvature),
+  weighted rectangles. Decisions as in section D.
 
 **2026-12-13.** `geom_strings()` prototype; version 0.5.0.9500.
 
