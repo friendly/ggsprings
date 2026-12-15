@@ -219,12 +219,12 @@ springs <- rbind(transform(springs, panel = "energy, rho(e)", value = rho),
                  transform(springs, panel = "force, psi(e)", value = psi))
 springs$spring <- factor(springs$spring, levels = c("least squares", "Huber", "bisquare"))
 
-ggplot(springs, aes(e, value, colour = spring)) +
-  geom_hline(yintercept = 0, colour = "grey70") +
+ggplot(springs, aes(e, value, color = spring)) +
+  geom_hline(yintercept = 0, color = "grey70") +
   geom_line(linewidth = 1) +
   facet_wrap(~ panel, scales = "free_y") +
   coord_cartesian(ylim = c(-6, 8)) +
-  labs(x = "stretch, e", y = NULL, colour = NULL) +
+  labs(x = "stretch, e", y = NULL, color = NULL) +
   theme_minimal(base_size = 14) +
   theme(legend.position = "bottom")
 ```
@@ -276,7 +276,7 @@ quartet](https://friendly.github.io/ggsprings/articles/least-squares.html#the-da
   draw a spring of (almost) zero stiffness? (It is drawn with
   `coils / weight` coils, but at most `5 * coils`, and with line width
   `linewidth * sqrt(weight)`.) Is that what you want, or would you
-  rather show it some other way (colour, `alpha`, a dashed line)?
+  rather show it some other way (color, `alpha`, a dashed line)?
 - For the animation, write the IRLS loop yourself
   (`lm(y ~ x, weights = w)` inside a `for` loop), and keep the
   coefficients and weights at each iteration.
@@ -360,7 +360,7 @@ satellites.
   has no way to hold a mass fixed. But a mass of \\10^6\\ hardly moves
   at all. Give the known stations a huge `mass`.
 - The stretch of each spring at rest is the residual for that
-  measurement. Colour the springs by `stretch`.
+  measurement. Color the springs by `stretch`.
 - For the shape question: with only two distances, a station has two
   possible positions, mirror images in the line joining the two others.
   Which one do the springs find?

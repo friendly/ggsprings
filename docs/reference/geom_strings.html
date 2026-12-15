@@ -23,7 +23,7 @@ quantreg::rq()."><meta property="og:image" content="https://friendly.github.io/g
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9500</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9600</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -199,16 +199,16 @@ the tension.</p></dd>
 
 <dt id="arg-mass-alpha">mass.alpha<a class="anchor" aria-label="anchor" href="#arg-mass-alpha"></a></dt>
 <dd><p>When <code>fill</code> is <code>NA</code> (the default), the weights are filled
-with <code>colour</code>, faded to this opacity.</p></dd>
+with <code>color</code>, faded to this opacity.</p></dd>
 
 
 <dt id="arg-ring-fill">ring.fill<a class="anchor" aria-label="anchor" href="#arg-ring-fill"></a></dt>
-<dd><p>Fill colour of the rings (default <code>NA</code>, open rings).</p></dd>
+<dd><p>Fill color of the rings (default <code>NA</code>, open rings).</p></dd>
 
 
 <dt id="arg-held-fill">held.fill<a class="anchor" aria-label="anchor" href="#arg-held-fill"></a></dt>
-<dd><p>Fill colour of the rings of zero-length strings, the
-observations that hold the line. <code>"auto"</code> (the default) uses <code>colour</code>.</p></dd>
+<dd><p>Fill color of the rings of zero-length strings, the
+observations that hold the line. <code>"auto"</code> (the default) uses <code>color</code>.</p></dd>
 
 
 <dt id="arg-zero-tol">zero.tol<a class="anchor" aria-label="anchor" href="#arg-zero-tol"></a></dt>
@@ -280,8 +280,28 @@ default, every string pulls with 1. The scale of 2 makes the weights in a
 median regression the same size as in a plain <code>geom_strings()</code>. With a
 <code>method</code> other than <code><a href="https://rdrr.io/pkg/quantreg/man/rq.html" class="external-link">quantreg::rq()</a></code> and no <code>tau</code>, every string pulls with its
 case weight.</p>
+<p>To show which strings pull up and which pull down, fill the weights by the
+computed variable <code>side</code> (<code>"above"</code> or <code>"below"</code> the line):
+<code>geom_residual_strings(aes(fill = after_stat(side)))</code>. A point on the line
+has no weight drawn, so its <code>side</code> does not show.</p>
 <p>Only vertical residuals (<code>y</code> on <code>x</code>) are supported in
 <code>geom_residual_strings()</code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="colors">Colors<a class="anchor" aria-label="anchor" href="#colors"></a></h2>
+
+
+<p>The string, its ring and the outline of its weight are drawn in <code>color</code>
+(in <code>geom_residual_strings()</code>, the accent color of <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">ggplot2::geom_smooth()</a></code>
+by default). The weight is filled with <code>fill</code>, or, if <code>fill</code> is <code>NA</code> (the
+default), with <code>color</code> faded to <code>mass.alpha</code>. Rings are open (<code>ring.fill = NA</code>), except those of the points on the line, filled with <code>held.fill</code>. Some
+useful choices:</p><ul><li><p><code>mass.alpha = 1</code>: solid weights in the string color.</p></li>
+<li><p>A contrasting <code>fill</code>, such as <code>fill = "#E69F00"</code>: the weights, which show
+the tensions, stand out from the strings.</p></li>
+<li><p>A quiet <code>color</code> with a strong <code>fill</code>, such as <code>color = "grey30", fill = "#3366FF"</code>: the eye goes to the weights.</p></li>
+<li><p><code>aes(fill = after_stat(side))</code>: weights filled by the side of the line.</p></li>
+</ul><p>See <code>examples/strings-colors.R</code> in the package's GitHub repository for a
+comparison of these.</p>
     </div>
     <div class="section level2">
     <h2 id="room-for-the-weights">Room for the weights<a class="anchor" aria-label="anchor" href="#room-for-the-weights"></a></h2>
@@ -303,7 +323,7 @@ it is off; you can then use the <code>expand</code> argument of the position sca
 <li><p><strong><code>y</code></strong></p></li>
 <li><p><strong><code>xend</code></strong></p></li>
 <li><p><strong><code>yend</code></strong></p></li>
-<li><p><code>colour</code></p></li>
+<li><p><code>color</code></p></li>
 <li><p><code>fill</code></p></li>
 <li><p><code>linewidth</code></p></li>
 <li><p><code>linetype</code></p></li>
@@ -312,7 +332,7 @@ it is off; you can then use the <code>expand</code> argument of the position sca
 </ul><p><code>weight</code> is the tension of each string (default <code>1</code>), shown by the area of
 the weight hanging from it. <code>fill</code> is the fill of the weights. In
 <code>geom_residual_strings()</code>, <code>weight</code> is also used as the case weights in the
-fit, and the default <code>colour</code> is the accent colour of
+fit, and the default <code>color</code> is the accent color of
 <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">ggplot2::geom_smooth()</a></code>.</p>
     </div>
     <div class="section level2">
@@ -333,7 +353,7 @@ Strings", <code><a href="../articles/least-absolute-deviations.html">vignette("l
 <span class="r-in"><span><span class="va">knot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/optim.html" class="external-link">optim</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="va">pts</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span>, <span class="va">dist</span><span class="op">)</span><span class="op">$</span><span class="va">par</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">pts</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">knot</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, y <span class="op">=</span> <span class="va">knot</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, xend <span class="op">=</span> <span class="va">x</span>, yend <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu">geom_strings</span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="va">m</span><span class="op">)</span>, fill <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html" class="external-link">annotate</a></span><span class="op">(</span><span class="st">"point"</span>, <span class="va">knot</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">knot</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, colour <span class="op">=</span> <span class="st">"red"</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html" class="external-link">annotate</a></span><span class="op">(</span><span class="st">"point"</span>, <span class="va">knot</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">knot</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, color <span class="op">=</span> <span class="st">"red"</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html" class="external-link">coord_equal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"x"</span>, y <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="geom_strings-1.png" alt="" width="700" height="433"></span>
@@ -345,22 +365,29 @@ Strings", <code><a href="../articles/least-absolute-deviations.html">vignette("l
 <span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="fu">quantreg</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/quantreg/man/rq.html" class="external-link">rq</a></span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_residual_strings</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span>  <span class="co"># Colors: quiet strings, strong weights; or a contrasting fill</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_residual_strings</span><span class="op">(</span>color <span class="op">=</span> <span class="st">"grey30"</span>, fill <span class="op">=</span> <span class="st">"#3366FF"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_residual_strings</span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#E69F00"</span>, ring.fill <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="co"># Quantile regression, tau = 0.8: points above the line pull with</span></span></span>
-<span class="r-in"><span>  <span class="co"># tension 1.6, points below with 0.4</span></span></span>
+<span class="r-in"><span>  <span class="co"># tension 1.6, points below with 0.4; the weights filled by side</span></span></span>
 <span class="r-in"><span>  <span class="va">q8</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>tau <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="fu">quantreg</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/quantreg/man/rq.html" class="external-link">rq</a></span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, method.args <span class="op">=</span> <span class="va">q8</span>, se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>    <span class="fu">geom_residual_strings</span><span class="op">(</span>method.args <span class="op">=</span> <span class="va">q8</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    <span class="fu">geom_residual_strings</span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes_eval.html" class="external-link">after_stat</a></span><span class="op">(</span><span class="va">side</span><span class="op">)</span><span class="op">)</span>, method.args <span class="op">=</span> <span class="va">q8</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>above <span class="op">=</span> <span class="st">"#E69F00"</span>, below <span class="op">=</span> <span class="st">"#56B4E9"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="co"># By group, with a legend</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span>, colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span>, color <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="fu">quantreg</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/quantreg/man/rq.html" class="external-link">rq</a></span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>    <span class="fu">geom_residual_strings</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"cyl"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"cyl"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-plt img"><img src="geom_strings-2.png" alt="" width="700" height="433"></span>
 <span class="r-plt img"><img src="geom_strings-3.png" alt="" width="700" height="433"></span>
 <span class="r-plt img"><img src="geom_strings-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="geom_strings-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="geom_strings-6.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

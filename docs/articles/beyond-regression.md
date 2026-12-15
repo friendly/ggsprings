@@ -170,11 +170,11 @@ spring is drawn with fewer coils (`coils / weight`) and thicker
 ``` r
 ggplot(wls, aes(x = x, y = y, weight = w)) +
   geom_smooth(aes(weight = NULL, linetype = "unweighted"),
-              method = lm, formula = y ~ x, se = FALSE, colour = "grey50") +
+              method = lm, formula = y ~ x, se = FALSE, color = "grey50") +
   geom_smooth(aes(linetype = "weighted"),
-              method = lm, formula = y ~ x, se = FALSE, colour = "black") +
-  geom_residual_springs(method = lm, formula = y ~ x, colour = "blue", coils = 6) +
-  geom_point(size = 3, colour = "red") +
+              method = lm, formula = y ~ x, se = FALSE, color = "black") +
+  geom_residual_springs(method = lm, formula = y ~ x, color = "blue", coils = 6) +
+  geom_point(size = 3, color = "red") +
   scale_linetype_manual(values = c(unweighted = "dashed", weighted = "solid"),
                         name = "fit") +
   theme(legend.position = "inside", legend.position.inside = c(0.15, 0.85))

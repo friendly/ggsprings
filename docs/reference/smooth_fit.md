@@ -76,6 +76,19 @@ and, in `geom_residual_springs()`, as the stiffness of each spring
 [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)),
 so that a weighted least squares fit can be shown.
 
+## Computed variables
+
+Besides `x` and the fitted `y`, the stat returns, when the fit is at the
+observed `x` values:
+
+- `xend`, `yend`: the observation.
+
+- `side`: a factor, `"above"` or `"below"`, saying which side of the fit
+  the observation is on. Map it with
+  [`ggplot2::after_stat()`](https://ggplot2.tidyverse.org/reference/aes_eval.html),
+  e.g. `aes(color = after_stat(side))`, to show the sign of the
+  residuals.
+
 ## Examples
 
 ``` r
@@ -89,8 +102,12 @@ p + geom_residual_springs(method = lm, formula = y ~ x)
 p + geom_residuals(method = lm, formula = y ~ x)
 
 
+# color the springs by the sign of the residual
+p + geom_residual_springs(aes(color = after_stat(side)), method = lm, formula = y ~ x)
+
+
 # by group
-ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+ggplot(mtcars, aes(wt, mpg, color = factor(cyl))) +
   geom_point() +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
   geom_residual_springs(method = lm, formula = y ~ x)

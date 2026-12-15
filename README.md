@@ -68,7 +68,10 @@ begun to explore other uses of physical springs to solve least squares
 problems. That gave rise to a new class of functions to simulate a
 network, represented by masses joined by springs, which could settle at
 equilibrium at a balanced state, and represent a force-directed graph
-layout. Several new vignettes flesh out these ideas.
+layout. Several new vignettes flesh out these ideas. Strings with
+hanging weights (`geom_strings()`) do the same for least absolute
+deviations and quantile regression. The current development version is
+v0.5.0.9600.
 
 ## Installation
 

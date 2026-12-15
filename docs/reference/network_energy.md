@@ -61,7 +61,7 @@ head(en)
 library(ggplot2)
 en_long <- stack(en[c("kinetic", "spring", "repulsion", "total")])
 en_long$time <- en$time
-ggplot(en_long, aes(time, values, colour = ind)) +
+ggplot(en_long, aes(time, values, color = ind)) +
   geom_line() +
-  labs(y = "energy", colour = NULL)
+  labs(y = "energy", color = NULL)
 ```

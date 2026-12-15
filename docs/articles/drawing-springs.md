@@ -85,7 +85,7 @@ shape_layers <- function(x0 = 0, ...) {
   lapply(shapes, function(s) {
     geom_spring(aes(x = x0, y = y, xend = x0 + len, yend = y),
                 data = gallery[gallery$shape == s, ],
-                shape = s, diameter = 6, linewidth = 1.4, colour = "steelblue4", ...)
+                shape = s, diameter = 6, linewidth = 1.4, color = "steelblue4", ...)
   })
 }
 
@@ -112,7 +112,7 @@ df <- data.frame(x = 0, xend = 8, y = 1:3, a = c(0.2, 0.5, 0.8))
 ggplot(df, aes(x, y, xend = xend, yend = y)) +
   lapply(1:3, function(i)
     geom_spring(data = df[i, ], shape = "helix", back.alpha = df$a[i],
-                diameter = 6, linewidth = 1.4, colour = "steelblue4")) +
+                diameter = 6, linewidth = 1.4, color = "steelblue4")) +
   scale_y_continuous(breaks = 1:3, labels = paste("back.alpha =", df$a),
                      limits = c(0.5, 3.5)) +
   labs(x = NULL, y = NULL) +
@@ -132,10 +132,10 @@ The springs are drawn one at a time, each on top of its own outline. So
 an outline cuts a gap through the springs drawn before it, and you can
 follow each spring through a crossing, like roads on a map.
 
-- An outline in the **background colour** (`"white"` on a white page)
+- An outline in the **background color** (`"white"` on a white page)
   gives just the gaps.
-- A **contrasting colour** (`"red"`, `"grey30"`) gives each spring a
-  coloured edge, a “cartoon” look.
+- A **contrasting color** (`"red"`, `"grey30"`) gives each spring a
+  colored edge, a “cartoon” look.
 - With `shape = "helix"`, the front of the wire also gets a thin
   outline, so it visibly crosses over the back of the same spring.
 
@@ -151,7 +151,7 @@ ggplot() +
   scale_y_continuous(breaks = c(1.5, 3.5, 5.5, 7.5), labels = shapes) +
   labs(x = NULL, y = NULL) +
   theme_minimal(base_size = 14) +
-  theme(panel.background = element_rect(fill = "grey92", colour = NA),
+  theme(panel.background = element_rect(fill = "grey92", color = NA),
         panel.grid = element_blank(), axis.text.x = element_blank())
 ```
 
@@ -182,7 +182,7 @@ masses <- network_masses(sim, "last")
 
 A function draws the network with any spring style. The springs are
 drawn under the masses, and the masses are open circles, so the springs
-visibly attach to them. Springs are coloured by how far they are
+visibly attach to them. Springs are colored by how far they are
 stretched (red) or compressed (blue) at rest.
 
 ``` r
@@ -195,12 +195,12 @@ draw_network <- function(...) {
     theme_void() +
     theme(legend.position = "none")
 }
-stretch_colours <- scale_colour_gradient2(low = "blue", mid = "grey40", high = "red")
+stretch_colors <- scale_color_gradient2(low = "blue", mid = "grey40", high = "red")
 ```
 
 ``` r
-draw_network(aes(colour = stretch)) + stretch_colours
-draw_network(aes(colour = stretch), outline.colour = "white") + stretch_colours
+draw_network(aes(color = stretch)) + stretch_colors
+draw_network(aes(color = stretch), outline.colour = "white") + stretch_colors
 ```
 
 ![The network drawn with zigzag springs: plain (left) and with a white
@@ -216,23 +216,22 @@ The plain springs merge where they cross; with a white outline, each
 crossing shows which spring is on top.
 
 ``` r
-draw_network(aes(colour = stretch), shape = "helix", outline.colour = "white") + stretch_colours
-draw_network(shape = "helix", colour = "grey15", outline.colour = "red")
+draw_network(aes(color = stretch), shape = "helix", outline.colour = "white") + stretch_colors
+draw_network(shape = "helix", color = "grey15", outline.colour = "red")
 ```
 
-![Helical springs: with a white outline (left), and in one colour with a
+![Helical springs: with a white outline (left), and in one color with a
 red outline
 (right).](drawing-springs_files/figure-html/network-helix-1.png)![Helical
-springs: with a white outline (left), and in one colour with a red
+springs: with a white outline (left), and in one color with a red
 outline (right).](drawing-springs_files/figure-html/network-helix-2.png)
 
-Helical springs: with a white outline (left), and in one colour with a
+Helical springs: with a white outline (left), and in one color with a
 red outline (right).
 
-A red outline would clash with the red/blue stretch colours, so the
-right panel draws the springs in one colour. With many springs, a
-contrasting outline takes over the picture; it suits a few springs
-better than many.
+A red outline would clash with the red/blue stretch colors, so the right
+panel draws the springs in one color. With many springs, a contrasting
+outline takes over the picture; it suits a few springs better than many.
 
 ## Springs in data units
 
@@ -250,8 +249,8 @@ and back of the wire yourself:
 h <- create_spring(0, 0, 10, 0, diameter = 1.5, coils = 6, shape = "helix")
 front <- h; front$y[!front$front] <- NA   # NA breaks the path between front runs
 ggplot(h, aes(x, y)) +
-  geom_path(colour = "grey70", linewidth = 1.2) +
-  geom_path(data = front, colour = "black", linewidth = 1.6, na.rm = TRUE) +
+  geom_path(color = "grey70", linewidth = 1.2) +
+  geom_path(data = front, color = "black", linewidth = 1.6, na.rm = TRUE) +
   coord_equal() +
   theme_void()
 ```

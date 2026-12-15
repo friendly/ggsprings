@@ -128,7 +128,7 @@ trace <- rbind(data.frame(time = rod$time, param = "a (height)", value = rod$a),
 ls_vals <- data.frame(param = c("a (height)", "b (slope)"), value = coef(fit))
 
 ggplot(trace, aes(time, value)) +
-  geom_hline(data = ls_vals, aes(yintercept = value), linetype = "dashed", colour = "grey50") +
+  geom_hline(data = ls_vals, aes(yintercept = value), linetype = "dashed", color = "grey50") +
   geom_line(linewidth = 1) +
   facet_wrap(~ param, scales = "free_y") +
   labs(y = NULL) +
@@ -162,8 +162,8 @@ damp <- do.call(rbind, lapply(c(0.1, 0.35, 2, 6), function(c) {
   data.frame(time = r$time, b = r$b, damping = factor(c))
 }))
 
-ggplot(damp, aes(time, b, colour = damping)) +
-  geom_hline(yintercept = coef(fit)[2], linetype = "dashed", colour = "grey50") +
+ggplot(damp, aes(time, b, color = damping)) +
+  geom_hline(yintercept = coef(fit)[2], linetype = "dashed", color = "grey50") +
   geom_line(linewidth = 1) +
   labs(y = "slope, b") +
   theme_minimal(base_size = 14)
@@ -227,12 +227,12 @@ they appear in every frame.
 ``` r
 p <- ggplot() +
   geom_abline(intercept = coef(fit)[1] - coef(fit)[2] * xbar,
-              slope = coef(fit)[2], colour = "grey70", linetype = "dashed") +
+              slope = coef(fit)[2], color = "grey70", linetype = "dashed") +
   geom_spring(data = springs, aes(x = x, y = y, xend = x, yend = yend),
-              colour = "blue", diameter = 3, shape = "coil") +
+              color = "blue", diameter = 3, shape = "coil") +
   geom_segment(data = rods, aes(x = x, y = y, xend = xend, yend = yend),
                linewidth = 2, lineend = "round") +
-  geom_point(data = df, aes(x, y), size = 3, colour = "red") +
+  geom_point(data = df, aes(x, y), size = 3, color = "red") +
   labs(title = "Least squares by springs",
        subtitle = "The rod settles where the forces and torques of the springs balance",
        x = "x", y = "y") +
@@ -348,12 +348,12 @@ axes have the same scale.
 ``` r
 p <- ggplot() +
   geom_abline(intercept = ybar - tan(theta_pc1) * xbar, slope = tan(theta_pc1),
-              colour = "grey70", linetype = "dashed") +
+              color = "grey70", linetype = "dashed") +
   geom_spring(data = springs, aes(x = x, y = y, xend = xend, yend = yend),
-              colour = "blue", diameter = 3, shape = "coil") +
+              color = "blue", diameter = 3, shape = "coil") +
   geom_segment(data = rods, aes(x = x, y = y, xend = xend, yend = yend),
                linewidth = 2, lineend = "round") +
-  geom_point(data = dp, aes(x, y), size = 3, colour = "red") +
+  geom_point(data = dp, aes(x, y), size = 3, color = "red") +
   annotate("point", x = xbar, y = ybar, size = 4, shape = 21, fill = "white", stroke = 1.5) +
   coord_equal(xlim = xbar + c(-1, 1) * half, ylim = ybar + c(-1, 1) * half * 0.75) +
   labs(title = "Principal components by springs",
@@ -508,7 +508,7 @@ steps through time as for the rods, keeping the positions every 5 steps.
 and
 [`network_masses()`](https://friendly.github.io/ggsprings/reference/network_springs.md)
 turn those into data frames with one row per spring or mass, per step.
-Each spring gets its `stretch`, \\d\_{ij} - d_0\\, used to colour it.
+Each spring gets its `stretch`, \\d\_{ij} - d_0\\, used to color it.
 
 ``` r
 # Semi-implicit Euler: update the velocities, then the positions with the new
@@ -544,13 +544,13 @@ network_masses <- function(frames) {
     frames, names(frames)))
 }
 
-# Springs coloured by stretch: red stretched, blue compressed. The colours
+# Springs colored by stretch: red stretched, blue compressed. The colors
 # saturate beyond |stretch| = 1, so the small stretches at the end still show.
-stretch_colours <- list(
-  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red",
+stretch_colors <- list(
+  scale_color_gradient2(low = "blue", mid = "grey40", high = "red",
                          limits = c(-1, 1), oob = scales::squish,
                          name = "stretch (d - d0)"),
-  guides(colour = guide_colourbar(
+  guides(color = guide_colorbar(
     direction = "horizontal",
     theme = theme(legend.title.position = "top",
                   legend.key.width = unit(4, "cm"))))
@@ -579,10 +579,10 @@ snap <- function(d) transform(d[d$step %in% show, ],
                               step = factor(step, levels = show,
                                             labels = paste("step", show)))
 ggplot(snap(springs), aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+  geom_spring(aes(xend = xend, yend = yend, color = stretch),
               diameter = 2, coils = 5, linewidth = 0.6) +
   geom_point(data = snap(masses), size = 2.5) +
-  stretch_colours +
+  stretch_colors +
   facet_wrap(~ step, nrow = 1) +
   coord_equal() +
   theme_void() +
@@ -591,11 +591,11 @@ ggplot(snap(springs), aes(x, y)) +
 ```
 
 ![A random network of springs settling to equilibrium. Springs are
-coloured by how far they are stretched (red) or compressed
+colored by how far they are stretched (red) or compressed
 (blue).](animating-springs_files/figure-html/network-snapshots-1.png)
 
 Figure 5: A random network of springs settling to equilibrium. Springs
-are coloured by how far they are stretched (red) or compressed (blue).
+are colored by how far they are stretched (red) or compressed (blue).
 
 ### Animation
 
@@ -607,10 +607,10 @@ the view stays fixed while the network moves.
 # every third kept step (every 15 time steps), and the last
 keep <- unique(c(seq(0, 2500, by = 15), 2500))
 p <- ggplot(springs[springs$step %in% keep, ], aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+  geom_spring(aes(xend = xend, yend = yend, color = stretch),
               diameter = 2.5, coils = 6, linewidth = 0.7) +
   geom_point(data = masses[masses$step %in% keep, ], size = 4) +
-  stretch_colours +
+  stretch_colors +
   coord_equal() +
   theme_void(base_size = 14) +
   theme(legend.position = "bottom",
@@ -691,9 +691,9 @@ see whether it is easier to follow.
   look, compared with a compressed one? Which shapes, `"zigzag"`,
   `"wave"`, `"coil"` or `"helix"`, make it easiest to compare how far
   different springs are stretched?
-- The springs are coloured by `stretch`, from blue to red. Try an
-  outline in a contrasting colour, such as `"grey30"`. Why would a red
-  outline be a poor choice here?
+- The springs are colored by `stretch`, from blue to red. Try an outline
+  in a contrasting color, such as `"grey30"`. Why would a red outline be
+  a poor choice here?
 - Other aesthetics can show the stretch too. Try mapping `linewidth` or
   `diameter` to `abs(stretch)`. Which mapping shows the forces in the
   springs best?

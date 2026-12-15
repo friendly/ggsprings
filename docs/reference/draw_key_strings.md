@@ -28,6 +28,6 @@ A grob.
 ``` r
 library(ggplot2)
 df <- data.frame(x = 0, y = 1:3, xend = c(2, 3, 4), yend = 1:3, g = c("a", "b", "c"))
-ggplot(df, aes(x, y, xend = xend, yend = yend, colour = g)) +
+ggplot(df, aes(x, y, xend = xend, yend = yend, color = g)) +
   geom_strings(key_glyph = draw_key_strings)
 ```

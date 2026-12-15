@@ -124,9 +124,9 @@ sim
 #> Came to rest after 1889 steps (time 37.78); 379 steps recorded
 library(ggplot2)
 ggplot(network_springs(sim, steps = c(0, sim$steps)), aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch)) +
+  geom_spring(aes(xend = xend, yend = yend, color = stretch)) +
   geom_point(data = network_masses(sim, steps = c(0, sim$steps)), size = 3) +
-  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red") +
+  scale_color_gradient2(low = "blue", mid = "grey40", high = "red") +
   facet_wrap(~ step, labeller = label_both) +
   coord_equal()
 ```

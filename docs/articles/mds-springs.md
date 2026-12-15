@@ -20,7 +20,7 @@ comes to rest at the least squares solution of a classic problem:
 The data for multidimensional scaling (MDS) are **dissimilarities**,
 \\\delta\_{ij}\\, between all pairs of \\n\\ objects. They can be
 measured distances, such as the road distances between cities, or
-something less physical: how different two colours, two Morse code
+something less physical: how different two colors, two Morse code
 signals or two political candidates are judged to be, or a distance
 computed from many variables. The goal is a configuration of \\n\\
 points, \\\mathbf{x}\_i\\, in a space of few dimensions, usually two,
@@ -214,20 +214,20 @@ Stockholm at the top, Athens far off at the lower right.
 
 ``` r
 show <- c(0, 50, 150, 400, sim$steps)
-stretch_colours <- scale_colour_gradient2(low = "blue", mid = "grey70", high = "red",
+stretch_colors <- scale_color_gradient2(low = "blue", mid = "grey70", high = "red",
                                           limits = c(-3.5, 3.5))
 ggplot(springs[springs$step %in% show, ], aes(x, y)) +
-  geom_segment(aes(xend = xend, yend = yend, colour = stretch),
+  geom_segment(aes(xend = xend, yend = yend, color = stretch),
                linewidth = 0.3, alpha = 0.7) +
   geom_point(data = masses[masses$step %in% show, ], size = 1.8) +
-  stretch_colours +
+  stretch_colors +
   facet_wrap(~ step, nrow = 1, labeller = label_both) +
   coord_equal() +
   theme_void(base_size = 14) +
   theme(legend.position = "bottom")
 ```
 
-![Five panels of a network of 21 points joined by thin coloured lines at
+![Five panels of a network of 21 points joined by thin colored lines at
 steps 0, 50, 150, 400 and 1409. At step 0 the points are bunched in a
 square, with a mix of red (stretched) and blue (compressed) lines. At
 step 50 the network has flung out, with mostly red lines. By step 400
@@ -237,7 +237,7 @@ lengths.](mds-springs_files/figure-html/eurodist-snapshots-1.png)
 
 Figure 1: The network of 210 springs between 21 European cities,
 settling from random starting positions. With so many springs, they are
-drawn here as straight lines, coloured by how far they are stretched
+drawn here as straight lines, colored by how far they are stretched
 (red) or compressed (blue).
 
 The stress falls quickly at first, then slowly as the last springs
@@ -284,12 +284,12 @@ library(gganimate)
 keep <- 5 * round(expm1(seq(0, log1p(sim$steps), length.out = 120)) / 5)
 keep <- unique(c(keep, sim$steps))
 p <- ggplot(springs[springs$step %in% keep, ], aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+  geom_spring(aes(xend = xend, yend = yend, color = stretch),
               diameter = 1.2, coils = 4, linewidth = 0.3) +
   geom_point(data = masses[masses$step %in% keep, ], size = 3) +
   geom_text(aes(label = city), data = masses[masses$step %in% keep, ],
             size = 3.5, vjust = -0.9) +
-  stretch_colours +
+  stretch_colors +
   coord_equal() +
   theme_void(base_size = 14) +
   theme(legend.position = "bottom",
@@ -339,13 +339,13 @@ springs.
 ``` r
 top <- head(worst, 8)
 ggplot(final, aes(x, y)) +
-  geom_segment(aes(xend = xend, yend = yend), colour = "grey85", linewidth = 0.3) +
-  geom_spring(data = top, aes(xend = xend, yend = yend, colour = stretch),
+  geom_segment(aes(xend = xend, yend = yend), color = "grey85", linewidth = 0.3) +
+  geom_spring(data = top, aes(xend = xend, yend = yend, color = stretch),
               diameter = 3, coils = 10, linewidth = 1) +
   geom_point(data = masses[masses$step == sim$steps, ], size = 3) +
   geom_text(data = masses[masses$step == sim$steps, ], aes(label = city, vjust = vjust),
             size = 3.5) +
-  scale_colour_gradient2(low = "blue", mid = "grey60", high = "red",
+  scale_color_gradient2(low = "blue", mid = "grey60", high = "red",
                          limits = c(-0.85, 0.85), name = "stretch\n(1000 km)") +
   coord_equal(clip = "off") +
   theme_void(base_size = 14)
@@ -390,9 +390,9 @@ distance from the line is the stretch of its spring.
 ``` r
 ggplot(final, aes(d0, length)) +
   geom_abline(linetype = "dashed") +
-  geom_point(aes(colour = stretch), size = 2) +
+  geom_point(aes(color = stretch), size = 2) +
   geom_text(data = head(worst, 4), aes(label = pair), size = 3.5, hjust = -0.08) +
-  scale_colour_gradient2(low = "blue", mid = "grey60", high = "red",
+  scale_color_gradient2(low = "blue", mid = "grey60", high = "red",
                          limits = c(-0.85, 0.85)) +
   scale_x_continuous(expand = expansion(mult = c(0.02, 0.12))) +
   labs(x = expression("road distance, " * delta * " (1000 km)"),
@@ -468,7 +468,7 @@ most about 220 km (Cherbourg).
 moves <- data.frame(city = city, x = cmd[, 1], y = cmd[, 2],
                     xend = X_cmd[, 1], yend = X_cmd[, 2])
 ggplot(moves, aes(x, y)) +
-  geom_segment(aes(xend = xend, yend = yend), colour = "red",
+  geom_segment(aes(xend = xend, yend = yend), color = "red",
                arrow = arrow(length = unit(2, "mm")), linewidth = 0.7) +
   geom_point(shape = 21, fill = "white", size = 3) +
   geom_point(aes(xend, yend), size = 2) +

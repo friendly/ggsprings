@@ -18,6 +18,18 @@
   with tensions `2 * tau` above the line and `2 * (1 - tau)` below.
   Observations on the line, which hold it, are drawn as filled rings.
 
+- The residual layers
+  ([`geom_residual_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md),
+  [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md),
+  [`stat_smooth_fit()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md))
+  return a new computed variable, `side`: a factor, `"above"` or
+  `"below"` the fitted line. Map it with
+  [`after_stat()`](https://ggplot2.tidyverse.org/reference/aes_eval.html)
+  to show the sign of each residual, e.g.
+  `geom_residual_strings(aes(fill = after_stat(side)))` to fill the
+  weights by side, or
+  `geom_residual_springs(aes(color = after_stat(side)))`.
+
 - Spring networks: a small physics engine for masses joined by springs,
   which settle to equilibrium as in force-directed graph layout
   (Fruchterman & Reingold).
@@ -45,7 +57,7 @@
   which then returns a `front` column.
 
 - [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
-  can draw an outline under each spring: `outline.colour` (any colour;
+  can draw an outline under each spring: `outline.colour` (any color;
   `NA`, the default, for none) and `outline.linewidth`. Springs are
   drawn one at a time, so an outline cuts a gap through the springs
   drawn before it, and you can follow each spring through a crossing.
@@ -59,6 +71,15 @@
   solid smudge.
 
 ### Documentation
+
+- README: a short section on strings, with a
+  [`geom_residual_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md)
+  example for the same data as the residual springs. The LAD vignette
+  draws its outlier figure with
+  [`geom_residual_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md).
+
+- “color”, not “colour”, throughout the documentation, vignettes and
+  examples (the argument `outline.colour` is unchanged).
 
 - New vignette “Least Absolute Deviations by Weights and Strings”: a
   string that runs through a ring at the observation to a hanging weight

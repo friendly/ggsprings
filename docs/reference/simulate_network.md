@@ -163,14 +163,14 @@ sim
 #> Simulated spring network: 20 masses, 41 springs
 #> Came to rest after 2657 steps (time 53.14); 533 steps recorded
 
-# the network at a few steps, springs coloured by stretch
+# the network at a few steps, springs colored by stretch
 library(ggplot2)
 show <- c(0, 50, 150, 400, sim$steps)
 ggplot(network_springs(sim, steps = show), aes(x, y)) +
-  geom_spring(aes(xend = xend, yend = yend, colour = stretch),
+  geom_spring(aes(xend = xend, yend = yend, color = stretch),
               diameter = 2, coils = 5) +
   geom_point(data = network_masses(sim, steps = show), size = 2) +
-  scale_colour_gradient2(low = "blue", mid = "grey40", high = "red") +
+  scale_color_gradient2(low = "blue", mid = "grey40", high = "red") +
   facet_wrap(~ step, nrow = 1) +
   coord_equal() +
   theme_void() +

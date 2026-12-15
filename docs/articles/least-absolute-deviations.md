@@ -278,15 +278,15 @@ lad_ref <- data.frame(method = factor(fits$method[1], levels = levels(fits$metho
                       a = fits$a[2], b = fits$b[2])
 
 ggplot(resid_df, aes(x, y)) +
-  geom_abline(aes(intercept = a, slope = b), data = lad_ref, colour = red, linetype = "dotted") +
-  geom_abline(aes(intercept = a, slope = b, colour = method), data = fits, linewidth = 1) +
+  geom_abline(aes(intercept = a, slope = b), data = lad_ref, color = red, linetype = "dotted") +
+  geom_abline(aes(intercept = a, slope = b, color = method), data = fits, linewidth = 1) +
   geom_spring(aes(xend = x, yend = yend), data = subset(resid_df, method == levels(method)[1]),
-              colour = blue, diameter = 2.5, coils = 8) +
-  geom_segment(aes(xend = x, yend = yend), data = subset(resid_df, method == levels(method)[2]),
-               colour = red, linewidth = 0.7) +
-  geom_point(size = 2.5) +
+              color = blue, diameter = 2.5, coils = 8) +
+  geom_point(data = subset(resid_df, method == levels(method)[1]), size = 2.5) +
+  geom_residual_strings(data = subset(resid_df, method == levels(method)[2]),
+                        color = red, linewidth = 0.7) +
   facet_wrap(~ method) +
-  scale_colour_manual(values = c(blue, red), guide = "none") +
+  scale_color_manual(values = c(blue, red), guide = "none") +
   theme_minimal(base_size = 13)
 ```
 
@@ -295,15 +295,36 @@ one point, at x = 11, far above the rest. Left: the least squares line,
 tilted up towards the outlier, with blue springs from each point to the
 line; the outlier's spring is the longest. Right: the least absolute
 deviations line, which passes through two of the points and follows the
-bulk of the data, with red straight strings from each point to the line;
-the outlier's string is long but drawn the same as the
-others.](least-absolute-deviations_files/figure-html/ls-lad-1.png)
+bulk of the data. Red straight strings run from the line through an open
+ring at each point to a small square weight, all the same size; the
+outlier's string is long but drawn the same as the others. The rings at
+the two points on the line are
+filled.](least-absolute-deviations_files/figure-html/ls-lad-1.png)
 
 Figure 4: Least squares (left) and least absolute deviations (right) for
 twelve points with one outlier. The outlier’s spring pulls the least
 squares line up towards it; its string pulls with no more force than any
-other, and the LAD line stays with the bulk of the data. The dotted line
-on the left is the LAD line, for comparison.
+other, and the LAD line stays with the bulk of the data. On the right,
+each string runs through a ring at its observation to a weight; the
+filled rings are the two points on the line, which hold it. The dotted
+line on the left is the LAD line, for comparison.
+
+The strings on the right are drawn by
+[`geom_residual_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md).
+Like
+[`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md),
+it fits a line to the data of its layer, here by
+[`quantreg::rq()`](https://rdrr.io/pkg/quantreg/man/rq.html), which
+gives the same LAD line as `lad_line()`, and draws each residual from
+the line. Each string runs on through a ring at its observation to a
+weight, whose area shows the string’s tension. All the weights here are
+the same size, since every string pulls with the same force. A string of
+zero length is drawn as a filled ring: that observation holds the line.
+With
+[`geom_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md)
+you can draw strings between any pairs of points, as
+[`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
+does for springs.
 
 There is a limit to this resistance. A string resists an outlier in
 \\y\\, but an observation far out in \\x\\ still has a long lever arm:
@@ -364,8 +385,8 @@ e <- abs(dat$y - dat$fit)
 dat$w <- median(e[e > 1e-3]) / pmax(e, 1e-3)    # stiffness relative to a spring of median stretch
 
 ggplot(dat, aes(x, y)) +
-  geom_abline(intercept = coef(res$fit)[1], slope = coef(res$fit)[2], colour = red, linewidth = 1) +
-  geom_spring(aes(xend = x, yend = fit, weight = pmin(w, 3)), colour = blue,
+  geom_abline(intercept = coef(res$fit)[1], slope = coef(res$fit)[2], color = red, linewidth = 1) +
+  geom_spring(aes(xend = x, yend = fit, weight = pmin(w, 3)), color = blue,
               diameter = 2, coils = 4, linewidth = 0.6) +
   geom_point(size = 2.5) +
   theme_minimal(base_size = 13)
@@ -459,6 +480,13 @@ Wikimedia Commons.
   minimize \\\sum \rho\_\tau(e_i)\\; the best line still passes through
   two of the points.
 
+  To draw it, `geom_residual_strings(method.args = list(tau = 0.8))`
+  fits the regression quantile with
+  [`quantreg::rq()`](https://rdrr.io/pkg/quantreg/man/rq.html), and
+  hangs weights of tension \\2\tau\\ on the strings from points above
+  the line and \\2(1 - \tau)\\ on those below (doubled, so that \\\tau =
+  \tfrac12\\ gives the LAD weights).
+
 - **The spatial median.** Find the spatial median of the points in the
   bivariate centroid example, and compare it with the centroid and with
   the coordinate-wise medians. Then give the points unequal weights.
@@ -469,11 +497,12 @@ Wikimedia Commons.
   / d_i\\, where \\d_i\\ is its length. So iterate: start at the
   centroid, and move to the weighted mean of the points, with weights
   \\m_i / d_i\\. This is Weiszfeld’s algorithm (Weiszfeld 1937). Draw
-  the strings with
-  [`geom_segment()`](https://ggplot2.tidyverse.org/reference/geom_segment.html),
-  or as springs with `weight = m / d`. What happens if the knot lands
-  exactly on a data point? (What would happen to the knot on the real
-  table, if one weight were heavier than all the others together?)
+  the strings from the knot to the points with
+  `geom_strings(aes(weight = m))`, which hangs a weight of area
+  proportional to \\m_i\\ on each, or as springs with `weight = m / d`.
+  What happens if the knot lands exactly on a data point? (What would
+  happen to the knot on the real table, if one weight were heavier than
+  all the others together?)
 
 ## References
 
