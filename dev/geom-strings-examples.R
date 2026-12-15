@@ -1,9 +1,8 @@
-# Examples for the geom_strings() prototype (dev/geom-strings.R).
+# Examples for geom_strings() (R/geom_strings.R; the dev prototype moved there 2026-12-15).
 # Writes PNGs to dev/strings-figs/.
 
-pkgload::load_all(quiet = TRUE)        # internals: subset_gp(), fade_colour(), ...
+pkgload::load_all(quiet = TRUE)
 library(ggplot2)
-source("dev/geom-strings.R")
 dir.create("dev/strings-figs", showWarnings = FALSE)
 save <- function(p, file, w = 7, h = 4.5) {
   ggsave(file.path("dev/strings-figs", file), p, width = w, height = h, dpi = 110, bg = "white")

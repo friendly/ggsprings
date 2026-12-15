@@ -45,6 +45,35 @@ accent <- function(class, parent) {
 GeomPointAccent <- accent("GeomPointAccent", ggplot2::GeomPoint)
 GeomSegmentAccent <- accent("GeomSegmentAccent", ggplot2::GeomSegment)
 GeomSpringAccent <- accent("GeomSpringAccent", GeomSpring)
+GeomStringsAccent <- accent("GeomStringsAccent", GeomStrings)
+
+# The stat for residual strings: the smooth fit, then the tension of each
+# string. For a quantile fit (quantreg::rq with tau in method.args), a point
+# above the line pulls with tau and one below with 1 - tau; both are scaled by 2
+# so that tau = 0.5 (LAD) gives the case weight itself. The result replaces
+# `weight`, which GeomStrings draws as the area of the hanging weight.
+#' @rdname Spring_protos
+#' @format NULL
+#' @usage NULL
+#' @export
+StatStringsFit <- ggplot2::ggproto("StatStringsFit", StatSmoothFit,
+  compute_group = function(data, scales, method = NULL, formula = NULL,
+                           span = 0.75, xseq = NULL, level = 0.95,
+                           method.args = list(), na.rm = FALSE,
+                           flipped_aes = NA) {
+    fit <- compute_group_smooth_fit(data, scales, method = method, formula = formula,
+                                    span = span, xseq = xseq, level = level,
+                                    method.args = method.args, na.rm = na.rm,
+                                    flipped_aes = flipped_aes)
+    if (!is.null(fit$yend)) {
+      tau <- method.args$tau %||% 0.5
+      e <- fit$yend - fit$y
+      w <- fit$weight %||% 1
+      fit$weight <- w * 2 * ifelse(e > 0, tau, 1 - tau)
+    }
+    fit
+  }
+)
 
 
 #' Fitted values, residuals and residual springs from a smoother
@@ -57,6 +86,8 @@ GeomSpringAccent <- accent("GeomSpringAccent", GeomSpring)
 #' * `geom_smooth_fit()` draws the fitted values as points.
 #' * `geom_residuals()` draws the residuals as line segments.
 #' * `geom_residual_springs()` draws the residuals as springs.
+#' * [geom_residual_strings()] draws the residuals as strings with hanging
+#'   weights, for least absolute deviations and quantile regression.
 #' * `stat_smooth_fit()` and `layer_smooth_fit()` are the general constructors.
 #'
 #' A `weight` aesthetic is used as case weights in the fit (as in
@@ -119,3 +150,19 @@ geom_residuals <- function(...) layer_smooth_fit(geom = GeomSegmentAccent, ...)
 #' @rdname smooth_fit
 #' @export
 geom_residual_springs <- function(...) layer_smooth_fit(geom = GeomSpringAccent, ...)
+
+#' @rdname geom_strings
+#' @param method,formula The smoothing method and formula, as in
+#'   [ggplot2::geom_smooth()]. The default `method = NULL` uses [quantreg::rq()],
+#'   which needs the quantreg package.
+#' @export
+geom_residual_strings <- function(mapping = NULL, data = NULL, ...,
+                                  method = NULL, formula = y ~ x) {
+  if (is.null(method)) {
+    rlang::check_installed("quantreg", reason = "for `geom_residual_strings()` with `method = NULL`.")
+    method <- quantreg::rq
+  }
+  layer_smooth_fit(mapping = mapping, data = data,
+                   stat = StatStringsFit, geom = GeomStringsAccent,
+                   method = method, formula = formula, ...)
+}

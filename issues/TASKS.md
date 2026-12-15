@@ -170,21 +170,15 @@ Still to do before submitting:
 - [ ] PCA springs as a function (e.g. `geom_pca_springs()`, a stat projecting points onto the
   first PC). Only the animation exists (`examples/animate-pca.R`).
 - [ ] Later ideas (corybrunson): `autoplot`-style helpers for `lm`/`prcomp`.
-- [ ] `geom_strings()` (and `geom_residual_strings()`) for LAD and quantile regression: plan in
-  `issues/geom-strings.md` (2026-12-12). Prototype in `dev/geom-strings.R` (2026-12-13), with
-  examples. Decided 2026-12-15: keep the `room.mm` heuristic, keep `2 * tau`, ring as the point
-  marker (no `geom_point()` under it); accent blue as the default colour for
-  `geom_residual_strings()`, as for residual springs. Then, to move into `R/`:
-  - `R/GeomStrings.R`, `R/geom_strings.R`; `StatStringsFit` and `geom_residual_strings()` in
-    `R/layer_smooth_fit.R`; `@exportS3Method grid::makeContent` for `stringsGrob`;
-  - `quantreg` in Suggests; `geom_residual_strings()` defaults to `method = NULL` and finds
-    `quantreg::rq` at build time (clear error if not installed);
-  - roxygen docs and examples (LAD, quantile, Varignon); a "Strings" section in the
-    `_pkgdown.yml` reference;
-  - `tests/testthat/test-geom_strings.R` (builds and renders; zero-length strings become filled
-    rings; tension `2 * tau` / `2 * (1 - tau)`; `room.mm` widens the limits; legend key);
-  - check horizontal residuals (`orientation = "y"`), or document as not supported; NEWS; R CMD check;
-    perhaps use it in the LAD vignette's outlier figure.
+- [ ] `geom_strings()` and `geom_residual_strings()`: **moved into `R/` 2026-12-15** (plan in
+  `issues/geom-strings.md`; decisions: `room.mm` heuristic, `2 * tau`, ring as the point marker,
+  accent blue). Still to do:
+  - use it in the LAD vignette (the outlier figure, or a quantile-regression figure), in place of
+    the hand-drawn strings where that is simpler;
+  - horizontal residuals (`orientation = "y"`) are not supported (documented); see the
+    `direction` idea below;
+  - rebuild the pkgdown site (new "Strings" reference section);
+  - perhaps a strings exercise in "Springs to Try".
 - [ ] Later: a `direction` argument (`"vertical"`, `"horizontal"`, `"perpendicular"`) for residual
   strings **and** springs: y ~ x, x ~ y, and the perpendicular fit (PCA for springs; the L1
   orthogonal "median line" for strings, which may pass through two data points, so a search over
@@ -208,6 +202,25 @@ Still to do before submitting:
 ---
 
 ## Done — log
+
+**2026-12-15.** `geom_strings()` moved into the package.
+
+- **Decisions** on the open questions in `issues/geom-strings.md`: keep the `room.mm` heuristic;
+  keep tensions `2 * tau` / `2 * (1 - tau)`; the ring is the point marker (no `geom_point()`);
+  accent blue as the default colour of `geom_residual_strings()` (`83219bf`).
+- **Into `R/`:** `R/GeomStrings.R` (`GeomStrings`, `stringsGrob` with `makeContent()`, its children
+  named `string`, `mass`, `ring`; `draw_key_strings()`), `R/geom_strings.R` (`geom_strings()`, docs
+  and examples: Varignon's frame, LAD, tau = 0.8, by group); `StatStringsFit`,
+  `GeomStringsAccent` and `geom_residual_strings()` in `R/layer_smooth_fit.R`, the latter
+  documented with `geom_strings()`. `method = NULL` uses `quantreg::rq()`
+  (`rlang::check_installed()`); `quantreg` in Suggests. pkgdown "Strings" section; NEWS;
+  DESCRIPTION mentions strings. The dev prototype `dev/geom-strings.R` is removed;
+  `dev/geom-strings-examples.R` now uses the package.
+- **Tests** `test-geom_strings.R`: builds and renders (groups, facets, legend key); zero-length
+  strings are filled rings only; `room.mm` widens the limits and `NA` turns it off; fit equals
+  `quantreg::rq()` and tensions are `2 * tau` / `2 * (1 - tau)` for tau = 0.5, 0.2, 0.8; case
+  weights in the fit and the tensions; any `method`. 139 tests pass; R CMD check 0 errors,
+  0 warnings, 0 notes.
 
 **2026-12-13.** `geom_strings()` prototype; version 0.5.0.9500.
 

@@ -2,6 +2,14 @@
 
 ## New features
 
+* `geom_strings()` and `geom_residual_strings()`: strings with hanging weights, the $L_1$
+  counterpart of springs. A string runs through a ring at each observation to a weight whose
+  area shows its tension; it pulls the same at any length, so a fit held by strings is the least
+  absolute deviations (LAD) fit. `geom_residual_strings()` draws the residuals from a median
+  regression (`quantreg::rq()`, now in Suggests), or, with `tau` in `method.args`, a quantile
+  regression, with tensions `2 * tau` above the line and `2 * (1 - tau)` below. Observations on
+  the line, which hold it, are drawn as filled rings.
+
 * Spring networks: a small physics engine for masses joined by springs, which settle to
   equilibrium as in force-directed graph layout (Fruchterman & Reingold).
   `spring_network()` and `random_spring_network()` create a network (any edges; a mass for

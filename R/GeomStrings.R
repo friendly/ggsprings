@@ -1,11 +1,8 @@
-# geom_strings(): strings for least absolute deviations -- DEV PROTOTYPE
+# GeomStrings: strings and hanging weights, for least absolute deviations
 #
-# Plan: issues/geom-strings.md. Run with the package loaded by
-# pkgload::load_all(), which gives access to internals reused from GeomSpring.R
-# (subset_gp(), fade_colour()); examples in dev/geom-strings-examples.R.
-#
-# Design (after the LAD vignette's mechanism: a string from the fitted point,
-# through a ring at the observation, over a pulley to a hanging weight):
+# Design (plan in issues/geom-strings.md; after the LAD vignette's mechanism: a
+# string from the fitted point, through a ring at the observation, over a pulley
+# to a hanging weight):
 # * The string runs straight from (x, y) to a ring at (xend, yend), and on past
 #   the ring for `tail.length` mm, where a weight hangs. The string is the same
 #   at every length: a string's pull, its tension, does not depend on its length.
@@ -17,9 +14,16 @@
 # * A string of (near) zero length -- an observation on the line, which an LAD
 #   fit always has -- has no direction and an undetermined tension: the ring
 #   itself holds the line. It is drawn as a ring only, filled (`held.fill`).
+#   The ring is the point marker; no geom_point() is needed under it.
 # * The string, ring and weight outline use `colour`; the weight is filled with
 #   `fill`, or, if `fill` is NA, with `colour` faded to `mass.alpha`.
+# * setup_data() makes room for the tails and weights, which the scales can't
+#   see (the `room.mm` heuristic).
 
+#' @rdname Spring_protos
+#' @format NULL
+#' @usage NULL
+#' @export
 GeomStrings <- ggplot2::ggproto("GeomStrings", ggplot2::Geom,
 
   required_aes = c("x", "y", "xend", "yend"),
@@ -45,16 +49,16 @@ GeomStrings <- ggplot2::ggproto("GeomStrings", ggplot2::Geom,
   # position scales train on; the geom itself doesn't use them.
   setup_data = function(data, params) {
     room <- params$room.mm %||% 100
-    if (is.null(room) || is.na(room) || room <= 0 || nrow(data) == 0) return(data)
-    rx <- diff(range(c(data$x, data$xend), na.rm = TRUE)); if (!(rx > 0)) rx <- 1
-    ry <- diff(range(c(data$y, data$yend), na.rm = TRUE)); if (!(ry > 0)) ry <- 1
+    if (length(room) != 1 || is.na(room) || room <= 0 || nrow(data) == 0) return(data)
+    rx <- diff(range(c(data$x, data$xend), na.rm = TRUE)); if (!isTRUE(rx > 0)) rx <- 1
+    ry <- diff(range(c(data$y, data$yend), na.rm = TRUE)); if (!isTRUE(ry > 0)) ry <- 1
     dx <- (data$xend - data$x) / rx
     dy <- (data$yend - data$y) / ry
     len <- sqrt(dx^2 + dy^2)
     w <- data$weight %||% 1
     extra <- ((params$ring.size %||% 2.5) / 2 + (params$tail.length %||% 2) +
                 (params$mass.size %||% 2.5) * sqrt(pmax(w, 0))) / room
-    f <- ifelse(len > 0, extra / len, 0)
+    f <- ifelse(is.finite(len) & len > 0, extra / len, 0)
     fx <- data$xend + f * dx * rx
     fy <- data$yend + f * dy * ry
     data$xmin <- pmin(data$x, data$xend, fx)
@@ -106,6 +110,21 @@ GeomStrings <- ggplot2::ggproto("GeomStrings", ggplot2::Geom,
 
 # ---- grob -------------------------------------------------------------------
 
+#' Strings as a grid grob
+#'
+#' The string, ring and weight sizes are in mm and are computed at draw time
+#' by `makeContent()`, so they are correct after the device is resized.
+#'
+#' @param x0,y0,x1,y1 Start (fitted point) and end (observation) coordinates.
+#' @param weight Tension of each string: the weight's area is proportional to it.
+#' @param ring.size,tail.length,mass.size,ring.fill,held.fill,zero.tol See [geom_strings()].
+#' @param mass.fill Fill colour of each weight.
+#' @param default.units Units for `x0`, `y0`, `x1`, `y1` when they are numeric.
+#' @param gp A [grid::gpar()] object; vectors of length > 1 apply per string.
+#' @param name,vp Passed to [grid::gTree()].
+#' @return A grob of class `stringsGrob`.
+#' @keywords internal
+#' @noRd
 stringsGrob <- function(x0, y0, x1, y1, weight = 1,
                         ring.size = 2.5, tail.length = 2, mass.size = 2.5,
                         ring.fill = NA, held.fill = "black", mass.fill = "grey70",
@@ -123,6 +142,7 @@ stringsGrob <- function(x0, y0, x1, y1, weight = 1,
   )
 }
 
+#' @exportS3Method grid::makeContent
 makeContent.stringsGrob <- function(x) {
   x0 <- grid::convertX(x$x0, "mm", valueOnly = TRUE)
   y0 <- grid::convertY(x$y0, "mm", valueOnly = TRUE)
@@ -148,7 +168,7 @@ makeContent.stringsGrob <- function(x) {
     tx <- x1[i] + ux * (r + x$tail.length)
     ty <- y1[i] + uy * (r + x$tail.length)
     children$string <- grid::segmentsGrob(
-      x0[i], y0[i], tx, ty, default.units = "mm",
+      x0[i], y0[i], tx, ty, default.units = "mm", name = "string",
       gp = grid::gpar(col = col[i], lwd = lwd[i], lty = lty[i],
                       lineend = gp$lineend %||% "butt"))
     # the weight: a square of area proportional to the tension, hanging from
@@ -158,82 +178,47 @@ makeContent.stringsGrob <- function(x) {
     mx <- unlist(lapply(seq_along(i), function(j) tx[j] + s[j] * (cx * ux[j] + cy * px[j])))
     my <- unlist(lapply(seq_along(i), function(j) ty[j] + s[j] * (cx * uy[j] + cy * py[j])))
     children$mass <- grid::polygonGrob(
-      mx, my, id = rep(seq_along(i), each = 4), default.units = "mm",
+      mx, my, id = rep(seq_along(i), each = 4), default.units = "mm", name = "mass",
       gp = grid::gpar(col = col[i], fill = x$mass.fill[i], lwd = lwd[i] * 0.8))
   }
   # rings at the observations; a ring that holds the line is filled
   ok <- is.finite(x1) & is.finite(y1)
-  children$ring <- grid::circleGrob(
-    x1[ok], y1[ok], r = r, default.units = "mm",
-    gp = grid::gpar(col = col[ok], lwd = lwd[ok],
-                    fill = ifelse(held, x$held.fill, x$ring.fill)[ok]))
+  if (any(ok)) {
+    children$ring <- grid::circleGrob(
+      x1[ok], y1[ok], r = r, default.units = "mm", name = "ring",
+      gp = grid::gpar(col = col[ok], lwd = lwd[ok],
+                      fill = ifelse(held, x$held.fill, x$ring.fill)[ok]))
+  }
   x$gp <- grid::gpar()
   grid::setChildren(x, do.call(grid::gList, children))
 }
-registerS3method("makeContent", "stringsGrob", makeContent.stringsGrob,
-                 envir = asNamespace("grid"))
 
 # ---- legend key ---------------------------------------------------------------
 
+#' Legend key for strings
+#'
+#' Draws a short horizontal string, with its ring and weight, as the legend key
+#' for [geom_strings()] and [geom_residual_strings()].
+#'
+#' @param data,params,size See [ggplot2::draw_key_path()].
+#' @return A grob.
+#' @export
+#' @examples
+#' library(ggplot2)
+#' df <- data.frame(x = 0, y = 1:3, xend = c(2, 3, 4), yend = 1:3, g = c("a", "b", "c"))
+#' ggplot(df, aes(x, y, xend = xend, yend = yend, colour = g)) +
+#'   geom_strings(key_glyph = draw_key_strings)
 draw_key_strings <- function(data, params, size) {
+  colour <- data$colour %||% "black"
   stringsGrob(
     x0 = 0.05, y0 = 0.5, x1 = 0.45, y1 = 0.5,
     weight = min(data$weight %||% 1, 1.5),
     ring.size = 1.8, tail.length = 0.6, mass.size = 1.8,
     ring.fill = NA,
-    mass.fill = if (is.na(data$fill %||% NA)) fade_colour(data$colour %||% "black",
-                                                          params$mass.alpha %||% 0.35)
+    mass.fill = if (is.na(data$fill %||% NA)) fade_colour(colour, params$mass.alpha %||% 0.35)
                 else data$fill,
-    gp = grid::gpar(col = ggplot2::alpha(data$colour %||% "black", data$alpha),
+    gp = grid::gpar(col = ggplot2::alpha(colour, data$alpha),
                     lwd = (data$linewidth %||% 0.5) * ggplot2::.pt,
                     lty = data$linetype %||% 1)
   )
-}
-
-# ---- layer functions ------------------------------------------------------------
-
-geom_strings <- function(mapping = NULL, data = NULL, stat = "identity",
-                         position = "identity", ...,
-                         room.mm = 100, ring.size = 2.5, tail.length = 2, mass.size = 2.5,
-                         mass.alpha = 0.35, ring.fill = NA, held.fill = "auto",
-                         zero.tol = 0.05,
-                         na.rm = FALSE, show.legend = NA, inherit.aes = TRUE) {
-  ggplot2::layer(
-    data = data, mapping = mapping, stat = stat, geom = GeomStrings,
-    position = position, show.legend = show.legend, inherit.aes = inherit.aes,
-    params = rlang::list2(room.mm = room.mm, ring.size = ring.size, tail.length = tail.length,
-                          mass.size = mass.size, mass.alpha = mass.alpha,
-                          ring.fill = ring.fill, held.fill = held.fill,
-                          zero.tol = zero.tol, na.rm = na.rm, ...)
-  )
-}
-
-# The stat: the smooth fit, then the tension of each string. For a quantile fit
-# (quantreg::rq with tau in method.args), a point above the line pulls with tau
-# and one below with 1 - tau; both are scaled by 2 so that tau = 0.5 (LAD) gives
-# the case weight itself. The result replaces `weight`, which the geom draws.
-StatStringsFit <- ggplot2::ggproto("StatStringsFit", StatSmoothFit,
-  compute_group = function(data, scales, method = NULL, formula = NULL,
-                           span = 0.75, xseq = NULL, level = 0.95,
-                           method.args = list(), na.rm = FALSE,
-                           flipped_aes = NA) {
-    fit <- compute_group_smooth_fit(data, scales, method = method, formula = formula,
-                                    span = span, xseq = xseq, level = level,
-                                    method.args = method.args, na.rm = na.rm,
-                                    flipped_aes = flipped_aes)
-    if (!is.null(fit$yend)) {
-      tau <- method.args$tau %||% 0.5
-      e <- fit$yend - fit$y
-      w <- fit$weight %||% 1
-      fit$weight <- w * 2 * ifelse(e > 0, tau, 1 - tau)
-    }
-    fit
-  }
-)
-
-GeomStringsAccent <- accent("GeomStringsAccent", GeomStrings)
-
-geom_residual_strings <- function(..., method = quantreg::rq, formula = y ~ x) {
-  layer_smooth_fit(stat = StatStringsFit, geom = GeomStringsAccent,
-                   method = method, formula = formula, ...)
 }

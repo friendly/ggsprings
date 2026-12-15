@@ -101,6 +101,9 @@ Suggestions on these (Claude, 2026-12-13):
 
 ## Prototype (2026-12-13)
 
+Moved into the package 2026-12-15: `R/GeomStrings.R`, `R/geom_strings.R`, and
+`R/layer_smooth_fit.R`; the notes below describe the prototype as it was.
+
 `dev/geom-strings.R` (`GeomStrings`, `stringsGrob`, `draw_key_strings()`, `geom_strings()`,
 `StatStringsFit`, `geom_residual_strings()`); examples in `dev/geom-strings-examples.R`, figures
 in `dev/strings-figs/`. Run with `pkgload::load_all()` (uses `subset_gp()`, `fade_colour()`,

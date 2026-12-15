@@ -52,6 +52,8 @@ from any smoothing \code{method} and \code{formula} as points, segments or sprin
 \item \code{geom_smooth_fit()} draws the fitted values as points.
 \item \code{geom_residuals()} draws the residuals as line segments.
 \item \code{geom_residual_springs()} draws the residuals as springs.
+\item \code{\link[=geom_residual_strings]{geom_residual_strings()}} draws the residuals as strings with hanging
+weights, for least absolute deviations and quantile regression.
 \item \code{stat_smooth_fit()} and \code{layer_smooth_fit()} are the general constructors.
 }
 
