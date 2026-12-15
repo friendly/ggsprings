@@ -74,8 +74,8 @@ How it works:
   rarely runs off the edge. `"right"`, `"left"` and `"alternate"` are the other options.
 - **Overlap:** the largest squares are drawn first, so the small ones stay visible on top.
 - **Fill:** quite transparent: `fill.alpha = 0.12` by default when `fill` is `NA`.
-- **Case weights:** a rectangle with the residual \(\lvert e_ivert\) as one side and
-  \(w_i \lvert e_ivert\) as the other, so its area is \(w_i e_i^2\)
+- **Case weights:** a rectangle with the residual \(\lvert e_i\rvert\) as one side and
+  \(w_i \lvert e_i\rvert\) as the other, so its area is \(w_i e_i^2\)
   (`dev/squares-figs/5-weights.png`).
 
 All four are in the prototype.
