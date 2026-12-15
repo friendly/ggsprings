@@ -175,8 +175,6 @@ Still to do before submitting:
   accent blue). Still to do:
   - horizontal residuals (`orientation = "y"`) are not supported (documented); see the
     `direction` idea below;
-  - an animation of LAD fits with strings, like `animate-regression.R` for least squares (in
-    progress in `dev/`, 2026-12-15);
   - perhaps a strings exercise in "Springs to Try";
   - perhaps `outline.color` as an alias of `geom_spring(outline.colour =)`.
 - [ ] Later: a `direction` argument (`"vertical"`, `"horizontal"`, `"perpendicular"`) for residual
@@ -240,6 +238,18 @@ Still to do before submitting:
   further" mentions strings and gives the current development version, read from DESCRIPTION when
   the README is knitted. R CMD check 0/0/0. Commits `2929fe5`; site rebuilt at 0.5.0.9600 with
   the README (`7f1eb5f`).
+- **LAD animation** `examples/animate-lad.R` (developed in `dev/`), the strings counterpart of
+  `animate-regression.R`: the vignette's outlier data; a rod released too high and tilted, pulled
+  by strings of constant tension, `T * tanh(e / eps)` with `eps = 0.003` (Huber's connector, so
+  the rod can come to rest); drawn with `geom_strings()`, weights filled by side, the two points
+  that hold the rod as green rings; a label per frame with the counts above / below / on the rod,
+  net pull, turning direction and sum of |residuals| (52.4 down to 9.16). Ends exactly on the
+  `quantreg::rq()` line: 5 above, 5 below, 2 on the rod (free strings balance in both force and
+  torque). GIF `vignettes/figures/lad-strings.gif`.
+- **LAD vignette:** new section "Watching the rod settle" (Figure 5), after "Strings resist
+  outliers": the setup, what moves the rod (only signs: constant pull, steady speed, changes only
+  when a point changes sides), the end state, and the tanh smoothing (`da32bd6`). Site rebuilt
+  (`94b1421`).
 
 **2026-12-13.** `geom_strings()` prototype; version 0.5.0.9500.
 
