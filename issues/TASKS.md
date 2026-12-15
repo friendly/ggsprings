@@ -250,6 +250,9 @@ Still to do before submitting:
   outliers": the setup, what moves the rod (only signs: constant pull, steady speed, changes only
   when a point changes sides), the end state, and the tanh smoothing (`da32bd6`). Site rebuilt
   (`94b1421`).
+- **CRAN queue** (`newbies`): ggsprings 0.5.0 at 180 of 647 (221 on 12-13), milestoneR 0.4.2 at
+  233; the oldest waiting was submitted 2026-11-22. About 20 places a day: the front around
+  Dec 24-26 at that pace, more likely early January over the holidays.
 
 **2026-12-13.** `geom_strings()` prototype; version 0.5.0.9500.
 
