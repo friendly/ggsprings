@@ -43,15 +43,15 @@ theme_set(theme_minimal(base_size = 13))
 >   beyond-regression's WLS and PCA sections (rectangles, tilted squares); from the LAD vignette's
 >   "Strings resist outliers" (the outlier's square); from animating-springs (the rod *is*
 >   gradient descent with momentum; see "Springs or squares?").
-> - **References missing** from `references.bib` and from the canonical `.bib` files: Legendre
->   (1805), Cauchy (1847), Polyak (1964). Cited as plain text for now; proposed BibTeX at the end.
+> - **References:** Legendre (1805), Cauchy (1847) and Polyak (1964) are now in
+>   `vignettes/references.bib` (from `timeref.bib` and `statistics.bib`).
 > - **Open choices:** how much of the gradient descent code to show (here: shown, it's short);
 >   whether the GIF goes in the vignette or only in the article; the free-scales section could be
 >   a short note instead of a figure.
 
 ## Introduction
 
-The name says it: *least squares*. Legendre, who published the method first [see @Stigler1981 for
+The name says it: *least squares*. @Legendre:1805, who published the method first [see @Stigler1981 for
 the history], called it *la méthode des moindres quarrés*, and the squares he meant were numbers,
 $e_i^2$. But a squared number is also the area of a square. Draw a square on each residual,
 with the residual as one side, and its area is $e_i^2$. The total area of the squares is the
@@ -242,7 +242,7 @@ the rod held by springs.
 
 Gradient descent finds the bottom of the surface without solving the normal equations. Start
 with any line. At each step, find the direction in which the total area falls fastest (the
-negative of the gradient) and move the line a little that way. The method is old: Cauchy (1847)
+negative of the gradient) and move the line a little that way. The method is old: @Cauchy:1847
 proposed it for astronomical calculations, the same problems that had led Legendre and Gauss to least squares. It is
 now the workhorse for fitting models with millions of parameters, for which the normal equations
 are out of reach.
@@ -310,7 +310,7 @@ ggplot(d5, aes(x, yhat, xend = x, yend = y)) +
 
 ### Momentum: overshooting and swinging back
 
-Plain gradient descent creeps. The **heavy-ball** method of Polyak (1964) adds momentum: each
+Plain gradient descent creeps. The **heavy-ball** method of @Polyak:1964 adds momentum: each
 step keeps a fraction `momentum` of the step before, as a ball rolling downhill keeps its speed.
 With enough momentum the line overshoots, swings back, and settles, and the total area can grow
 for a while on the way. It is often faster, and it is more fun to watch.
@@ -453,35 +453,3 @@ its label, as here.
 ## References
 
 <div id="refs"></div>
-
-> **Proposed BibTeX** (not in `references.bib` or the canonical `.bib` files; to verify before
-> adding, Legendre and Cauchy to `timeref.bib`, Polyak to `statistics.bib`):
->
-> ```
-> @Book{Legendre:1805,
->   author    = {Legendre, Adrien-Marie},
->   title     = {Nouvelles m\'ethodes pour la d\'etermination des orbites des com\`etes},
->   publisher = {Firmin Didot},
->   address   = {Paris},
->   year      = {1805},
->   note      = {Appendix: Sur la m\'ethode des moindres quarr\'es},
-> }
-> @Article{Cauchy:1847,
->   author  = {Cauchy, Augustin-Louis},
->   title   = {M\'ethode g\'en\'erale pour la r\'esolution des syst\`emes d'\'equations simultan\'ees},
->   journal = {Comptes Rendus Hebdomadaires des S\'eances de l'Acad\'emie des Sciences},
->   volume  = {25},
->   pages   = {536--538},
->   year    = {1847},
-> }
-> @Article{Polyak:1964,
->   author  = {Polyak, Boris T.},
->   title   = {Some methods of speeding up the convergence of iteration methods},
->   journal = {USSR Computational Mathematics and Mathematical Physics},
->   volume  = {4},
->   number  = {5},
->   pages   = {1--17},
->   year    = {1964},
->   doi     = {10.1016/0041-5553(64)90137-5},
-> }
-> ```
