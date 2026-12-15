@@ -13,8 +13,8 @@ draw_key_squares(data, params, size)
 A grob.
 }
 \description{
-Draws a small square, outlined in \code{color} and filled with \code{fill} (or \code{color}
-faded to \code{fill.alpha}), as the legend key for \code{\link[=geom_squares]{geom_squares()}} and
+Draws a small square, outlined in \code{color} and filled with \code{fill} (or
+\code{color}), faded as in the squares, as the legend key for \code{\link[=geom_squares]{geom_squares()}} and
 \code{\link[=geom_residual_squares]{geom_residual_squares()}}.
 }
 \examples{

@@ -98,9 +98,12 @@ lists which parameters it can accept.
 \item{side}{Which side of each segment its square is drawn on: \code{"inward"}
 (default), \code{"right"}, \code{"left"} or \code{"alternate"}. See "Which side".}
 
-\item{fill.alpha}{When \code{fill} is \code{NA} (the default), the squares are filled
-with \code{color}, faded to this opacity. Use \code{fill.alpha = 0} for outlines
-only.}
+\item{fill.alpha}{The opacity of the fill of the squares (default 0.12:
+quite transparent, as squares overlap). It applies to \code{fill}, whether set
+or mapped, or, when \code{fill} is \code{NA} (the default), to \code{color}. Use
+\code{fill.alpha = 1} for solid squares, or \code{fill.alpha = 0} for outlines only.
+If the \code{alpha} aesthetic is set, it is used instead, for both the outline
+and the fill.}
 
 \item{na.rm}{If \code{FALSE}, the default, missing values are removed with
 a warning. If \code{TRUE}, missing values are silently removed.}
@@ -203,8 +206,9 @@ also used as the case weights in the fit.
 the fitted \code{y}, and the observation as \code{xend}, \code{yend}, it computes:
 \itemize{
 \item \code{side}: \code{"above"} or \code{"below"} the fitted line, e.g. for
-\code{aes(fill = after_stat(side))}. (Not to be confused with the \code{side}
-parameter, which says where each square is drawn.)
+\code{aes(color = after_stat(side))}, which colors the outline and the faded
+fill of each square by the side of the line it is on. (Not to be confused
+with the \code{side} parameter, which says where each square is drawn.)
 \item \code{rss}: the residual sum of squares of each group, \eqn{\sum w_i e_i^2}{sum(w
   * e^2)} (with \eqn{w_i = 1} without weights), the same in every row: the
 total area of the group's squares. Get it with \code{\link[ggplot2:layer_data]{ggplot2::layer_data()}} for a
@@ -228,7 +232,8 @@ title or label, as in the examples.
 \item \code{weight}
 }
 
-\code{color} is the outline of each square, and \code{fill} its fill. \code{weight} (default
+\code{color} is the outline of each square, and \code{fill} its fill (by default,
+\code{color}), faded to \code{fill.alpha}. \code{weight} (default
 \code{1}) makes the side across the segment \code{weight} times as long (see "Case
 weights"). In \code{geom_residual_squares()}, the default \code{color} is the accent
 color of \code{\link[ggplot2:geom_smooth]{ggplot2::geom_smooth()}}.
@@ -246,13 +251,20 @@ p <- ggplot(mtcars, aes(wt, mpg)) +
 rss <- layer_data(p, 2)$rss[1]
 p + labs(subtitle = sprintf("Total area = RSS = \%.1f", rss))
 
-# Fill by the side of the line, squares to the right and left in turn
+# Color by the side of the line: the outline and the faded fill
 ggplot(mtcars, aes(wt, mpg)) +
-  geom_smooth(method = lm, formula = y ~ x, se = FALSE, color = "grey40") +
-  geom_residual_squares(aes(fill = after_stat(side)), method = lm, formula = y ~ x,
-                        side = "alternate", color = "grey30") +
+  geom_smooth(method = lm, formula = y ~ x, se = FALSE, color = "grey30") +
+  geom_residual_squares(aes(color = after_stat(side)), method = lm, formula = y ~ x) +
   geom_point() +
-  scale_fill_manual(values = c(above = "#E69F00", below = "#56B4E9"))
+  scale_color_manual(values = c(above = "#E69F00", below = "#0072B2"))
+
+# Or a fill by side, under grey outlines, a little stronger
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_smooth(method = lm, formula = y ~ x, se = FALSE, color = "grey30") +
+  geom_residual_squares(aes(fill = after_stat(side)), method = lm, formula = y ~ x,
+                        color = "grey40", fill.alpha = 0.3) +
+  geom_point() +
+  scale_fill_manual(values = c(above = "#E69F00", below = "#0072B2"))
 
 # Any other line has a larger total area: squares on the residuals from a
 # line that is too flat, with geom_squares() and the residuals computed

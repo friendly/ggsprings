@@ -18,7 +18,9 @@
 #   middle of the panel, so that squares rarely run off its edge.
 # * Squares are drawn largest first, so small ones stay visible on top.
 # * The outline uses `colour`; the square is filled with `fill`, or, if `fill`
-#   is NA, with `colour` faded to `fill.alpha` (quite transparent, 0.12).
+#   is NA, with `colour`. Squares overlap a lot, so the fill, given or not, is
+#   faded to `fill.alpha` (quite transparent, 0.12), unless the `alpha`
+#   aesthetic is set, which then applies to the outline and the fill.
 # * `weight` (case weights, for weighted least squares): the contribution is
 #   w * e^2, drawn as a rectangle with the residual |e| as one side and w * |e|
 #   as the other; w = 1 gives the square.
@@ -61,8 +63,7 @@ GeomSquares <- ggplot2::ggproto("GeomSquares", ggplot2::Geom,
     ends <- coord$transform(ends, panel_params)
 
     col <- ggplot2::alpha(data$colour, data$alpha)
-    fill <- ifelse(is.na(data$fill), fade_colour(data$colour, fill.alpha),
-                   ggplot2::alpha(data$fill, data$alpha))
+    fill <- square_fill(data$colour, data$fill, data$alpha, fill.alpha)
     sgn <- switch(side, inward = 0, right = 1, left = -1,
                   alternate = ifelse(seq_len(nrow(data)) %% 2 == 1, 1, -1))
     squaresGrob(starts$x, starts$y, ends$x, ends$y, side = sgn, weight = data$weight,
@@ -70,6 +71,20 @@ GeomSquares <- ggplot2::ggproto("GeomSquares", ggplot2::Geom,
                                 lty = data$linetype))
   }
 )
+
+# The fill of each square: `fill`, or `colour` where `fill` is NA; faded to
+# `fill.alpha`, unless the `alpha` aesthetic is set.
+square_fill <- function(colour, fill, alpha, fill.alpha) {
+  k <- max(length(colour), length(fill), length(alpha))
+  base <- rep_len(fill, k)
+  colour <- rep_len(colour, k)
+  base[is.na(base)] <- colour[is.na(base)]
+  alpha <- rep_len(alpha, k)
+  out <- fade_colour(base, fill.alpha)
+  set <- !is.na(alpha)
+  if (any(set)) out[set] <- ggplot2::alpha(base[set], alpha[set])
+  out
+}
 
 # ---- grob -------------------------------------------------------------------
 
@@ -154,8 +169,8 @@ makeContent.squaresGrob <- function(x) {
 
 #' Legend key for squares
 #'
-#' Draws a small square, outlined in `color` and filled with `fill` (or `color`
-#' faded to `fill.alpha`), as the legend key for [geom_squares()] and
+#' Draws a small square, outlined in `color` and filled with `fill` (or
+#' `color`), faded as in the squares, as the legend key for [geom_squares()] and
 #' [geom_residual_squares()].
 #'
 #' @param data,params,size See [ggplot2::draw_key_rect()].
@@ -168,9 +183,9 @@ makeContent.squaresGrob <- function(x) {
 #'   geom_squares(key_glyph = draw_key_squares)
 draw_key_squares <- function(data, params, size) {
   colour <- data$colour %||% "black"
-  fill <- data$fill %||% NA
-  fill <- if (is.na(fill)) fade_colour(colour, max(params$fill.alpha %||% 0.12, 0.25))
-          else ggplot2::alpha(fill, data$alpha)
+  # a little stronger than the squares (at least 0.25), so the key is visible
+  fill <- square_fill(colour, data$fill %||% NA, data$alpha %||% NA,
+                      max(params$fill.alpha %||% 0.12, 0.25))
   grid::rectGrob(
     width = grid::unit(0.7, "snpc"), height = grid::unit(0.7, "snpc"),
     gp = grid::gpar(col = ggplot2::alpha(colour, data$alpha), fill = fill,

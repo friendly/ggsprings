@@ -70,8 +70,9 @@
 #' `geom_residual_squares()` uses the stat of [stat_smooth_fit()]. Besides `x`,
 #' the fitted `y`, and the observation as `xend`, `yend`, it computes:
 #' - `side`: `"above"` or `"below"` the fitted line, e.g. for
-#'   `aes(fill = after_stat(side))`. (Not to be confused with the `side`
-#'   parameter, which says where each square is drawn.)
+#'   `aes(color = after_stat(side))`, which colors the outline and the faded
+#'   fill of each square by the side of the line it is on. (Not to be confused
+#'   with the `side` parameter, which says where each square is drawn.)
 #' - `rss`: the residual sum of squares of each group, \eqn{\sum w_i e_i^2}{sum(w
 #'   * e^2)} (with \eqn{w_i = 1} without weights), the same in every row: the
 #'   total area of the group's squares. Get it with [ggplot2::layer_data()] for a
@@ -80,9 +81,12 @@
 #' @inheritParams ggplot2::geom_segment
 #' @param side Which side of each segment its square is drawn on: `"inward"`
 #'   (default), `"right"`, `"left"` or `"alternate"`. See "Which side".
-#' @param fill.alpha When `fill` is `NA` (the default), the squares are filled
-#'   with `color`, faded to this opacity. Use `fill.alpha = 0` for outlines
-#'   only.
+#' @param fill.alpha The opacity of the fill of the squares (default 0.12:
+#'   quite transparent, as squares overlap). It applies to `fill`, whether set
+#'   or mapped, or, when `fill` is `NA` (the default), to `color`. Use
+#'   `fill.alpha = 1` for solid squares, or `fill.alpha = 0` for outlines only.
+#'   If the `alpha` aesthetic is set, it is used instead, for both the outline
+#'   and the fill.
 #'
 #' @section Aesthetics:
 #' `geom_squares()` understands the following aesthetics (required aesthetics are in bold):
@@ -98,7 +102,8 @@
 #' - `alpha`
 #' - `weight`
 #'
-#' `color` is the outline of each square, and `fill` its fill. `weight` (default
+#' `color` is the outline of each square, and `fill` its fill (by default,
+#' `color`), faded to `fill.alpha`. `weight` (default
 #' `1`) makes the side across the segment `weight` times as long (see "Case
 #' weights"). In `geom_residual_squares()`, the default `color` is the accent
 #' color of [ggplot2::geom_smooth()].
@@ -119,13 +124,20 @@
 #' rss <- layer_data(p, 2)$rss[1]
 #' p + labs(subtitle = sprintf("Total area = RSS = %.1f", rss))
 #'
-#' # Fill by the side of the line, squares to the right and left in turn
+#' # Color by the side of the line: the outline and the faded fill
 #' ggplot(mtcars, aes(wt, mpg)) +
-#'   geom_smooth(method = lm, formula = y ~ x, se = FALSE, color = "grey40") +
-#'   geom_residual_squares(aes(fill = after_stat(side)), method = lm, formula = y ~ x,
-#'                         side = "alternate", color = "grey30") +
+#'   geom_smooth(method = lm, formula = y ~ x, se = FALSE, color = "grey30") +
+#'   geom_residual_squares(aes(color = after_stat(side)), method = lm, formula = y ~ x) +
 #'   geom_point() +
-#'   scale_fill_manual(values = c(above = "#E69F00", below = "#56B4E9"))
+#'   scale_color_manual(values = c(above = "#E69F00", below = "#0072B2"))
+#'
+#' # Or a fill by side, under grey outlines, a little stronger
+#' ggplot(mtcars, aes(wt, mpg)) +
+#'   geom_smooth(method = lm, formula = y ~ x, se = FALSE, color = "grey30") +
+#'   geom_residual_squares(aes(fill = after_stat(side)), method = lm, formula = y ~ x,
+#'                         color = "grey40", fill.alpha = 0.3) +
+#'   geom_point() +
+#'   scale_fill_manual(values = c(above = "#E69F00", below = "#0072B2"))
 #'
 #' # Any other line has a larger total area: squares on the residuals from a
 #' # line that is too flat, with geom_squares() and the residuals computed

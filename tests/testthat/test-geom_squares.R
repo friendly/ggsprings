@@ -140,6 +140,33 @@ test_that("rss is computed per group and per panel; squares work in facets", {
   expect_equal(ld$rss[1], sum(resid(lm(y ~ x, data = d))^2))
 })
 
+test_that("fill.alpha fades a given fill too; the alpha aesthetic overrides it", {
+  df <- data.frame(x = 1, y = 0, xend = 1, yend = 1)
+  p <- ggplot(df, aes(x, y, xend = xend, yend = yend))
+  fill_rgba <- function(...) {
+    sg <- squares_grob(p + geom_squares(...))
+    unname(grDevices::col2rgb(sg$children$square$gp$fill, alpha = TRUE)[, 1])
+  }
+  expect_equal(fill_rgba(fill = "blue", fill.alpha = 0.5), c(0, 0, 255, 128), tolerance = 1)
+  expect_equal(fill_rgba(fill = "blue"), c(0, 0, 255, round(0.12 * 255)), tolerance = 1)
+  expect_equal(fill_rgba(fill = "blue", fill.alpha = 1), c(0, 0, 255, 255))
+  expect_equal(fill_rgba(fill = "blue", alpha = 0.8), c(0, 0, 255, 204), tolerance = 1)
+  expect_equal(fill_rgba(colour = "red", alpha = 0.8), c(255, 0, 0, 204), tolerance = 1)
+  # a mapped fill is faded too
+  ld_fill <- function(q) {
+    sg <- squares_grob(q)
+    grDevices::col2rgb(sg$children$square$gp$fill, alpha = TRUE)["alpha", ]
+  }
+  q <- ggplot(d, aes(x, y)) +
+    geom_residual_squares(aes(fill = after_stat(side)), method = lm, formula = y ~ x)
+  expect_true(all(abs(ld_fill(q) - 0.12 * 255) <= 1))
+  # the legend key follows the same rule, at least 0.25
+  key <- draw_key_squares(data.frame(colour = "black", fill = "blue", alpha = NA,
+                                     linewidth = 0.4, linetype = 1), list(fill.alpha = 0.5), NULL)
+  expect_equal(unname(grDevices::col2rgb(key$gp$fill, alpha = TRUE)[, 1]), c(0, 0, 255, 128),
+               tolerance = 1)
+})
+
 test_that("fill: NA gives colour faded to fill.alpha; fill by side", {
   df <- data.frame(x = 1, y = 0, xend = 1, yend = 1)
   sg <- squares_grob(ggplot(df, aes(x, y, xend = xend, yend = yend)) +
