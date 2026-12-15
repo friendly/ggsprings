@@ -54,6 +54,8 @@ from any smoothing \code{method} and \code{formula} as points, segments or sprin
 \item \code{geom_residual_springs()} draws the residuals as springs.
 \item \code{\link[=geom_residual_strings]{geom_residual_strings()}} draws the residuals as strings with hanging
 weights, for least absolute deviations and quantile regression.
+\item \code{\link[=geom_residual_squares]{geom_residual_squares()}} draws a square on each residual, whose area is
+the squared residual.
 \item \code{stat_smooth_fit()} and \code{layer_smooth_fit()} are the general constructors.
 }
 
@@ -71,6 +73,10 @@ observed \code{x} values:
 \item \code{side}: a factor, \code{"above"} or \code{"below"}, saying which side of the fit the
 observation is on. Map it with \code{\link[ggplot2:after_stat]{ggplot2::after_stat()}}, e.g.
 \code{aes(color = after_stat(side))}, to show the sign of the residuals.
+\item \code{rss}: the residual sum of squares of the group (weighted by \code{weight}, if
+given), \eqn{\sum w_i e_i^2}{sum(w * e^2)}, the same in every row. It is
+the total area of the squares drawn by \code{\link[=geom_residual_squares]{geom_residual_squares()}}; see the
+examples there for a label that shows it.
 }
 }
 

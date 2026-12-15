@@ -33,6 +33,14 @@ reference:
   - geom_strings
   - draw_key_strings
 
+- title: Squares
+  desc: >
+    A square on each residual, whose area is the squared residual: the total area is the residual
+    sum of squares, which the least squares line makes as small as it can be.
+  contents:
+  - geom_squares
+  - draw_key_squares
+
 - title: Spring networks
   desc: >
     Simulate a network of masses joined by springs, settling to equilibrium as in

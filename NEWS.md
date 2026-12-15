@@ -2,6 +2,18 @@
 
 ## New features
 
+* `geom_squares()` and `geom_residual_squares()`: a square on each residual, with the residual as
+  one side, so its area is the squared residual and the total area is the residual sum of
+  squares. Squares are sized in mm when the plot is drawn, so they stay square at any aspect
+  ratio; the largest are drawn first. `side` puts each square towards the middle of the panel
+  (`"inward"`, the default), to the `"right"` or `"left"` of its segment, or `"alternate"`s. With
+  case weights, the squares become rectangles $|e|$ by $w|e|$, with area $w e^2$. Squares work on
+  any segment, e.g. perpendicular residuals from principal components with `coord_equal()`.
+
+* The residual layers (`geom_residual_squares()`, `geom_residual_springs()`,
+  `geom_residual_strings()`, `stat_smooth_fit()`) return a new computed variable, `rss`: the
+  (weighted) residual sum of squares of each group, the total area of its squares.
+
 * `geom_strings()` and `geom_residual_strings()`: strings with hanging weights, the $L_1$
   counterpart of springs. A string runs through a ring at each observation to a weight whose
   area shows its tension; it pulls the same at any length, so a fit held by strings is the least

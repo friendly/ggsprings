@@ -181,10 +181,11 @@ Still to do before submitting:
   total area = RSS (after an X post by @matheorems, gradient descent shown by shrinking squares).
   Plan `dev/geom-squares.md`, prototype `dev/geom-squares.R`, figures `dev/squares-figs/`
   (2026-12-15). Decided: `side = "inward"` default, largest drawn first, quite transparent fill
-  (0.12), case weights as rectangles |e| by w|e|. Still open: areas across facets with free y
-  scales; a computed `rss`; perpendicular (PCA) squares (with the `direction` idea); legend key.
-  Then: into `R/` (steps listed in the plan), and `examples/animate-gd-squares.R` (gradient
-  descent, slope-only "rocking" version with an RSS parabola inset; side by side with springs).
+  (0.12), case weights as rectangles |e| by w|e|. **In `R/` (2026-12-15, 0.5.0.9700):** free-y
+  caveat documented, computed `rss` (all residual layers), `draw_key_squares()`, PCA example.
+  Still to do: `examples/animate-gd-squares.R` (gradient descent, slope-only "rocking" version
+  with an RSS parabola inset; side by side with springs); a vignette section (energy = half the
+  area); perhaps a `direction`-based stat for perpendicular squares.
 - [ ] Later: a `direction` argument (`"vertical"`, `"horizontal"`, `"perpendicular"`) for residual
   strings **and** springs: y ~ x, x ~ y, and the perpendicular fit (PCA for springs; the L1
   orthogonal "median line" for strings, which may pass through two data points, so a search over
@@ -267,6 +268,13 @@ Still to do before submitting:
   least squares vs LAD on the outlier data (RSS 36.0 vs 43.6), gradient descent snapshots (319.8
   to 36.0; one step size for intercept and slope diverges, so each is scaled by its curvature),
   weighted rectangles. Decisions as in section D.
+- **`geom_squares()` into the package** (version 0.5.0.9700): `R/GeomSquares.R`,
+  `R/geom_squares.R`, `geom_residual_squares()` in `R/layer_smooth_fit.R`; computed variable `rss`
+  (weighted RSS per group) in `StatSmoothFit`; "inward" now faces the panel centre in mm (works for
+  tilted segments); docs on comparing areas across facets (free y scales) and on clipping; pkgdown
+  section "Squares"; tests; `R CMD check` clean.
+- **CI failure** in run 49588829834 (ubuntu-latest, release): `setup-r` could not install R, a 403
+  from packages.microsoft.com on the runner; transient, later runs pass. Nothing to fix.
 
 **2026-12-13.** `geom_strings()` prototype; version 0.5.0.9500.
 

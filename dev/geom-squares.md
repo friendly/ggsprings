@@ -158,14 +158,23 @@ accident.
 
 ## Steps to move into `R/`
 
-- [ ] `R/GeomSquares.R` (ggproto, grob, `makeContent` with `@exportS3Method grid::makeContent`) and
+Done 2026-12-15 (version 0.5.0.9700; `R CMD check` clean). Changes from the prototype:
+`"inward"` is now the side facing the middle of the panel, computed in mm at draw time, so it
+also works for horizontal and tilted (perpendicular) segments; a zero `weight` draws nothing; a
+legend key, `draw_key_squares()`; and the computed variable `rss` in `StatSmoothFit`, so the
+springs' and strings' layers have it too. The free-y-scales caveat (question 1) and clipping
+(question 3: `expand` or `clip = "off"`, no `room.mm` heuristic) are documented in
+`?geom_squares`.
+
+- [x] `R/GeomSquares.R` (ggproto, grob, `makeContent` with `@exportS3Method grid::makeContent`) and
       `R/geom_squares.R` (layer, docs); `GeomSquaresAccent` and `geom_residual_squares()` in
       `R/layer_smooth_fit.R`.
-- [ ] Decide the default for `side` (`"inward"`?), how to make room against clipping, weights as
-      rectangles, and the drawing order.
-- [ ] roxygen docs with examples (OLS; LS vs LAD; perpendicular squares with `coord_equal()`); a
-      pkgdown reference section ("Squares", or together with springs as "Least squares").
-- [ ] Tests:
+- [x] Decide the default for `side` (`"inward"`), how to make room against clipping (documented
+      only), weights as rectangles, and the drawing order.
+- [x] roxygen docs with examples (OLS with the RSS; fill by side; a worse line; weights;
+      perpendicular squares with `coord_equal()`; groups and facets); a pkgdown reference
+      section, "Squares".
+- [x] Tests (`tests/testthat/test-geom_squares.R`):
   - builds and renders;
   - squares are square in mm at any aspect ratio;
   - zero residuals draw nothing;
@@ -174,4 +183,4 @@ accident.
   - groups and facets.
 - [ ] `examples/` scripts and the animation; a vignette section, probably in "Least Squares by
       Springs" (energy = half the area), with figure 3 in the LAD vignette.
-- [ ] NEWS; a version bump.
+- [x] NEWS; a version bump.

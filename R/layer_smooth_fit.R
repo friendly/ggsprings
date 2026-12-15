@@ -4,6 +4,8 @@
 # Compute smooth predictions at the observed values of x (or at `xseq`).
 # The observed y is kept as `yend` so that residuals can be drawn, and
 # `weight` is kept so that spring stiffness can show the case weights.
+# `rss` is the (weighted) residual sum of squares of the group, the same in
+# every row: the total area of the squares in geom_residual_squares().
 compute_group_smooth_fit <- function(data, scales, method = NULL, formula = NULL,
                                      span = 0.75, xseq = NULL,
                                      level = 0.95, method.args = list(),
@@ -24,6 +26,7 @@ compute_group_smooth_fit <- function(data, scales, method = NULL, formula = NULL
     # which side of the fit each observation is on, for after_stat(side)
     fit$side <- factor(ifelse(fit$yend > fit$y, "above", "below"),
                        levels = c("above", "below"))
+    fit$rss <- sum((data$weight %||% 1) * (fit$yend - fit$y)^2)
   }
   fit
 }
@@ -49,6 +52,7 @@ GeomPointAccent <- accent("GeomPointAccent", ggplot2::GeomPoint)
 GeomSegmentAccent <- accent("GeomSegmentAccent", ggplot2::GeomSegment)
 GeomSpringAccent <- accent("GeomSpringAccent", GeomSpring)
 GeomStringsAccent <- accent("GeomStringsAccent", GeomStrings)
+GeomSquaresAccent <- accent("GeomSquaresAccent", GeomSquares)
 
 # The stat for residual strings: the smooth fit, then the tension of each
 # string. For a quantile fit (quantreg::rq with tau in method.args), a point
@@ -91,6 +95,8 @@ StatStringsFit <- ggplot2::ggproto("StatStringsFit", StatSmoothFit,
 #' * `geom_residual_springs()` draws the residuals as springs.
 #' * [geom_residual_strings()] draws the residuals as strings with hanging
 #'   weights, for least absolute deviations and quantile regression.
+#' * [geom_residual_squares()] draws a square on each residual, whose area is
+#'   the squared residual.
 #' * `stat_smooth_fit()` and `layer_smooth_fit()` are the general constructors.
 #'
 #' A `weight` aesthetic is used as case weights in the fit (as in
@@ -105,6 +111,10 @@ StatStringsFit <- ggplot2::ggproto("StatStringsFit", StatSmoothFit,
 #' - `side`: a factor, `"above"` or `"below"`, saying which side of the fit the
 #'   observation is on. Map it with [ggplot2::after_stat()], e.g.
 #'   `aes(color = after_stat(side))`, to show the sign of the residuals.
+#' - `rss`: the residual sum of squares of the group (weighted by `weight`, if
+#'   given), \eqn{\sum w_i e_i^2}{sum(w * e^2)}, the same in every row. It is
+#'   the total area of the squares drawn by [geom_residual_squares()]; see the
+#'   examples there for a label that shows it.
 #'
 #' @param mapping,data,position,show.legend,inherit.aes See [ggplot2::layer()].
 #' @param stat The stat; defaults to `StatSmoothFit`.
@@ -164,6 +174,12 @@ geom_residuals <- function(...) layer_smooth_fit(geom = GeomSegmentAccent, ...)
 #' @rdname smooth_fit
 #' @export
 geom_residual_springs <- function(...) layer_smooth_fit(geom = GeomSpringAccent, ...)
+
+#' @rdname geom_squares
+#' @export
+geom_residual_squares <- function(mapping = NULL, data = NULL, ...) {
+  layer_smooth_fit(mapping = mapping, data = data, geom = GeomSquaresAccent, ...)
+}
 
 #' @rdname geom_strings
 #' @param method,formula The smoothing method and formula, as in
