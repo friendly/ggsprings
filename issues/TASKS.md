@@ -172,8 +172,9 @@ Still to do before submitting:
 - [ ] Later ideas (corybrunson): `autoplot`-style helpers for `lm`/`prcomp`.
 - [ ] `geom_strings()` (and `geom_residual_strings()`) for LAD and quantile regression: plan in
   `issues/geom-strings.md` (2026-12-12). Prototype in `dev/geom-strings.R` (2026-12-13), with
-  examples; open decisions listed at the end of the plan (clipping heuristic, colour, quantile
-  tension scale, ring as point marker). Then, to move into `R/`:
+  examples. Decided 2026-12-15: keep the `room.mm` heuristic, keep `2 * tau`, ring as the point
+  marker (no `geom_point()` under it); accent blue as the default colour for
+  `geom_residual_strings()`, as for residual springs. Then, to move into `R/`:
   - `R/GeomStrings.R`, `R/geom_strings.R`; `StatStringsFit` and `geom_residual_strings()` in
     `R/layer_smooth_fit.R`; `@exportS3Method grid::makeContent` for `stringsGrob`;
   - `quantreg` in Suggests; `geom_residual_strings()` defaults to `method = NULL` and finds

@@ -118,12 +118,16 @@ in `dev/strings-figs/`. Run with `pkgload::load_all()` (uses `subset_gp()`, `fad
   sizes. It is a heuristic: in small panels or with large weights, use a larger `room.mm`; with
   `room.mm = NA` it is off.
 
-Still to decide:
-- Clipping: is the `room.mm` heuristic good enough?
-- Colour: the default for strings (now the `geom_smooth()` accent blue, as for residual springs;
-  the vignette uses red), and the weight fill. To be explored.
-- Quantile tension scale: `2 * tau` (tau = 0.5 gives 1) or plain `tau`?
-- Ring as the point marker (no `geom_point()` under it)?
+Decided (2026-12-15):
+- Clipping: keep the `room.mm` heuristic in `setup_data()`. Document it, with `room.mm = NA` to
+  turn it off and `expand` / `coord_cartesian(clip = "off")` as alternatives.
+- Quantile tension scale: keep `2 * tau` above the line and `2 * (1 - tau)` below, so tau = 0.5
+  gives 1 and the LAD plot matches the default `weight = 1`.
+- The ring is the point marker: no `geom_point()` under it in the examples or docs (users may still
+  add one). Points on the line are shown as filled rings.
+- Colour: `geom_residual_strings()` uses the `geom_smooth()` accent blue by default, as residual
+  springs do (via `accent()`). The weights are filled with that colour faded to `mass.alpha`
+  unless `fill` is set. Other colours (the vignette's red) are set by the user.
 
 ## Idea: the direction of the residuals (2026-12-13)
 
