@@ -220,9 +220,9 @@ Still to do before submitting:
 
 ## Done — log
 
-**2026-12-16.** README, example scripts on the website, two squares animations.
+**2026-12-16.** README, example scripts and an Articles page on the website, two squares animations.
 
-- **README** (`b69257f`, `1cecd71`):
+- **README** (`b69257f`, `1cecd71`, `ca4ccc1`):
   - **Version line** after the `# ggsprings` heading, as in heplots and vcdExtra:
     `` Version `r getNamespaceVersion("ggsprings")`; documentation built for `pkgdown` `r Sys.Date()` ``.
     It reads the *installed* version, so install before knitting (see the reminder above).
@@ -231,9 +231,11 @@ Still to do before submitting:
     acceptance; perhaps a Zenodo DOI with a GitHub release.
   - **Learn more:** a "Least Squares by Squares" entry, before the package website link.
   - `README-mean` figure height changed (`fig.height = 3.5`).
+  - Development notes: strings and `geom_squares()` (total area = RSS) in their own paragraph;
+    the sentence with the development version dropped (the version line has it).
 - **Example scripts on the website** (`d32da37`):
-  - New pkgdown article "Example Scripts" (`vignettes/articles/examples.Rmd`, website only, under
-    "How it works"): the scripts in `examples/` by topic (springs, networks,
+  - New pkgdown article "Example Scripts" (`vignettes/articles/examples.Rmd`, website only; now
+    under "Drawing and animating"): the scripts in `examples/` by topic (springs, networks,
     `geom_residual_springs()`, strings, squares). Each heading links to the script on GitHub,
     followed by a short description and its GIF (from `vignettes/figures/`) or a figure drawn by
     running the script when the article is built (animation code skipped; `fig.keep` picks the
@@ -256,14 +258,15 @@ Still to do before submitting:
     and alt text updated.
   - `strings-weber.R`: `annotation_borders(colour = )`; `color =` gave a "Duplicated aesthetics"
     warning, and the borders were drawn in the default grey50.
+- **Articles page** (`14f749b`): "Articles" in the navbar links to `articles/index.html` (no
+  dropdown). Four sections with a `desc:` (`_pkgdown.yml`): Least squares by springs; Other
+  pictures of a fit; Networks of springs; Drawing and animating. Each vignette and article has a
+  one-line `description:` in its YAML header, shown on the index page (and in its meta tags).
+  Full site rebuild.
 - **pkgdown notes:** `build_home()` doesn't refresh `docs/reference/figures/`, and
   `build_article()` doesn't copy a new image from `vignettes/figures/` to `docs/articles/figures/`;
   copy these by hand, or run `build_site()`.
 - `dev/least-squares-squares.html` (untracked render of the old draft) deleted.
-- **Articles page:** "Articles" in the navbar links to `articles/index.html` (no dropdown). Four
-  sections with a `desc:` (`_pkgdown.yml`): Least squares by springs; Other pictures of a fit;
-  Networks of springs; Drawing and animating. Each vignette and article has a one-line
-  `description:` in its YAML header, shown on the index page. Full site rebuild.
 
 **2026-12-15 (later).** "Least Squares by Squares" is a vignette.
 
