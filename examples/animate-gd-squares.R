@@ -127,10 +127,11 @@ contour_breaks <- rss_min + c(0.5, 2, 5, 10, 20, 40, 80, 160, 320)
 stage_label <- c(both = "intercept and slope together",
                  intercept = "stage 1: the intercept (up and down)",
                  slope = "stage 2: the slope (turning about the centroid)")
-method_label <- sprintf("%s, momentum %s. Dashed: lm()",
+method_label <- sprintf("%s, momentum %s. Dashed: lm()\nSquares above the line orange, below blue",
                         if (path == "staged") "Staged descent" else "Gradient descent",
                         paste(unique(momentum), collapse = " / "))
 blue <- "#3366FF"
+side_colors <- c(above = "#E69F00", below = "#0072B2")   # as in the vignette
 
 frame_plot <- function(k) {
   g <- gd[k, ]
@@ -143,7 +144,10 @@ frame_plot <- function(k) {
   main <- ggplot(d) +
     geom_abline(intercept = ls_ab[1] - ls_ab[2] * xbar, slope = ls_ab[2],
                 color = "grey50", linetype = "dashed") +
-    geom_squares(aes(x, yhat, xend = x, yend = y), color = blue, fill.alpha = 0.18) +
+    geom_squares(aes(x, yhat, xend = x, yend = y,
+                     color = factor(ifelse(y > yhat, "above", "below"), levels = c("above", "below"))),
+                 fill.alpha = 0.18) +
+    scale_color_manual(values = side_colors, guide = "none", drop = FALSE) +
     geom_line(data = line, aes(x, y), linewidth = 1.4, color = "grey15") +
     geom_point(aes(x, y), size = 2.5, color = "#D9534F") +
     annotate("label", x = xr[1], y = yr[2], label = label, hjust = 0, vjust = 1,

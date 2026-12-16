@@ -248,6 +248,25 @@ back). Used in <a href="least-squares-squares.html">Least Squares by
 Squares</a>.</p>
 <p><img src="figures/gd-squares-staged.gif" alt="Animation: a line with a square on each residual moves down, then turns, and settles on the least squares line as the squares shrink; side panels show its path on contours of the total area and the area falling at each step." width="100%" loading="lazy"></p>
 </div>
+<div class="section level3">
+<h3 id="animate-pca-squares-r">
+<a href="https://github.com/friendly/ggsprings/blob/master/examples/animate-pca-squares.R" class="external-link"><code>animate-pca-squares.R</code></a><a class="anchor" aria-label="anchor" href="#animate-pca-squares-r"></a>
+</h3>
+<p>The squares of the principal components figure in <a href="least-squares-squares.html">Least Squares by Squares</a>, set in
+motion. A line pivots about the centroid of standardized weight and
+mileage (<code>mtcars</code>), with a square on the distance from each
+point to the line, orange above the line and blue below. It moves as the
+rod of <code>animate-pca.R</code>: springs perpendicular to the line
+pull it downhill on the total area of the squares. It starts near the
+second principal component, where the area is largest, swings past the
+first, and settles there, where the area is least. Top right: the total
+area for a line at each angle through the centroid, a sinusoid lowest
+along PC1 and highest along PC2, at right angles to it; the moving point
+is the current line. Bottom right: the total area over time.
+<code>start</code> and <code>damping</code> set the starting angle and
+how long it swings.</p>
+<p><img src="figures/pca-squares.gif" alt="Animation in three panels. Left: 32 points with a line through their centroid and a square on the distance from each point to the line, orange above the line and blue below. The line starts tilted up, near the second principal component, with large overlapping squares; it swings down past the first principal component and back, and settles on it as the squares shrink. Top right: the total area for a line at each angle through the centroid, a sinusoid lowest along PC1 and highest along PC2, with a moving point for the current line. Bottom right: the total area over time, oscillating and falling to its least value." width="100%" loading="lazy"></p>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

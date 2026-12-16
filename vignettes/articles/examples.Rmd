@@ -178,3 +178,17 @@ and then the slope) and `momentum` (heavy-ball descent, which overshoots and swi
 Used in [Least Squares by Squares](least-squares-squares.html).
 
 <img src="figures/gd-squares-staged.gif" alt="Animation: a line with a square on each residual moves down, then turns, and settles on the least squares line as the squares shrink; side panels show its path on contours of the total area and the area falling at each step." width="100%" loading="lazy">
+
+### `r script("animate-pca-squares.R")`
+
+The squares of the principal components figure in
+[Least Squares by Squares](least-squares-squares.html), set in motion. A line pivots about the
+centroid of standardized weight and mileage (`mtcars`), with a square on the distance from
+each point to the line, orange above the line and blue below. It moves as the rod of `animate-pca.R`: springs perpendicular to the
+line pull it downhill on the total area of the squares. It starts near the second principal
+component, where the area is largest, swings past the first, and settles there, where the area
+is least. Top right: the total area for a line at each angle through the centroid, a sinusoid
+lowest along PC1 and highest along PC2, at right angles to it; the moving point is the current
+line. Bottom right: the total area over time. `start` and `damping` set the starting angle and how long it swings.
+
+<img src="figures/pca-squares.gif" alt="Animation in three panels. Left: 32 points with a line through their centroid and a square on the distance from each point to the line, orange above the line and blue below. The line starts tilted up, near the second principal component, with large overlapping squares; it swings down past the first principal component and back, and settles on it as the squares shrink. Top right: the total area for a line at each angle through the centroid, a sinusoid lowest along PC1 and highest along PC2, with a moving point for the current line. Bottom right: the total area over time, oscillating and falling to its least value." width="100%" loading="lazy">

@@ -37,7 +37,7 @@ knot <- weber(st$x, st$y, st$pop)
 centroid <- c(x = weighted.mean(st$x, st$pop), y = weighted.mean(st$y, st$pop))
 
 ggplot(st, aes(x = knot["x"], y = knot["y"], xend = x, yend = y)) +
-  annotation_borders("state", color = "grey80", fill = "grey97") +
+  annotation_borders("state", colour = "grey80", fill = "grey97") +
   geom_strings(aes(weight = pop), color = "grey35", fill = "#3366FF",
                linewidth = 0.3, ring.size = 1.6, tail.length = 1, mass.size = 1.6) +
   annotate("point", knot["x"], knot["y"], color = "red", size = 3) +
@@ -56,7 +56,7 @@ ggplot(st, aes(x = knot["x"], y = knot["y"], xend = x, yend = y)) +
 # Compare: equal weights. The knot moves to the unweighted spatial median.
 knot1 <- weber(st$x, st$y)
 ggplot(st, aes(x = knot1["x"], y = knot1["y"], xend = x, yend = y)) +
-  annotation_borders("state", color = "grey80", fill = "grey97") +
+  annotation_borders("state", colour = "grey80", fill = "grey97") +
   geom_strings(color = "grey35", fill = "#3366FF", linewidth = 0.3,
                ring.size = 1.6, tail.length = 1, mass.size = 1.6) +
   annotate("point", knot1["x"], knot1["y"], color = "red", size = 3) +

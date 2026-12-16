@@ -208,13 +208,24 @@ Still to do before submitting:
   `anscombe.R`, `normal-eqns.R`, `spring-hex.R`, `mosaics.R`): old API (`tension`,
   `GeomSmoothSpring`), the ggplot2-book code, or other projects.
 - [ ] `spring-network.R` could be cut down to point to `vignettes/R/spring-network.R`.
-- [ ] `strings-weber.R`: `annotation_borders(color = )` gives a "Duplicated aesthetics" warning.
+- [x] (fixed 2026-12-16) `strings-weber.R`: `annotation_borders(color = )` gave a "Duplicated
+  aesthetics" warning; it has its own `colour` argument.
 - [x] (deleted 2026-12-16) `docs/articles/articles/animating-springs.html` was a stale copy from an early build (the
   site uses `docs/articles/animating-springs.html`).
 
 ---
 
 ## Done — log
+
+**2026-12-16 (later still).** `examples/animate-pca-squares.R`: the perpendicular squares figure
+of the squares vignette (PCA, `mtcars` wt and mpg, standardized), animated. The line moves as the rod
+of `animate-pca.R` (springs perpendicular to it; torque = sum(d * p)), from 75 degrees off PC1,
+damping 0.3; right panels: total area against the angle (a sinusoid, lowest at PC1) and over time.
+GIF `vignettes/figures/pca-squares.gif` (2.2 MB, in `.Rbuildignore`), shown in the Example Scripts
+article only, not in the vignette. No package changes needed.
+Squares colored by side of the line (orange above, blue below); the angle panel labelled "PC1:
+least area", "PC2: most area". The same side colors in the gradient-descent GIF
+(`animate-gd-squares.R`, the vignette's Figure 8); caption and alt text updated.
 
 **2026-12-16 (later).** Example scripts on the website.
 
