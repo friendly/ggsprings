@@ -213,8 +213,8 @@ Still to do before submitting:
 - [ ] `spring-network.R` could be cut down to point to `vignettes/R/spring-network.R`.
 - [x] (fixed 2026-12-16) `strings-weber.R`: `annotation_borders(color = )` gave a "Duplicated
   aesthetics" warning; it has its own `colour` argument.
-- [x] (deleted 2026-12-16) `docs/articles/articles/animating-springs.html` was a stale copy from an early build (the
-  site uses `docs/articles/animating-springs.html`).
+- [x] (2026-12-16) `docs/articles/articles/*.html` are not stale: pkgdown writes them as redirects
+  from the old paths of the website-only articles, on every full build. Keep them.
 
 ---
 
@@ -242,7 +242,8 @@ Still to do before submitting:
   - The vignettes' mentions of `examples/*.R` are now links to GitHub; Animating Springs points
     to the new article.
   - Full site rebuild, which also added the `geom_squares()` reference pages to `docs/`.
-  - Stale `docs/articles/articles/animating-springs.html` deleted (`e1506b1`).
+  - `docs/articles/articles/animating-springs.html` deleted as stale (`e1506b1`); it is in fact a
+    pkgdown redirect, recreated by the next full build.
 - **Squares animations** (`6b8a399`):
   - New `examples/animate-pca-squares.R`: the perpendicular squares figure of the squares
     vignette (`mtcars` wt and mpg, standardized), animated. The line moves as the rod of
@@ -259,6 +260,10 @@ Still to do before submitting:
   `build_article()` doesn't copy a new image from `vignettes/figures/` to `docs/articles/figures/`;
   copy these by hand, or run `build_site()`.
 - `dev/least-squares-squares.html` (untracked render of the old draft) deleted.
+- **Articles page:** "Articles" in the navbar links to `articles/index.html` (no dropdown). Four
+  sections with a `desc:` (`_pkgdown.yml`): Least squares by springs; Other pictures of a fit;
+  Networks of springs; Drawing and animating. Each vignette and article has a one-line
+  `description:` in its YAML header, shown on the index page. Full site rebuild.
 
 **2026-12-15 (later).** "Least Squares by Squares" is a vignette.
 

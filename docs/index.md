@@ -63,11 +63,18 @@ begun to explore other uses of physical springs to solve least squares
 problems. That gave rise to a new class of functions to simulate a
 network, represented by masses joined by springs, which could settle at
 equilibrium at a balanced state, and represent a force-directed graph
-layout. Several new vignettes flesh out these ideas. Strings with
-hanging weights
+layout. Several new vignettes flesh out these ideas.
+
+Strings with hanging weights
 ([`geom_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md))
-do the same for least absolute deviations and quantile regression. The
-current development version is v0.5.0.9700.
+do the same for least absolute deviations and quantile regression. Once
+that was done, a new
+[`geom_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md)
+was easy to do, showing visualizations of least squares represented by
+the areas of squares attached to the points, where their total area is
+the least squares criterion \\RSS = \Sigma e_i^2\\. With this extended
+framework, it became possible to render these other processes in
+animated graphics.
 
 ## Installation
 

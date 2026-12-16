@@ -397,12 +397,14 @@ and left out of the installed package to keep it small. The code is in
 in the package source, where `path` and `momentum` can be changed.
 
 ![Animation in three panels. Left: ten red points with a thick black
-line, starting too high and tilted down, with a blue square on each
-residual; the dashed least squares line is shown for comparison. The
-line first moves down without turning, overshooting and swinging back,
-then turns about the centroid, again overshooting, and settles on the
-dashed line as the squares shrink. A label gives the step, the stage,
-the height and slope of the line and the total area, which falls from
+line, starting too high and tilted down, with a square on each residual,
+orange for points above the line and blue for points below; the dashed
+least squares line is shown for comparison. The line first moves down
+without turning, overshooting and swinging back, then turns about the
+centroid, again overshooting, and settles on the dashed line as the
+squares shrink; at first every point is below the line, and at the end
+the points are on both sides. A label gives the step, the stage, the
+height and slope of the line and the total area, which falls from
 235.87. Top right: the path of the line on elliptical contours of the
 total area, first horizontal, then vertical, ending at the cross marking
 the least squares line. Bottom right: the total area against the step
@@ -411,6 +413,7 @@ number, falling to the least squares value
 
 Figure 8: Staged gradient descent with momentum: the line moves up and
 down, then swings in slope, and settles on the least squares line.
+Orange squares are above the line, blue below.
 
 ### Springs or squares?
 

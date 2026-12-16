@@ -1,5 +1,6 @@
 ---
 title: "Animating Springs"
+description: "How the animations are made: simulate the physics, lay out the frames, and animate them with gganimate."
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
 output:

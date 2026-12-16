@@ -1,5 +1,6 @@
 ---
 title: "Example Scripts"
+description: "The stand-alone R scripts in examples/, with the figure or animation each one makes."
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette

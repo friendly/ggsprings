@@ -1,5 +1,6 @@
 ---
 title: "Least Absolute Deviations by Weights and Strings"
+description: "Strings that pull with a constant force find the median and the least absolute deviations line, which resist outliers."
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
 output:

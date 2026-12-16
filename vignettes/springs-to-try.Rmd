@@ -1,5 +1,6 @@
 ---
 title: "Springs to Try: More Least Squares Problems"
+description: "More least squares problems as springs (smoothing, shrinkage, robust regression, ANOVA, surveying), to work out, with hints."
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
 output:

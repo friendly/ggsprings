@@ -1,5 +1,6 @@
 ---
 title: "Least Squares by Squares"
+description: "A square on each residual: the least squares line has the least total area, and gradient descent walks down to it."
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
 output:

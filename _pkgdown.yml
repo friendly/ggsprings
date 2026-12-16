@@ -11,6 +11,10 @@ template:
 navbar:
   structure:
     left: [intro, reference, articles, news]
+  components:
+    articles:
+      text: Articles
+      href: articles/index.html
 
 reference:
 - title: Springs
@@ -59,18 +63,30 @@ reference:
   - ggsprings-package
 
 articles:
-- title: Vignettes
+- title: Least squares by springs
+  desc: >
+    Springs from the data to a fitted line or point pull it to the least squares solution.
   navbar: ~
   contents:
   - least-squares
-  - least-squares-squares
   - beyond-regression
-  - drawing-springs
-  - mds-springs
-  - least-absolute-deviations
   - springs-to-try
-- title: How it works
-  navbar: How it works
+- title: Other pictures of a fit
+  desc: >
+    Squares whose total area is the residual sum of squares, and strings that find the
+    least absolute deviations line.
   contents:
+  - least-squares-squares
+  - least-absolute-deviations
+- title: Networks of springs
+  desc: >
+    Masses joined by springs settle where the total energy is least: a map from distances.
+  contents:
+  - mds-springs
+- title: Drawing and animating
+  desc: >
+    How the springs are drawn, how the animations are made, and the example scripts behind them.
+  contents:
+  - drawing-springs
   - articles/animating-springs
   - articles/examples

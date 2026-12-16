@@ -1,5 +1,6 @@
 ---
 title: "Least Squares By Springs"
+description: "Start here: the physics of springs, the history of mechanical least squares machines, and the geometry and algebra of the fitted line."
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
 output: 

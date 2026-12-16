@@ -1,5 +1,6 @@
 ---
 title: "Drawing Springs"
+description: "How springs look: diameter, coils and weight, shapes (including helix) and outlines, from a ggplot2 perspective."
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
 output:

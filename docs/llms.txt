@@ -63,11 +63,18 @@ begun to explore other uses of physical springs to solve least squares
 problems. That gave rise to a new class of functions to simulate a
 network, represented by masses joined by springs, which could settle at
 equilibrium at a balanced state, and represent a force-directed graph
-layout. Several new vignettes flesh out these ideas. Strings with
-hanging weights
+layout. Several new vignettes flesh out these ideas.
+
+Strings with hanging weights
 ([`geom_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md))
-do the same for least absolute deviations and quantile regression. The
-current development version is v0.5.0.9700.
+do the same for least absolute deviations and quantile regression. Once
+that was done, a new
+[`geom_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md)
+was easy to do, showing visualizations of least squares represented by
+the areas of squares attached to the points, where their total area is
+the least squares criterion \\RSS = \Sigma e_i^2\\. With this extended
+framework, it became possible to render these other processes in
+animated graphics.
 
 ## Installation
 
@@ -493,26 +500,76 @@ directly.
 
 # Articles
 
-### Vignettes
+### Least squares by springs
+
+Springs from the data to a fitted line or point pull it to the least
+squares solution.
 
 - [Least Squares By
   Springs](https://friendly.github.io/ggsprings/articles/least-squares.md):
-- [Least Squares by
-  Squares](https://friendly.github.io/ggsprings/articles/least-squares-squares.md):
+
+  Start here: the physics of springs, the history of mechanical least
+  squares machines, and the geometry and algebra of the fitted line.
+
 - [Beyond Simple
   Regression](https://friendly.github.io/ggsprings/articles/beyond-regression.md):
-- [Drawing
-  Springs](https://friendly.github.io/ggsprings/articles/drawing-springs.md):
-- [Multidimensional Scaling by
-  Springs](https://friendly.github.io/ggsprings/articles/mds-springs.md):
-- [Least Absolute Deviations by Weights and
-  Strings](https://friendly.github.io/ggsprings/articles/least-absolute-deviations.md):
+
+  Residual springs from any smoother, stiffer springs for weighted least
+  squares, and perpendicular springs for principal components.
+
 - [Springs to Try: More Least Squares
   Problems](https://friendly.github.io/ggsprings/articles/springs-to-try.md):
 
-### How it works
+  More least squares problems as springs (smoothing, shrinkage, robust
+  regression, ANOVA, surveying), to work out, with hints.
+
+### Other pictures of a fit
+
+Squares whose total area is the residual sum of squares, and strings
+that find the least absolute deviations line.
+
+- [Least Squares by
+  Squares](https://friendly.github.io/ggsprings/articles/least-squares-squares.md):
+
+  A square on each residual: the least squares line has the least total
+  area, and gradient descent walks down to it.
+
+- [Least Absolute Deviations by Weights and
+  Strings](https://friendly.github.io/ggsprings/articles/least-absolute-deviations.md):
+
+  Strings that pull with a constant force find the median and the least
+  absolute deviations line, which resist outliers.
+
+### Networks of springs
+
+Masses joined by springs settle where the total energy is least: a map
+from distances.
+
+- [Multidimensional Scaling by
+  Springs](https://friendly.github.io/ggsprings/articles/mds-springs.md):
+
+  A network with a spring between every pair of cities comes to rest at
+  the least squares MDS map.
+
+### Drawing and animating
+
+How the springs are drawn, how the animations are made, and the example
+scripts behind them.
+
+- [Drawing
+  Springs](https://friendly.github.io/ggsprings/articles/drawing-springs.md):
+
+  How springs look: diameter, coils and weight, shapes (including helix)
+  and outlines, from a ggplot2 perspective.
 
 - [Animating
   Springs](https://friendly.github.io/ggsprings/articles/animating-springs.md):
+
+  How the animations are made: simulate the physics, lay out the frames,
+  and animate them with gganimate.
+
 - [Example
   Scripts](https://friendly.github.io/ggsprings/articles/examples.md):
+
+  The stand-alone R scripts in examples/, with the figure or animation
+  each one makes.

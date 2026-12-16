@@ -22,20 +22,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/least-squares.html">Least Squares By Springs</a></li>
-    <li><a class="dropdown-item" href="../articles/least-squares-squares.html">Least Squares by Squares</a></li>
-    <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
-    <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
-    <li><a class="dropdown-item" href="../articles/mds-springs.html">Multidimensional Scaling by Springs</a></li>
-    <li><a class="dropdown-item" href="../articles/least-absolute-deviations.html">Least Absolute Deviations by Weights and Strings</a></li>
-    <li><a class="dropdown-item" href="../articles/springs-to-try.html">Springs to Try: More Least Squares Problems</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
-    <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
-    <li><a class="dropdown-item" href="../articles/examples.html">Example Scripts</a></li>
-  </ul></li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -51,32 +38,42 @@
     </div>
 
     <div class="section ">
-      <h3>Vignettes</h3>
-      <div class="section-desc"></div>
+      <h3>Least squares by springs</h3>
+      <div class="section-desc"><p>Springs from the data to a fitted line or point pull it to the least squares solution.</p></div>
 
       <dl><dt><a href="least-squares.html">Least Squares By Springs</a></dt>
-        <dd>
-        </dd><dt><a href="least-squares-squares.html">Least Squares by Squares</a></dt>
-        <dd>
+        <dd><p>Start here: the physics of springs, the history of mechanical least squares machines, and the geometry and algebra of the fitted line.</p>
         </dd><dt><a href="beyond-regression.html">Beyond Simple Regression</a></dt>
-        <dd>
-        </dd><dt><a href="drawing-springs.html">Drawing Springs</a></dt>
-        <dd>
-        </dd><dt><a href="mds-springs.html">Multidimensional Scaling by Springs</a></dt>
-        <dd>
-        </dd><dt><a href="least-absolute-deviations.html">Least Absolute Deviations by Weights and Strings</a></dt>
-        <dd>
+        <dd><p>Residual springs from any smoother, stiffer springs for weighted least squares, and perpendicular springs for principal components.</p>
         </dd><dt><a href="springs-to-try.html">Springs to Try: More Least Squares Problems</a></dt>
-        <dd>
+        <dd><p>More least squares problems as springs (smoothing, shrinkage, robust regression, ANOVA, surveying), to work out, with hints.</p>
       </dd></dl></div>
     <div class="section ">
-      <h3>How it works</h3>
-      <div class="section-desc"></div>
+      <h3>Other pictures of a fit</h3>
+      <div class="section-desc"><p>Squares whose total area is the residual sum of squares, and strings that find the least absolute deviations line.</p></div>
 
-      <dl><dt><a href="animating-springs.html">Animating Springs</a></dt>
-        <dd>
+      <dl><dt><a href="least-squares-squares.html">Least Squares by Squares</a></dt>
+        <dd><p>A square on each residual: the least squares line has the least total area, and gradient descent walks down to it.</p>
+        </dd><dt><a href="least-absolute-deviations.html">Least Absolute Deviations by Weights and Strings</a></dt>
+        <dd><p>Strings that pull with a constant force find the median and the least absolute deviations line, which resist outliers.</p>
+      </dd></dl></div>
+    <div class="section ">
+      <h3>Networks of springs</h3>
+      <div class="section-desc"><p>Masses joined by springs settle where the total energy is least: a map from distances.</p></div>
+
+      <dl><dt><a href="mds-springs.html">Multidimensional Scaling by Springs</a></dt>
+        <dd><p>A network with a spring between every pair of cities comes to rest at the least squares MDS map.</p>
+      </dd></dl></div>
+    <div class="section ">
+      <h3>Drawing and animating</h3>
+      <div class="section-desc"><p>How the springs are drawn, how the animations are made, and the example scripts behind them.</p></div>
+
+      <dl><dt><a href="drawing-springs.html">Drawing Springs</a></dt>
+        <dd><p>How springs look: diameter, coils and weight, shapes (including helix) and outlines, from a ggplot2 perspective.</p>
+        </dd><dt><a href="animating-springs.html">Animating Springs</a></dt>
+        <dd><p>How the animations are made: simulate the physics, lay out the frames, and animate them with gganimate.</p>
         </dd><dt><a href="examples.html">Example Scripts</a></dt>
-        <dd>
+        <dd><p>The stand-alone R scripts in examples/, with the figure or animation each one makes.</p>
       </dd></dl></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

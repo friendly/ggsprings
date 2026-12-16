@@ -1,5 +1,6 @@
 ---
 title: "Multidimensional Scaling by Springs"
+description: "A network with a spring between every pair of cities comes to rest at the least squares MDS map."
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
 output:

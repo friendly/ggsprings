@@ -1,5 +1,6 @@
 ---
 title: "Beyond Simple Regression"
+description: "Residual springs from any smoother, stiffer springs for weighted least squares, and perpendicular springs for principal components."
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
 output: 
