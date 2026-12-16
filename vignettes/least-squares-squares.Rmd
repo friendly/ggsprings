@@ -28,6 +28,7 @@ library(ggplot2)
 library(ggsprings)
 blue <- "#3366FF"
 red  <- "#D9534F"
+green <- "#238B45"                                     # the RSS surface
 side_colors <- c(above = "#E69F00", below = "#0072B2")   # squares by side of the line
 theme_set(theme_minimal(base_size = 13))
 ```
@@ -196,7 +197,7 @@ of slope moves the line everywhere except at $x = 0$.
 #| fig-width: 10
 #| fig-height: 4.2
 #| out-width: "100%"
-#| fig-cap: 'Contours of the total area (RSS) over the possible lines, for the ten points of Figure \@ref(fig:energy-area). Left: by the height of the line at the mean of x, and its slope; the ellipses have their axes along the two parameters. Right: by the usual intercept and slope; the ellipses are tilted. The cross is the least squares line.'
+#| fig-cap: 'Contours of the total area (RSS) over the possible lines, for the ten points of Figure \@ref(fig:energy-area). Left: by the height of the line at the mean of x, and its slope; the ellipses have their axes along the two parameters. Right: by the usual intercept and slope; the ellipses are tilted. The shading deepens towards the bottom of the surface; the cross is the least squares line.'
 xbar <- mean(d10$x); xc <- d10$x - xbar
 fit <- lm(y ~ xc, data = d10)
 rss_ab <- function(a, b) sum((d10$y - a - b * xc)^2)
@@ -204,14 +205,21 @@ g <- expand.grid(a = seq(4, 12, length.out = 150), b = seq(-0.6, 2, length.out =
 g$rss <- mapply(rss_ab, g$a, g$b)
 g$intercept <- g$a - g$b * xbar
 brk <- sum(resid(fit)^2) + c(1, 5, 15, 40, 80, 160, 320)
+# filled bands between the contours, more opaque towards the bottom of the surface
+shade <- function(data = NULL, mapping = NULL, max_alpha = 0.45) list(
+  geom_contour_filled(mapping, data = data, breaks = c(0, brk)),
+  scale_fill_manual(values = alpha(green, seq(max_alpha, 0.03, length.out = length(brk))),
+                    guide = "none"))
 p_a <- ggplot(g, aes(a, b, z = rss)) +
-  geom_contour(breaks = brk, color = blue) +
+  shade() +
+  geom_contour(breaks = brk, color = green) +
   annotate("point", x = coef(fit)[1], y = coef(fit)[2], shape = 4, size = 3) +
   labs(x = "height of the line at mean x", y = "slope")
 g2 <- expand.grid(intercept = seq(-6, 10, length.out = 150), b = seq(-0.6, 2, length.out = 150))
 g2$rss <- mapply(function(i, b) sum((d10$y - i - b * d10$x)^2), g2$intercept, g2$b)
 p_i <- ggplot(g2, aes(intercept, b, z = rss)) +
-  geom_contour(breaks = brk, color = blue) +
+  shade() +
+  geom_contour(breaks = brk, color = green) +
   annotate("point", x = coef(fit)[1] - coef(fit)[2] * xbar, y = coef(fit)[2], shape = 4, size = 3) +
   labs(x = "intercept", y = "slope")
 patchwork::wrap_plots(p_a, p_i)
@@ -325,7 +333,9 @@ paths <- do.call(rbind, lapply(names(runs), function(m) cbind(walk = m, runs[[m]
 paths$walk <- factor(paths$walk, levels = names(runs),
                      labels = sprintf("%s (%d steps)", names(runs), sapply(runs, nrow) - 1))
 ggplot(paths, aes(a, b)) +
-  geom_contour(data = g, aes(a, b, z = rss), breaks = brk, color = "grey75", linewidth = 0.3) +
+  shade(g, aes(a, b, z = rss), max_alpha = 0.25) +
+  geom_contour(data = g, aes(a, b, z = rss), breaks = brk, color = alpha(green, 0.5),
+               linewidth = 0.3) +
   geom_path(color = blue) +
   geom_point(size = 0.8, color = blue) +
   annotate("point", x = coef(fit)[1], y = coef(fit)[2], shape = 4, size = 3) +
