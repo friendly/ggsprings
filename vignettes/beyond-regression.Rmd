@@ -181,6 +181,10 @@ rbind(unweighted = coef(lm(y ~ x, data = wls)),
       weighted   = coef(lm(y ~ x, data = wls, weights = w)))
 ```
 
+With squares on the residuals instead of springs, a weighted residual is drawn as a rectangle of area
+$w_i e_i^2$ (see [Weighted least squares: rectangles](least-squares-squares.html#weighted-least-squares-rectangles)
+in "Least Squares by Squares").
+
 ## Principal components
 
 In least squares regression, the springs are constrained to be vertical, because only the
@@ -201,6 +205,9 @@ first principal component. The code for this is in `examples/animate-pca.R` in t
 Comparing this with the [regression animation](least-squares.html#least-squares-regression)
 in "Least Squares by Springs", the only difference is the direction of
 the springs: vertical springs give the regression line; perpendicular springs give the principal axis.
+Squares drawn on the perpendicular distances tilt with the line, and their total area is the same criterion
+(see [Perpendicular squares](least-squares-squares.html#perpendicular-squares-principal-components) in
+"Least Squares by Squares").
 
 ```{r}
 #| label: pca-springs-anim

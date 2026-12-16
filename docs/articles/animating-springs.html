@@ -34,7 +34,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9600</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9700</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,6 +48,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/least-squares.html">Least Squares By Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/least-squares-squares.html">Least Squares by Squares</a></li>
     <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
     <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
     <li><a class="dropdown-item" href="../articles/mds-springs.html">Multidimensional Scaling by Springs</a></li>
@@ -228,6 +229,10 @@ Figure 2: The slope of the rod over time, for four values of the damping constan
 </div>
 <p>For an animation, a little underdamping looks most natural: enough swinging to show the springs at work, and
 the rod comes to rest in a reasonable time. The regression animation uses <code>damping = 0.35</code>.</p>
+<p>Each step of <code>simulate_rod()</code> is also an algorithm for minimizing the energy: gradient descent with momentum
+(the heavy-ball method), with momentum <span class="math inline">\(1 - c\,\Delta t\)</span>. Light damping is high momentum. See
+<a href="least-squares-squares.html#springs-or-squares">Springs or squares?</a>
+in “Least Squares by Squares”, where the same walk downhill shrinks the squares on the residuals.</p>
 </div>
 </div>
 <div class="section level2">

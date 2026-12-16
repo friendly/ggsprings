@@ -184,6 +184,11 @@ ggplot(damp, aes(time, b, color = damping)) +
 For an animation, a little underdamping looks most natural: enough swinging to show the springs at work, and
 the rod comes to rest in a reasonable time. The regression animation uses `damping = 0.35`.
 
+Each step of `simulate_rod()` is also an algorithm for minimizing the energy: gradient descent with momentum
+(the heavy-ball method), with momentum $1 - c\,\Delta t$. Light damping is high momentum. See
+[Springs or squares?](least-squares-squares.html#springs-or-squares)
+in "Least Squares by Squares", where the same walk downhill shrinks the squares on the residuals.
+
 ## Laying out the frames
 
 The simulation has 601 time steps; every 5th is enough for smooth motion. Each frame needs one row per

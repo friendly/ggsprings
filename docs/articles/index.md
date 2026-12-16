@@ -4,6 +4,8 @@
 
 - [Least Squares By
   Springs](https://friendly.github.io/ggsprings/articles/least-squares.md):
+- [Least Squares by
+  Squares](https://friendly.github.io/ggsprings/articles/least-squares-squares.md):
 - [Beyond Simple
   Regression](https://friendly.github.io/ggsprings/articles/beyond-regression.md):
 - [Drawing

@@ -426,6 +426,10 @@ string's tension. All the weights here are the same size, since every string pul
 of zero length is drawn as a filled ring: that observation holds the line. With `geom_strings()` you can draw
 strings between any pairs of points, as `geom_spring()` does for springs.
 
+[Least Squares by Squares](least-squares-squares.html#any-other-line-has-more-area) shows the same data with a
+square on each residual: the outlier's square grows with the square of its residual, which is why least squares
+gives way to it, while the LAD line leaves it large.
+
 There is a limit to this resistance. A string resists an outlier in $y$, but an observation far out in $x$ still
 has a long lever arm: its pull of $T$ has a large torque, and it can tilt the line. Like least squares, LAD can be
 dragged by a single point of high leverage.

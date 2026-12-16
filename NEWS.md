@@ -62,6 +62,15 @@
 * "color", not "colour", throughout the documentation, vignettes and examples (the argument
   `outline.colour` is unchanged).
 
+* New vignette "Least Squares by Squares": a square on each residual, whose total area is the
+  residual sum of squares (Legendre's *moindres quarrés* taken literally). Squares by side of the
+  line, other lines have more area, energy and area, the RSS as a surface over the possible lines,
+  gradient descent (Cauchy) with momentum (Polyak's heavy ball) and one parameter at a time, the
+  rod on springs as heavy-ball descent, weighted least squares as rectangles, perpendicular
+  squares for principal components, and comparing areas across facets. An animation of gradient
+  descent is shown on the package website only. Linked from the other vignettes; `patchwork` in
+  Suggests.
+
 * New vignette "Least Absolute Deviations by Weights and Strings": a string that runs through a
   ring at the observation to a hanging weight pulls with a constant force, so a rod finds the
   median, or the LAD line. With Boscovich's history, a mechanism figure, energy and force

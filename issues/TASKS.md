@@ -184,14 +184,8 @@ Still to do before submitting:
   (0.12), case weights as rectangles |e| by w|e|. **In `R/` (2026-12-15, 0.5.0.9700):** free-y
   caveat documented, computed `rss` (all residual layers), `draw_key_squares()`, PCA example.
   **Animation done** (`examples/animate-gd-squares.R`, 3 panels). `fill.alpha` fades any fill;
-  color by side with `aes(color = after_stat(side))`. **New vignette drafted:** "Least Squares by
-  Squares", `dev/least-squares-squares.Rmd` (render it there; the HTML is not committed), with
-  notes on how it fits with the other vignettes. Still to do:
-  - review the draft; then move it to `vignettes/` (GIF to `vignettes/figures/`, `_pkgdown.yml`
-    articles after least-squares), and add links to it from least-squares, beyond-regression
-    (WLS, PCA), the LAD vignette (outlier) and animating-springs (rod = heavy-ball descent);
-  - the draft's to-dos: a less busy springs-plus-squares figure; GIF in the vignette or only in
-    the article;
+  color by side with `aes(color = after_stat(side))`. **Vignette "Least Squares by Squares"
+  in `vignettes/` (2026-12-15).** Still to do:
   - try the animation's other settings (`path = "descent"` with momentum 0 or 0.9; a shorter
     first stage); side by side with springs;
   - perhaps a `direction`-based stat for perpendicular squares.
@@ -218,6 +212,22 @@ Still to do before submitting:
 ---
 
 ## Done — log
+
+**2026-12-15 (later).** "Least Squares by Squares" is a vignette.
+
+- **Review of the draft:** Figure 5's cross-reference (was "Figure 3"), no hard-coded areas in
+  the free-scales caption, coordinate descent in its own subsection ("One parameter at a time"),
+  one `rate` (0.25) for the snapshots and the paths, WLS weights on x = 4 and x = 9, squares by
+  side of the line (no legend) in the three-lines and gradient-descent figures, the
+  @matheorems post linked; `patchwork` in Suggests (`ef96f47`, `0f870d8`).
+- **Moved** `dev/least-squares-squares.Rmd` to `vignettes/`, the GIF to
+  `vignettes/figures/gd-squares-staged.gif`. As for the MDS GIF, it is shown on the pkgdown site
+  only (`eval` on `IN_PKGDOWN`) and in `.Rbuildignore` (1.1 MB). `examples/animate-gd-squares.R`
+  writes the vignette's GIF there. pkgdown articles: after least-squares. Draft notes and to-dos
+  removed; mentions of the other vignettes are links.
+- **Links to it** from least-squares ("What next?"), beyond-regression (WLS, PCA), the LAD
+  vignette ("Strings resist outliers") and animating-springs ("Damping": the rod is heavy-ball
+  descent). Site pages for these rebuilt.
 
 **2026-12-15.** `geom_strings()` moved into the package.
 

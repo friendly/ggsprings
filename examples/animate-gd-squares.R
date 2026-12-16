@@ -51,7 +51,9 @@ library(patchwork)
 path     <- "staged"        # "descent" or "staged"
 momentum <- c(0.7, 0.9)     # for a and b; 0 = plain gradient descent
 rate     <- 0.25            # step, as a fraction of the way to the minimum
-out_file <- sprintf("dev/squares-figs/gd-squares-%s.gif", path)
+# the "staged" GIF is the one in vignettes/least-squares-squares.Rmd; others go to dev/squares-figs/
+out_file <- if (path == "staged" && identical(momentum, c(0.7, 0.9))) "vignettes/figures/gd-squares-staged.gif" else
+  sprintf("dev/squares-figs/gd-squares-%s.gif", path)
 
 # ---- data: as in animate-regression.R ---------------------------------------
 set.seed(42)

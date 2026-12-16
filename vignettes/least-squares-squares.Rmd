@@ -1,6 +1,5 @@
 ---
 title: "Least Squares by Squares"
-subtitle: "DRAFT for a new vignette (dev/, not yet in vignettes/)"
 author: "Michael Friendly"
 date: "`r Sys.Date()`"
 output:
@@ -12,7 +11,13 @@ output:
     math_method:
       engine: mathjax
       url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
-bibliography: "../vignettes/references.bib"
+pkgdown:
+  as_is: true
+bibliography: "references.bib"
+vignette: >
+  %\VignetteIndexEntry{Least Squares by Squares}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include = FALSE}
@@ -26,29 +31,6 @@ red  <- "#D9534F"
 side_colors <- c(above = "#E69F00", below = "#0072B2")   # squares by side of the line
 theme_set(theme_minimal(base_size = 13))
 ```
-
-> **Notes on this draft** (to be removed when it moves to `vignettes/`)
->
-> - **Where it fits.** A sixth vignette, the geometric companion to "Least Squares by Springs"
->   (physics) and "Least Absolute Deviations by Weights and Strings" ($L_1$). Suggested order on the
->   site: least-squares → **least-squares-squares** → beyond-regression → least-absolute-deviations
->   → mds-springs → springs-to-try. It uses only `geom_squares()`, `geom_residual_squares()` and
->   the computed `rss`, all in the package now.
-> - **What it adds that the others don't:** the criterion itself, as an area; the RSS as a
->   surface over (intercept, slope); and an *algorithm* (gradient descent) for finding the line,
->   beside the physics of the springs and the one-step algebra of the normal equations.
-> - **Overlaps, to keep short here and link instead:** Hooke's law and energy (least-squares),
->   weighted least squares and principal components (beyond-regression), the rod's equations of
->   motion (articles/animating-springs), the outlier data (least-absolute-deviations).
-> - **Links to add in the other vignettes later:** from least-squares "What next?"; from
->   beyond-regression's WLS and PCA sections (rectangles, tilted squares); from the LAD vignette's
->   "Strings resist outliers" (the outlier's square); from animating-springs (the rod *is*
->   gradient descent with momentum; see "Springs or squares?").
-> - **References:** Legendre (1805), Cauchy (1847) and Polyak (1964) are now in
->   `vignettes/references.bib` (from `timeref.bib` and `statistics.bib`).
-> - **Open choices:** how much of the gradient descent code to show (here: shown, it's short);
->   whether the GIF goes in the vignette or only in the article; the free-scales section could be
->   a short note instead of a figure.
 
 ## Introduction
 
@@ -133,8 +115,8 @@ residuals on one side are balanced by many small ones on the other.
 ## Any other line has more area
 
 The least squares line has the smallest total area of any line. Figure \@ref(fig:other-lines)
-compares it with two other lines for twelve points with one outlier (the data of the LAD
-vignette): a line that is too flat, and the least absolute deviations line.
+compares it with two other lines for twelve points with one outlier (the data of the
+[LAD vignette](least-absolute-deviations.html)): a line that is too flat, and the least absolute deviations line.
 
 ```{r other-lines}
 #| fig-width: 10
@@ -168,13 +150,15 @@ ggplot(d3, aes(x, yhat, xend = x, yend = y)) +
 The squares make the cost of an outlier plain. Its square grows with the *square* of its
 residual, so least squares tilts the line towards it to shrink it, at the price of slightly
 larger squares everywhere else. The LAD line, held by strings that pull the same at any length,
-ignores the size of the outlier's residual, and its total area is larger. The LAD vignette
+ignores the size of the outlier's residual, and its total area is larger.
+[Least Absolute Deviations by Weights and Strings](least-absolute-deviations.html#strings-resist-outliers)
 tells that story with strings; here it is told with areas.
 
 ## Energy and area
 
 A spring stretched by $e_i$, with stiffness $k$, stores the energy $\tfrac12 k e_i^2$
-(see "Hooke's Law, potential energy and force" in "Least Squares by Springs"). That is exactly
+(see [Hooke's Law, potential energy and force](least-squares.html#hookes-law-potential-energy-and-force)
+in "Least Squares by Springs"). That is exactly
 $k/2$ times the area of the square on the same residual. So the rod held by springs, which comes
 to rest where the total energy is least, comes to rest on the line of least total area.
 Figure \@ref(fig:energy-area) draws both: each spring lies along one side of its square.
@@ -191,16 +175,13 @@ ggplot(d10, aes(x, y)) +
   geom_point(size = 2.5)
 ```
 
-> *To do:* this figure is busy; perhaps only three or four residuals, or `side = "left"` so that
-> each spring is on the far side of its square.
-
 ## The surface of total area
 
 Every line has a total area, so the RSS is a surface over the possible lines. Write a line as
 $$
 y = a + b\,(x - \bar{x}) \; ,
 $$
-so that $a$ is its height at $\bar x$ and $b$ its slope, as in the article "Animating Springs".
+so that $a$ is its height at $\bar x$ and $b$ its slope, as in the article [Animating Springs](https://friendly.github.io/ggsprings/articles/animating-springs.html#regression-the-physics-of-the-rod).
 Then the total area separates into a part that depends only on $a$ and a part that depends only
 on $b$:
 $$
@@ -352,36 +333,40 @@ ggplot(paths, aes(a, b)) +
   labs(x = "height of the line at mean x", y = "slope")
 ```
 
-The animation below is the staged walk with momentum: the squares, the path on the surface,
-and the total area at each step (`examples/animate-gd-squares.R` in the package's GitHub
-repository, where `path` and `momentum` can be changed).
+An animation of the staged walk with momentum shows the squares, the path on the surface,
+and the total area at each step. It is shown below in the
+[version of this vignette on the package website](https://friendly.github.io/ggsprings/articles/least-squares-squares.html#momentum-overshooting-and-swinging-back),
+and left out of the installed package to keep it small. The code is in
+[`examples/animate-gd-squares.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-gd-squares.R)
+in the package source, where `path` and `momentum` can be changed.
 
-```{r gd-gif, echo = FALSE}
+```{r}
+#| label: gd-gif
+#| echo: false
+#| eval: !expr identical(Sys.getenv("IN_PKGDOWN"), "true")
+#| out-width: "100%"
 #| fig-cap: "Staged gradient descent with momentum: the line moves up and down, then swings in slope, and settles on the least squares line."
-knitr::include_graphics("squares-figs/gd-squares-staged.gif")
+#| fig-alt: "Animation in three panels. Left: ten red points with a thick black line, starting too high and tilted down, with a blue square on each residual; the dashed least squares line is shown for comparison. The line first moves down without turning, overshooting and swinging back, then turns about the centroid, again overshooting, and settles on the dashed line as the squares shrink. A label gives the step, the stage, the height and slope of the line and the total area, which falls from 235.87. Top right: the path of the line on elliptical contours of the total area, first horizontal, then vertical, ending at the cross marking the least squares line. Bottom right: the total area against the step number, falling to the least squares value (dashed)."
+knitr::include_graphics("figures/gd-squares-staged.gif")
 ```
-
-> *Note:* in `vignettes/`, the GIF would go in `vignettes/figures/`, as for the other animations.
 
 ### Springs or squares?
 
 The rod held by springs and gradient descent with momentum are closer than they look. In the
-simulation of the rod in "Animating Springs", each time step updates the velocity of the rod by
+simulation of the rod in [Animating Springs](https://friendly.github.io/ggsprings/articles/animating-springs.html#simulating-the-motion), each time step updates the velocity of the rod by
 the force (or torque) and damps it by a factor $1 - c\,\Delta t$, then moves the rod by its
 velocity. That is the heavy-ball update, with the force as the negative gradient of the energy
 and $\text{momentum} = 1 - c\,\Delta t$. Light damping is high momentum: the rod swings, as the
-line does in the animation. So the physics of the springs and the algorithm of the squares are
+line does with momentum in Figure \@ref(fig:gd-paths). So the physics of the springs and the algorithm of the squares are
 the same walk downhill, on surfaces that differ only by the factor $k/2$.
-
-> *To do:* a side-by-side animation, springs and squares, from the same start (TASKS.md).
 
 ## Weighted least squares: rectangles
 
 With case weights, observation $i$ contributes $w_i e_i^2$. `geom_residual_squares()` draws it
 as a rectangle with the residual $\lvert e_i \rvert$ as one side and $w_i \lvert e_i \rvert$ as
 the other, so its area is $w_i e_i^2$ and it still shows the residual (Figure
-\@ref(fig:wls)). In springs, the weight is the stiffness of the spring (see "Weighted least
-squares" in "Beyond Simple Regression").
+\@ref(fig:wls)). In springs, the weight is the stiffness of the spring (see [Weighted least
+squares](beyond-regression.html#weighted-least-squares) in "Beyond Simple Regression").
 
 ```{r wls}
 #| fig-cap: "Weighted least squares: two points, at x = 4 and x = 9, have weight 3. Their rectangles are three times as wide as they are tall, so a weighted point costs three times as much area for the same residual, and the line passes closer to them."
@@ -399,7 +384,7 @@ ggplot(dw, aes(x, y, weight = w)) +
 
 `geom_squares()` works on any segment. With perpendicular residuals, the distances from each
 point to a line, the squares tilt with the line, and their total area is the criterion that the
-first principal component minimizes (Figure \@ref(fig:pca); compare "Principal components" in
+first principal component minimizes (Figure \@ref(fig:pca); compare [Principal components](beyond-regression.html#principal-components) in
 "Beyond Simple Regression"). The areas are only comparable with `coord_equal()`, when a unit is
 the same length on both axes.
 

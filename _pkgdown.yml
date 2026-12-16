@@ -63,6 +63,7 @@ articles:
   navbar: ~
   contents:
   - least-squares
+  - least-squares-squares
   - beyond-regression
   - drawing-springs
   - mds-springs
