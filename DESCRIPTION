@@ -32,7 +32,8 @@ Suggests:
     matlib,
     bookdown,
     broom,
-    quantreg
+    quantreg,
+    patchwork
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/friendly/ggsprings, https://friendly.github.io/ggsprings/
 BugReports: https://github.com/friendly/ggsprings/issues
