@@ -329,6 +329,12 @@ Strings](https://friendly.github.io/ggsprings/articles/least-absolute-deviations
   shows how the animations are made with `gganimate`: a rod settling on
   the regression line or the first principal component, and a network of
   springs coming to rest.
+- [Least Squares by
+  Squares](https://friendly.github.io/ggsprings/articles/least-squares-squares.html)
+  draws each residual as a square with `geom_squares()`, so the least
+  squares line is the one with the smallest total area; it compares
+  squares with springs and animates gradient descent down the surface of
+  total area.
 - The [package website](https://friendly.github.io/ggsprings/) has the
   full documentation.
 

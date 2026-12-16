@@ -129,7 +129,7 @@ The sample mean is the point where springs attached to each observation come to 
 Each spring has the same number of coils, so a spring is drawn more stretched the further its
 observation is from the mean: the picture shows the tension in each spring directly.
 
-```{r mean, fig.width = 7, fig.height = 4, fig.alt = "Ten points connected by horizontal springs to a vertical rod at their mean."}
+```{r mean, fig.width = 7, fig.height = 3.5, fig.alt = "Ten points connected by horizontal springs to a vertical rod at their mean."}
 set.seed(1234)
 N <- 10
 df <- data.frame(x = runif(N, 1, 10), y = 1:N)
@@ -288,6 +288,9 @@ with a `weight` aesthetic for the tension. With `method.args = list(tau = )`,
 * The article [Animating Springs](https://friendly.github.io/ggsprings/articles/animating-springs.html)
   shows how the animations are made with `gganimate`: a rod settling on the regression line or the first
   principal component, and a network of springs coming to rest.
+* [Least Squares by Squares](https://friendly.github.io/ggsprings/articles/least-squares-squares.html)
+  draws each residual as a square with `geom_squares()`, so the least squares line is the one with the
+  smallest total area; it compares squares with springs and animates gradient descent down the surface of total area.
 * The [package website](https://friendly.github.io/ggsprings/) has the full documentation.
 
 ## Inspiration
