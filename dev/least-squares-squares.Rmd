@@ -23,6 +23,7 @@ library(ggplot2)
 library(ggsprings)
 blue <- "#3366FF"
 red  <- "#D9534F"
+side_colors <- c(above = "#E69F00", below = "#0072B2")   # squares by side of the line
 theme_set(theme_minimal(base_size = 13))
 ```
 
@@ -74,7 +75,7 @@ The springs and the squares show the same criterion, once as energy and once as 
 also lead to a question the springs answer by physics: how do you *find* the line of least area?
 The normal equations give it in one step. Gradient descent finds it by walking downhill, and an
 animation of that walk, with the squares shrinking as the line moves, was the inspiration for
-this vignette (an animation by \@matheorems on X).
+this vignette ([an animation by \@matheorems on X](https://x.com/matheorems/status/2131828409051595209)).
 
 ## Squares on the residuals
 
@@ -120,7 +121,7 @@ ggplot(mtcars, aes(wt, mpg)) +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE, color = "grey30") +
   geom_residual_squares(aes(color = after_stat(side)), method = lm, formula = y ~ x) +
   geom_point() +
-  scale_color_manual(values = c(above = "#E69F00", below = "#0072B2"))
+  scale_color_manual(values = side_colors)
 ```
 
 Above the line, the total area is
@@ -139,7 +140,7 @@ vignette): a line that is too flat, and the least absolute deviations line.
 #| fig-width: 10
 #| fig-height: 4
 #| out-width: "100%"
-#| fig-cap: "Squares on the residuals from three lines, for the same twelve points. The least squares line (left) has the smallest total area. The LAD line (right) leaves the outlier's square huge: least squares pays a little more on every other point to shrink that one."
+#| fig-cap: "Squares on the residuals from three lines, for the same twelve points. The least squares line (left) has the smallest total area. The LAD line (right) leaves the outlier's square huge: least squares pays a little more on every other point to shrink that one. Orange squares are above the line, blue below."
 set.seed(1757)
 dat <- data.frame(x = 1:12)
 dat$y <- 2 + 0.5 * dat$x + rnorm(12, sd = 0.4)
@@ -153,12 +154,14 @@ d3 <- do.call(rbind, lapply(names(lines), function(m)
 area <- tapply((d3$y - d3$yhat)^2, d3$line, sum)[names(lines)]
 d3$line <- factor(d3$line, levels = names(lines),
                   labels = sprintf("%s: area = %.1f", names(lines), area))
+d3$side <- ifelse(d3$y > d3$yhat, "above", "below")
 
 ggplot(d3, aes(x, yhat, xend = x, yend = y)) +
-  geom_line(color = blue, linewidth = 1) +
-  geom_squares(color = blue) +
+  geom_line(color = "grey30", linewidth = 1) +
+  geom_squares(aes(color = side)) +
   geom_point(aes(y = y)) +
   facet_wrap(~ line) +
+  scale_color_manual(values = side_colors, guide = "none") +
   labs(y = "y")
 ```
 
@@ -290,20 +293,22 @@ on the least squares line.
 #| fig-width: 10
 #| fig-height: 6
 #| out-width: "100%"
-#| fig-cap: "Gradient descent: six steps of the walk downhill. The total area falls at every step, to the least squares value."
+#| fig-cap: "Gradient descent: six steps of the walk downhill. The total area falls at every step, to the least squares value. Orange squares are above the line, blue below: the first line is too high, so every point is below it; at the end the residuals above and below balance."
 gd <- descend(d10$x, d10$y, a0 = mean(d10$y) + 4, b0 = -0.4)
 snaps <- gd[gd$step %in% c(0, 1, 2, 4, 8, max(gd$step)), ]
 d5 <- merge(snaps, d10, by = NULL)
 d5$yhat <- d5$a + d5$b * (d5$x - xbar)
 d5$lab <- sprintf("step %d: area = %.1f", d5$step, d5$rss)
 d5$lab <- factor(d5$lab, levels = unique(d5$lab[order(d5$step)]))
+d5$side <- ifelse(d5$y > d5$yhat, "above", "below")
 ggplot(d5, aes(x, yhat, xend = x, yend = y)) +
   geom_abline(intercept = coef(fit)[1] - coef(fit)[2] * xbar, slope = coef(fit)[2],
               color = "grey50", linetype = "dashed") +
   geom_line(linewidth = 1) +
-  geom_squares(color = blue) +
+  geom_squares(aes(color = side)) +
   geom_point(aes(y = y), size = 1.5) +
   facet_wrap(~ lab) +
+  scale_color_manual(values = side_colors, guide = "none") +
   coord_cartesian(ylim = range(d10$y) + c(-3, 4)) +
   labs(y = "y")
 ```
