@@ -209,8 +209,8 @@ Still to do before submitting:
   `GeomSmoothSpring`), the ggplot2-book code, or other projects.
 - [ ] `spring-network.R` could be cut down to point to `vignettes/R/spring-network.R`.
 - [ ] `strings-weber.R`: `annotation_borders(color = )` gives a "Duplicated aesthetics" warning.
-- [ ] `docs/articles/articles/animating-springs.html` is a stale copy from an early build (the
-  site uses `docs/articles/animating-springs.html`); delete it.
+- [x] (deleted 2026-12-16) `docs/articles/articles/animating-springs.html` was a stale copy from an early build (the
+  site uses `docs/articles/animating-springs.html`).
 
 ---
 
