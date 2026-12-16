@@ -188,13 +188,16 @@ Still to do before submitting:
   in `vignettes/` (2026-12-15).** Still to do:
   - try the animation's other settings (`path = "descent"` with momentum 0 or 0.9; a shorter
     first stage); side by side with springs;
-  - perhaps a `direction`-based stat for perpendicular squares.
+  - perhaps a `direction`-based stat for perpendicular squares (`animate-pca-squares.R` computes
+    the feet of the perpendiculars by hand).
+  - (done 2026-12-16) squares colored by side in the GD animation (Figure 8); the perpendicular
+    squares animated (`examples/animate-pca-squares.R`, in the Example Scripts article).
 - [ ] Later: a `direction` argument (`"vertical"`, `"horizontal"`, `"perpendicular"`) for residual
   strings **and** springs: y ~ x, x ~ y, and the perpendicular fit (PCA for springs; the L1
   orthogonal "median line" for strings, which may pass through two data points, so a search over
   pairs finds it). One shared stat; this also covers "PCA springs as a function" below. Notes at
   the end of `issues/geom-strings.md`.
-- [x] ~~`geom_gas()` for the log-linear "gas pressure" analog (`examples/mosaics.R`, discussion
+- [x] ~~`geom_gas()` for the log-linear "gas pressure" analog (`dev/old-examples/mosaics.R`, discussion
   #134).~~ Done in **ggmosaic2** instead (0.6.0, 2026-12-06), not here: vignette "Visualizing
   loglinear models: the pressure model", `geom_mosaic(area = "expected", jitter = TRUE)`, and IPF
   animated with `ipf_steps()` / `ipf_gif()`.
@@ -217,40 +220,45 @@ Still to do before submitting:
 
 ## Done — log
 
-**2026-12-16 (later still).** `examples/animate-pca-squares.R`: the perpendicular squares figure
-of the squares vignette (PCA, `mtcars` wt and mpg, standardized), animated. The line moves as the rod
-of `animate-pca.R` (springs perpendicular to it; torque = sum(d * p)), from 75 degrees off PC1,
-damping 0.3; right panels: total area against the angle (a sinusoid, lowest at PC1) and over time.
-GIF `vignettes/figures/pca-squares.gif` (2.2 MB, in `.Rbuildignore`), shown in the Example Scripts
-article only, not in the vignette. No package changes needed.
-Squares colored by side of the line (orange above, blue below); the angle panel labelled "PC1:
-least area", "PC2: most area". The same side colors in the gradient-descent GIF
-(`animate-gd-squares.R`, the vignette's Figure 8); caption and alt text updated.
+**2026-12-16.** README, example scripts on the website, two squares animations.
 
-**2026-12-16 (later).** Example scripts on the website.
-
-- New pkgdown article "Example Scripts" (`vignettes/articles/examples.Rmd`, website only): the 11
-  scripts in `examples/` by topic (springs, networks, `geom_residual_springs()`, strings,
-  squares). Each heading links to the script on GitHub, followed by a short description and its GIF
-  (from `vignettes/figures/`) or a figure drawn by running the script when the article is built
-  (animation code skipped; `fig.keep` picks the plot).
-- 7 old scripts moved to `dev/old-examples/`.
-- The vignettes' mentions of `examples/*.R` are now links to GitHub; Animating Springs points to
-  the new article. Full site rebuild, which also added the `geom_squares()` reference pages to
-  `docs/`.
-
-**2026-12-16.** README.
-
-- **Version line** after the `# ggsprings` heading, as in heplots and vcdExtra:
-  `` Version `r getNamespaceVersion("ggsprings")`; documentation built for `pkgdown` `r Sys.Date()` ``.
-  It reads the *installed* version, so install before knitting (see the reminder above).
-- **Badges:** lifecycle "experimental" removed; R-universe badge added. Now R-CMD-check,
-  R-universe, Last Commit, Docs. Not wanted: DeepWiki. Later: CRAN and downloads badges after
-  acceptance; perhaps a Zenodo DOI with a GitHub release.
-- **Learn more:** a "Least Squares by Squares" entry, before the package website link.
-- `README-mean` figure height changed (`fig.height = 3.5`). The pkgdown home page rebuilt
-  (`b69257f`, `1cecd71`). `build_home()` doesn't refresh `docs/reference/figures/`; a changed
-  README figure has to be copied there (or run `build_site()`).
+- **README** (`b69257f`, `1cecd71`):
+  - **Version line** after the `# ggsprings` heading, as in heplots and vcdExtra:
+    `` Version `r getNamespaceVersion("ggsprings")`; documentation built for `pkgdown` `r Sys.Date()` ``.
+    It reads the *installed* version, so install before knitting (see the reminder above).
+  - **Badges:** lifecycle "experimental" removed; R-universe badge added. Now R-CMD-check,
+    R-universe, Last Commit, Docs. Not wanted: DeepWiki. Later: CRAN and downloads badges after
+    acceptance; perhaps a Zenodo DOI with a GitHub release.
+  - **Learn more:** a "Least Squares by Squares" entry, before the package website link.
+  - `README-mean` figure height changed (`fig.height = 3.5`).
+- **Example scripts on the website** (`d32da37`):
+  - New pkgdown article "Example Scripts" (`vignettes/articles/examples.Rmd`, website only, under
+    "How it works"): the scripts in `examples/` by topic (springs, networks,
+    `geom_residual_springs()`, strings, squares). Each heading links to the script on GitHub,
+    followed by a short description and its GIF (from `vignettes/figures/`) or a figure drawn by
+    running the script when the article is built (animation code skipped; `fig.keep` picks the
+    plot).
+  - 7 old scripts moved to `dev/old-examples/`.
+  - The vignettes' mentions of `examples/*.R` are now links to GitHub; Animating Springs points
+    to the new article.
+  - Full site rebuild, which also added the `geom_squares()` reference pages to `docs/`.
+  - Stale `docs/articles/articles/animating-springs.html` deleted (`e1506b1`).
+- **Squares animations** (`6b8a399`):
+  - New `examples/animate-pca-squares.R`: the perpendicular squares figure of the squares
+    vignette (`mtcars` wt and mpg, standardized), animated. The line moves as the rod of
+    `animate-pca.R` (springs perpendicular to it; torque = sum(d * p)), from 75 degrees off PC1,
+    damping 0.3. Squares orange above the line, blue below. Right panels: the total area for a
+    line at each angle (a sinusoid, "PC1: least area", "PC2: most area") and over time. GIF
+    `vignettes/figures/pca-squares.gif` (2.2 MB, in `.Rbuildignore`), in the Example Scripts
+    article only. No package changes needed.
+  - `animate-gd-squares.R`: the same side colors; the vignette's Figure 8 re-rendered, caption
+    and alt text updated.
+  - `strings-weber.R`: `annotation_borders(colour = )`; `color =` gave a "Duplicated aesthetics"
+    warning, and the borders were drawn in the default grey50.
+- **pkgdown notes:** `build_home()` doesn't refresh `docs/reference/figures/`, and
+  `build_article()` doesn't copy a new image from `vignettes/figures/` to `docs/articles/figures/`;
+  copy these by hand, or run `build_site()`.
+- `dev/least-squares-squares.html` (untracked render of the old draft) deleted.
 
 **2026-12-15 (later).** "Least Squares by Squares" is a vignette.
 
