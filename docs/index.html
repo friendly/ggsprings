@@ -25,8 +25,8 @@
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Draw Springs in ggplot2 to Illustrate Least Squares">
-<meta name="description" content="Implements an extension of ggplot2 which draws springs instead of straight lines between pairs of points. Aside from possible artistic use, the main impetus for this is to illustrate least squares problems by their physical analog: each observation is attached by a spring to a fitted point or line, and the stretch of each spring shows the size of its residual. Examples include the sample mean, the multivariate centroid, linear and non-linear regression, and principal components analysis. Strings with hanging weights show the least absolute deviations and quantile regression analogs.">
-<meta property="og:description" content="Implements an extension of ggplot2 which draws springs instead of straight lines between pairs of points. Aside from possible artistic use, the main impetus for this is to illustrate least squares problems by their physical analog: each observation is attached by a spring to a fitted point or line, and the stretch of each spring shows the size of its residual. Examples include the sample mean, the multivariate centroid, linear and non-linear regression, and principal components analysis. Strings with hanging weights show the least absolute deviations and quantile regression analogs.">
+<meta name="description" content="Implements an extension of ggplot2 which draws springs instead of straight lines between pairs of points. Aside from possible artistic use, the main impetus for this is to illustrate least squares problems by their physical analog: each observation is attached by a spring to a fitted point or line, and the stretch of each spring shows the size of its residual. Examples include the sample mean, the multivariate centroid, linear and non-linear regression, and principal components analysis. Strings with hanging weights show the least absolute deviations and quantile regression analogs, and squares on the residuals show the least squares criterion as an area.">
+<meta property="og:description" content="Implements an extension of ggplot2 which draws springs instead of straight lines between pairs of points. Aside from possible artistic use, the main impetus for this is to illustrate least squares problems by their physical analog: each observation is attached by a spring to a fitted point or line, and the stretch of each spring shows the size of its residual. Examples include the sample mean, the multivariate centroid, linear and non-linear regression, and principal components analysis. Strings with hanging weights show the least absolute deviations and quantile regression analogs, and squares on the residuals show the least squares criterion as an area.">
 <meta property="og:image" content="https://friendly.github.io/ggsprings/logo.png">
 </head>
 <body>
@@ -37,7 +37,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9600</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9700</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,6 +51,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/least-squares.html">Least Squares By Springs</a></li>
+    <li><a class="dropdown-item" href="articles/least-squares-squares.html">Least Squares by Squares</a></li>
     <li><a class="dropdown-item" href="articles/beyond-regression.html">Beyond Simple Regression</a></li>
     <li><a class="dropdown-item" href="articles/drawing-springs.html">Drawing Springs</a></li>
     <li><a class="dropdown-item" href="articles/mds-springs.html">Multidimensional Scaling by Springs</a></li>
@@ -81,6 +82,8 @@
 <img src="logo.png" class="logo" alt=""><h1 id="ggsprings-">ggsprings <a class="anchor" aria-label="anchor" href="#ggsprings-"></a>
 </h1>
 </div>
+<!-- explicit version number now dynamic -->
+<p>Version 0.5.0.9700; documentation built for <code>pkgdown</code> 2026-12-16</p>
 <p><code>ggsprings</code> is a <code>ggplot2</code> extension that draws springs, instead of straight lines, between pairs of points. Aside from possible artistic use, the main impetus for this is to illustrate statistical ideas by their physical analogs: least squares problems such as the sample mean, the multivariate centroid, linear and non-linear regression and principal components analysis are all “solved” by a system of springs coming to rest.</p>
 <blockquote>
 <p><em>Just connect your observations to what you want to estimate with springs, and bingo!, let the springs give the answer.</em></p>
@@ -100,7 +103,7 @@
 <div class="section level2">
 <h2 id="going-further">Going further<a class="anchor" aria-label="anchor" href="#going-further"></a>
 </h2>
-<p><code>ggsprings</code> v0.5.0 was recently submitted to CRAN. Since then, I’ve begun to explore other uses of physical springs to solve least squares problems. That gave rise to a new class of functions to simulate a network, represented by masses joined by springs, which could settle at equilibrium at a balanced state, and represent a force-directed graph layout. Several new vignettes flesh out these ideas. Strings with hanging weights (<code><a href="reference/geom_strings.html">geom_strings()</a></code>) do the same for least absolute deviations and quantile regression. The current development version is v0.5.0.9600.</p>
+<p><code>ggsprings</code> v0.5.0 was recently submitted to CRAN. Since then, I’ve begun to explore other uses of physical springs to solve least squares problems. That gave rise to a new class of functions to simulate a network, represented by masses joined by springs, which could settle at equilibrium at a balanced state, and represent a force-directed graph layout. Several new vignettes flesh out these ideas. Strings with hanging weights (<code><a href="reference/geom_strings.html">geom_strings()</a></code>) do the same for least absolute deviations and quantile regression. The current development version is v0.5.0.9700.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -320,8 +323,8 @@ Animation of a line rotating to its principal component position as springs pull
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
-<li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
 <li><a href="https://github.com/friendly/ggsprings/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/friendly/ggsprings/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://friendly.r-universe.dev/ggsprings" class="external-link"><img src="https://friendly.r-universe.dev/badges/ggsprings" alt="R-universe"></a></li>
 <li><a href="https://github.com/friendly/ggsprings" class="external-link"><img src="https://img.shields.io/github/last-commit/friendly/ggsprings" alt="Last Commit"></a></li>
 <li><a href="https://friendly.github.io/ggsprings/"><img src="https://img.shields.io/badge/pkgdown%20site-blue" alt="Docs"></a></li>
 </ul>
