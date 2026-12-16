@@ -73,3 +73,4 @@ articles:
   navbar: How it works
   contents:
   - articles/animating-springs
+  - articles/examples

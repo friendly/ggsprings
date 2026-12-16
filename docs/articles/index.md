@@ -21,3 +21,5 @@
 
 - [Animating
   Springs](https://friendly.github.io/ggsprings/articles/animating-springs.md):
+- [Example
+  Scripts](https://friendly.github.io/ggsprings/articles/examples.md):

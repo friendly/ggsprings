@@ -400,7 +400,7 @@ The animation in Figure \@ref(fig:ls-springs-anim) shows this mechanical solutio
 The rod is released from a wrong position. The net force of the springs moves it up or down,
 and their net torque rotates it. With a little friction, it swings back and forth until it comes to rest
 where the forces and torques balance: the least squares line (dashed). The code for this is in
-`examples/animate-regression.R` in the package source, using `geom_spring()` and `gganimate`.
+[`examples/animate-regression.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-regression.R), using `geom_spring()` and `gganimate`.
 
 ```{r}
 #| label: ls-springs-anim

@@ -4,6 +4,31 @@
 
 ### New features
 
+- [`geom_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md)
+  and
+  [`geom_residual_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md):
+  a square on each residual, with the residual as one side, so its area
+  is the squared residual and the total area is the residual sum of
+  squares. Squares are sized in mm when the plot is drawn, so they stay
+  square at any aspect ratio; the largest are drawn first. The fill, the
+  outline color by default, is quite transparent, `fill.alpha = 0.12`,
+  also when `fill` is set or mapped; color the squares by the side of
+  the line with `aes(color = after_stat(side))`. `side` puts each square
+  towards the middle of the panel (`"inward"`, the default), to the
+  `"right"` or `"left"` of its segment, or `"alternate"`s. With case
+  weights, the squares become rectangles \\\|e\|\\ by \\w\|e\|\\, with
+  area \\w e^2\\. Squares work on any segment, e.g. perpendicular
+  residuals from principal components with
+  [`coord_equal()`](https://ggplot2.tidyverse.org/reference/coord_fixed.html).
+
+- The residual layers
+  ([`geom_residual_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md),
+  [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md),
+  [`geom_residual_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md),
+  [`stat_smooth_fit()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md))
+  return a new computed variable, `rss`: the (weighted) residual sum of
+  squares of each group, the total area of its squares.
+
 - [`geom_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md)
   and
   [`geom_residual_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md):
@@ -80,6 +105,18 @@
 
 - “color”, not “colour”, throughout the documentation, vignettes and
   examples (the argument `outline.colour` is unchanged).
+
+- New vignette “Least Squares by Squares”: a square on each residual,
+  whose total area is the residual sum of squares (Legendre’s *moindres
+  quarrés* taken literally). Squares by side of the line, other lines
+  have more area, energy and area, the RSS as a surface over the
+  possible lines, gradient descent (Cauchy) with momentum (Polyak’s
+  heavy ball) and one parameter at a time, the rod on springs as
+  heavy-ball descent, weighted least squares as rectangles,
+  perpendicular squares for principal components, and comparing areas
+  across facets. An animation of gradient descent is shown on the
+  package website only. Linked from the other vignettes; `patchwork` in
+  Suggests.
 
 - New vignette “Least Absolute Deviations by Weights and Strings”: a
   string that runs through a ring at the observation to a hanging weight

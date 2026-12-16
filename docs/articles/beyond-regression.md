@@ -15,18 +15,19 @@ components.
 
 In the regression example for the `anscombe` data in [Least Squares by
 Springs](https://friendly.github.io/ggsprings/articles/least-squares.html#example),
-we had to fit the same model that `geom_smooth()` draws, add the fitted
-values to the dataset and use them as `yend` in
+we had to fit the same model that
+[`geom_smooth()`](https://ggplot2.tidyverse.org/reference/geom_smooth.html)
+draws, add the fitted values to the dataset and use them as `yend` in
 [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md).
 That is inconvenient.
 [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md),
 adapted from the [ggsmoothfit
 repo](https://github.com/EvaMaeRey/ggsmoothfit/), does this for you: it
-uses the same `method` and `formula` as `geom_smooth()` and draws
-springs from each observation to its fitted value.
+uses the same `method` and `formula` as
+[`geom_smooth()`](https://ggplot2.tidyverse.org/reference/geom_smooth.html)
+and draws springs from each observation to its fitted value.
 
 ``` r
-
 ggplot(anscombe, aes(x = x1, y = y1)) +
   geom_point(size = 4, color = "red") +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
@@ -46,7 +47,6 @@ for a fitted model to get the data.frame containing all necessary
 information.
 
 ``` r
-
 ans_mod <- lm(y1 ~ x1, data = anscombe)
 ans_aug <- broom::augment(ans_mod)
 ans_aug
@@ -70,7 +70,6 @@ ans_aug
 Then, the anscombe example can be re-created as follows:
 
 ``` r
-
 ggplot(ans_aug) +
   aes(x = x1, y = y1) +
   geom_point(size = 4, color = "red") +
@@ -150,7 +149,6 @@ the line \\y = 1 + x\\, with a standard deviation that increases with
 x_i^2\\, scaled here to have a mean of 1.
 
 ``` r
-
 set.seed(8)
 wls <- data.frame(x = seq(1, 5, length.out = 20))
 wls$y <- 1 + 1 * wls$x + rnorm(20, sd = 0.4 * wls$x)
@@ -160,8 +158,9 @@ wls$w <- wls$w / mean(wls$w)
 
 In `ggsprings`, the `weight` aesthetic does two things. In
 [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md)
-(and `geom_smooth()`), it is passed to the fitting function as case
-weights. In
+(and
+[`geom_smooth()`](https://ggplot2.tidyverse.org/reference/geom_smooth.html)),
+it is passed to the fitting function as case weights. In
 [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md),
 it is the stiffness of each spring. As with a real spring, a stiffer
 spring is drawn with fewer coils (`coils / weight`) and thicker
@@ -169,7 +168,6 @@ spring is drawn with fewer coils (`coils / weight`) and thicker
 `5 * coils`, so all weights below 0.2 get the same number of coils.
 
 ``` r
-
 ggplot(wls, aes(x = x, y = y, weight = w)) +
   geom_smooth(aes(weight = NULL, linetype = "unweighted"),
               method = lm, formula = y ~ x, se = FALSE, color = "grey50") +
@@ -199,7 +197,6 @@ much closer to the true line, \\y = 1 + x\\, because it discounts the
 noisy observations at large \\x\\:
 
 ``` r
-
 rbind(unweighted = coef(lm(y ~ x, data = wls)),
       weighted   = coef(lm(y ~ x, data = wls, weights = w)))
 ```
@@ -235,8 +232,8 @@ along the first and balanced only precariously along the second.
 
 Figure [3](#fig:pca-springs-anim) shows the rod released at an angle far
 from the first principal component. The code for this is in
-`examples/animate-pca.R` in the package source. Comparing this with the
-[regression
+[`examples/animate-pca.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-pca.R).
+Comparing this with the [regression
 animation](https://friendly.github.io/ggsprings/articles/least-squares.html#least-squares-regression)
 in “Least Squares by Springs”, the only difference is the direction of
 the springs: vertical springs give the regression line; perpendicular

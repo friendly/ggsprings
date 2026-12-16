@@ -34,7 +34,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9600</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9700</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,6 +48,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/least-squares.html">Least Squares By Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/least-squares-squares.html">Least Squares by Squares</a></li>
     <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
     <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
     <li><a class="dropdown-item" href="../articles/mds-springs.html">Multidimensional Scaling by Springs</a></li>
@@ -56,6 +57,7 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
     <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/examples.html">Example Scripts</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -78,7 +80,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Springs to Try: More Least Squares Problems</h1>
                         <h4 data-toc-skip class="author">Michael Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-12-15</h4>
+            <h4 data-toc-skip class="date">2026-12-16</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/ggsprings/blob/HEAD/vignettes/springs-to-try.Rmd" class="external-link"><code>vignettes/springs-to-try.Rmd</code></a></small>
       <div class="d-none name"><code>springs-to-try.Rmd</code></div>
@@ -128,7 +130,7 @@ model that <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.ht
 <code>d0</code> for each spring and a <code>mass</code> for each node (set in <code><a href="../reference/spring_network.html">spring_network()</a></code>). <code><a href="../reference/network_springs.html">network_springs()</a></code> and
 <code><a href="../reference/network_springs.html">network_masses()</a></code> give data frames for <code><a href="../reference/geom_spring.html">geom_spring()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point()</a></code>.</li>
 <li>
-<code>examples/animate-regression.R</code> in the package source simulates a rod pulled by springs, with its height
+<a href="https://github.com/friendly/ggsprings/blob/master/examples/animate-regression.R" class="external-link"><code>examples/animate-regression.R</code></a> simulates a rod pulled by springs, with its height
 and slope as the two things that move. It is a good starting point for problems with a rod.</li>
 </ul>
 </div>
@@ -207,7 +209,7 @@ rod towards the least squares line; the torsion spring pulls it towards flat. Wh
 <li>For the mean: write down the total energy, differentiate with respect to the rod’s position, and set it to zero.
 The answer is a weighted average. Of what?</li>
 <li>For ridge regression, centre <span class="math inline">\(x\)</span> first. The force balance (for <span class="math inline">\(a\)</span>) is unchanged; only the torque balance (for
-<span class="math inline">\(b\)</span>) gets a new term. Add it to the torque in <code>examples/animate-regression.R</code>, and watch the rod settle on a
+<span class="math inline">\(b\)</span>) gets a new term. Add it to the torque in <a href="https://github.com/friendly/ggsprings/blob/master/examples/animate-regression.R" class="external-link"><code>examples/animate-regression.R</code></a>, and watch the rod settle on a
 flatter line than least squares. Compare its slope with <code><a href="https://rdrr.io/pkg/MASS/man/lm.ridge.html" class="external-link">MASS::lm.ridge()</a></code>.</li>
 <li>Can you get the same effect with an ordinary spring attached to an extra, made-up data point? Where would you
 put the point? (This “pseudo-data” trick is how ridge regression is often computed.)</li>

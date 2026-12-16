@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9600</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9700</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -25,6 +25,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/least-squares.html">Least Squares By Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/least-squares-squares.html">Least Squares by Squares</a></li>
     <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
     <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
     <li><a class="dropdown-item" href="../articles/mds-springs.html">Multidimensional Scaling by Springs</a></li>
@@ -33,6 +34,7 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
     <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/examples.html">Example Scripts</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -118,6 +120,29 @@
         </dt>
         <dd>Legend key for strings</dd>
       </dl></div><div class="section level2">
+      <h2 id="squares">Squares<a class="anchor" aria-label="anchor" href="#squares"></a></h2>
+
+      <div class="section-desc"><p>A square on each residual, whose area is the squared residual: the total area is the residual sum of squares, which the least squares line makes as small as it can be.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="geom_squares.html">geom_squares()</a></code> <code><a href="geom_squares.html">geom_residual_squares()</a></code>
+
+        </dt>
+        <dd>Squares on residuals, for least squares</dd>
+
+        <dt>
+
+          <code><a href="draw_key_squares.html">draw_key_squares()</a></code>
+
+        </dt>
+        <dd>Legend key for squares</dd>
+      </dl></div><div class="section level2">
       <h2 id="spring-networks">Spring networks<a class="anchor" aria-label="anchor" href="#spring-networks"></a></h2>
 
       <div class="section-desc"><p>Simulate a network of masses joined by springs, settling to equilibrium as in force-directed graph layout, and extract data frames to draw it with <code><a href="../reference/geom_spring.html">geom_spring()</a></code>.</p></div>
@@ -173,7 +198,7 @@
 
       <dl><dt>
 
-          <code><a href="Spring_protos.html">ggSpring</a></code> <code><a href="Spring_protos.html">GeomSpring</a></code> <code><a href="Spring_protos.html">GeomStrings</a></code> <code><a href="Spring_protos.html">StatSmoothFit</a></code> <code><a href="Spring_protos.html">StatStringsFit</a></code>
+          <code><a href="Spring_protos.html">ggSpring</a></code> <code><a href="Spring_protos.html">GeomSpring</a></code> <code><a href="Spring_protos.html">GeomSquares</a></code> <code><a href="Spring_protos.html">GeomStrings</a></code> <code><a href="Spring_protos.html">StatSmoothFit</a></code> <code><a href="Spring_protos.html">StatStringsFit</a></code>
 
         </dt>
         <dd>ggSprings extensions to ggplot2</dd>

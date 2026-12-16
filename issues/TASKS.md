@@ -202,16 +202,31 @@ Still to do before submitting:
 
 ### E. `examples/` clean-up
 
-- [ ] Sort the scripts: keep `animate-regression.R`, `animate-pca.R`, `gapminder-ex.R`;
-  `anscombe.R`, `means-by-springs.R`, `normal-eqns.R`, `spring-hex.R` may be obsolete (check against
-  the new API, or delete); `springs.R`/`test-springs.R` are the old ggplot2-book code (now covered by
-  tests); `mosaics.R` belongs to the gas/mosaic idea. `spring-network.R` (done 2026-12-01): fixed
-  and reworked as a standalone version of the article's network section (live base-graphics
-  animation, snapshots, GIF); could be cut down to point to `vignettes/R/spring-network.R`.
+- [x] (done 2026-12-16) Sort the scripts. Kept 11 in `examples/`, each listed with its figure or
+  GIF in the new pkgdown article "Example Scripts" (`vignettes/articles/examples.Rmd`, under "How
+  it works"). Moved 7 to `dev/old-examples/` (`springs.R`, `test-springs.R`, `means-by-springs.R`,
+  `anscombe.R`, `normal-eqns.R`, `spring-hex.R`, `mosaics.R`): old API (`tension`,
+  `GeomSmoothSpring`), the ggplot2-book code, or other projects.
+- [ ] `spring-network.R` could be cut down to point to `vignettes/R/spring-network.R`.
+- [ ] `strings-weber.R`: `annotation_borders(color = )` gives a "Duplicated aesthetics" warning.
+- [ ] `docs/articles/articles/animating-springs.html` is a stale copy from an early build (the
+  site uses `docs/articles/animating-springs.html`); delete it.
 
 ---
 
 ## Done — log
+
+**2026-12-16 (later).** Example scripts on the website.
+
+- New pkgdown article "Example Scripts" (`vignettes/articles/examples.Rmd`, website only): the 11
+  scripts in `examples/` by topic (springs, networks, `geom_residual_springs()`, strings,
+  squares). Each heading links to the script on GitHub, followed by a short description and its GIF
+  (from `vignettes/figures/`) or a figure drawn by running the script when the article is built
+  (animation code skipped; `fig.keep` picks the plot).
+- 7 old scripts moved to `dev/old-examples/`.
+- The vignettes' mentions of `examples/*.R` are now links to GitHub; Animating Springs points to
+  the new article. Full site rebuild, which also added the `geom_squares()` reference pages to
+  `docs/`.
 
 **2026-12-16.** README.
 

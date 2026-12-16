@@ -66,6 +66,9 @@ A ggplot2 layer
   draws the residuals as strings with hanging weights, for least
   absolute deviations and quantile regression.
 
+- [`geom_residual_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md)
+  draws a square on each residual, whose area is the squared residual.
+
 - `stat_smooth_fit()` and `layer_smooth_fit()` are the general
   constructors.
 
@@ -88,6 +91,12 @@ observed `x` values:
   [`ggplot2::after_stat()`](https://ggplot2.tidyverse.org/reference/aes_eval.html),
   e.g. `aes(color = after_stat(side))`, to show the sign of the
   residuals.
+
+- `rss`: the residual sum of squares of the group (weighted by `weight`,
+  if given), \\\sum w_i e_i^2\\, the same in every row. It is the total
+  area of the squares drawn by
+  [`geom_residual_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md);
+  see the examples there for a label that shows it.
 
 ## Examples
 

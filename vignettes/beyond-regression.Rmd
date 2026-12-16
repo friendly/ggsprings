@@ -201,7 +201,7 @@ This is zero only when the rod lies along one of the eigenvectors of the covaria
 stable along the first and balanced only precariously along the second.
 
 Figure \@ref(fig:pca-springs-anim) shows the rod released at an angle far from the
-first principal component. The code for this is in `examples/animate-pca.R` in the package source.
+first principal component. The code for this is in [`examples/animate-pca.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-pca.R).
 Comparing this with the [regression animation](least-squares.html#least-squares-regression)
 in "Least Squares by Springs", the only difference is the direction of
 the springs: vertical springs give the regression line; perpendicular springs give the principal axis.

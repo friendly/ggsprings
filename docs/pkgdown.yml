@@ -5,11 +5,13 @@ articles:
   articles/animating-springs: animating-springs.html
   beyond-regression: beyond-regression.html
   drawing-springs: drawing-springs.html
+  articles/examples: examples.html
   least-absolute-deviations: least-absolute-deviations.html
+  least-squares-squares: least-squares-squares.html
   least-squares: least-squares.html
   mds-springs: mds-springs.html
   springs-to-try: springs-to-try.html
-last_built: 2026-12-15T16:48Z
+last_built: 2026-12-16T15:01Z
 urls:
   reference: https://friendly.github.io/ggsprings/reference
   article: https://friendly.github.io/ggsprings/articles

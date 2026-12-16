@@ -459,7 +459,7 @@ A string's pull, $\pm T$, jumps when its point crosses the rod, so a rod pulled 
 back and forth across the points and never quite stop. In the simulation, each string's pull is smoothed to
 $T \tanh(e_i / \epsilon)$, with $\epsilon = 0.003$: Huber's connector, a string that is a very stiff spring within
 $\epsilon$ of the rod. This lets the two points on the rod hold it, with forces anywhere between $-T$ and $T$.
-The code for this is in `examples/animate-lad.R` in the package source, using `geom_strings()` and **gganimate**.
+The code for this is in [`examples/animate-lad.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-lad.R), using `geom_strings()` and **gganimate**.
 
 ```{r}
 #| label: lad-strings-anim

@@ -34,6 +34,18 @@ and quantile regression: every string pulls the same at any length.
 - [`draw_key_strings()`](https://friendly.github.io/ggsprings/reference/draw_key_strings.md)
   : Legend key for strings
 
+## Squares
+
+A square on each residual, whose area is the squared residual: the total
+area is the residual sum of squares, which the least squares line makes
+as small as it can be.
+
+- [`geom_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md)
+  [`geom_residual_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md)
+  : Squares on residuals, for least squares
+- [`draw_key_squares()`](https://friendly.github.io/ggsprings/reference/draw_key_squares.md)
+  : Legend key for squares
+
 ## Spring networks
 
 Simulate a network of masses joined by springs, settling to equilibrium
@@ -60,6 +72,7 @@ directly.
 
 - [`ggSpring`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)
   [`GeomSpring`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)
+  [`GeomSquares`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)
   [`GeomStrings`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)
   [`StatSmoothFit`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)
   [`StatStringsFit`](https://friendly.github.io/ggsprings/reference/Spring_protos.md)

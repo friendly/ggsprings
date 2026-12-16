@@ -193,7 +193,6 @@ Take five points, four on the line \\y = 1 + 2x\\ and one far above it,
 at \\x = 1\\:
 
 ``` r
-
 x <- -2:2
 y <- 1 + 2 * x + 6 * (x == 1)
 ```
@@ -218,7 +217,6 @@ zero.) So one way to find it is to try the line through every pair of
 points and keep the best:
 
 ``` r
-
 lad_line <- function(x, y) {
   pairs <- t(combn(length(x), 2))
   pairs <- pairs[x[pairs[, 1]] != x[pairs[, 2]], , drop = FALSE]
@@ -252,7 +250,6 @@ some made-up data: twelve points scattered about a line, with one
 outlier.
 
 ``` r
-
 set.seed(1757)
 dat <- data.frame(x = 1:12)
 dat$y <- 2 + 0.5 * dat$x + rnorm(12, sd = 0.4)
@@ -271,7 +268,6 @@ fits
     ## 2 Least absolute deviations, strings 2.018 0.4977
 
 ``` r
-
 resid_df <- do.call(rbind, lapply(seq_len(nrow(fits)), function(k) {
   data.frame(method = fits$method[k], x = dat$x, y = dat$y,
              yend = fits$a[k] + fits$b[k] * dat$x)
@@ -381,7 +377,8 @@ smoothed to \\T \tanh(e_i / \epsilon)\\, with \\\epsilon = 0.003\\:
 Huber’s connector, a string that is a very stiff spring within
 \\\epsilon\\ of the rod. This lets the two points on the rod hold it,
 with forces anywhere between \\-T\\ and \\T\\. The code for this is in
-`examples/animate-lad.R` in the package source, using
+[`examples/animate-lad.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-lad.R),
+using
 [`geom_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md)
 and **gganimate**.
 
@@ -416,7 +413,6 @@ squares* (IRLS): fit by least squares, set the weights to \\w_i = 1 /
 dividing by zero for points on the line.)
 
 ``` r
-
 irls_lad <- function(x, y, iter = 30, floor = 1e-4) {
   fit <- lm(y ~ x)
   path <- data.frame(iter = 0, t(coef(fit)), sum_abs = sum(abs(resid(fit))))
@@ -452,7 +448,6 @@ outlier’s spring is weak, drawn thin with many coils, and pulls on the
 line no harder than the others.
 
 ``` r
-
 dat$fit <- fitted(res$fit)
 e <- abs(dat$y - dat$fit)
 dat$w <- median(e[e > 1e-3]) / pmax(e, 1e-3)    # stiffness relative to a spring of median stretch
@@ -581,14 +576,16 @@ Wikimedia Commons.
 
 Farebrother, Richard William. 1987. “Mechanical Representations of the
 \\L_1\\ and \\L_2\\ Estimation Problems.” In *Statistical Data Analysis
-Based on the L1-Norm and Related Methods*, edited by Y. Dodge.
-North-Holland. <https://doi.org/10.1007/978-3-0348-8201-9_21>.
+Based on the L1-Norm and Related Methods*, edited by Y. Dodge, 455–64.
+Amsterdam: North-Holland.
+<https://doi.org/10.1007/978-3-0348-8201-9_21>.
 
 Koenker, Roger, and Gilbert Bassett. 1978. “Regression Quantiles.”
 *Econometrica* 46 (1): 33–50. <https://doi.org/10.2307/1913643>.
 
 Stigler, Stephen M. 1986. *The History of Statistics: The Measurement of
-Uncertainty Before 1900*. Belknap Press of Harvard University Press.
+Uncertainty Before 1900*. Cambridge, MA: Belknap Press of Harvard
+University Press.
 
 Weiszfeld, Endre. 1937. “Sur Le Point Pour Lequel La Somme Des Distances
 de \\n\\ Points Donnés Est Minimum.” *Tôhoku Mathematical Journal* 43:

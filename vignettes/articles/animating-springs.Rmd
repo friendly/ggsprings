@@ -46,7 +46,8 @@ principal component. This article shows how they are made. There are three steps
 3. **Animate**: draw one frame with `geom_spring()` and `geom_segment()`, and let `gganimate` step through them
    with `transition_manual()`.
 
-The code here is also in `examples/animate-regression.R` and `examples/animate-pca.R` in the package source.
+The code here is also in
+[`examples/animate-regression.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-regression.R) and [`examples/animate-pca.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-pca.R) on GitHub; [Example Scripts](examples.html) lists the other scripts.
 The last sections apply the same recipe to a whole [network of springs](#a-network-of-springs), and then use
 such a network to draw a map from a table of distances, by
 [multidimensional scaling](#multidimensional-scaling-a-map-from-distances).

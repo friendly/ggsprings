@@ -19,7 +19,7 @@ from any smoothing method and formula as points, segments or springs."><meta pro
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9600</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9700</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,6 +31,7 @@ from any smoothing method and formula as points, segments or springs."><meta pro
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/least-squares.html">Least Squares By Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/least-squares-squares.html">Least Squares by Squares</a></li>
     <li><a class="dropdown-item" href="../articles/beyond-regression.html">Beyond Simple Regression</a></li>
     <li><a class="dropdown-item" href="../articles/drawing-springs.html">Drawing Springs</a></li>
     <li><a class="dropdown-item" href="../articles/mds-springs.html">Multidimensional Scaling by Springs</a></li>
@@ -39,6 +40,7 @@ from any smoothing method and formula as points, segments or springs."><meta pro
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
     <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/examples.html">Example Scripts</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -118,6 +120,8 @@ from any smoothing <code>method</code> and <code>formula</code> as points, segme
 <li><p><code>geom_residual_springs()</code> draws the residuals as springs.</p></li>
 <li><p><code><a href="geom_strings.html">geom_residual_strings()</a></code> draws the residuals as strings with hanging
 weights, for least absolute deviations and quantile regression.</p></li>
+<li><p><code><a href="geom_squares.html">geom_residual_squares()</a></code> draws a square on each residual, whose area is
+the squared residual.</p></li>
 <li><p><code>stat_smooth_fit()</code> and <code>layer_smooth_fit()</code> are the general constructors.</p></li>
 </ul><p>A <code>weight</code> aesthetic is used as case weights in the fit (as in
 <code><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">ggplot2::geom_smooth()</a></code>) and, in <code>geom_residual_springs()</code>, as the
@@ -133,6 +137,10 @@ observed <code>x</code> values:</p><ul><li><p><code>xend</code>, <code>yend</cod
 <li><p><code>side</code>: a factor, <code>"above"</code> or <code>"below"</code>, saying which side of the fit the
 observation is on. Map it with <code><a href="https://ggplot2.tidyverse.org/reference/aes_eval.html" class="external-link">ggplot2::after_stat()</a></code>, e.g.
 <code>aes(color = after_stat(side))</code>, to show the sign of the residuals.</p></li>
+<li><p><code>rss</code>: the residual sum of squares of the group (weighted by <code>weight</code>, if
+given), \(\sum w_i e_i^2\), the same in every row. It is
+the total area of the squares drawn by <code><a href="geom_squares.html">geom_residual_squares()</a></code>; see the
+examples there for a label that shows it.</p></li>
 </ul></div>
 
     <div class="section level2">

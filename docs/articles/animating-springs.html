@@ -57,6 +57,7 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How it works</h6></li>
     <li><a class="dropdown-item" href="../articles/animating-springs.html">Animating Springs</a></li>
+    <li><a class="dropdown-item" href="../articles/examples.html">Example Scripts</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -79,7 +80,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Animating Springs</h1>
                         <h4 data-toc-skip class="author">Michael Friendly</h4>
             
-            <h4 data-toc-skip class="date">2026-12-15</h4>
+            <h4 data-toc-skip class="date">2026-12-16</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/friendly/ggsprings/blob/HEAD/vignettes/articles/animating-springs.Rmd" class="external-link"><code>vignettes/articles/animating-springs.Rmd</code></a></small>
       <div class="d-none name"><code>animating-springs.Rmd</code></div>
@@ -104,7 +105,8 @@ principal component. This article shows how they are made. There are three steps
 <strong>Animate</strong>: draw one frame with <code><a href="../reference/geom_spring.html">geom_spring()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html" class="external-link">geom_segment()</a></code>, and let <code>gganimate</code> step through them
 with <code><a href="https://gganimate.com/reference/transition_manual.html" class="external-link">transition_manual()</a></code>.</li>
 </ol>
-<p>The code here is also in <code>examples/animate-regression.R</code> and <code>examples/animate-pca.R</code> in the package source.
+<p>The code here is also in
+<a href="https://github.com/friendly/ggsprings/blob/master/examples/animate-regression.R" class="external-link"><code>examples/animate-regression.R</code></a> and <a href="https://github.com/friendly/ggsprings/blob/master/examples/animate-pca.R" class="external-link"><code>examples/animate-pca.R</code></a> on GitHub; <a href="examples.html">Example Scripts</a> lists the other scripts.
 The last sections apply the same recipe to a whole <a href="#a-network-of-springs">network of springs</a>, and then use
 such a network to draw a map from a table of distances, by
 <a href="#multidimensional-scaling-a-map-from-distances">multidimensional scaling</a>.</p>

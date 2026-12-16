@@ -14,11 +14,11 @@ squares have the smallest total area.
 This vignette takes that picture literally. It is the third of three
 pictures of a fitting criterion in **ggsprings**:
 
-| picture | geom | criterion | each residual contributes |
-|----|----|----|----|
-| springs | [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md) | least squares | energy \\\tfrac12 k e_i^2\\ |
-| strings and weights | [`geom_residual_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md) | least absolute deviations | \\T\\\lvert e_i\rvert\\ |
-| squares | [`geom_residual_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md) | least squares | area \\e_i^2\\ |
+| picture             | geom                                                                                        | criterion                 | each residual contributes   |
+|---------------------|---------------------------------------------------------------------------------------------|---------------------------|-----------------------------|
+| springs             | [`geom_residual_springs()`](https://friendly.github.io/ggsprings/reference/smooth_fit.md)   | least squares             | energy \\\tfrac12 k e_i^2\\ |
+| strings and weights | [`geom_residual_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md) | least absolute deviations | \\T\\\lvert e_i\rvert\\     |
+| squares             | [`geom_residual_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md) | least squares             | area \\e_i^2\\              |
 
 The springs and the squares show the same criterion, once as energy and
 once as area. The squares also lead to a question the springs answer by
@@ -31,12 +31,12 @@ X](https://x.com/matheorems/status/2131828409051595209)).
 ## Squares on the residuals
 
 [`geom_residual_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md)
-fits a line, with any `method` and `formula` as in `geom_smooth()`, and
-draws a square on each residual. Figure [1](#fig:squares-intro) shows
-the regression of `mpg` on `wt` for the `mtcars` data.
+fits a line, with any `method` and `formula` as in
+[`geom_smooth()`](https://ggplot2.tidyverse.org/reference/geom_smooth.html),
+and draws a square on each residual. Figure [1](#fig:squares-intro)
+shows the regression of `mpg` on `wt` for the `mtcars` data.
 
 ``` r
-
 p <- ggplot(mtcars, aes(wt, mpg)) +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE) +
   geom_residual_squares(method = lm, formula = y ~ x) +
@@ -66,7 +66,8 @@ A few things about how the squares are drawn:
   visible on top. The fill is quite transparent; overlapping squares
   look darker.
 - The stat computes the total area as the variable `rss`, which
-  `layer_data()` returns, here for the subtitle.
+  [`layer_data()`](https://ggplot2.tidyverse.org/reference/ggplot_build.html)
+  returns, here for the subtitle.
 
 The two cars at the top left, the Fiat 128 and the Toyota Corolla, have
 the largest squares. Of 32 squares, these two make up 32% of the total
@@ -79,7 +80,6 @@ square, and its faded fill, by the side of the line (Figure
 to `fill.alpha`.
 
 ``` r
-
 ggplot(mtcars, aes(wt, mpg)) +
   geom_smooth(method = lm, formula = y ~ x, se = FALSE, color = "grey30") +
   geom_residual_squares(aes(color = after_stat(side)), method = lm, formula = y ~ x) +
@@ -110,7 +110,6 @@ vignette](https://friendly.github.io/ggsprings/articles/least-absolute-deviation
 a line that is too flat, and the least absolute deviations line.
 
 ``` r
-
 set.seed(1757)
 dat <- data.frame(x = 1:12)
 dat$y <- 2 + 0.5 * dat$x + rnorm(12, sd = 0.4)
@@ -169,7 +168,6 @@ of least total area. Figure [4](#fig:energy-area) draws both: each
 spring lies along one side of its square.
 
 ``` r
-
 set.seed(42)
 d10 <- data.frame(x = sort(runif(10, 1, 10)))
 d10$y <- 2 + 0.8 * d10$x + rnorm(10, sd = 1.2)
@@ -207,7 +205,6 @@ intercept in place of \\a\\ (right), the ellipses are tilted, because a
 change of slope moves the line everywhere except at \\x = 0\\.
 
 ``` r
-
 xbar <- mean(d10$x); xc <- d10$x - xbar
 fit <- lm(y ~ xc, data = d10)
 rss_ab <- function(a, b) sum((d10$y - a - b * xc)^2)
@@ -215,15 +212,22 @@ g <- expand.grid(a = seq(4, 12, length.out = 150), b = seq(-0.6, 2, length.out =
 g$rss <- mapply(rss_ab, g$a, g$b)
 g$intercept <- g$a - g$b * xbar
 brk <- sum(resid(fit)^2) + c(1, 5, 15, 40, 80, 160, 320)
+# filled bands between the contours, more opaque towards the bottom of the surface
+shade <- function(data = NULL, mapping = NULL, max_alpha = 0.45) list(
+  geom_contour_filled(mapping, data = data, breaks = c(0, brk)),
+  scale_fill_manual(values = alpha(green, seq(max_alpha, 0.03, length.out = length(brk))),
+                    guide = "none"))
 p_a <- ggplot(g, aes(a, b, z = rss)) +
-  geom_contour(breaks = brk, color = blue) +
-  annotate("point", x = coef(fit)[1], y = coef(fit)[2], shape = 4, size = 3) +
+  shade() +
+  geom_contour(breaks = brk, color = green) +
+  annotate("point", x = coef(fit)[1], y = coef(fit)[2], shape = 4, size = 3.75) +
   labs(x = "height of the line at mean x", y = "slope")
 g2 <- expand.grid(intercept = seq(-6, 10, length.out = 150), b = seq(-0.6, 2, length.out = 150))
 g2$rss <- mapply(function(i, b) sum((d10$y - i - b * d10$x)^2), g2$intercept, g2$b)
 p_i <- ggplot(g2, aes(intercept, b, z = rss)) +
-  geom_contour(breaks = brk, color = blue) +
-  annotate("point", x = coef(fit)[1] - coef(fit)[2] * xbar, y = coef(fit)[2], shape = 4, size = 3) +
+  shade() +
+  geom_contour(breaks = brk, color = green) +
+  annotate("point", x = coef(fit)[1] - coef(fit)[2] * xbar, y = coef(fit)[2], shape = 4, size = 3.75) +
   labs(x = "intercept", y = "slope")
 patchwork::wrap_plots(p_a, p_i)
 ```
@@ -232,14 +236,16 @@ patchwork::wrap_plots(p_a, p_i)
 points of Figure \\ref(fig:energy-area). Left: by the height of the line
 at the mean of x, and its slope; the ellipses have their axes along the
 two parameters. Right: by the usual intercept and slope; the ellipses
-are tilted. The cross is the least squares
+are tilted. The shading deepens towards the bottom of the surface; the
+cross is the least squares
 line.](least-squares-squares_files/figure-html/rss-surface-1.png)
 
 Figure 5: Contours of the total area (RSS) over the possible lines, for
 the ten points of Figure [4](#fig:energy-area). Left: by the height of
 the line at the mean of x, and its slope; the ellipses have their axes
 along the two parameters. Right: by the usual intercept and slope; the
-ellipses are tilted. The cross is the least squares line.
+ellipses are tilted. The shading deepens towards the bottom of the
+surface; the cross is the least squares line.
 
 The bottom of the surface is where both slopes of the surface are zero:
 \\\sum e_i = 0\\ and \\\sum (x_i - \bar x)\\e_i = 0\\. These are the
@@ -267,7 +273,6 @@ step would land on the answer; with a smaller rate, the line creeps
 towards it.
 
 ``` r
-
 # One row per step: the line (a, b), its total area, and the stage
 descend <- function(x, y, a0, b0, path = c("descent", "staged"), rate = 0.25,
                     momentum = 0, tol = 1e-3, max_steps = 1000) {
@@ -299,7 +304,6 @@ squares shrink at every step, and the line settles on the least squares
 line.
 
 ``` r
-
 gd <- descend(d10$x, d10$y, a0 = mean(d10$y) + 4, b0 = -0.4)
 snaps <- gd[gd$step %in% c(0, 1, 2, 4, 8, max(gd$step)), ]
 d5 <- merge(snaps, d10, by = NULL)
@@ -351,7 +355,6 @@ the paths of three walks on the contours of the surface, all with the
 default `rate = 0.25` used in Figure [6](#fig:gd-snapshots).
 
 ``` r
-
 runs <- list(
   "plain descent"                   = descend(d10$x, d10$y, mean(d10$y) + 4, -0.4),
   "staged, momentum 0.7 / 0.9"      = descend(d10$x, d10$y, mean(d10$y) + 4, -0.4,
@@ -362,10 +365,12 @@ paths <- do.call(rbind, lapply(names(runs), function(m) cbind(walk = m, runs[[m]
 paths$walk <- factor(paths$walk, levels = names(runs),
                      labels = sprintf("%s (%d steps)", names(runs), sapply(runs, nrow) - 1))
 ggplot(paths, aes(a, b)) +
-  geom_contour(data = g, aes(a, b, z = rss), breaks = brk, color = "grey75", linewidth = 0.3) +
+  shade(g, aes(a, b, z = rss), max_alpha = 0.25) +
+  geom_contour(data = g, aes(a, b, z = rss), breaks = brk, color = alpha(green, 0.5),
+               linewidth = 0.3) +
   geom_path(color = blue) +
   geom_point(size = 0.8, color = blue) +
-  annotate("point", x = coef(fit)[1], y = coef(fit)[2], shape = 4, size = 3) +
+  annotate("point", x = coef(fit)[1], y = coef(fit)[2], shape = 4, size = 3.75) +
   facet_wrap(~ walk) +
   labs(x = "height of the line at mean x", y = "slope")
 ```
@@ -433,7 +438,6 @@ squares](https://friendly.github.io/ggsprings/articles/beyond-regression.html#we
 in “Beyond Simple Regression”).
 
 ``` r
-
 set.seed(3)
 dw <- data.frame(x = 1:10, w = c(1, 1, 1, 3, 1, 1, 1, 1, 3, 1))
 dw$y <- 2 + 0.8 * dw$x + rnorm(10, sd = 1.2)
@@ -464,10 +468,10 @@ area is the criterion that the first principal component minimizes
 (Figure [10](#fig:pca); compare [Principal
 components](https://friendly.github.io/ggsprings/articles/beyond-regression.html#principal-components)
 in “Beyond Simple Regression”). The areas are only comparable with
-`coord_equal()`, when a unit is the same length on both axes.
+[`coord_equal()`](https://ggplot2.tidyverse.org/reference/coord_fixed.html),
+when a unit is the same length on both axes.
 
 ``` r
-
 X <- scale(mtcars[, c("wt", "mpg")])
 v <- prcomp(X)$rotation[, 1]
 proj <- (X %*% v) %*% t(v)
@@ -498,7 +502,6 @@ always is; across facets it is only when the scales are fixed. With
 (Figure [11](#fig:free-scales)).
 
 ``` r
-
 set.seed(11)
 dg <- data.frame(group = rep(c("A", "B"), each = 15), x = rep(1:15, 2))
 dg$y <- with(dg, ifelse(group == "A", 2 + 0.5 * x + rnorm(30, sd = 1),
@@ -553,7 +556,7 @@ systèmes d’équations simultanées.” *Comptes Rendus Hebdomadaires des
 Séances de l’Académie des Sciences* 25: 536–38.
 
 Legendre, Adrien-Marie. 1805. *Nouvelles méthodes pour la détermination
-des orbites des comètes*. Firmin Didot.
+des orbites des comètes*. Paris: Firmin Didot.
 
 Polyak, Boris T. 1964. “Some Methods of Speeding up the Convergence of
 Iteration Methods.” *USSR Computational Mathematics and Mathematical

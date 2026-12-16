@@ -1,5 +1,7 @@
 # ggsprings
 
+Version 0.5.0.9700; documentation built for `pkgdown` 2026-12-16
+
 `ggsprings` is a `ggplot2` extension that draws springs, instead of
 straight lines, between pairs of points. Aside from possible artistic
 use, the main impetus for this is to illustrate statistical ideas by
@@ -65,7 +67,7 @@ layout. Several new vignettes flesh out these ideas. Strings with
 hanging weights
 ([`geom_strings()`](https://friendly.github.io/ggsprings/reference/geom_strings.md))
 do the same for least absolute deviations and quantile regression. The
-current development version is v0.5.0.9600.
+current development version is v0.5.0.9700.
 
 ## Installation
 
@@ -346,6 +348,13 @@ Strings](https://friendly.github.io/ggsprings/articles/least-absolute-deviations
   shows how the animations are made with `gganimate`: a rod settling on
   the regression line or the first principal component, and a network of
   springs coming to rest.
+- [Least Squares by
+  Squares](https://friendly.github.io/ggsprings/articles/least-squares-squares.html)
+  draws each residual as a square with
+  [`geom_squares()`](https://friendly.github.io/ggsprings/reference/geom_squares.md),
+  so the least squares line is the one with the smallest total area; it
+  compares squares with springs and animates gradient descent down the
+  surface of total area.
 - The [package website](https://friendly.github.io/ggsprings/) has the
   full documentation.
 

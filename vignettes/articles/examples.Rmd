@@ -1,0 +1,180 @@
+---
+title: "Example Scripts"
+author: "Michael Friendly"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Example Scripts}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  results = "hide",
+  fig.width = 9,
+  fig.height = 6,
+  out.width = "100%"
+)
+library(ggplot2)
+library(ggsprings)
+
+# The scripts live in examples/ at the top of the package source, outside
+# the installed package; they are linked here on GitHub.
+src <- "https://github.com/friendly/ggsprings/blob/master/examples/"
+script <- function(name) sprintf("[`%s`](%s%s)", name, src, name)
+
+# Run a script and draw the plots it shows, skipping the code that makes
+# animations or writes files. Choose the plots wanted with the chunk option
+# `fig.keep`.
+run_script <- function(name,
+                       skip = "animate\\(|anim_save|gifski|agg_png|\\banim\\b") {
+  file <- file.path("..", "..", "examples", name)
+  env <- new.env(parent = globalenv())
+  for (e in parse(file, keep.source = FALSE)) {
+    if (any(grepl(skip, deparse(e)))) next
+    v <- withVisible(eval(e, env))
+    if (v$visible && inherits(v$value, "gg")) print(v$value)
+  }
+  invisible()
+}
+```
+
+The vignettes and articles show the main ideas of **ggsprings**. Behind them is a set of
+stand-alone R scripts in the
+[`examples/`](https://github.com/friendly/ggsprings/tree/master/examples) folder of the package
+source on GitHub. They are not installed with the package. Some make the animations shown in
+the vignettes, and others go further than the vignettes do. Each one can be copied, run
+and changed on its own. Most need only **ggplot2** and **ggsprings**. The animations also
+use **gganimate** or **gifski**, and a few use **quantreg**, **patchwork** or **gapminder**.
+
+Run the animation scripts from the top folder of the package source, as some of them
+write their GIF into `vignettes/figures/`.
+
+## Springs: least squares in motion
+
+### `r script("animate-regression.R")`
+
+A rigid rod is attached to each point by a vertical
+spring and released from the wrong place. The springs' net force and torque vanish only at
+the normal equations, so the rod swings and settles on the least squares line. Change the
+damping, or the spring constant, to see how quickly it comes to rest. Explained step by step
+in the article [Animating Springs](animating-springs.html); used in
+[Least Squares by Springs](least-squares.html).
+
+<img src="figures/least-squares-springs.gif" alt="Animation: a rod above ten points, attached to each by a vertical spring, swings and settles on the least squares line." width="60%" loading="lazy">
+
+### `r script("animate-pca.R")`
+
+Here the rod pivots about the centroid, and each spring stays
+perpendicular to it. The rod settles on the first principal component, the line of least
+perpendicular energy. Used in [Beyond Simple Regression](beyond-regression.html).
+
+<img src="figures/pca-springs.gif" alt="Animation: a rod pivoting about the centroid of the points, pulled by springs perpendicular to it, settles on the first principal component." width="60%" loading="lazy">
+
+## Networks of springs
+
+### `r script("spring-network.R")`
+
+Twenty masses joined at random by springs, moving under
+Hooke's law, with damping and a weak repulsion so that they spread out. In an interactive
+session it plays a live animation in base graphics; it also draws snapshots with
+`geom_spring()` and makes a GIF with **gganimate**. A standalone version of the network
+section in [Animating Springs](animating-springs.html).
+
+```{r spring-network, fig.keep = 1, fig.height = 4}
+run_script("spring-network.R")
+```
+
+### `r script("network-masses.R")`
+
+The same network twice, with equal masses and with masses
+from 1 to 5, drawn as points with area proportional to mass. Do heavy masses move more
+slowly, and does the network come to rest in the same place? The script also compares the
+energy over time, and lines up the two networks at rest by a Procrustes rotation.
+
+```{r network-masses, fig.keep = 1, fig.height = 5}
+run_script("network-masses.R")
+```
+
+### `r script("animate-mds.R")`
+
+The 21 European cities of `eurodist`, joined by a spring for
+every pair, with the road distance as the rest length. From random positions, the network
+comes to rest at the least squares (stress) MDS map. Used in
+[Multidimensional Scaling by Springs](mds-springs.html).
+
+<img src="figures/mds-springs.gif" alt="Animation: 21 European cities joined by springs move from random positions to a map of Europe." width="60%" loading="lazy">
+
+## Least squares regression with `geom_residual_springs()`
+
+### `r script("gapminder-ex.R")`
+
+Life expectancy against GDP per capita for the countries of
+Asia in 2007, recreating the plot in Joshua Loftus's blog post "Least squares by springs".
+`geom_residual_springs()` fits the same model as `geom_smooth()`, on the scale of the axes, so
+with `scale_x_log10()` the springs go to the fit of `lifeExp` on `log10(gdpPercap)`.
+
+```{r gapminder, fig.keep = 1, fig.width = 7, fig.height = 5, out.width = "75%"}
+run_script("gapminder-ex.R")
+```
+
+## Strings: least absolute deviations
+
+### `r script("animate-lad.R")`
+
+The rod is held by strings, each running through a ring at
+its point to a hanging weight. A string pulls the same at any length, so only the number of
+points above and below the rod matters, and it settles on the least absolute deviations line
+with two points on it. Used in
+[Least Absolute Deviations by Weights and Strings](least-absolute-deviations.html).
+
+<img src="figures/lad-strings.gif" alt="Animation: a rod held by strings through rings at twelve points to hanging weights settles on the least absolute deviations line, passing through two points." width="60%" loading="lazy">
+
+### `r script("strings-regression.R")`
+
+`geom_residual_strings()` in use: Anscombe's third data
+set, where the LAD line ignores the outlier; regression quantiles for Engel's food expenditure
+data (shown); separate lines for groups and facets; and case weights.
+
+```{r strings-regression, fig.keep = 3}
+run_script("strings-regression.R")
+```
+
+### `r script("strings-colors.R")`
+
+A gallery of the colour options of
+`geom_residual_strings()`: the colour of the string, ring and outline, the fill of the weights
+and their transparency, open and filled rings. Then weights filled by the side of the line,
+and coloured by group.
+
+```{r strings-colors, fig.keep = 1}
+run_script("strings-colors.R")
+```
+
+### `r script("strings-weber.R")`
+
+Varignon's frame. Where should one warehouse go to serve the
+48 continental US states with the least travel, weighted by population? A string from each
+state, through a hole in the table, to a weight proportional to its population, pulls a knot
+to the weighted spatial median. Drawn with `geom_strings()` and computed with Weiszfeld's
+algorithm; compared with equal weights.
+
+```{r strings-weber, fig.keep = 1}
+run_script("strings-weber.R")
+```
+
+## Squares
+
+### `r script("animate-gd-squares.R")`
+
+A square on each residual, so the total area is the
+residual sum of squares, while gradient descent walks the line downhill on that area. Two
+settings control how the line moves: `path` (both parameters together, or the height first
+and then the slope) and `momentum` (heavy-ball descent, which overshoots and swings back).
+Used in [Least Squares by Squares](least-squares-squares.html).
+
+<img src="figures/gd-squares-staged.gif" alt="Animation: a line with a square on each residual moves down, then turns, and settles on the least squares line as the squares shrink; side panels show its path on contours of the total area and the area falling at each step." width="100%" loading="lazy">

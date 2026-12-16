@@ -70,7 +70,7 @@ The tools in `ggsprings` that you will find useful:
 * `simulate_network()` follows any network of masses and springs to rest, with a stiffness `k` and rest length
   `d0` for each spring and a `mass` for each node (set in `spring_network()`). `network_springs()` and
   `network_masses()` give data frames for `geom_spring()` and `geom_point()`.
-* `examples/animate-regression.R` in the package source simulates a rod pulled by springs, with its height
+* [`examples/animate-regression.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-regression.R) simulates a rod pulled by springs, with its height
   and slope as the two things that move. It is a good starting point for problems with a rod.
 
 ## Smoothing: a chain of springs
@@ -154,7 +154,7 @@ rod towards the least squares line; the torsion spring pulls it towards flat. Wh
 * For the mean: write down the total energy, differentiate with respect to the rod's position, and set it to zero.
   The answer is a weighted average. Of what?
 * For ridge regression, centre $x$ first. The force balance (for $a$) is unchanged; only the torque balance (for
-  $b$) gets a new term. Add it to the torque in `examples/animate-regression.R`, and watch the rod settle on a
+  $b$) gets a new term. Add it to the torque in [`examples/animate-regression.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-regression.R), and watch the rod settle on a
   flatter line than least squares. Compare its slope with `MASS::lm.ridge()`.
 * Can you get the same effect with an ordinary spring attached to an extra, made-up data point? Where would you
   put the point? (This "pseudo-data" trick is how ridge regression is often computed.)

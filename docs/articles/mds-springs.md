@@ -276,7 +276,9 @@ The step number is shown at the top.
 The animation is made with `gganimate`, as in [Animating
 Springs](https://friendly.github.io/ggsprings/articles/animating-springs.html).
 It takes a while to render, so it is not run here; the code below (also
-in `examples/animate-mds.R` in the package source) made the GIF.
+in
+[`examples/animate-mds.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-mds.R))
+made the GIF.
 
 ``` r
 library(gganimate)

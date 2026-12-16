@@ -8,7 +8,8 @@ fitted point or line, and the stretch of each spring shows the size of
 its residual. Examples include the sample mean, the multivariate
 centroid, linear and non-linear regression, and principal components
 analysis. Strings with hanging weights show the least absolute
-deviations and quantile regression analogs.
+deviations and quantile regression analogs, and squares on the residuals
+show the least squares criterion as an area.
 
 ## See also
 

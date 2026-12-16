@@ -65,9 +65,10 @@ The tools in `ggsprings` that you will find useful:
   [`geom_spring()`](https://friendly.github.io/ggsprings/reference/geom_spring.md)
   and
   [`geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html).
-- `examples/animate-regression.R` in the package source simulates a rod
-  pulled by springs, with its height and slope as the two things that
-  move. It is a good starting point for problems with a rod.
+- [`examples/animate-regression.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-regression.R)
+  simulates a rod pulled by springs, with its height and slope as the
+  two things that move. It is a good starting point for problems with a
+  rod.
 
 ## Smoothing: a chain of springs
 
@@ -173,9 +174,10 @@ flat. Where do they balance?
   average. Of what?
 - For ridge regression, centre \\x\\ first. The force balance (for
   \\a\\) is unchanged; only the torque balance (for \\b\\) gets a new
-  term. Add it to the torque in `examples/animate-regression.R`, and
-  watch the rod settle on a flatter line than least squares. Compare its
-  slope with
+  term. Add it to the torque in
+  [`examples/animate-regression.R`](https://github.com/friendly/ggsprings/blob/master/examples/animate-regression.R),
+  and watch the rod settle on a flatter line than least squares. Compare
+  its slope with
   [`MASS::lm.ridge()`](https://rdrr.io/pkg/MASS/man/lm.ridge.html).
 - Can you get the same effect with an ordinary spring attached to an
   extra, made-up data point? Where would you put the point? (This
