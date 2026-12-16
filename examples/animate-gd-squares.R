@@ -159,7 +159,7 @@ frame_plot <- function(k) {
     geom_contour(data = grid_ab, aes(a, b, z = rss), breaks = contour_breaks,
                  color = "grey70", linewidth = 0.3) +
     (if (k > 1) geom_path(data = sofar, aes(a, b), color = blue, linewidth = 0.6)) +
-    geom_point(data = g, aes(a, b), color = blue, size = 2.5) +
+    geom_point(data = g, aes(a, b), color = blue, size = 3.75) +
     annotate("point", x = ls_ab[1], y = ls_ab[2], shape = 4, size = 3) +
     labs(subtitle = "The path, on the contours of the RSS",
          x = "height of the line at mean x", y = "slope") +
@@ -168,7 +168,7 @@ frame_plot <- function(k) {
   rss_plot <- ggplot(sofar, aes(step, rss)) +
     geom_hline(yintercept = rss_min, color = "grey50", linetype = "dashed") +
     (if (k > 1) geom_line(color = blue)) +
-    geom_point(data = g, color = blue, size = 2) +
+    geom_point(data = g, color = blue, size = 3) +
     scale_x_continuous(limits = c(0, max(gd$step))) +
     scale_y_continuous(limits = c(0, max(gd$rss))) +
     labs(subtitle = "Total area of the squares", x = "step", y = "RSS") +

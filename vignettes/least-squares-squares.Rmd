@@ -213,14 +213,14 @@ shade <- function(data = NULL, mapping = NULL, max_alpha = 0.45) list(
 p_a <- ggplot(g, aes(a, b, z = rss)) +
   shade() +
   geom_contour(breaks = brk, color = green) +
-  annotate("point", x = coef(fit)[1], y = coef(fit)[2], shape = 4, size = 3) +
+  annotate("point", x = coef(fit)[1], y = coef(fit)[2], shape = 4, size = 3.75) +
   labs(x = "height of the line at mean x", y = "slope")
 g2 <- expand.grid(intercept = seq(-6, 10, length.out = 150), b = seq(-0.6, 2, length.out = 150))
 g2$rss <- mapply(function(i, b) sum((d10$y - i - b * d10$x)^2), g2$intercept, g2$b)
 p_i <- ggplot(g2, aes(intercept, b, z = rss)) +
   shade() +
   geom_contour(breaks = brk, color = green) +
-  annotate("point", x = coef(fit)[1] - coef(fit)[2] * xbar, y = coef(fit)[2], shape = 4, size = 3) +
+  annotate("point", x = coef(fit)[1] - coef(fit)[2] * xbar, y = coef(fit)[2], shape = 4, size = 3.75) +
   labs(x = "intercept", y = "slope")
 patchwork::wrap_plots(p_a, p_i)
 ```
@@ -338,7 +338,7 @@ ggplot(paths, aes(a, b)) +
                linewidth = 0.3) +
   geom_path(color = blue) +
   geom_point(size = 0.8, color = blue) +
-  annotate("point", x = coef(fit)[1], y = coef(fit)[2], shape = 4, size = 3) +
+  annotate("point", x = coef(fit)[1], y = coef(fit)[2], shape = 4, size = 3.75) +
   facet_wrap(~ walk) +
   labs(x = "height of the line at mean x", y = "slope")
 ```
