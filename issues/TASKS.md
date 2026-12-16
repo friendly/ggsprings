@@ -213,6 +213,19 @@ Still to do before submitting:
 
 ## Done — log
 
+**2026-12-16.** README.
+
+- **Version line** after the `# ggsprings` heading, as in heplots and vcdExtra:
+  `` Version `r getNamespaceVersion("ggsprings")`; documentation built for `pkgdown` `r Sys.Date()` ``.
+  It reads the *installed* version, so install before knitting (see the reminder above).
+- **Badges:** lifecycle "experimental" removed; R-universe badge added. Now R-CMD-check,
+  R-universe, Last Commit, Docs. Not wanted: DeepWiki. Later: CRAN and downloads badges after
+  acceptance; perhaps a Zenodo DOI with a GitHub release.
+- **Learn more:** a "Least Squares by Squares" entry, before the package website link.
+- `README-mean` figure height changed (`fig.height = 3.5`). The pkgdown home page rebuilt
+  (`b69257f`, `1cecd71`). `build_home()` doesn't refresh `docs/reference/figures/`; a changed
+  README figure has to be copied there (or run `build_site()`).
+
 **2026-12-15 (later).** "Least Squares by Squares" is a vignette.
 
 - **Review of the draft:** Figure 5's cross-reference (was "Figure 3"), no hard-coded areas in
