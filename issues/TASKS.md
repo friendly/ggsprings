@@ -9,6 +9,8 @@ submission" only; no WARNINGs or ERRORs; examples, tests, vignettes and manual O
 **Queue status 2026-11-29** (`foghorn::cran_incoming()`): in `newbies/` since 2026-11-28 23:21;
 532 packages in `newbies/`, ggsprings 525th oldest; oldest waiting was submitted 2026-11-09
 (20 days). Review not strictly first in, first out, but expect roughly 2–3 weeks (mid-December).
+**Queue status 2026-12-16:** still in `newbies/`; 697 packages there, ggsprings 180th oldest;
+oldest waiting submitted 2026-11-22 (so the queue moved from 2026-11-09 to 2026-11-22 in 17 days).
 Before submitting: `R CMD check --as-cran` 0 E / 0 W / 1 NOTE ("New
 submission"); 58 testthat tests; GitHub Actions `check-standard` on five platforms; win-builder
 release and devel (each 1 NOTE, New submission); R-universe builds pass on all platforms
@@ -190,6 +192,8 @@ Still to do before submitting:
     first stage); side by side with springs;
   - perhaps a `direction`-based stat for perpendicular squares (`animate-pca-squares.R` computes
     the feet of the perpendiculars by hand).
+  - perhaps the X at the least squares line in the GD animation's contour panel 25% larger
+    (size 3 to 3.75), as in the vignette's Figures 5 and 7 (regenerating the GIF takes ~4 min).
   - (done 2026-12-16) squares colored by side in the GD animation (Figure 8); the perpendicular
     squares animated (`examples/animate-pca-squares.R`, in the Example Scripts article).
 - [ ] Later: a `direction` argument (`"vertical"`, `"horizontal"`, `"perpendicular"`) for residual
@@ -282,7 +286,15 @@ Still to do before submitting:
   removed; mentions of the other vignettes are links.
 - **Links to it** from least-squares ("What next?"), beyond-regression (WLS, PCA), the LAD
   vignette ("Strings resist outliers") and animating-springs ("Damping": the rod is heavy-ball
-  descent). Site pages for these rebuilt.
+  descent). Site pages for these rebuilt. `R CMD check`: 0 errors, 0 warnings (`beeccb9`).
+- **Figures after the move:** the RSS contours of Figures 5 and 7 shaded in green, filled bands
+  more opaque towards the bottom of the surface, lighter behind the walks of Figure 7 (a shared
+  `shade()` helper and a `green` color in the setup chunk; `993cdc2`). The X at the least
+  squares line 25% larger in Figures 5 and 7; the moving blue point 50% larger in the side panels
+  of the GD animation (`1318f5a`).
+- **Also:** `dev/strings-with-springs.R` kept from the old `strings` branch's dev script
+  (springs and strings on one plot, `dev/strings-figs/6b-with-springs.png`; `e805dfa`); the
+  local `strings` branch deleted, as everything on it was on master.
 
 **2026-12-15.** `geom_strings()` moved into the package.
 
