@@ -11,10 +11,35 @@ This is a resubmission of a new package. Version 0.5.0 was reviewed in December 
   ggproto objects. The `\value` sections of the other help pages were reviewed too, and those for
   the layers and legend keys now describe the class and meaning of the result.
 
-While 0.5.0 was in the queue, development continued, so this version also has new features:
-strings with hanging weights (`geom_strings()`), squares on residuals (`geom_squares()`),
-simulated networks of springs (`spring_network()` and related functions), and new vignettes. They
-are listed in NEWS.md.
+While 0.5.0 was in the queue, development continued, so this version also has new features.
+
+New functions:
+
+* `geom_strings()` and `geom_residual_strings()`: strings with hanging weights, the least absolute
+  deviations (L1) counterpart of springs. `geom_residual_strings()` draws the residuals from a
+  median or quantile regression, using 'quantreg' (in Suggests, used conditionally).
+* `geom_squares()` and `geom_residual_squares()`: a square on each residual, so that the total area
+  is the residual sum of squares. With case weights, the squares become rectangles.
+* `spring_network()`, `random_spring_network()`, `simulate_network()`, `network_springs()`,
+  `network_masses()` and `network_energy()`: create a network of masses joined by springs, simulate
+  its motion until it comes to rest, and extract data frames to plot it.
+* Legend keys `draw_key_strings()` and `draw_key_squares()`, and the ggproto objects `GeomStrings`,
+  `GeomSquares` and `StatStringsFit`.
+
+Changes to existing functions:
+
+* `geom_spring()` has a new shape, `"helix"` (also in `create_spring()`), and can draw an outline
+  under each spring (`outline.colour`, `outline.linewidth`).
+* The residual layers return new computed variables: `side` (above or below the fitted line) and
+  `rss` (the residual sum of squares of each group).
+* Bug fix: the number of coils drawn for a very weak spring is now capped.
+
+Vignettes:
+
+* The original vignette is split in two: "Least Squares By Springs" and "Beyond Simple Regression".
+* New: "Drawing Springs", "Least Absolute Deviations by Weights and Strings", "Least Squares by
+  Squares", "Multidimensional Scaling by Springs", and "Springs to Try: More Least Squares
+  Problems".
 
 ggsprings is a 'ggplot2' extension that draws springs instead of straight lines between pairs of
 points, to illustrate least squares problems (the mean, the centroid, regression, principal
