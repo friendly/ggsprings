@@ -10,7 +10,8 @@ draw_key_spring(data, params, size)
 \item{data, params, size}{See \code{\link[ggplot2:draw_key_path]{ggplot2::draw_key_path()}}.}
 }
 \value{
-A grob.
+A grid graphical object (grob) of class \code{springGrob}: a short
+horizontal spring, which ggplot2 draws as the key for one entry in the legend.
 }
 \description{
 Draws a short horizontal spring as the legend key for \code{\link[=geom_spring]{geom_spring()}}.

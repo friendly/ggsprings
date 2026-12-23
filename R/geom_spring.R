@@ -56,7 +56,9 @@
 #'   Used with a weighted fit, this shows weighted least squares: the heavily
 #'   weighted observations have short residuals, drawn as short, stiff springs.
 #'
-#' @return A ggplot2 layer
+#' @return A ggplot2 layer: an object of class `Layer` (a ggproto object), to be
+#'   added to a plot with `+`. It draws one spring for each row of the data, from
+#'   (`x`, `y`) to (`xend`, `yend`).
 #' @seealso [geom_residual_springs()] to draw springs from the observations to
 #'   a fitted smooth.
 #' @export

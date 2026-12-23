@@ -5,7 +5,18 @@
 \alias{GeomSpring}
 \alias{StatSmoothFit}
 \title{ggSprings extensions to ggplot2}
+\value{
+These are ggproto objects, not functions, so they do not return a
+value themselves. \code{GeomSpring} is an object of class
+\code{c("GeomSpring", "Geom", "ggproto", "gg")}, which tells ggplot2 how to draw
+each row of the layer data as a spring. \code{StatSmoothFit} is an object of class
+\code{c("StatSmoothFit", "StatSmooth", "Stat", "ggproto", "gg")}, which tells
+ggplot2 how to compute the fitted value of a smoother for each observation.
+They are used as the \code{geom} or \code{stat} of a layer.
+}
 \description{
 \code{GeomSpring} is the ggproto class behind \code{\link[=geom_spring]{geom_spring()}}. It is
 used for extending ggplot2 and is not intended to be used directly.
+\code{StatSmoothFit} is the ggproto class behind \code{\link[=stat_smooth_fit]{stat_smooth_fit()}} and the
+other residual layers.
 }

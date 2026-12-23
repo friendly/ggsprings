@@ -1,3 +1,9 @@
+# ggsprings 0.5.1
+
+* Changes requested by CRAN: references for the mechanical analogy in the `Description`, and a
+  description of the value of every exported object, including the ggproto objects `GeomSpring`
+  and `StatSmoothFit`.
+
 # ggsprings 0.5.0
 
 ## Breaking changes

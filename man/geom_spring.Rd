@@ -132,7 +132,9 @@ that define both data and aesthetics and shouldn't inherit behaviour from
 the default plot specification, e.g. \code{\link[ggplot2:annotation_borders]{annotation_borders()}}.}
 }
 \value{
-A ggplot2 layer
+A ggplot2 layer: an object of class \code{Layer} (a ggproto object), to be
+added to a plot with \code{+}. It draws one spring for each row of the data, from
+(\code{x}, \code{y}) to (\code{xend}, \code{yend}).
 }
 \description{
 \code{geom_spring()} is similar to \code{\link[ggplot2:geom_segment]{ggplot2::geom_segment()}} in that it connects

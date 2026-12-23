@@ -70,7 +70,13 @@ GeomSpringAccent <- accent("GeomSpringAccent", GeomSpring)
 #' @param ... Other arguments passed to the layer, e.g. `method`, `formula`,
 #'   `method.args`, `span`, `xseq`, and fixed aesthetics.
 #'
-#' @return A ggplot2 layer
+#' @return A ggplot2 layer: an object of class `Layer` (a ggproto object), to be
+#'   added to a plot with `+`. The layer computes the fitted value of the smoother
+#'   for each observation (or at each value of `xseq`), and draws these as points
+#'   (`geom_smooth_fit()`, and by default `stat_smooth_fit()`), or draws the
+#'   residuals as line segments (`geom_residuals()`) or as springs
+#'   (`geom_residual_springs()`). `layer_smooth_fit()` draws them with the `geom`
+#'   it is given.
 #' @name smooth_fit
 #' @examples
 #' library(ggplot2)

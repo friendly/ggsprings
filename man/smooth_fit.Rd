@@ -39,7 +39,13 @@ geom_residual_springs(...)
 \code{method.args}, \code{span}, \code{xseq}, and fixed aesthetics.}
 }
 \value{
-A ggplot2 layer
+A ggplot2 layer: an object of class \code{Layer} (a ggproto object), to be
+added to a plot with \code{+}. The layer computes the fitted value of the smoother
+for each observation (or at each value of \code{xseq}), and draws these as points
+(\code{geom_smooth_fit()}, and by default \code{stat_smooth_fit()}), or draws the
+residuals as line segments (\code{geom_residuals()}) or as springs
+(\code{geom_residual_springs()}). \code{layer_smooth_fit()} draws them with the \code{geom}
+it is given.
 }
 \description{
 These layers use the same fitting machinery as \code{\link[ggplot2:geom_smooth]{ggplot2::geom_smooth()}},
