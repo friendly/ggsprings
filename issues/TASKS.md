@@ -10,7 +10,12 @@ than a minimal 0.5.1 (branch `cran-fix`, merged into `master`). CRAN submissions
 - [x] Local `--as-cran`: 0 E / 0 W / 1 NOTE (New submission); also OK with suggested packages hidden.
 - [x] GitHub Actions (five platforms: OK) and win-builder (release, devel: 1 NOTE each, New submission)
   for 0.6.0; results in `cran-comments.md`.
-- [ ] When CRAN reopens: `devtools::submit_cran()`, click the link in the email, tag `v0.6.0`.
+- [ ] **CRAN is closed until 2027-01-07** (Dec 22 to Jan 7, resubmissions too; checked 2026-12-23: the
+  form at <https://xmpalantir.wu.ac.at/cransubmit/> is offline). 0.6.0 is ready; don't change the
+  package code before then, or rerun the checks. When it reopens:
+  - [ ] a day or so before: `devtools::check_win_devel()` again (R-devel will have moved on);
+  - [ ] `devtools::submit_cran()` from `master`, and click the link in the confirmation email;
+  - [ ] tag the submitted commit `v0.6.0`.
 
 **Status: 0.5.0 SUBMITTED to CRAN 2026-11-28** (confirmation email clicked). **CRAN incoming
 pretest passed** (2026-11-28,
