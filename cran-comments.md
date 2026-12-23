@@ -49,4 +49,14 @@ components) by their physical analog.
 
 0 errors | 0 warnings | 1 note
 
-* This is a new submission.
+* This is a new submission. The words noted as possibly misspelled in DESCRIPTION (Farebrother,
+  Fruchterman, Reingold) are the names of authors of the references.
+
+## Test environments
+
+* local: Windows 11, R 4.6.2; also with suggested packages unavailable (_R_CHECK_DEPENDS_ONLY_=true)
+* GitHub Actions (check-standard): windows-latest (release), macos-latest (release),
+  ubuntu-latest (devel, release, oldrel-1): Status OK on all five
+* win-builder (x86_64-w64-mingw32):
+  * R-release (R 4.6.2): 1 NOTE (New submission)
+  * R-devel (2026-12-21 r91136): 1 NOTE (New submission; author names as above)

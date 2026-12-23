@@ -8,7 +8,8 @@ than a minimal 0.5.1 (branch `cran-fix`, merged into `master`). CRAN submissions
 - [x] Vignettes restore `options()`; README no longer says "not yet on CRAN"; unused images in
   `man/figures` kept, but left out of the package by `.Rbuildignore`.
 - [x] Local `--as-cran`: 0 E / 0 W / 1 NOTE (New submission); also OK with suggested packages hidden.
-- [ ] GitHub Actions and win-builder (release, devel) for 0.6.0; add the results to `cran-comments.md`.
+- [x] GitHub Actions (five platforms: OK) and win-builder (release, devel: 1 NOTE each, New submission)
+  for 0.6.0; results in `cran-comments.md`.
 - [ ] When CRAN reopens: `devtools::submit_cran()`, click the link in the email, tag `v0.6.0`.
 
 **Status: 0.5.0 SUBMITTED to CRAN 2026-11-28** (confirmation email clicked). **CRAN incoming
