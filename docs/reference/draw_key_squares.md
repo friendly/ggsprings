@@ -21,7 +21,8 @@ draw_key_squares(data, params, size)
 
 ## Value
 
-A grob.
+A grid graphical object (grob) of class `rect`: a small square, which
+ggplot2 draws as the key for one entry in the legend.
 
 ## Examples
 

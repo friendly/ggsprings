@@ -215,7 +215,9 @@ geom_spring(
 
 ## Value
 
-A ggplot2 layer
+A ggplot2 layer: an object of class `Layer` (a ggproto object), to be
+added to a plot with `+`. It draws one spring for each row of the data,
+from (`x`, `y`) to (`xend`, `yend`).
 
 ## Details
 

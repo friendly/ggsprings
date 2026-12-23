@@ -214,7 +214,11 @@ geom_residual_strings(
 
 ## Value
 
-A ggplot2 layer
+A ggplot2 layer: an object of class `Layer` (a ggproto object), to be
+added to a plot with `+`. `geom_strings()` draws one string with its
+ring and hanging weight for each row of the data.
+`geom_residual_strings()` first fits the line, and draws one for the
+residual of each observation.
 
 ## Details
 

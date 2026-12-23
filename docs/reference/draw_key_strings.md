@@ -21,7 +21,9 @@ draw_key_strings(data, params, size)
 
 ## Value
 
-A grob.
+A grid graphical object (grob) of class `stringsGrob`: a short string
+with its ring and weight, which ggplot2 draws as the key for one entry
+in the legend.
 
 ## Examples
 

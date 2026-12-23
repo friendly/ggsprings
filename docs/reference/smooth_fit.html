@@ -19,7 +19,7 @@ from any smoothing method and formula as points, segments or springs."><meta pro
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9700</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -97,7 +97,13 @@ from any smoothing <code>method</code> and <code>formula</code> as points, segme
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A ggplot2 layer</p>
+    <p>A ggplot2 layer: an object of class <code>Layer</code> (a ggproto object), to be
+added to a plot with <code>+</code>. The layer computes the fitted value of the smoother
+for each observation (or at each value of <code>xseq</code>), and draws these as points
+(<code>geom_smooth_fit()</code>, and by default <code>stat_smooth_fit()</code>), or draws the
+residuals as line segments (<code>geom_residuals()</code>) or as springs
+(<code>geom_residual_springs()</code>). <code>layer_smooth_fit()</code> draws them with the <code>geom</code>
+it is given.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

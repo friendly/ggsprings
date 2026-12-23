@@ -578,7 +578,6 @@ Farebrother, Richard William. 1987. “Mechanical Representations of the
 \\L_1\\ and \\L_2\\ Estimation Problems.” In *Statistical Data Analysis
 Based on the L1-Norm and Related Methods*, edited by Y. Dodge, 455–64.
 Amsterdam: North-Holland.
-<https://doi.org/10.1007/978-3-0348-8201-9_21>.
 
 Koenker, Roger, and Gilbert Bassett. 1978. “Regression Quantiles.”
 *Econometrica* 46 (1): 33–50. <https://doi.org/10.2307/1913643>.

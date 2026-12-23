@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsprings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0.9700</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,9 +39,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="ggsprings-development-version">ggsprings (development version)<a class="anchor" aria-label="anchor" href="#ggsprings-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.6.0" id="ggsprings-060">ggsprings 0.6.0<a class="anchor" aria-label="anchor" href="#ggsprings-060"></a></h2>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-0-6-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-6-0"></a></h3>
 <ul><li><p><code><a href="../reference/geom_squares.html">geom_squares()</a></code> and <code><a href="../reference/geom_squares.html">geom_residual_squares()</a></code>: a square on each residual, with the residual as one side, so its area is the squared residual and the total area is the residual sum of squares. Squares are sized in mm when the plot is drawn, so they stay square at any aspect ratio; the largest are drawn first. The fill, the outline color by default, is quite transparent, <code>fill.alpha = 0.12</code>, also when <code>fill</code> is set or mapped; color the squares by the side of the line with <code>aes(color = after_stat(side))</code>. <code>side</code> puts each square towards the middle of the panel (<code>"inward"</code>, the default), to the <code>"right"</code> or <code>"left"</code> of its segment, or <code>"alternate"</code>s. With case weights, the squares become rectangles <span class="math inline">\(|e|\)</span> by <span class="math inline">\(w|e|\)</span>, with area <span class="math inline">\(w e^2\)</span>. Squares work on any segment, e.g. perpendicular residuals from principal components with <code><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html" class="external-link">coord_equal()</a></code>.</p></li>
 <li><p>The residual layers (<code><a href="../reference/geom_squares.html">geom_residual_squares()</a></code>, <code><a href="../reference/smooth_fit.html">geom_residual_springs()</a></code>, <code><a href="../reference/geom_strings.html">geom_residual_strings()</a></code>, <code><a href="../reference/smooth_fit.html">stat_smooth_fit()</a></code>) return a new computed variable, <code>rss</code>: the (weighted) residual sum of squares of each group, the total area of its squares.</p></li>
 <li><p><code><a href="../reference/geom_strings.html">geom_strings()</a></code> and <code><a href="../reference/geom_strings.html">geom_residual_strings()</a></code>: strings with hanging weights, the <span class="math inline">\(L_1\)</span> counterpart of springs. A string runs through a ring at each observation to a weight whose area shows its tension; it pulls the same at any length, so a fit held by strings is the least absolute deviations (LAD) fit. <code><a href="../reference/geom_strings.html">geom_residual_strings()</a></code> draws the residuals from a median regression (<code><a href="https://rdrr.io/pkg/quantreg/man/rq.html" class="external-link">quantreg::rq()</a></code>, now in Suggests), or, with <code>tau</code> in <code>method.args</code>, a quantile regression, with tensions <code>2 * tau</code> above the line and <code>2 * (1 - tau)</code> below. Observations on the line, which hold it, are drawn as filled rings.</p></li>
@@ -51,12 +51,12 @@
 <li><p><code><a href="../reference/geom_spring.html">geom_spring()</a></code> can draw an outline under each spring: <code>outline.colour</code> (any color; <code>NA</code>, the default, for none) and <code>outline.linewidth</code>. Springs are drawn one at a time, so an outline cuts a gap through the springs drawn before it, and you can follow each spring through a crossing.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-0-6-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-6-0"></a></h3>
 <ul><li>
 <code><a href="../reference/geom_spring.html">geom_spring()</a></code>: the number of coils drawn for a weak spring, <code>coils / weight</code>, is now capped at <code>5 * coils</code>. A tiny <code>weight</code> (such as a robust-regression weight near 0) used to give a spring of thousands of coils, drawn as a solid smudge.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="documentation-0-6-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-6-0"></a></h3>
 <ul><li><p>README: a short section on strings, with a <code><a href="../reference/geom_strings.html">geom_residual_strings()</a></code> example for the same data as the residual springs. The LAD vignette draws its outlier figure with <code><a href="../reference/geom_strings.html">geom_residual_strings()</a></code>.</p></li>
 <li><p>“color”, not “colour”, throughout the documentation, vignettes and examples (the argument <code>outline.colour</code> is unchanged).</p></li>
 <li><p>New vignette “Least Squares by Squares”: a square on each residual, whose total area is the residual sum of squares (Legendre’s <em>moindres quarrés</em> taken literally). Squares by side of the line, other lines have more area, energy and area, the RSS as a surface over the possible lines, gradient descent (Cauchy) with momentum (Polyak’s heavy ball) and one parameter at a time, the rod on springs as heavy-ball descent, weighted least squares as rectangles, perpendicular squares for principal components, and comparing areas across facets. An animation of gradient descent is shown on the package website only. Linked from the other vignettes; <code>patchwork</code> in Suggests.</p></li>
@@ -67,11 +67,13 @@
 <li><p>Article “Animating Springs” (website only): new section “A network of springs”, a random network of masses and springs settling to equilibrium, related to force-directed graph layout (Fruchterman &amp; Reingold). Code in <code>vignettes/R/spring-network.R</code>; standalone version in <code>examples/spring-network.R</code>.</p></li>
 <li><p>New vignette “Multidimensional Scaling by Springs”: the stress of least squares (metric) MDS is the energy of a network with a spring between every pair of points, with the dissimilarities as rest lengths, so <code>simulate_network(d0 = delta, q = 0)</code> finds the MDS solution. The example rebuilds a map of Europe from <code>eurodist</code>, compares it with classical MDS (<code><a href="https://rdrr.io/r/stats/cmdscale.html" class="external-link">cmdscale()</a></code>), and the springs left stretched point to four errors in the road distances. Background on metric versus non-metric MDS; non-metric MDS is sketched for later.</p></li>
 <li><p>New vignette “Springs to Try: More Least Squares Problems”: smoothing (a chain of springs), shrinkage (the prior as one more spring), robust regression (non-linear springs), one-way ANOVA and survey adjustment, described as problems for readers, with hints.</p></li>
+<li><p>In response to the CRAN review of 0.5.0: references for the methods in the <code>Description</code>, and the class and meaning of the value of every exported object, including the ggproto objects (<code>GeomSpring</code>, <code>GeomStrings</code>, <code>GeomSquares</code>, <code>StatSmoothFit</code>, <code>StatStringsFit</code>).</p></li>
+<li><p>The vignettes restore the user’s <code><a href="https://rdrr.io/r/base/options.html" class="external-link">options()</a></code>. Corrected some references.</p></li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.0" id="ggsprings-050">ggsprings 0.5.0<a class="anchor" aria-label="anchor" href="#ggsprings-050"></a></h2>
-<p>Submitted to CRAN</p>
+<p>Submitted to CRAN; not released there</p>
 <div class="section level3">
 <h3 id="breaking-changes-0-5-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-5-0"></a></h3>
 <ul><li>

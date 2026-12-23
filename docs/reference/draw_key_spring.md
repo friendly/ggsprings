@@ -18,7 +18,8 @@ draw_key_spring(data, params, size)
 
 ## Value
 
-A grob.
+A grid graphical object (grob) of class `springGrob`: a short horizontal
+spring, which ggplot2 draws as the key for one entry in the legend.
 
 ## Examples
 

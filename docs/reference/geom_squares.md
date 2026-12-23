@@ -175,7 +175,11 @@ geom_residual_squares(mapping = NULL, data = NULL, ...)
 
 ## Value
 
-A ggplot2 layer
+A ggplot2 layer: an object of class `Layer` (a ggproto object), to be
+added to a plot with `+`. `geom_squares()` draws one square (or
+rectangle, with `weight`) for each row of the data.
+`geom_residual_squares()` first fits the line, and draws one for the
+residual of each observation.
 
 ## Details
 

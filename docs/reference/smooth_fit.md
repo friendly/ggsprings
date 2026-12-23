@@ -52,7 +52,13 @@ geom_residual_springs(...)
 
 ## Value
 
-A ggplot2 layer
+A ggplot2 layer: an object of class `Layer` (a ggproto object), to be
+added to a plot with `+`. The layer computes the fitted value of the
+smoother for each observation (or at each value of `xseq`), and draws
+these as points (`geom_smooth_fit()`, and by default
+`stat_smooth_fit()`), or draws the residuals as line segments
+(`geom_residuals()`) or as springs (`geom_residual_springs()`).
+`layer_smooth_fit()` draws them with the `geom` it is given.
 
 ## Details
 

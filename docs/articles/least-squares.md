@@ -115,7 +115,7 @@ of a rigid rod “attracted by each of the points with a force
 proportional to the weight of the corresponding observation multiplied
 by the distance of the point to the rod” (i.e., residual).
 
-Newcombe’s mechanical model does not refer to springs, but it is
+Newcomb’s mechanical model does not refer to springs, but it is
 remarkable in that: (a) he recognizes weighted least squares, because
 observations may be more or less reliable, and (b) he recognizes the
 idea of *influence* on the rotational forces– observations further from
@@ -638,7 +638,7 @@ Machine, Using Springs.” *Science* 76 (1977): 472–74.
 <http://www.jstor.org/stable/1658643>.
 
 Gauss, Carl Frederich. 1809. *Theoria Motus Corporum Coelestium in
-Cectionibus Conicis Solem Ambientium*. Carl Friedrich Gauss Werke.
+Sectionibus Conicis Solem Ambientium*. Carl Friedrich Gauss Werke.
 Hamburg: F. Perthes; I. H. Besser.
 <https://books.google.ca/books?id=ORUOAAAAQAAJ>.
 
@@ -646,7 +646,7 @@ Levi, Mark. 2009. *The Mathematical Mechanic: Using Physical Reasoning
 to Solve Problems*. Princeton University Press.
 <https://www.jstor.org/stable/j.ctt7rjgk>.
 
-Newcomb, Simon. 1873a. “A Mechanical Representation of a Familair
+Newcomb, Simon. 1873a. “A Mechanical Representation of a Familiar
 Problem.” *Monthly Notices of the Royal Astronomical Society* 33: 573.
 
 ———. 1873b. “Note on a Mechanical Representation of Some Cases in the
