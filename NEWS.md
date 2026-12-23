@@ -1,4 +1,4 @@
-# ggsprings (development version)
+# ggsprings 0.6.0
 
 ## New features
 
@@ -104,9 +104,15 @@
   shrinkage (the prior as one more spring), robust regression (non-linear springs), one-way
   ANOVA and survey adjustment, described as problems for readers, with hints.
 
+* In response to the CRAN review of 0.5.0: references for the methods in the `Description`, and the
+  class and meaning of the value of every exported object, including the ggproto objects
+  (`GeomSpring`, `GeomStrings`, `GeomSquares`, `StatSmoothFit`, `StatStringsFit`).
+
+* The vignettes restore the user's `options()`. Corrected some references.
+
 # ggsprings 0.5.0
 
-Submitted to CRAN
+Submitted to CRAN; not released there
 
 ## Breaking changes
 

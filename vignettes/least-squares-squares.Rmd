@@ -24,7 +24,7 @@ vignette: >
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(warning = FALSE, message = FALSE, fig.width = 7, fig.height = 5,
                       out.width = "90%", fig.align = "center")
-options(digits = 4)
+old_options <- options(digits = 4)
 library(ggplot2)
 library(ggsprings)
 blue <- "#3366FF"
@@ -454,6 +454,10 @@ its label, as here.
 - Color the squares by the side of the line for other data, or another `method`. When are the
   areas above and below the line nearly equal? (Hint: the difference is $\sum e_i \lvert e_i \rvert$;
   what makes it large?)
+
+```{r restore-options, include = FALSE}
+options(old_options)
+```
 
 ## References
 

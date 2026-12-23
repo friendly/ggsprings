@@ -9,7 +9,23 @@
 \alias{StatSmoothFit}
 \alias{StatStringsFit}
 \title{ggSprings extensions to ggplot2}
+\value{
+These are ggproto objects, not functions, so they do not return a
+value themselves. They are used as the \code{geom} or \code{stat} of a layer:
+\itemize{
+\item \code{GeomSpring}, \code{GeomStrings} and \code{GeomSquares} are objects of class
+\code{"Geom"} (and \code{"ggproto"}), which tell ggplot2 how to draw each row of the
+layer data as a spring, a string with a hanging weight, or a square.
+\item \code{StatSmoothFit} is an object of class \code{"Stat"} (and \code{"ggproto"}), which
+tells ggplot2 how to compute the fitted value of a smoother for each
+observation. \code{StatStringsFit} inherits from it, and also computes the
+tension of each string.
+}
+}
 \description{
-\code{GeomSpring} is the ggproto class behind \code{\link[=geom_spring]{geom_spring()}}. It is
-used for extending ggplot2 and is not intended to be used directly.
+\code{GeomSpring}, \code{GeomStrings} and \code{GeomSquares} are the ggproto classes behind
+\code{\link[=geom_spring]{geom_spring()}}, \code{\link[=geom_strings]{geom_strings()}} and \code{\link[=geom_squares]{geom_squares()}}. \code{StatSmoothFit} is the
+ggproto class behind \code{\link[=stat_smooth_fit]{stat_smooth_fit()}} and the residual layers, and
+\code{StatStringsFit} the one behind \code{\link[=geom_residual_strings]{geom_residual_strings()}}. They are used for
+extending ggplot2 and are not intended to be used directly.
 }

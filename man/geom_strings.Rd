@@ -150,7 +150,10 @@ the default plot specification, e.g. \code{\link[ggplot2:annotation_borders]{ann
 which needs the quantreg package.}
 }
 \value{
-A ggplot2 layer
+A ggplot2 layer: an object of class \code{Layer} (a ggproto object), to be
+added to a plot with \code{+}. \code{geom_strings()} draws one string with its ring and
+hanging weight for each row of the data. \code{geom_residual_strings()} first fits
+the line, and draws one for the residual of each observation.
 }
 \description{
 \code{geom_strings()} connects a start point (\code{x}, \code{y}) to an end point (\code{xend},

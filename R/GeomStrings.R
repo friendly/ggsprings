@@ -201,7 +201,9 @@ makeContent.stringsGrob <- function(x) {
 #' for [geom_strings()] and [geom_residual_strings()].
 #'
 #' @param data,params,size See [ggplot2::draw_key_path()].
-#' @return A grob.
+#' @return A grid graphical object (grob) of class `stringsGrob`: a short
+#'   string with its ring and weight, which ggplot2 draws as the key for one
+#'   entry in the legend.
 #' @export
 #' @examples
 #' library(ggplot2)

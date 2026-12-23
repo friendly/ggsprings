@@ -107,7 +107,10 @@
 #' fit, and the default `color` is the accent color of
 #' [ggplot2::geom_smooth()].
 #'
-#' @return A ggplot2 layer
+#' @return A ggplot2 layer: an object of class `Layer` (a ggproto object), to be
+#'   added to a plot with `+`. `geom_strings()` draws one string with its ring and
+#'   hanging weight for each row of the data. `geom_residual_strings()` first fits
+#'   the line, and draws one for the residual of each observation.
 #' @seealso [geom_spring()] and [geom_residual_springs()] for the least squares
 #'   counterparts; the vignette "Least Absolute Deviations by Weights and
 #'   Strings", `vignette("least-absolute-deviations", package = "ggsprings")`.

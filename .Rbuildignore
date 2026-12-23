@@ -19,3 +19,4 @@
 ^vignettes/figures/mds-springs\.gif$
 ^vignettes/figures/gd-squares-staged\.gif$
 ^vignettes/figures/pca-squares\.gif$
+^man/figures/(horizontal-spring\.jpg|least-squares-geometry\.gif|least-squares-geometry2\.webp|spring-diagram\.png|spring-icon\.png)$

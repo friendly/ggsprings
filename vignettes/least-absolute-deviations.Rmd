@@ -28,7 +28,7 @@ knitr::opts_chunk$set(
   fig.height = 5,
   fig.width = 6
 )
-options(digits = 4)
+old_options <- options(digits = 4)
 ```
 
 ```{r setup, include = FALSE}
@@ -599,5 +599,9 @@ knitr::include_graphics("figures/varignon-frame.png")
   real table, if one weight were heavier than all the others together?)
 
   </details>
+
+```{r restore-options, include = FALSE}
+options(old_options)
+```
 
 ## References

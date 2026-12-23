@@ -25,8 +25,21 @@
 #' @title ggSprings extensions to ggplot2
 #'
 #' @description
-#' `GeomSpring` is the ggproto class behind [geom_spring()]. It is
-#' used for extending ggplot2 and is not intended to be used directly.
+#' `GeomSpring`, `GeomStrings` and `GeomSquares` are the ggproto classes behind
+#' [geom_spring()], [geom_strings()] and [geom_squares()]. `StatSmoothFit` is the
+#' ggproto class behind [stat_smooth_fit()] and the residual layers, and
+#' `StatStringsFit` the one behind [geom_residual_strings()]. They are used for
+#' extending ggplot2 and are not intended to be used directly.
+#'
+#' @return These are ggproto objects, not functions, so they do not return a
+#'   value themselves. They are used as the `geom` or `stat` of a layer:
+#'   - `GeomSpring`, `GeomStrings` and `GeomSquares` are objects of class
+#'     `"Geom"` (and `"ggproto"`), which tell ggplot2 how to draw each row of the
+#'     layer data as a spring, a string with a hanging weight, or a square.
+#'   - `StatSmoothFit` is an object of class `"Stat"` (and `"ggproto"`), which
+#'     tells ggplot2 how to compute the fitted value of a smoother for each
+#'     observation. `StatStringsFit` inherits from it, and also computes the
+#'     tension of each string.
 #'
 #' @format NULL
 #' @usage NULL
@@ -361,7 +374,8 @@ spring_coils <- function(coils, weight = 1) {
 #' Draws a short horizontal spring as the legend key for [geom_spring()].
 #'
 #' @param data,params,size See [ggplot2::draw_key_path()].
-#' @return A grob.
+#' @return A grid graphical object (grob) of class `springGrob`: a short
+#'   horizontal spring, which ggplot2 draws as the key for one entry in the legend.
 #' @export
 #' @examples
 #' library(ggplot2)

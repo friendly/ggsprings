@@ -1,6 +1,6 @@
 Package: ggsprings
 Title: Draw Springs in 'ggplot2' to Illustrate Least Squares
-Version: 0.5.0.9700
+Version: 0.6.0
 Authors@R: 
     person("Michael", "Friendly", , "friendly@yorku.ca", 
            role = c("aut", "cre"),
@@ -14,7 +14,13 @@ Description: Implements an extension of 'ggplot2' which draws springs
     multivariate centroid, linear and non-linear regression, and principal
     components analysis. Strings with hanging weights show the least
     absolute deviations and quantile regression analogs, and squares on
-    the residuals show the least squares criterion as an area.
+    the residuals show the least squares criterion as an area. Networks of
+    masses joined by springs can be simulated until they come to rest, as
+    in force-directed graph layout. The mechanical analogies are described
+    in Farebrother (1999) <doi:10.1007/978-1-4612-0545-6_12>, Farebrother
+    (2013) <doi:10.1007/978-3-642-36300-9_7> and Levi (2009,
+    ISBN:9780691140209), and force-directed layout in Fruchterman and
+    Reingold (1991) <doi:10.1002/spe.4380211102>.
 Encoding: UTF-8
 Language: en-US
 Depends:

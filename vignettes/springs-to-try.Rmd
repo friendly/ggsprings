@@ -28,7 +28,7 @@ knitr::opts_chunk$set(
   fig.height = 5,
   fig.width = 6
 )
-options(digits = 4)
+old_options <- options(digits = 4)
 ```
 
 ```{r setup, include = FALSE}
@@ -317,5 +317,9 @@ Some questions to ask about any of them:
 * What are the springs, and what are their stiffnesses and rest lengths?
 * Does the minimum have a closed form, or is simulating the springs the easiest way to find it?
 * Which plot, or animation, makes the balance of forces easiest to _see_?
+
+```{r restore-options, include = FALSE}
+options(old_options)
+```
 
 ## References

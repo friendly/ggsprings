@@ -28,8 +28,7 @@ knitr::opts_chunk$set(
   fig.height = 5,
   fig.width = 5
 )
-options(digits=4)
-par(mar=c(3,3,1,1)+.1)
+old_options <- options(digits = 4)
 ```
 
 ```{r setup, include=FALSE}
@@ -129,7 +128,7 @@ the best position of a line describing changes in some astronomical observation 
 He describes the physical analog as that of a rigid rod "attracted by each of the points with a force proportional
 to the weight of the corresponding observation multiplied by the distance of the point to the rod" (i.e., residual).
 
-Newcombe's mechanical model does not refer to springs, but it is remarkable in that: 
+Newcomb's mechanical model does not refer to springs, but it is remarkable in that: 
 (a) he recognizes weighted least squares, because observations may be more or less reliable, and
 (b) he recognizes the idea of _influence_ on the rotational forces-- observations further from the centroid exert greater influence on the slope of the line.
 
@@ -636,5 +635,9 @@ weighted least squares, and springs perpendicular to the rod, which find the fir
 whose total area is the residual sum of squares, and gradient descent, which finds the line by shrinking it.
 [Springs to Try](springs-to-try.html) describes more least squares problems with a spring picture, for you
 to work out.
+
+```{r restore-options, include = FALSE}
+options(old_options)
+```
 
 ## References

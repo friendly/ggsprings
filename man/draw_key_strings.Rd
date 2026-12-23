@@ -10,7 +10,9 @@ draw_key_strings(data, params, size)
 \item{data, params, size}{See \code{\link[ggplot2:draw_key_path]{ggplot2::draw_key_path()}}.}
 }
 \value{
-A grob.
+A grid graphical object (grob) of class \code{stringsGrob}: a short
+string with its ring and weight, which ggplot2 draws as the key for one
+entry in the legend.
 }
 \description{
 Draws a short horizontal string, with its ring and weight, as the legend key

@@ -10,7 +10,8 @@ draw_key_squares(data, params, size)
 \item{data, params, size}{See \code{\link[ggplot2:draw_key_rect]{ggplot2::draw_key_rect()}}.}
 }
 \value{
-A grob.
+A grid graphical object (grob) of class \code{rect}: a small
+square, which ggplot2 draws as the key for one entry in the legend.
 }
 \description{
 Draws a small square, outlined in \code{color} and filled with \code{fill} (or

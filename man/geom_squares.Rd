@@ -122,7 +122,10 @@ that define both data and aesthetics and shouldn't inherit behaviour from
 the default plot specification, e.g. \code{\link[ggplot2:annotation_borders]{annotation_borders()}}.}
 }
 \value{
-A ggplot2 layer
+A ggplot2 layer: an object of class \code{Layer} (a ggproto object), to be
+added to a plot with \code{+}. \code{geom_squares()} draws one square (or rectangle, with
+\code{weight}) for each row of the data. \code{geom_residual_squares()} first fits the
+line, and draws one for the residual of each observation.
 }
 \description{
 \code{geom_squares()} draws a square on the segment from a start point (\code{x}, \code{y})

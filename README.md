@@ -13,7 +13,7 @@ Commit](https://img.shields.io/github/last-commit/friendly/ggsprings)](https://g
 
 <!-- explicit version number now dynamic -->
 
-Version 0.5.0.9700; documentation built for `pkgdown` 2026-12-16
+Version 0.6.0; documentation built for `pkgdown` 2026-12-23
 
 `ggsprings` is a `ggplot2` extension that draws springs, instead of
 straight lines, between pairs of points. Aside from possible artistic
@@ -66,7 +66,7 @@ took many iterations:
 
 ## Going further
 
-`ggsprings` v0.5.0 was recently submitted to CRAN. Since then, I’ve
+The first version of `ggsprings` only drew springs. Since then, I’ve
 begun to explore other uses of physical springs to solve least squares
 problems. That gave rise to a new class of functions to simulate a
 network, represented by masses joined by springs, which could settle at
@@ -83,7 +83,14 @@ processes in animated graphics.
 
 ## Installation
 
-`ggsprings` is not yet on CRAN. Install the development version from
+Install the released version from CRAN (once it has been accepted there)
+with:
+
+``` r
+install.packages("ggsprings")
+```
+
+or the development version from
 [R-universe](https://friendly.r-universe.dev/ggsprings) with:
 
 ``` r

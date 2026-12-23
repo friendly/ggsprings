@@ -1,5 +1,16 @@
 # ggsprings — TASKS toward CRAN
 
+**Status 2026-12-23: CRAN reviewed 0.5.0 and asked for changes** (references in the Description;
+`\value` in `Spring_protos.Rd`). Decision: resubmit as **0.6.0, with everything on `master`**, rather
+than a minimal 0.5.1 (branch `cran-fix`, merged into `master`). CRAN submissions are closed
+2026-12-22 to 2027-01-07 (<https://cran.r-project.org/submit.html>).
+- [x] `\value` for every exported object; references with verified DOIs/ISBN in the Description.
+- [x] Vignettes restore `options()`; README no longer says "not yet on CRAN"; unused images in
+  `man/figures` kept, but left out of the package by `.Rbuildignore`.
+- [x] Local `--as-cran`: 0 E / 0 W / 1 NOTE (New submission); also OK with suggested packages hidden.
+- [ ] GitHub Actions and win-builder (release, devel) for 0.6.0; add the results to `cran-comments.md`.
+- [ ] When CRAN reopens: `devtools::submit_cran()`, click the link in the email, tag `v0.6.0`.
+
 **Status: 0.5.0 SUBMITTED to CRAN 2026-11-28** (confirmation email clicked). **CRAN incoming
 pretest passed** (2026-11-28,
 <https://win-builder.r-project.org/incoming_pretest/ggsprings_0.5.0_20261128_232100/>): Windows

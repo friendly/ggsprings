@@ -29,7 +29,7 @@ knitr::opts_chunk$set(
   fig.width = 6,
   dpi = 120
 )
-options(digits = 4)
+old_options <- options(digits = 4)
 ```
 
 ```{r setup}
@@ -459,5 +459,9 @@ version of this vignette.
 * **Weighted springs.** Compare the map from Sammon mapping, `k = 1 / delta`, with the one above. Then try
   `k = 1 / delta^2`, which makes the stress depend only on the _relative_ errors,
   $\sum ((d_{ij} - \delta_{ij}) / \delta_{ij})^2$. Which cities move? Which springs are now the most strained?
+
+```{r restore-options, include = FALSE}
+options(old_options)
+```
 
 ## References

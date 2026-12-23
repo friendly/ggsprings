@@ -174,7 +174,8 @@ makeContent.squaresGrob <- function(x) {
 #' [geom_residual_squares()].
 #'
 #' @param data,params,size See [ggplot2::draw_key_rect()].
-#' @return A grob.
+#' @return A grid graphical object (grob) of class `rect`: a small
+#'   square, which ggplot2 draws as the key for one entry in the legend.
 #' @export
 #' @examples
 #' library(ggplot2)

@@ -108,7 +108,10 @@
 #' weights"). In `geom_residual_squares()`, the default `color` is the accent
 #' color of [ggplot2::geom_smooth()].
 #'
-#' @return A ggplot2 layer
+#' @return A ggplot2 layer: an object of class `Layer` (a ggproto object), to be
+#'   added to a plot with `+`. `geom_squares()` draws one square (or rectangle, with
+#'   `weight`) for each row of the data. `geom_residual_squares()` first fits the
+#'   line, and draws one for the residual of each observation.
 #' @seealso [geom_residual_springs()] for the springs that show the same least
 #'   squares fit, and [geom_residual_strings()] for least absolute deviations.
 #' @export
